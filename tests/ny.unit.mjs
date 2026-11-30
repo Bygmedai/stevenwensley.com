@@ -270,7 +270,7 @@ test("forsiden har én linje om AI-overblikket ved eksemplet, med link og uden t
   const linjer = [...eks.matchAll(/<p class="micro">([^]*?)<\/p>/g)].map((m) => m[1]).filter((x) => x.includes("AI-overblikket"));
   assert.equal(linjer.length, 1);
   // Steven 21/11: linjen om AI-overblikket og linket til månedsbriefet står som én linje med to links.
-  assert.match(linjer[0], /^Bygger på <a href="https:\/\/bygmedai\.dk\/indsigt\/offentlig-ai\/">AI-overblikket<\/a> om AI i det offentlige i Danmark, med kilden ved hvert tal\. <a href="mailto:[^"]+">Få månedens ændringer på mail<\/a>\.$/);
+  assert.match(linjer[0], /^Bygger på <a href="https:\/\/bygmedai\.dk\/indsigt\/offentlig-ai\/">AI-overblikket<\/a> om AI i det offentlige i Danmark, med kilden ved hvert tal\. <a href="mailto:[^"]+">Få månedens ændringer på mail<\/a>: skriv «Tilmeld månedsbriefet» til steven@bygmedai\.dk\.$/);
   assert.doesNotMatch(linjer[0].replace(/<[^>]+>/g, ""), /\d/);
 });
 
@@ -287,6 +287,8 @@ test("månedsbriefet: maillink med emne og tekst på forsiden og analyserne, og 
     assert.equal(u.pathname, site.email, side);
     assert.equal(u.searchParams.get("subject"), "Tilmeld månedsbriefet", side);
     assert.equal(u.searchParams.get("body"), "Skriv mig på månedsbriefet.", side);
+    // Steven 30/11: linket åbner intet uden et mailprogram. Adressen og emnet står derfor også som tekst lige efter linket.
+    assert.ok(h.includes(`${m[0][0]}: skriv «${u.searchParams.get("subject")}» til ${site.email}.`), `${side}: adressen og emnet står ikke som tekst`);
   }
   for (const side of [...NY, "analyser/index.html", "analyser/gevinsten-staar-i-budgettet/index.html", "privatliv/index.html"]) assert.doesNotMatch(read(side), /<form[\s>]/i, side);
   const p = read("privatliv/index.html").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
