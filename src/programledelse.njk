@@ -25,6 +25,6 @@ description: "Seks programmer fra Steven Wensleys CV i finans, pharma, telekommu
 <ol class="karriere">{% for k in cases.karriere %}<li><span class="k-p">{{ k.periode }}</span><span class="k-r"><strong>{% if k.case %}<a href="#{{ k.case }}">{{ k.kunde }}</a>{% else %}{{ k.kunde }}{% endif %}</strong> {{ k.rolle }}</span></li>{% endfor %}</ol></div></section>
 
 <section><div class="w g2"><div><h2>Certificeringer</h2><p class="intro">Metoderne bag styringen: PRINCE2 og PMP til projekter og programmer, SAFe og Scrum, når arbejdet er agilt eller skaleret.</p></div>
-<ul class="chips">{% for k in cases.certificeringer %}<li>{{ k.navn }} <span>{{ k.aar }}</span></li>{% endfor %}</ul></div></section>
+<ul class="chips">{% for k in cases.certificeringer %}<li>{{ k.navn }} <span>erhvervet {{ k.aar }}</span></li>{% endfor %}</ul></div></section>
 
 <section id="kontakt"><div class="w"><div class="band"><h2>Har I et program, der skal leveres?</h2><p>Fortæl mig, hvor programmet står, og hvad der skal ske. Så taler vi om, hvad der skal til, og om jeg er den rette.</p><a class="btn" href="{{ site.cta.url }}">{{ site.cta.text }}</a></div></div></section>

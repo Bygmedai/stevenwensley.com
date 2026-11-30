@@ -70,14 +70,14 @@
       "id": "bec",
       "sector": "Finans · bank-IT",
       "title": "BEC Financial Technologies",
-      "context": "Datacentermigrering hos Danmarks største finansielle IT-leverandør, som betjener over 70 banker.",
-      "responsibility": "Transition manager i programmet med ansvar for et team på 6 på tværs af mainframe, midrange og distribuerede systemer, med finanssektorens regler (PCI-DSS) overholdt.",
-      "scale": "Over 70 banker; mainframe, midrange og distribuerede systemer.",
+      "context": "Datacentermigrering hos BEC Financial Technologies, finansiel IT-leverandør for over 70 banker.",
+      "responsibility": "Transition manager i programmet med ansvar for et team på 6 på tværs af mainframe, midrange og distribuerede systemer, og for at finanssektorens regulering blev overholdt.",
+      "scale": "Et team på 6; mainframe, midrange og distribuerede systemer.",
       "duration": "8 måneder (2021)",
       "outcome": null,
       "source": {
         "type": "cv",
-        "reference": "CV (PDF-udgaverne 2026: «Projektleder Mainframe Migration», «Delivery Coordinator» og «PMO Lead Finans»): BEC Financial Technologies, Senior Transition Manager — Financial Services, mar.–okt. 2021: «70+ banks», «team of 6», «PCI-DSS, DORA prerequisites». Word-udgaven 2026-09 siger 50 FTE; Steven 30/11 2026: PDF'ernes tal gælder.",
+        "reference": "CV (PDF-udgaverne 2026: «Projektleder Mainframe Migration», «Delivery Coordinator» og «PMO Lead Finans»): BEC Financial Technologies, Senior Transition Manager — Financial Services, mar.–okt. 2021: «70+ banks», «team of 6», «Ensured full compliance with financial sector regulation (PCI-DSS, DORA prerequisites)». Sirius 30/11: reguleringen nævnes ikke ved navn på siden, så PCI-DSS og DORA ikke blandes; «70+ banks» er BEC's kundebase, ikke migrationens omfang. Word-udgaven 2026-09 siger 50 FTE; Steven 30/11 2026: PDF'ernes tal gælder.",
         "verified": true
       }
     },
@@ -85,14 +85,14 @@
       "id": "jndata",
       "sector": "Finans · compliance",
       "title": "JN Data, BEC og Bankdata",
-      "context": "GDPR- og PCI-DSS-gencertificering hos Danmarks to største finansielle IT-fællesskaber.",
-      "responsibility": "Ledede gencertificeringsprogrammerne og koordinerede compliance-sporene på tværs af flere regelsæt i én plan.",
-      "scale": "To finansielle IT-fællesskaber og flere regelsæt på samme tid.",
+      "context": "GDPR-programmer og gencertificering efter PCI-DSS hos de finansielle IT-fællesskaber JN Data, BEC og Bankdata.",
+      "responsibility": "Ledede programmerne og koordinerede compliance-sporene på tværs af flere regelsæt på samme tid.",
+      "scale": "Flere regelsæt på samme tid, herunder GDPR og PCI-DSS.",
       "duration": "11 måneder (2019–2020)",
       "outcome": null,
       "source": {
         "type": "cv",
-        "reference": "CV (PDF-udgaverne 2026: «Projektleder Mainframe Migration», «Delivery Coordinator» og «PMO Lead Finans»): JN Data / BEC / Bankdata, IT Compliance Program Manager, okt. 2019–aug. 2020: «Led GDPR and PCI-DSS recertification programs across Denmark's two largest financial IT cooperatives».",
+        "reference": "CV (PDF-udgaverne 2026: «Projektleder Mainframe Migration», «Delivery Coordinator» og «PMO Lead Finans»): JN Data / BEC / Bankdata, IT Compliance Program Manager, okt. 2019–aug. 2020: «Led GDPR and PCI-DSS recertification programs across Denmark's two largest financial IT cooperatives», «Coordinated compliance workstreams across multiple regulatory frameworks simultaneously». Sirius 30/11: GDPR er ikke en certificering; «Danmarks to største» er kun CV'ets egen karakteristik og står ikke på siden.",
         "verified": true
       }
     }
@@ -222,7 +222,7 @@
     {
       "periode": "2019–2020",
       "kunde": "JN Data, BEC og Bankdata",
-      "rolle": "Programleder for IT-compliance og gencertificering.",
+      "rolle": "Programleder for IT-compliance: GDPR og gencertificering efter PCI-DSS.",
       "case": "jndata",
       "source": {
         "type": "cv",
