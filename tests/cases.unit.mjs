@@ -68,7 +68,8 @@ test("/programledelse/ viser alle seks cases i dataenes rækkefølge, med result
     if (c.outcome) assert.ok(k.includes(`<dt>Resultat</dt><dd>${esc(c.outcome)}</dd>`), `${c.id}: resultatet mangler`);
     else assert.doesNotMatch(k, /Resultat/, `${c.id}: resultat uden kilde`);
   }
-  for (const k of data.certificeringer) assert.ok(h.includes(`<li>${esc(k.navn)} <span>${k.aar}</span></li>`), k.navn);
+  // Sirius 30/11: året er erhvervelsesåret; teksten må ikke antyde, at certificeringen er aktiv i dag.
+  for (const k of data.certificeringer) assert.ok(h.includes(`<li>${esc(k.navn)} <span>erhvervet ${k.aar}</span></li>`), k.navn);
 });
 
 test("forsiden viser de tre udvalgte cases og linker til alle seks", () => {
