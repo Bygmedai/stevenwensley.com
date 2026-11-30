@@ -22,6 +22,12 @@
 {%- else %}
 <link rel="canonical" href="{{ site.url }}{{ page.url }}">
 {%- endif %}
+{#- Google Search Console: ejerskabet af egenskaben https://stevenwensley.com/ bevises med dette mærke på forsiden (lagt ind 26/9 2026).
+    Google kontrollerer det igen med jævne mellemrum, så det skal blive stående. Det forsvandt ved oprydningen 4/11 2026 og er sat ind igen;
+    tests/seo.unit.mjs fejler, hvis det mangler. -#}
+{%- if page.url == "/" %}
+<meta name="google-site-verification" content="yuw5Cu3V9xdo4eriR31kGux4n0DhrRJ4Qkqh8av5-Ik">
+{%- endif %}
 <link rel="icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 {#- BYG-1408: kun serif-skriften forudindlæses. Overskriften (LCP-elementet) står i serif; med begge skrifter forudindlæst gik LCP over 1 sekund på telefonprofilen. -#}
