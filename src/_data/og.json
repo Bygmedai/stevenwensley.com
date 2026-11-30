@@ -15,6 +15,13 @@
       "linje": null,
       "sha256": "5f40a3d36b88bd259aa9d15490328e0dea3b25086667b30d4cfc1f7b1ee9aa40"
     },
+    "/programledelse/": {
+      "fil": "/assets/img/og-programledelse.jpg",
+      "overskrift": "Komplekse programmer i finans og den offentlige sektor.",
+      "eyebrow": "Programledelse og PMO",
+      "linje": null,
+      "sha256": "d8c192cde47dbaa1744fea35339b855645bb5104da68cb7d8b3a2be1851298f7"
+    },
     "/saadan-kan-jeg-hjaelpe/": {
       "fil": "/assets/img/og-saadan-kan-jeg-hjaelpe.jpg",
       "overskrift": "Det skal virke, når mødet er slut.",

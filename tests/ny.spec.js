@@ -3,7 +3,7 @@
 const { test, expect } = require('@playwright/test');
 const BASE = process.env.BASE_URL || 'http://localhost:8080';
 // Analyserne kom med 20/11 2026: «ledelsesbeslutninger» i overskriften på /analyser/ gav vandret scroll på telefonen.
-const PAGES = ['/', '/saadan-kan-jeg-hjaelpe/', '/oplaeg/', '/spoergsmaal/', '/om-mig/', '/kontakt/', '/analyser/', '/analyser/gevinsten-staar-i-budgettet/'];
+const PAGES = ['/', '/programledelse/', '/saadan-kan-jeg-hjaelpe/', '/oplaeg/', '/spoergsmaal/', '/om-mig/', '/kontakt/', '/analyser/', '/analyser/gevinsten-staar-i-budgettet/'];
 // 320 px kom med 20/11 2026: «Gevinstgennemgangen» var 2 px for bred ved den bredde.
 const WIDTHS = [320, 390, 768, 1440];
 
@@ -49,7 +49,8 @@ test('ingen pladsholdere tilbage, og portrætter og illustration indlæses', asy
     await expect(page.locator('.ph, .phbox')).toHaveCount(0);
     for (const img of await page.locator('main img').all()) {
       await img.scrollIntoViewIfNeeded();
-      expect(await img.evaluate((i) => i.complete && i.naturalWidth > 0), p).toBe(true);
+      // Billederne er lazy: et billede langt nede hentes først, når det rulles frem. Vent på det, som smoke.spec.js gør (BYG-1406).
+      await expect.poll(() => img.evaluate((i) => i.complete && i.naturalWidth > 0), { message: p }).toBe(true);
     }
   }
 });
@@ -62,10 +63,11 @@ test('mobilmenu ved 375px: menupunkter kan nås uden JS', async ({ browser }) =>
   await expect(menu.locator('summary')).toBeVisible();
   await expect(page.locator('nav.dnav')).toBeHidden();
   await menu.locator('summary').click();
-  // Revision 2: menuen er Rådgivning, Oplæg, Analyser og Om mig; Spørgsmål og svar står i foden.
-  for (const t of ['Rådgivning', 'Oplæg', 'Analyser', 'Om mig', 'Kontakt']) await expect(menu.getByRole('link', { name: t, exact: true })).toBeVisible();
+  // BYG-1406: menuen er Programledelse & PMO, AI & ledelse, Analyser og Om Steven; Oplæg og Spørgsmål og svar står i foden.
+  for (const t of ['Programledelse & PMO', 'AI & ledelse', 'Analyser', 'Om Steven', 'Kontakt']) await expect(menu.getByRole('link', { name: t, exact: true })).toBeVisible();
   await expect(page.locator('footer').getByRole('link', { name: 'Spørgsmål og svar' })).toBeVisible();
-  await menu.getByRole('link', { name: 'Om mig' }).click();
+  await expect(page.locator('footer').getByRole('link', { name: 'Oplæg' })).toBeVisible();
+  await menu.getByRole('link', { name: 'Om Steven' }).click();
   await expect(page).toHaveURL(/\/om-mig\/$/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
   await ctx.close();
@@ -74,7 +76,7 @@ test('mobilmenu ved 375px: menupunkter kan nås uden JS', async ({ browser }) =>
 test('desktop: hovedmenu synlig, mobilmenu skjult', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto(BASE + '/');
-  await expect(page.locator('nav.dnav a', { hasText: 'Om mig' })).toBeVisible();
+  await expect(page.locator('nav.dnav a', { hasText: 'Om Steven' })).toBeVisible();
   await expect(page.locator('details.mnav')).toBeHidden();
 });
 

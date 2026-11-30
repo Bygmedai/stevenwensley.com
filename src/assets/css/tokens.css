@@ -120,3 +120,18 @@ ul.qs li{border:1px solid var(--line);border-radius:var(--r)}
 /* Sirius 30/11: den primære kontaktknap står under dørene, med den lille linje ved siden af (under den på telefon). */
 .top-k{margin-top:var(--s3);flex-wrap:nowrap;gap:var(--s3)}.top-k .micro{margin:0;max-width:44ch;line-height:1.5}
 @media(max-width:640px){.top-k{flex-wrap:wrap;gap:12px}}
+
+/* BYG-1406: casene (forsiden og /programledelse/) og certificeringerne. Farver og skrifter som før; tal står med tabeltal. */
+.erfaring{padding-top:var(--s5)}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3);margin-top:var(--s3)}
+.case{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;min-width:0}
+.case-s{font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
+.case h3,.case h2{font-size:20px;line-height:1.3;letter-spacing:-.01em;margin:0 0 var(--s1);max-width:none}
+.case-c{color:var(--mut);font-size:15.5px;margin:0 0 var(--s2)}
+.case-d{margin:0;display:grid;gap:10px;font-variant-numeric:tabular-nums}.case-d dt{font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--acc)}.case-d dd{margin:2px 0 0;font-size:15.5px;line-height:1.5}
+.case-d div:first-child dd{font-weight:600}
+ul.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px;align-content:start}ul.chips li{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:600;background:#fff}
+@media(max-width:960px){.cases{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.cases{grid-template-columns:1fr}.case{padding:20px}}
+/* BYG-1406: menupunkterne står på én linje i telefonmenuen («Programledelse & PMO»). */
+.mnav nav a{white-space:nowrap}

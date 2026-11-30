@@ -1,0 +1,8 @@
+{#- BYG-1406: én case fra src/_data/cases.json. Kilden (source) vises aldrig. Resultatet vises kun, når CV'et siger det (outcome er ikke null).
+    fuld = false: forsidens korte kort (branche, kunde, omfang, ansvar). fuld = true: /programledelse/ med alle felter. -#}
+{%- macro kort(c, fuld, hn) -%}
+<article class="case" id="{{ c.id }}"><p class="case-s">{{ c.sector }}</p><{{ hn }}>{{ c.title }}</{{ hn }}>
+{%- if fuld %}<p class="case-c">{{ c.context }}</p>{% endif %}
+<dl class="case-d"><div><dt>Omfang</dt><dd>{{ c.scale }}</dd></div><div><dt>Mit ansvar</dt><dd>{{ c.responsibility }}</dd></div><div><dt>Varighed</dt><dd>{{ c.duration }}</dd></div>
+{%- if c.outcome %}<div><dt>Resultat</dt><dd>{{ c.outcome }}</dd></div>{% endif %}</dl></article>
+{%- endmacro -%}

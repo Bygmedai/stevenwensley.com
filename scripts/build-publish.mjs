@@ -12,7 +12,9 @@ const krævet = ["index.html", "saadan-kan-jeg-hjaelpe/index.html", "oplaeg/inde
   "assets/css/tokens.css", "assets/fonts/inter-latin-wght-normal.woff2", "assets/fonts/inter-latin-ext-wght-normal.woff2", "assets/fonts/OFL-Inter.txt",
   "assets/img/og-forside.jpg", "assets/img/og-saadan-kan-jeg-hjaelpe.jpg", "assets/img/og-oplaeg.jpg", "assets/img/og-spoergsmaal.jpg", "assets/img/og-om-mig.jpg", "assets/img/og-kontakt.jpg",
   // Delebilleder fra scripts/og.mjs (20/11 2026): også privatliv, analyserne og reservebilledet.
-  "assets/img/og-privatliv.jpg", "assets/img/og-analyser.jpg", "assets/img/og-analyser-gevinsten-staar-i-budgettet.jpg", "assets/img/og.jpg"];
+  "assets/img/og-privatliv.jpg", "assets/img/og-analyser.jpg", "assets/img/og-analyser-gevinsten-staar-i-budgettet.jpg", "assets/img/og.jpg",
+  // BYG-1406: den anden dør, /programledelse/, med sit eget delebillede.
+  "programledelse/index.html", "assets/img/og-programledelse.jpg"];
 const mangler = krævet.filter((f) => !existsSync(`_site/${f}`));
 if (mangler.length) { console.error("Mangler i _site:", mangler.join(", ")); process.exit(1); }
 console.log(`OK: ${krævet.length} nøglefiler i _site`);

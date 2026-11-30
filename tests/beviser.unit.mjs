@@ -55,21 +55,17 @@ const kontakt = (h) => h.includes(`<a class="btn" href="${site.cta.url}">${site.
 
 test("toppen har begge døre med låste destinationer, programledelse først, én kontaktknap og én lille linje", () => {
   const doere = [...top.matchAll(/<a class="dor" href="([^"]+)"><strong>([^<]+)<\/strong>/g)].map((m) => [m[2], m[1]]);
-  // Indtil /programledelse/ findes (BYG-1406), går døren til erfaringen på Om mig. BYG-1406 ændrer destinationen her.
-  assert.deepEqual(doere, [["Programledelse og PMO", "/om-mig/#erfaring"], ["AI og ledelse", "/saadan-kan-jeg-hjaelpe/"]]);
+  // BYG-1406: døren til programledelse går til /programledelse/ (før: erfaringen på Om mig).
+  assert.deepEqual(doere, [["Programledelse og PMO", "/programledelse/"], ["AI og ledelse", "/saadan-kan-jeg-hjaelpe/"]]);
   assert.equal((top.match(/<a class="btn/g) || []).length, 1);
   assert.ok(kontakt(top), "kontaktknappen står i toppen");
   assert.equal((top.match(/<p class="micro">/g) || []).length, 1);
 });
 
 test("dørene lander et sted med en direkte kontaktvej", () => {
-  const om = read("om-mig/index.html");
-  const erfaring = om.match(/<section id="erfaring">([\s\S]*?)<\/section>/);
-  assert.ok(erfaring, "ankeret #erfaring findes på Om mig");
-  assert.ok(kontakt(erfaring[1]), "kontaktknappen står i afsnittet, døren lander i");
-  const raad = read("saadan-kan-jeg-hjaelpe/index.html");
-  const main = raad.slice(raad.indexOf("<main"), raad.indexOf("</main>"));
-  assert.match(main, new RegExp(`href="${site.cta.url}"`), "Rådgivning har en kontaktvej i selve siden");
+  const main = (side) => { const h = read(side); return h.slice(h.indexOf("<main"), h.indexOf("</main>")); };
+  assert.ok(kontakt(main("programledelse/index.html")), "/programledelse/ har kontaktknappen i selve siden");
+  assert.match(main("saadan-kan-jeg-hjaelpe/index.html"), new RegExp(`href="${site.cta.url}"`), "Rådgivning har en kontaktvej i selve siden");
 });
 
 test("portrættet står i toppen med navn og «Historiker. Digter. Programleder.», og det er ikke det store billede", () => {

@@ -11,7 +11,7 @@ const SITE = "_site";
 const read = (p) => readFileSync(join(SITE, p), "utf8");
 const blokke = (h) => [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
 const tekst = (h) => h.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
-const SIDER = ["index.html", "saadan-kan-jeg-hjaelpe/index.html", "oplaeg/index.html", "spoergsmaal/index.html", "om-mig/index.html", "kontakt/index.html", "privatliv/index.html"];
+const SIDER = ["index.html", "programledelse/index.html", "saadan-kan-jeg-hjaelpe/index.html", "oplaeg/index.html", "spoergsmaal/index.html", "om-mig/index.html", "kontakt/index.html", "privatliv/index.html"];
 
 test("hver side har én Person med sitets egne kontaktoplysninger", () => {
   const site = JSON.parse(readFileSync("src/_data/site.json", "utf8"));

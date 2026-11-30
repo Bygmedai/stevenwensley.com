@@ -22,7 +22,7 @@ const BRED = 1200, HØJ = 630;
 const STANDARD_EYEBROW = "AI, magt og ledelse";
 const FOD = "AI flytter magt. Tag ledelsen.";
 // Fast liste: én fil pr. side i sitemap. Navnet følger adressen (se ogFil i tests/og.unit.mjs).
-const SIDER = ["/", "/saadan-kan-jeg-hjaelpe/", "/oplaeg/", "/spoergsmaal/", "/om-mig/", "/kontakt/", "/privatliv/", "/analyser/", "/analyser/gevinsten-staar-i-budgettet/"];
+const SIDER = ["/", "/programledelse/", "/saadan-kan-jeg-hjaelpe/", "/oplaeg/", "/spoergsmaal/", "/om-mig/", "/kontakt/", "/privatliv/", "/analyser/", "/analyser/gevinsten-staar-i-budgettet/"];
 export const ogFil = (url) => `/assets/img/og-${url === "/" ? "forside" : url.replace(/^\/|\/$/g, "").replace(/\//g, "-")}.jpg`;
 
 // En blød bindestreg (&shy;) er et knækpunkt på telefonen, ikke en del af overskriften.
