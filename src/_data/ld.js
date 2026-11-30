@@ -21,8 +21,9 @@ const person = {
   name: site.navn,
   url: `${site.url}/`,
   image: `${site.url}/assets/img/steven-skjorte.jpg`,
-  jobTitle: "AI-rådgiver for ledergrupper",
-  description: "Rådgivning, lederforløb og oplæg om at bruge AI, ændre arbejdet og tage ansvar for beslutningerne.",
+  // BYG-1406: de to døre. Programledelse og PMO først, som i menuen.
+  jobTitle: "Programleder og AI-rådgiver",
+  description: "Programledelse og PMO i finans og offentlig sektor, og rådgivning af ledergrupper om at bruge AI, ændre arbejdet og tage ansvar for beslutningerne.",
   email: `mailto:${site.email}`,
   telephone: site.telefon,
   sameAs: [site.linkedin],

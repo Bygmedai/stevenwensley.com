@@ -7,7 +7,7 @@ import { createRequire } from "node:module";
 
 const SITE = "_site";
 const read = (p) => readFileSync(join(SITE, p), "utf8");
-const NY = ["index.html", "saadan-kan-jeg-hjaelpe/index.html", "spoergsmaal/index.html", "om-mig/index.html", "kontakt/index.html", "oplaeg/index.html"];
+const NY = ["index.html", "programledelse/index.html", "saadan-kan-jeg-hjaelpe/index.html", "spoergsmaal/index.html", "om-mig/index.html", "kontakt/index.html", "oplaeg/index.html"];
 
 for (const side of NY) {
   test(`${side}: dansk, én h1, tokens.css og .sw-scope, ingen noindex`, () => {
@@ -163,13 +163,17 @@ test("én mailadresse på hele sitet, den samme som på bygmedai.dk", () => {
   }
 });
 
-test("menuen bruger sidens eget navn, og oplæg står i menuen", () => {
+// BYG-1406 (Sirius' designnote v1.0, afsnit 2): menuen er de to døre, Analyser og Om Steven; Kontakt er knappen i toppen og står i telefonmenuen.
+// Oplæg står ikke længere i menuen, men i foden, så siden stadig kan findes.
+test("menuen er de to døre, Analyser og Om Steven, og oplæg står i foden", () => {
+  const forventet = [["/programledelse/", "Programledelse &amp; PMO"], ["/saadan-kan-jeg-hjaelpe/", "AI &amp; ledelse"], ["/analyser/", "Analyser"], ["/om-mig/", "Om Steven"]];
   for (const side of NY) {
     const h = read(side);
     assert.doesNotMatch(h, /Sådan arbejder jeg/, side);
-    assert.match(h, /<a href="\/saadan-kan-jeg-hjaelpe\/"[^>]*>Rådgivning<\/a>/, side);
-    assert.match(h, /<a href="\/analyser\/"[^>]*>Analyser<\/a>/, side);
-    assert.match(h, /<a href="\/oplaeg\/"[^>]*>Oplæg<\/a>/, side);
+    const dnav = h.match(/<nav class="dnav" aria-label="Hovedmenu">([\s\S]*?)<\/nav>/)[1];
+    assert.deepEqual([...dnav.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map((m) => [m[1], m[2]]), forventet, side);
+    const fod = h.match(/<nav aria-label="Fodmenu">([\s\S]*?)<\/nav>/)[1];
+    assert.match(fod, /<a href="\/oplaeg\/">Oplæg<\/a>/, side);
   }
   assert.match(read("saadan-kan-jeg-hjaelpe/index.html"), /<h1>Det skal virke, når mødet er slut\.<\/h1>/);
 });

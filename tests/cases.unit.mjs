@@ -1,0 +1,83 @@
+// BYG-1406: casene fra CV'et (src/_data/cases.json) på forsiden og /programledelse/. Kræver et build (_site).
+// Felterne følger Sirius' designnote v1.0, afsnit 4. Forventningerne læses af data: en ny case kræver ingen ny prøve,
+// men en case uden kilde eller uden et obligatorisk felt får prøven til at fejle.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+
+const SITE = "_site";
+const read = (p) => readFileSync(join(SITE, p), "utf8");
+const data = JSON.parse(readFileSync("src/_data/cases.json", "utf8"));
+const FELTER = ["id", "sector", "title", "context", "responsibility", "scale", "duration", "outcome", "source"];
+const TEKST = ["sector", "title", "context", "responsibility", "scale", "duration"];
+const udfyldt = (v) => typeof v === "string" && v.trim().length > 0;
+// Teksten, som Nunjucks skriver den ud (autoescape).
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+const kilde = (k, hvad) => {
+  assert.ok(k && typeof k === "object", `${hvad}: kilde mangler`);
+  assert.equal(k.type, "cv", `${hvad}: kilden skal være CV'et`);
+  assert.ok(udfyldt(k.reference), `${hvad}: kilde.reference mangler`);
+  assert.equal(k.verified, true, `${hvad}: kilden er ikke verificeret`);
+};
+
+test("seks cases, hver med præcis de obligatoriske felter og en verificeret kilde", () => {
+  assert.equal(data.cases.length, 6);
+  const ids = new Set();
+  for (const c of data.cases) {
+    assert.deepEqual(Object.keys(c).sort(), [...FELTER].sort(), `${c.id}: felterne`);
+    assert.match(c.id, /^[a-z0-9-]+$/, c.id);
+    assert.ok(!ids.has(c.id), `${c.id} står to gange`); ids.add(c.id);
+    for (const f of TEKST) assert.ok(udfyldt(c[f]), `${c.id}: ${f} mangler`);
+    // Et resultat står kun, når CV'et siger det: enten null eller en tekst, aldrig en tom streng.
+    assert.ok(c.outcome === null || udfyldt(c.outcome), `${c.id}: outcome skal være null eller en tekst`);
+    kilde(c.source, c.id);
+  }
+});
+
+test("certificeringerne har hver en verificeret kilde", () => {
+  assert.ok(data.certificeringer.length > 0);
+  for (const k of data.certificeringer) { assert.ok(udfyldt(k.navn)); kilde(k.source, k.navn); }
+});
+
+test("/programledelse/ viser alle seks cases i dataenes rækkefølge, med resultat kun hvor CV'et siger det", () => {
+  const h = read("programledelse/index.html");
+  const kort = [...h.matchAll(/<article class="case" id="([^"]+)">([\s\S]*?)<\/article>/g)];
+  assert.deepEqual(kort.map((m) => m[1]), data.cases.map((c) => c.id));
+  for (const [i, c] of data.cases.entries()) {
+    const k = kort[i][2];
+    for (const f of TEKST) assert.ok(k.includes(esc(c[f])), `${c.id}: ${f} står ikke på siden`);
+    if (c.outcome) assert.ok(k.includes(`<dt>Resultat</dt><dd>${esc(c.outcome)}</dd>`), `${c.id}: resultatet mangler`);
+    else assert.doesNotMatch(k, /Resultat/, `${c.id}: resultat uden kilde`);
+  }
+  for (const k of data.certificeringer) assert.ok(h.includes(`<li>${esc(k.navn)}</li>`), k.navn);
+});
+
+test("forsiden viser de tre udvalgte cases og linker til alle seks", () => {
+  assert.equal(data.forside.length, 3);
+  for (const id of data.forside) assert.ok(data.cases.some((c) => c.id === id), `forsiden nævner ${id}, som ikke findes`);
+  const h = read("index.html");
+  const afsnit = h.slice(h.indexOf('<section class="erfaring">'), h.indexOf("</section>", h.indexOf('<section class="erfaring">')));
+  assert.deepEqual([...afsnit.matchAll(/<article class="case" id="([^"]+)">/g)].map((m) => m[1]), data.forside);
+  assert.match(afsnit, /<a href="\/programledelse\/">/);
+  // Afsnittet står lige efter bevisbjælken (Sirius' designnote, afsnit 2: «01 dokumenteret erfaring»).
+  assert.ok(h.indexOf('<section class="bevis"') < h.indexOf('<section class="erfaring">'));
+  assert.equal(h.indexOf("<section", h.indexOf('<section class="bevis"') + 1), h.indexOf('<section class="erfaring">'));
+});
+
+test("kildehenvisningerne kommer ikke ud i den offentlige HTML", () => {
+  const html = readdirSync(SITE, { recursive: true }).filter((f) => f.endsWith(".html"));
+  const kilder = [...data.cases.map((c) => c.source.reference), ...data.certificeringer.map((k) => k.source.reference)];
+  for (const f of html) {
+    const h = read(f);
+    for (const r of kilder) assert.ok(!h.includes(r) && !h.includes(esc(r)), `${f}: ${r}`);
+    assert.doesNotMatch(h, /BYG-14\d\d|Harukis uddrag/, f);
+  }
+});
+
+test("/programledelse/ står i sitemap og har et rasterdelebillede", () => {
+  assert.match(read("sitemap.xml"), /<loc>https:\/\/stevenwensley\.com\/programledelse\/<\/loc>/);
+  const h = read("programledelse/index.html");
+  assert.match(h, /<meta property="og:image" content="https:\/\/stevenwensley\.com\/assets\/img\/og-programledelse\.jpg">/);
+  assert.match(h, /<link rel="canonical" href="https:\/\/stevenwensley\.com\/programledelse\/">/);
+});

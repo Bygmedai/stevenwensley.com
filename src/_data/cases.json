@@ -1,0 +1,79 @@
+{
+  "_kommentar": "Cases fra Stevens CV (Steven_Wensley_ICT_Project_Management_PMO, november 2026), som Haruki har læst dem ud i BYG-1406. Felterne følger Sirius' designnote v1.0, afsnit 4: id, sector, title, context, responsibility, scale, duration, outcome og source. outcome er null, medmindre CV'et selv siger resultatet; intet resultat opfindes. Kundenavnene står efter Stevens beslutning 30/11 2026; nuværende kunder nævnes ikke. source vises aldrig på siden. tests/cases.unit.mjs fejler, hvis en case mangler et felt eller sin kilde. «forside» er de tre cases, forsiden viser.",
+  "forside": ["sdc", "nordea", "dsb"],
+  "cases": [
+    {
+      "id": "sdc",
+      "sector": "Finans · bankdata",
+      "title": "SDC",
+      "context": "Retail-porteføljen og Template Bank-programmet til onboarding af nye banker.",
+      "responsibility": "PMO-chef for SDC Retail og projektleder for Template Bank-programmet.",
+      "scale": "En portefølje på cirka 50 mio. USD med over 20 projektledere.",
+      "duration": "18 måneder",
+      "outcome": null,
+      "source": { "type": "cv", "reference": "CV: SDC, PMO-chef for SDC Retail og projektleder for Template Bank-programmet (Harukis uddrag, BYG-1406 punkt 2).", "verified": true }
+    },
+    {
+      "id": "nordea",
+      "sector": "Finans · bank",
+      "title": "Nordea Markets",
+      "context": "SUN-programmet (Safekeeping Unified).",
+      "responsibility": "Projektleder i programmets PMO.",
+      "scale": "Over 200 årsværk.",
+      "duration": "6 måneder",
+      "outcome": null,
+      "source": { "type": "cv", "reference": "CV: Nordea Markets, PMO i SUN-programmet (BYG-1406 punkt 2).", "verified": true }
+    },
+    {
+      "id": "dibs",
+      "sector": "Finans · betalinger",
+      "title": "DIBS Payment Services",
+      "context": "Et e-handelsprogram i fire lande og seks organisationer.",
+      "responsibility": "Ejer af PCI DSS-gencertificeringen (ROC og AOC), Scrum Master og testmanager.",
+      "scale": "Cirka 55 årsværk og et budget på over 20 mio. USD.",
+      "duration": "20 måneder",
+      "outcome": null,
+      "source": { "type": "cv", "reference": "CV: DIBS Payment Services, e-handelsprogrammet og PCI DSS-gencertificeringen (BYG-1406 punkt 2).", "verified": true }
+    },
+    {
+      "id": "scalepoint",
+      "sector": "Forsikring · software",
+      "title": "Scalepoint Technologies",
+      "context": "Et forsikringsprogram, der efter to år var i krise.",
+      "responsibility": "Redning af programmet: omfang, styring og SAFe.",
+      "scale": "Over 25.000 udviklingstimer, 12 spor og 9 Scrum-teams i tre lande.",
+      "duration": "8 måneder",
+      "outcome": null,
+      "source": { "type": "cv", "reference": "CV: Scalepoint Technologies, redning af forsikringsprogrammet; «governance» står som «styring» (BYG-1406 punkt 2).", "verified": true }
+    },
+    {
+      "id": "dsb",
+      "sector": "Transport · offentlig virksomhed",
+      "title": "DSB",
+      "context": "Et transitionsprogram. Opgaven kom via Tata Consultancy Services.",
+      "responsibility": "Stabilisering af transitionsprogrammet.",
+      "scale": "Syv spor og 16 teams i fire lande.",
+      "duration": "5 måneder",
+      "outcome": "Programmet blev vendt under kontrol («a controlled turnaround»).",
+      "source": { "type": "cv", "reference": "CV: DSB via Tata Consultancy Services; resultatet «a controlled turnaround» står i CV'et (BYG-1406 punkt 2).", "verified": true }
+    },
+    {
+      "id": "integrationsministeriet",
+      "sector": "Offentlig sektor · ministerium",
+      "title": "Ministeriet for Flygtninge, Indvandrere og Integration",
+      "context": "Kritiske udlændingesystemer i et politisk følsomt miljø.",
+      "responsibility": "Modernisering af udlændingesystemerne.",
+      "scale": "Kritiske systemer og en ny integrationsplatform, før driften blev outsourcet.",
+      "duration": "12 måneder",
+      "outcome": null,
+      "source": { "type": "cv", "reference": "CV: Ministeriet for Flygtninge, Indvandrere og Integration, modernisering af udlændingesystemerne (BYG-1406 punkt 2). CV-uddraget har ingen tal for omfanget.", "verified": true }
+    }
+  ],
+  "certificeringer": [
+    { "navn": "PM² Foundation", "source": { "type": "cv", "reference": "CV: certificeringer (BYG-1406 punkt 3).", "verified": true } },
+    { "navn": "PRINCE2 Practitioner", "source": { "type": "cv", "reference": "CV: certificeringer (BYG-1406 punkt 3).", "verified": true } },
+    { "navn": "Professional Scrum Product Owner (PSPO)", "source": { "type": "cv", "reference": "CV: certificeringer, Scrum PSPO (BYG-1406 punkt 3).", "verified": true } },
+    { "navn": "Professional Agile Leadership (PAL)", "source": { "type": "cv", "reference": "CV: certificeringer, Scrum PAL (BYG-1406 punkt 3).", "verified": true } },
+    { "navn": "Scaled Professional Scrum (SPS)", "source": { "type": "cv", "reference": "CV: certificeringer, Scrum SPS (BYG-1406 punkt 3).", "verified": true } }
+  ]
+}
