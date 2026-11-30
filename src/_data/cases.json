@@ -1,79 +1,317 @@
 {
-  "_kommentar": "Cases fra Stevens CV (Steven_Wensley_ICT_Project_Management_PMO, november 2026), som Haruki har læst dem ud i BYG-1406. Felterne følger Sirius' designnote v1.0, afsnit 4: id, sector, title, context, responsibility, scale, duration, outcome og source. outcome er null, medmindre CV'et selv siger resultatet; intet resultat opfindes. Kundenavnene står efter Stevens beslutning 30/11 2026; nuværende kunder nævnes ikke. source vises aldrig på siden. tests/cases.unit.mjs fejler, hvis en case mangler et felt eller sin kilde. «forside» er de tre cases, forsiden viser.",
-  "forside": ["sdc", "nordea", "dsb"],
+  "_kommentar": "Cases, karrierelinje og certificeringer fra Stevens CV'er: de tre PDF-udgaver fra 2026 («Projektleder Mainframe Migration», «Delivery Coordinator», «PMO Lead Finans»), som er enige med hinanden. Steven 30/11 2026: casene kommer fra disse CV'er; PDF'ernes tal gælder, hvor Word-udgaven 2026-09 afviger; TCS-opgaven var for Banedanmark. Felterne i cases følger Sirius' designnote v1.0, afsnit 4: id, sector, title, context, responsibility, scale, duration, outcome og source. outcome er null, medmindre CV'et selv siger resultatet; intet resultat opfindes. Nuværende kunder nævnes ikke. source vises aldrig på siden. tests/cases.unit.mjs fejler, hvis en case, en karrierepost eller en certificering mangler et felt eller sin kilde. «forside» er de tre cases, forsiden viser. En karrierepost med «case» linker til casen på /programledelse/.",
+  "forside": [
+    "nuuday",
+    "banedanmark",
+    "nne"
+  ],
   "cases": [
     {
-      "id": "sdc",
-      "sector": "Finans · bankdata",
-      "title": "SDC",
-      "context": "Retail-porteføljen og Template Bank-programmet til onboarding af nye banker.",
-      "responsibility": "PMO-chef for SDC Retail og projektleder for Template Bank-programmet.",
-      "scale": "En portefølje på cirka 50 mio. USD med over 20 projektledere.",
-      "duration": "18 måneder",
-      "outcome": null,
-      "source": { "type": "cv", "reference": "CV: SDC, PMO-chef for SDC Retail og projektleder for Template Bank-programmet (Harukis uddrag, BYG-1406 punkt 2).", "verified": true }
+      "id": "nuuday",
+      "sector": "Telekommunikation",
+      "title": "Nuuday / TDC Group",
+      "context": "Transition af mainframe og datacenter fra KMD til Kyndryl, med mainframe, midrange og cloud hos flere leverandører.",
+      "responsibility": "Ledede transitionen som senior transition manager: afhængigheder og deadlines i én plan, leverandørerne koordineret og status til styregruppen.",
+      "scale": "Budget på 33 mio. kr. og over 50 tekniske ressourcer hos flere leverandører med skrappe SLA-krav.",
+      "duration": "12 måneder (2024)",
+      "outcome": "Leveret 6 mio. kr. under budget.",
+      "source": {
+        "type": "cv",
+        "reference": "CV (PDF-udgaverne 2026: «Projektleder Mainframe Migration», «Delivery Coordinator» og «PMO Lead Finans»): Nuuday / TDC Group, Senior Transition Manager, jan.–dec. 2024: «DKK 33M budget — delivered DKK 6M under budget», «50+ technical resources».",
+        "verified": true
+      }
     },
     {
-      "id": "nordea",
-      "sector": "Finans · bank",
-      "title": "Nordea Markets",
-      "context": "SUN-programmet (Safekeeping Unified).",
-      "responsibility": "Projektleder i programmets PMO.",
-      "scale": "Over 200 årsværk.",
-      "duration": "6 måneder",
-      "outcome": null,
-      "source": { "type": "cv", "reference": "CV: Nordea Markets, PMO i SUN-programmet (BYG-1406 punkt 2).", "verified": true }
+      "id": "banedanmark",
+      "sector": "Offentlig infrastruktur · jernbane",
+      "title": "Banedanmark",
+      "context": "Et kritisk program i krise. Opgaven kom via Tata Consultancy Services.",
+      "responsibility": "Hentet ind for at redde programmet: omstrukturerede teamene, genetablerede styring og rapportering og indførte krisestyring.",
+      "scale": "16 teams i 4 lande.",
+      "duration": "6 måneder (2020–2021)",
+      "outcome": "Leveranceplanen blev genvundet, og ledelsens tillid til programmet blev genopbygget.",
+      "source": {
+        "type": "cv",
+        "reference": "CV (PDF-udgaverne 2026: «Projektleder Mainframe Migration», «Delivery Coordinator» og «PMO Lead Finans»): Tata Consultancy Services, Senior Program Manager — Turnaround, sep. 2020–feb. 2021: «rescue a failing critical programme for Banedanmark», «Restructured 16 teams across 4 countries», «recovered the delivery timeline», «rebuilt stakeholder confidence at executive level». Steven 30/11 2026: Banedanmark, ikke DSB.",
+        "verified": true
+      }
     },
     {
-      "id": "dibs",
-      "sector": "Finans · betalinger",
-      "title": "DIBS Payment Services",
-      "context": "Et e-handelsprogram i fire lande og seks organisationer.",
-      "responsibility": "Ejer af PCI DSS-gencertificeringen (ROC og AOC), Scrum Master og testmanager.",
-      "scale": "Cirka 55 årsværk og et budget på over 20 mio. USD.",
-      "duration": "20 måneder",
-      "outcome": null,
-      "source": { "type": "cv", "reference": "CV: DIBS Payment Services, e-handelsprogrammet og PCI DSS-gencertificeringen (BYG-1406 punkt 2).", "verified": true }
+      "id": "nne",
+      "sector": "Pharma · GxP",
+      "title": "NNE (Novo Nordisk Engineering)",
+      "context": "Infrastrukturtransition i et fuldt GxP-reguleret pharmamiljø med SCADA-, MES- og PAS-X-systemer.",
+      "responsibility": "Ledede transitionen fra ende til anden, også leverandørskiftet, med EU GMP Annex 11 og GAMP 5 overholdt og runbooks valideret efter CSV.",
+      "scale": "Alle produktionskritiske systemer i et GxP-reguleret miljø.",
+      "duration": "7 måneder (2023)",
+      "outcome": "Nul uplanlagt nedetid på de produktionskritiske systemer under transitionen.",
+      "source": {
+        "type": "cv",
+        "reference": "CV (PDF-udgaverne 2026: «Projektleder Mainframe Migration», «Delivery Coordinator» og «PMO Lead Finans»): NNE, Senior Transition Manager — Regulated Infrastructure, jun.–dec. 2023: «Achieved zero unplanned downtime across all production-critical systems during transition».",
+        "verified": true
+      }
     },
     {
-      "id": "scalepoint",
-      "sector": "Forsikring · software",
-      "title": "Scalepoint Technologies",
-      "context": "Et forsikringsprogram, der efter to år var i krise.",
-      "responsibility": "Redning af programmet: omfang, styring og SAFe.",
-      "scale": "Over 25.000 udviklingstimer, 12 spor og 9 Scrum-teams i tre lande.",
-      "duration": "8 måneder",
+      "id": "nnit",
+      "sector": "Pharma · IT",
+      "title": "NNIT (Novo Nordisk IT)",
+      "context": "Global udskillelse af IT i et life science-miljø med strenge GxP-krav.",
+      "responsibility": "Ledede programkontoret: plan, afhængigheder, risici og koordinering af konsulenter. Etablerede styringsmodellen for programmets interessenter.",
+      "scale": "4 lande (DK, US, CN, CZ), 9 parallelle spor og 13 interessenter.",
+      "duration": "7 måneder (2022)",
       "outcome": null,
-      "source": { "type": "cv", "reference": "CV: Scalepoint Technologies, redning af forsikringsprogrammet; «governance» står som «styring» (BYG-1406 punkt 2).", "verified": true }
+      "source": {
+        "type": "cv",
+        "reference": "CV (PDF-udgaverne 2026: «Projektleder Mainframe Migration», «Delivery Coordinator» og «PMO Lead Finans»): NNIT, Senior Program Manager — Global Carve-Out, jun.–dec. 2022: 4 countries, 9 parallel workstreams, «governance model for 13 stakeholders». Word-udgaven 2026-09 siger 70+; Steven 30/11 2026: PDF'ernes tal gælder.",
+        "verified": true
+      }
     },
     {
-      "id": "dsb",
-      "sector": "Transport · offentlig virksomhed",
-      "title": "DSB",
-      "context": "Et transitionsprogram. Opgaven kom via Tata Consultancy Services.",
-      "responsibility": "Stabilisering af transitionsprogrammet.",
-      "scale": "Syv spor og 16 teams i fire lande.",
-      "duration": "5 måneder",
-      "outcome": "Programmet blev vendt under kontrol («a controlled turnaround»).",
-      "source": { "type": "cv", "reference": "CV: DSB via Tata Consultancy Services; resultatet «a controlled turnaround» står i CV'et (BYG-1406 punkt 2).", "verified": true }
+      "id": "bec",
+      "sector": "Finans · bank-IT",
+      "title": "BEC Financial Technologies",
+      "context": "Datacentermigrering hos BEC Financial Technologies, finansiel IT-leverandør for over 70 banker.",
+      "responsibility": "Transition manager i programmet med ansvar for et team på 6 på tværs af mainframe, midrange og distribuerede systemer, og for at finanssektorens regulering blev overholdt.",
+      "scale": "Et team på 6; mainframe, midrange og distribuerede systemer.",
+      "duration": "8 måneder (2021)",
+      "outcome": null,
+      "source": {
+        "type": "cv",
+        "reference": "CV (PDF-udgaverne 2026: «Projektleder Mainframe Migration», «Delivery Coordinator» og «PMO Lead Finans»): BEC Financial Technologies, Senior Transition Manager — Financial Services, mar.–okt. 2021: «70+ banks», «team of 6», «Ensured full compliance with financial sector regulation (PCI-DSS, DORA prerequisites)». Sirius 30/11: reguleringen nævnes ikke ved navn på siden, så PCI-DSS og DORA ikke blandes; «70+ banks» er BEC's kundebase, ikke migrationens omfang. Word-udgaven 2026-09 siger 50 FTE; Steven 30/11 2026: PDF'ernes tal gælder.",
+        "verified": true
+      }
     },
     {
-      "id": "integrationsministeriet",
-      "sector": "Offentlig sektor · ministerium",
-      "title": "Ministeriet for Flygtninge, Indvandrere og Integration",
-      "context": "Kritiske udlændingesystemer i et politisk følsomt miljø.",
-      "responsibility": "Modernisering af udlændingesystemerne.",
-      "scale": "Kritiske systemer og en ny integrationsplatform, før driften blev outsourcet.",
-      "duration": "12 måneder",
+      "id": "jndata",
+      "sector": "Finans · compliance",
+      "title": "JN Data, BEC og Bankdata",
+      "context": "GDPR-programmer og gencertificering efter PCI-DSS hos de finansielle IT-fællesskaber JN Data, BEC og Bankdata.",
+      "responsibility": "Ledede programmerne og koordinerede compliance-sporene på tværs af flere regelsæt på samme tid.",
+      "scale": "Flere regelsæt på samme tid, herunder GDPR og PCI-DSS.",
+      "duration": "11 måneder (2019–2020)",
       "outcome": null,
-      "source": { "type": "cv", "reference": "CV: Ministeriet for Flygtninge, Indvandrere og Integration, modernisering af udlændingesystemerne (BYG-1406 punkt 2). CV-uddraget har ingen tal for omfanget.", "verified": true }
+      "source": {
+        "type": "cv",
+        "reference": "CV (PDF-udgaverne 2026: «Projektleder Mainframe Migration», «Delivery Coordinator» og «PMO Lead Finans»): JN Data / BEC / Bankdata, IT Compliance Program Manager, okt. 2019–aug. 2020: «Led GDPR and PCI-DSS recertification programs across Denmark's two largest financial IT cooperatives», «Coordinated compliance workstreams across multiple regulatory frameworks simultaneously». Sirius 30/11: GDPR er ikke en certificering; «Danmarks to største» er kun CV'ets egen karakteristik og står ikke på siden.",
+        "verified": true
+      }
+    }
+  ],
+  "karriere": [
+    {
+      "periode": "2026–",
+      "kunde": "Bygmedai",
+      "rolle": "Stifter og leder af AI-understøttet levering i egen virksomhed.",
+      "case": null,
+      "source": {
+        "type": "cv",
+        "reference": "CV (PDF-udgaverne 2026: «Projektleder Mainframe Migration», «Delivery Coordinator» og «PMO Lead Finans»): Founder & AI Delivery Lead, Bygmedai, mar. 2026 – nu.",
+        "verified": true
+      }
+    },
+    {
+      "periode": "2026",
+      "kunde": "PensionDanmark",
+      "rolle": "Teknisk projektleder for identitets- og adgangsstyring (SailPoint).",
+      "case": null,
+      "source": {
+        "type": "cv",
+        "reference": "CV (PDF-udgaverne 2026: «Projektleder Mainframe Migration», «Delivery Coordinator» og «PMO Lead Finans»): Technical Project Manager — IAM (SailPoint), PensionDanmark, mar.–jul. 2026.",
+        "verified": true
+      }
+    },
+    {
+      "periode": "2025–2026",
+      "kunde": "Mindcore",
+      "rolle": "Transition- og programleder: datacentermigrering for Semler Group og sikkerhedsarkitektur for Region Hovedstaden.",
+      "case": null,
+      "source": {
+        "type": "cv",
+        "reference": "CV (PDF-udgaverne 2026: «Projektleder Mainframe Migration», «Delivery Coordinator» og «PMO Lead Finans»): Senior Transition & Program Manager, Mindcore, apr. 2025 – jan. 2026: Semler Group, Region Hovedstaden.",
+        "verified": true
+      }
+    },
+    {
+      "periode": "2025",
+      "kunde": "Hvidovre Kommune",
+      "rolle": "IT-programleder for et datadrevet energistyringsprogram efter PRINCE2.",
+      "case": null,
+      "source": {
+        "type": "cv",
+        "reference": "CV (PDF-udgaverne 2026: «Projektleder Mainframe Migration», «Delivery Coordinator» og «PMO Lead Finans»): IT Program Manager, Hvidovre Municipality, jan.–mar. 2025.",
+        "verified": true
+      }
+    },
+    {
+      "periode": "2024",
+      "kunde": "Nuuday / TDC Group",
+      "rolle": "Senior transition manager: mainframe og datacenter fra KMD til Kyndryl.",
+      "case": "nuuday",
+      "source": {
+        "type": "cv",
+        "reference": "CV (PDF-udgaverne 2026: «Projektleder Mainframe Migration», «Delivery Coordinator» og «PMO Lead Finans»): Senior Transition Manager, Nuuday / TDC Group, jan.–dec. 2024.",
+        "verified": true
+      }
+    },
+    {
+      "periode": "2023",
+      "kunde": "NNE (Novo Nordisk Engineering)",
+      "rolle": "Senior transition manager i et GxP-reguleret miljø.",
+      "case": "nne",
+      "source": {
+        "type": "cv",
+        "reference": "CV (PDF-udgaverne 2026: «Projektleder Mainframe Migration», «Delivery Coordinator» og «PMO Lead Finans»): Senior Transition Manager — Regulated Infrastructure, NNE, jun.–dec. 2023.",
+        "verified": true
+      }
+    },
+    {
+      "periode": "2023",
+      "kunde": "LEO Pharma",
+      "rolle": "Projektleder for udrulning af endpoint-sikkerhed (Carbon Black).",
+      "case": null,
+      "source": {
+        "type": "cv",
+        "reference": "CV (PDF-udgaverne 2026: «Projektleder Mainframe Migration», «Delivery Coordinator» og «PMO Lead Finans»): Project Manager — Endpoint Security (Carbon Black), LEO Pharma, jan.–maj 2023.",
+        "verified": true
+      }
+    },
+    {
+      "periode": "2022",
+      "kunde": "NNIT (Novo Nordisk IT)",
+      "rolle": "Senior programleder for en global udskillelse af IT.",
+      "case": "nnit",
+      "source": {
+        "type": "cv",
+        "reference": "CV (PDF-udgaverne 2026: «Projektleder Mainframe Migration», «Delivery Coordinator» og «PMO Lead Finans»): Senior Program Manager — Global Carve-Out, NNIT, jun.–dec. 2022.",
+        "verified": true
+      }
+    },
+    {
+      "periode": "2021–2022",
+      "kunde": "Atea Danmark",
+      "rolle": "Transitionsprogramleder: 5 samtidige transitionsprojekter til Azure, 5,8 mio. kr. i alt.",
+      "case": null,
+      "source": {
+        "type": "cv",
+        "reference": "CV (PDF-udgaverne 2026: «Projektleder Mainframe Migration», «Delivery Coordinator» og «PMO Lead Finans»): Transition Program Manager, Atea Denmark, nov. 2021 – maj 2022: «5 concurrent transition projects (DKK 5.8M total)». Word-udgaven 2026-09 siger 13; Steven 30/11 2026: PDF'ernes tal gælder.",
+        "verified": true
+      }
+    },
+    {
+      "periode": "2021",
+      "kunde": "BEC Financial Technologies",
+      "rolle": "Senior transition manager i en datacentermigrering.",
+      "case": "bec",
+      "source": {
+        "type": "cv",
+        "reference": "CV (PDF-udgaverne 2026: «Projektleder Mainframe Migration», «Delivery Coordinator» og «PMO Lead Finans»): Senior Transition Manager — Financial Services, BEC, mar.–okt. 2021.",
+        "verified": true
+      }
+    },
+    {
+      "periode": "2020–2021",
+      "kunde": "Tata Consultancy Services / Banedanmark",
+      "rolle": "Senior programleder: redning af et kritisk program.",
+      "case": "banedanmark",
+      "source": {
+        "type": "cv",
+        "reference": "CV (PDF-udgaverne 2026: «Projektleder Mainframe Migration», «Delivery Coordinator» og «PMO Lead Finans»): Senior Program Manager — Turnaround, TCS, sep. 2020 – feb. 2021.",
+        "verified": true
+      }
+    },
+    {
+      "periode": "2019–2020",
+      "kunde": "JN Data, BEC og Bankdata",
+      "rolle": "Programleder for IT-compliance: GDPR og gencertificering efter PCI-DSS.",
+      "case": "jndata",
+      "source": {
+        "type": "cv",
+        "reference": "CV (PDF-udgaverne 2026: «Projektleder Mainframe Migration», «Delivery Coordinator» og «PMO Lead Finans»): IT Compliance Program Manager, JN Data / BEC / Bankdata, okt. 2019 – aug. 2020.",
+        "verified": true
+      }
+    },
+    {
+      "periode": "2006–2019",
+      "kunde": "Tidligere",
+      "rolle": "Projekt- og programledelse og drift, blandt andet som programleder i KMD og i service delivery hos NNIT, TDC og Atos Origin.",
+      "case": null,
+      "source": {
+        "type": "cv",
+        "reference": "CV (PDF-udgaverne 2026: «Projektleder Mainframe Migration», «Delivery Coordinator» og «PMO Lead Finans»): Earlier career (2006 — 2019): Program Manager — KMD; Service Delivery & Operations Management — NNIT, TDC, Atos Origin.",
+        "verified": true
+      }
     }
   ],
   "certificeringer": [
-    { "navn": "PM² Foundation", "source": { "type": "cv", "reference": "CV: certificeringer (BYG-1406 punkt 3).", "verified": true } },
-    { "navn": "PRINCE2 Practitioner", "source": { "type": "cv", "reference": "CV: certificeringer (BYG-1406 punkt 3).", "verified": true } },
-    { "navn": "Professional Scrum Product Owner (PSPO)", "source": { "type": "cv", "reference": "CV: certificeringer, Scrum PSPO (BYG-1406 punkt 3).", "verified": true } },
-    { "navn": "Professional Agile Leadership (PAL)", "source": { "type": "cv", "reference": "CV: certificeringer, Scrum PAL (BYG-1406 punkt 3).", "verified": true } },
-    { "navn": "Scaled Professional Scrum (SPS)", "source": { "type": "cv", "reference": "CV: certificeringer, Scrum SPS (BYG-1406 punkt 3).", "verified": true } }
+    {
+      "navn": "PRINCE2 Practitioner",
+      "aar": 2012,
+      "udsteder": "APMG / Axelos",
+      "source": {
+        "type": "cv",
+        "reference": "CV (PDF-udgaverne 2026: «Projektleder Mainframe Migration», «Delivery Coordinator» og «PMO Lead Finans»): Certifications & Professional Development: PRINCE2 Practitioner — APMG / Axelos, 2012.",
+        "verified": true
+      }
+    },
+    {
+      "navn": "PMP (Project Management Professional)",
+      "aar": 2014,
+      "udsteder": "PMI",
+      "source": {
+        "type": "cv",
+        "reference": "CV (PDF-udgaverne 2026: «Projektleder Mainframe Migration», «Delivery Coordinator» og «PMO Lead Finans»): Certifications & Professional Development: PMP (Project Management Professional) — PMI, 2014.",
+        "verified": true
+      }
+    },
+    {
+      "navn": "Professional Scrum Master I (PSM I)",
+      "aar": 2020,
+      "udsteder": "Scrum.org",
+      "source": {
+        "type": "cv",
+        "reference": "CV (PDF-udgaverne 2026: «Projektleder Mainframe Migration», «Delivery Coordinator» og «PMO Lead Finans»): Certifications & Professional Development: Professional Scrum Master I (PSM I) — Scrum.org, 2020.",
+        "verified": true
+      }
+    },
+    {
+      "navn": "SAFe 5.0 Agilist",
+      "aar": 2021,
+      "udsteder": "Scaled Agile",
+      "source": {
+        "type": "cv",
+        "reference": "CV (PDF-udgaverne 2026: «Projektleder Mainframe Migration», «Delivery Coordinator» og «PMO Lead Finans»): Certifications & Professional Development: SAFe 5.0 Agilist — Scaled Agile, 2021.",
+        "verified": true
+      }
+    },
+    {
+      "navn": "Professional Scrum Product Owner I (PSPO I)",
+      "aar": 2021,
+      "udsteder": "Scrum.org",
+      "source": {
+        "type": "cv",
+        "reference": "CV (PDF-udgaverne 2026: «Projektleder Mainframe Migration», «Delivery Coordinator» og «PMO Lead Finans»): Certifications & Professional Development: Professional Scrum Product Owner I (PSPO I) — Scrum.org, 2021.",
+        "verified": true
+      }
+    },
+    {
+      "navn": "Scaled Professional Scrum (SPS)",
+      "aar": 2021,
+      "udsteder": "Scrum.org",
+      "source": {
+        "type": "cv",
+        "reference": "CV (PDF-udgaverne 2026: «Projektleder Mainframe Migration», «Delivery Coordinator» og «PMO Lead Finans»): Certifications & Professional Development: Scaled Professional Scrum (SPS) — Scrum.org, 2021.",
+        "verified": true
+      }
+    },
+    {
+      "navn": "Professional Agile Leadership I (PAL I)",
+      "aar": 2021,
+      "udsteder": "Scrum.org",
+      "source": {
+        "type": "cv",
+        "reference": "CV (PDF-udgaverne 2026: «Projektleder Mainframe Migration», «Delivery Coordinator» og «PMO Lead Finans»): Certifications & Professional Development: Professional Agile Leadership I (PAL I) — Scrum.org, 2021.",
+        "verified": true
+      }
+    }
   ]
 }

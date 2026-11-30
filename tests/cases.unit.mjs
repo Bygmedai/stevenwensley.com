@@ -35,9 +35,27 @@ test("seks cases, hver med præcis de obligatoriske felter og en verificeret kil
   }
 });
 
-test("certificeringerne har hver en verificeret kilde", () => {
+test("certificeringerne har navn, år og en verificeret kilde", () => {
   assert.ok(data.certificeringer.length > 0);
-  for (const k of data.certificeringer) { assert.ok(udfyldt(k.navn)); kilde(k.source, k.navn); }
+  for (const k of data.certificeringer) { assert.ok(udfyldt(k.navn)); assert.ok(Number.isInteger(k.aar) && k.aar > 1990, `${k.navn}: år`); kilde(k.source, k.navn); }
+  // Steven 30/11 2026: PM² står ikke i CV'erne og står heller ikke på sitet.
+  assert.ok(!data.certificeringer.some((k) => /PM²/.test(k.navn)));
+});
+
+// Karrierelinjen (BYG-1406 punkt 3): årstal fra CV'erne, en kilde pr. post, og en post med en case linker til den.
+test("karrierelinjen har periode, kunde, rolle og kilde, og dens links peger på cases, der findes", () => {
+  assert.ok(data.karriere.length > 0);
+  const ids = new Set(data.cases.map((c) => c.id));
+  for (const k of data.karriere) {
+    for (const f of ["periode", "kunde", "rolle"]) assert.ok(udfyldt(k[f]), `${k.kunde}: ${f} mangler`);
+    assert.match(k.periode, /^(19|20)\d\d(–((19|20)\d\d)?)?$/, `${k.kunde}: periode`);
+    assert.ok(k.case === null || ids.has(k.case), `${k.kunde}: casen ${k.case} findes ikke`);
+    kilde(k.source, k.kunde);
+  }
+  for (const c of data.cases) assert.ok(data.karriere.some((k) => k.case === c.id), `${c.id} mangler i karrierelinjen`);
+  const h = read("programledelse/index.html");
+  const vist = [...h.matchAll(/<li><span class="k-p">([^<]+)<\/span><span class="k-r"><strong>(?:<a href="#([^"]+)">)?([^<]+)/g)].map((m) => [m[1], m[2] || null, m[3]]);
+  assert.deepEqual(vist, data.karriere.map((k) => [esc(k.periode), k.case, esc(k.kunde)]));
 });
 
 test("/programledelse/ viser alle seks cases i dataenes rækkefølge, med resultat kun hvor CV'et siger det", () => {
@@ -50,7 +68,8 @@ test("/programledelse/ viser alle seks cases i dataenes rækkefølge, med result
     if (c.outcome) assert.ok(k.includes(`<dt>Resultat</dt><dd>${esc(c.outcome)}</dd>`), `${c.id}: resultatet mangler`);
     else assert.doesNotMatch(k, /Resultat/, `${c.id}: resultat uden kilde`);
   }
-  for (const k of data.certificeringer) assert.ok(h.includes(`<li>${esc(k.navn)}</li>`), k.navn);
+  // Sirius 30/11: året er erhvervelsesåret; teksten må ikke antyde, at certificeringen er aktiv i dag.
+  for (const k of data.certificeringer) assert.ok(h.includes(`<li>${esc(k.navn)} <span>erhvervet ${k.aar}</span></li>`), k.navn);
 });
 
 test("forsiden viser de tre udvalgte cases og linker til alle seks", () => {
@@ -67,7 +86,7 @@ test("forsiden viser de tre udvalgte cases og linker til alle seks", () => {
 
 test("kildehenvisningerne kommer ikke ud i den offentlige HTML", () => {
   const html = readdirSync(SITE, { recursive: true }).filter((f) => f.endsWith(".html"));
-  const kilder = [...data.cases.map((c) => c.source.reference), ...data.certificeringer.map((k) => k.source.reference)];
+  const kilder = [...data.cases.map((c) => c.source.reference), ...data.certificeringer.map((k) => k.source.reference), ...data.karriere.map((k) => k.source.reference)];
   for (const f of html) {
     const h = read(f);
     for (const r of kilder) assert.ok(!h.includes(r) && !h.includes(esc(r)), `${f}: ${r}`);
