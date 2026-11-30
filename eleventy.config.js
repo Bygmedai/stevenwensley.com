@@ -1,5 +1,9 @@
 // stevenwensley.com efter oprydningen 4/11 2026 (S639): src → _site.
+const { medVersion } = require("./scripts/indholdsversion.cjs");
+
 module.exports = function (eleventyConfig) {
+  // Stilarket hentes med en indholdsafledt version (scripts/indholdsversion.cjs): {{ "/assets/css/tokens.css" | version }}.
+  eleventyConfig.addFilter("version", (sti) => medVersion(sti));
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
   eleventyConfig.addPassthroughCopy({ "src/_headers": "_headers" });
   eleventyConfig.addPassthroughCopy({ "src/_redirects": "_redirects" });
