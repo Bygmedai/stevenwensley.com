@@ -182,7 +182,7 @@ test('tastatur: fra «Spring til indhold» når man de to døre i rækkefølge, 
 test('arbejdsformen på telefon: én kolonne, ingen vandret scroll, fire nummererede trin i hvert spor', async ({ browser }) => {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const page = await ctx.newPage();
-  for (const [p, antal] of [['/', 2], ['/programledelse/', 1]]) {
+  for (const [p, antal] of [['/', 2], ['/programledelse/', 1], ['/saadan-kan-jeg-hjaelpe/', 1]]) {
     await page.goto(BASE + p);
     await page.evaluate(() => document.fonts.ready);
     const spor = page.locator('#arbejdsform .spor');
@@ -203,4 +203,100 @@ test('arbejdsformen på telefon: én kolonne, ingen vandret scroll, fire nummere
     }
   }
   await ctx.close();
+});
+
+// BYG-1408, Sirius' gennemgang 30/11: ankre under den faste top, synligt fokus på mørk bund, trinnene på tværs og rækkernes læsbarhed.
+test('ankrene til casene og arbejdsformen lander under den faste top, på telefon og skærm', async ({ browser }) => {
+  for (const [w, h] of [[390, 844], [1440, 900]]) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h } });
+    const page = await ctx.newPage();
+    for (const adr of ['/programledelse/#bec', '/programledelse/#nuuday', '/programledelse/#arbejdsform', '/programledelse/#karriere', '/saadan-kan-jeg-hjaelpe/#arbejdsform', '/saadan-kan-jeg-hjaelpe/#gevinstgennemgang']) {
+      await page.goto(BASE + adr);
+      await page.evaluate(() => document.fonts.ready);
+      const id = adr.split('#')[1];
+      // Siden ruller kun, hvis der er plads under målet; et mål nær bunden må stå længere nede, men aldrig under toppen.
+      const top = await page.locator('#' + id).evaluate((e) => e.getBoundingClientRect().top);
+      const hdr = await page.locator('header').evaluate((e) => e.getBoundingClientRect().bottom);
+      expect(top, `${adr} @${w}`).toBeGreaterThanOrEqual(hdr - 1);
+      expect(top, `${adr} @${w}: målet står i skærmbilledet`).toBeLessThan(h);
+    }
+    await ctx.close();
+  }
+});
+
+test('casenes links ligner links: synlig etiket, understreget, og et fokus, man kan se', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(BASE + '/programledelse/');
+  const etiketter = page.locator('.maal-a .maal-l');
+  await expect(etiketter).toHaveCount(3);
+  for (const e of await etiketter.all()) {
+    await expect(e).toBeVisible();
+    await expect(e).toHaveText('Se casen');
+    expect(await e.evaluate((x) => getComputedStyle(x).textDecorationLine)).toBe('underline');
+  }
+  await expect(page.locator('.k-l')).toHaveCount(6);
+  await page.locator('.maal-a').first().focus();
+  expect(await page.locator('.maal-a').first().evaluate((a) => getComputedStyle(a).outlineStyle)).not.toBe('none');
+});
+
+// Relativ luminans og kontrast efter WCAG 2.1.
+const kontrast = (a, b) => {
+  const l = (s) => { const [r, g, bl] = s.match(/\d+(\.\d+)?/g).slice(0, 3).map(Number).map((v) => v / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * r + 0.7152 * g + 0.0722 * bl; };
+  const [x, y] = [l(a), l(b)].sort((m, n) => n - m);
+  return (x + 0.05) / (y + 0.05);
+};
+
+test('fokus på mørk bund: omridset står mindst 3:1 mod blækket', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const [side, sel] of [['/', '#arbejdsform a'], ['/', '#arbejdsform .btn'], ['/saadan-kan-jeg-hjaelpe/', '#kontakt .btn, .band .btn'], ['/programledelse/', '.band .btn']]) {
+    await page.goto(BASE + side);
+    const el = page.locator(sel).first();
+    await el.focus();
+    // Tastaturfokus: Playwrights focus() udløser :focus-visible på links og knapper i Chromium.
+    const [stil, farve] = await el.evaluate((e) => { const s = getComputedStyle(e); return [s.outlineStyle, s.outlineColor]; });
+    expect(stil, `${side} ${sel}`).not.toBe('none');
+    expect(kontrast(farve, 'rgb(25, 33, 43)'), `${side} ${sel}: ${farve}`).toBeGreaterThanOrEqual(3);
+  }
+});
+
+test('arbejdsformen på tværs: fire i én række på skærm, to gange to ved 800 px, én kolonne på telefon', async ({ browser }) => {
+  for (const [w, kolonner] of [[1440, 4], [1100, 4], [800, 2], [390, 1]]) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: 900 } });
+    const page = await ctx.newPage();
+    for (const side of ['/programledelse/', '/saadan-kan-jeg-hjaelpe/']) {
+      await page.goto(BASE + side);
+      await page.evaluate(() => document.fonts.ready);
+      const li = page.locator('#arbejdsform ol.tvaers > li');
+      await expect(li).toHaveCount(4);
+      const x = await li.evaluateAll((l) => [...new Set(l.map((e) => Math.round(e.getBoundingClientRect().x)))]);
+      expect(x.length, `${side} @${w}`).toBe(kolonner);
+      // Pennens spids står efter fjerde trin og ingen streg løber ud over kanten.
+      expect(await page.locator('#arbejdsform').evaluate((e) => e.scrollWidth <= e.clientWidth), `${side} @${w}`).toBe(true);
+    }
+    await ctx.close();
+  }
+});
+
+test('caserækkerne kan læses ved 961–1440 px: ansvaret har mest plads, og linjerne er ikke for korte eller lange', async ({ browser }) => {
+  for (const w of [961, 1100, 1200, 1440]) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: 900 } });
+    const page = await ctx.newPage();
+    await page.goto(BASE + '/programledelse/');
+    await page.evaluate(() => document.fonts.ready);
+    for (const id of ['banedanmark', 'nne', 'nnit', 'bec', 'jndata']) {
+      const [ans, omf, tegn] = await page.locator(`#${id}`).evaluate((a) => {
+        const dd = (sel) => a.querySelector(`${sel} dd`);
+        const b = (e) => e.getBoundingClientRect().width;
+        // Tegn pr. linje målt med sidens egen skrift: bredden af ansvarets kolonne delt med bredden af et gennemsnitligt tegn.
+        const m = document.createElement('span'); m.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap'; m.textContent = 'abcdefghijklmnopqrstuvwxyzæøå ABCDE 0123456789,.';
+        dd('.ans').appendChild(m); const pr = b(m) / m.textContent.length; m.remove();
+        return [b(dd('.ans')), b(dd('.omf')), Math.round(b(dd('.ans')) / pr)];
+      });
+      expect(ans, `${id} @${w}: ansvaret er bredere end omfanget`).toBeGreaterThan(omf);
+      expect(tegn, `${id} @${w}: tegn pr. linje i ansvaret`).toBeGreaterThanOrEqual(35);
+      expect(tegn, `${id} @${w}: tegn pr. linje i ansvaret`).toBeLessThanOrEqual(80);
+      expect(omf, `${id} @${w}: omfanget er ikke en smal stribe`).toBeGreaterThanOrEqual(180);
+    }
+    await ctx.close();
+  }
 });

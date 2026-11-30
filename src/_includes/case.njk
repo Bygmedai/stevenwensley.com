@@ -1,15 +1,16 @@
 {#- BYG-1406 og BYG-1408: casene fra src/_data/cases.json. Kilden (source) vises aldrig. Resultatet vises kun, når CV'et siger det (outcome er ikke null).
-    fremhaevet: den ene case, der står stort, med sit nøgletal og resultatet som en linje i serif.
-    raekke: de øvrige som redaktionelle rækker; fuld = false udelader konteksten (forsiden). -#}
-{%- macro felter(c, fuld) -%}
-<dl class="case-d">{% if c.outcome %}<div class="res"><dt>Resultat</dt><dd>{{ c.outcome }}</dd></div>{% endif %}<div class="omf"><dt>Omfang</dt><dd>{{ c.scale }}</dd></div><div><dt>Mit ansvar</dt><dd>{{ c.responsibility }}</dd></div><div><dt>Varighed</dt><dd>{{ c.duration }}</dd></div></dl>
+    fremhaevet: den ene case, der står stort. Har den et nøgletal, er nøgletallet dens resultat (Sirius 30/11: 6 mio. kr. under budget er resultatet, budgettet er sammenhængen); Tallet og dets ord står ordret i CV'ets resultat (prøves i tests/cases.unit.mjs).
+    raekke: de øvrige som redaktionelle rækker. Ansvaret får mest plads, varigheden står som en linje under navnet (Sirius 30/11).
+    fuld = false (forsiden): kontekst og ansvar udelades, så forsiden bliver kortere på telefon; resultat og omfang står, og et synligt link fører til hele casen på /programledelse/. -#}
+{%- macro felter(c, medResultat, medVarighed, medAnsvar = true) -%}
+<dl class="case-d">{% if c.outcome and medResultat %}<div class="res"><dt>Resultat</dt><dd>{{ c.outcome }}</dd></div>{% endif %}{% if medAnsvar %}<div class="ans"><dt>Mit ansvar</dt><dd>{{ c.responsibility }}</dd></div>{% endif %}<div class="omf"><dt>Omfang</dt><dd>{{ c.scale }}</dd></div>{% if medVarighed %}<div class="var"><dt>Varighed</dt><dd>{{ c.duration }}</dd></div>{% endif %}</dl>
 {%- endmacro -%}
-{%- macro fremhaevet(c, tal, hn) -%}
+{%- macro fremhaevet(c, tal, hn, fuld = true) -%}
 <article class="case case-f" id="{{ c.id }}"><div><p class="case-s">{{ c.sector }}</p><{{ hn }}>{{ c.title }}</{{ hn }}>
-{%- if tal %}<p class="tal"><span class="tal-v">{{ tal.vaerdi }}</span><span class="tal-t">{{ tal.tekst }}</span></p>{% endif %}</div>
-<div><p class="case-c">{{ c.context }}</p>{{ felter(c, true) }}</div></article>
+{%- if tal and c.outcome %}<div class="tal"><p class="tal-l">Resultat</p><p class="tal-v">{{ tal.vaerdi }}{% if tal.efter %} <span class="tal-e">{{ tal.efter }}</span>{% endif %}</p><p class="tal-t">{{ tal.tekst }}</p></div>{% endif %}</div>
+<div>{% if fuld %}<p class="case-c">{{ c.context }}</p>{% endif %}{{ felter(c, not (tal and c.outcome), true) }}{% if not fuld %}<p class="case-l"><a href="/programledelse/#{{ c.id }}">Hele casen<span class="vh"> om {{ c.title }}</span></a></p>{% endif %}</div></article>
 {%- endmacro -%}
 {%- macro raekke(c, fuld, hn) -%}
-<article class="case case-r" id="{{ c.id }}"><div><p class="case-s">{{ c.sector }}</p><{{ hn }}>{{ c.title }}</{{ hn }}>{% if fuld %}<p class="case-c">{{ c.context }}</p>{% endif %}</div>
-{{ felter(c, fuld) }}</article>
+<article class="case case-r" id="{{ c.id }}"><div><p class="case-s">{{ c.sector }}</p><{{ hn }}>{{ c.title }}</{{ hn }}><p class="case-v"><span>Varighed</span> {{ c.duration }}</p>{% if fuld %}<p class="case-c">{{ c.context }}</p>{% endif %}</div>
+{% if fuld %}{{ felter(c, true, false) }}{% else %}<div>{{ felter(c, true, false, false) }}<p class="case-l"><a href="/programledelse/#{{ c.id }}">Hele casen<span class="vh"> om {{ c.title }}</span></a></p></div>{% endif %}</article>
 {%- endmacro -%}

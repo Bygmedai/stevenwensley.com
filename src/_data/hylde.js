@@ -13,11 +13,14 @@ function fakturaLink(email, titel) {
 function byg({ trin, kort }, email = require("./site.json").email) {
   const medHandling = (k) => (k.handling && k.handling.faktura ? { ...k, handling: { ...k.handling, url: fakturaLink(email, k.titel) } } : k);
   const tilSalg = kort.filter((k) => k.tilSalg === true).map(medHandling);
-  const synlige = trin.map((t) => ({ ...t, kort: tilSalg.filter((k) => k.trin === t.id) })).filter((t) => t.kort.length > 0);
+  // Det fremhævede kort står som sidens hovedydelse og ikke igen på hylden (Sirius 30/11). Et trin, der kun havde det, vises ikke.
+  const fremhaevet = tilSalg.find((k) => k.fremhaevet === true) || null;
+  const synlige = trin.map((t) => ({ ...t, kort: tilSalg.filter((k) => k.trin === t.id && k !== fremhaevet) })).filter((t) => t.kort.length > 0);
   return {
     trin: synlige,
-    // Prisrækkerne til salg, i sidens rækkefølge.
-    priser: synlige.flatMap((t) => t.kort.flatMap((k) => k.priser)),
+    fremhaevet,
+    // Prisrækkerne til salg: hovedydelsens først, så hylden i sidens rækkefølge.
+    priser: [...(fremhaevet ? fremhaevet.priser : []), ...synlige.flatMap((t) => t.kort.flatMap((k) => k.priser))],
     // Forsidens henvisning til det første trin vises først, når der er noget til salg i det.
     proevSelv: synlige.some((t) => t.id === "proev-selv"),
   };

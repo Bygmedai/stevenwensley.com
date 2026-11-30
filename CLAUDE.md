@@ -7,7 +7,7 @@ meta:
   repo: Bygmedai/stevenwensley.com
   sprog: dansk
   ændring_kræver: [Stevens godkendelse]
-  version: v1 (2026-11-15)
+  version: v1.1 (2026-11-30): designbeskrivelsen i §5 efter BYG-1408; v1 (2026-11-15)
 ```
 
 ## 1. Hvad sitet er
@@ -54,8 +54,9 @@ CI (`.github/workflows/test.yml`) kører de samme tre. `_site/` udgives af Cloud
 
 ```yaml
 generator:  Eleventy + Nunjucks, src/ → _site/
-design:     «Nordisk lys», blå accent (#1d4ed8); kun dansk
-skrift:     Inter, selvhostet (src/assets/fonts/)
+design:     «Blæk, papir og bronze» (BYG-1408): blæk #19212B, papir #F5F1E8, bronze #AD8955 (streger og pynt), accent #76592D (links); kun dansk.
+            Farver og kontraster står i src/assets/css/tokens.css og prøves i tests/visuelt.unit.mjs
+skrift:     Inter til brødtekst og Source Serif 4 til overskrifter og store tal, begge selvhostet (src/assets/fonts/)
 scripts:    ingen scripts og ingen serverfunktioner i siderne; menuen virker uden JavaScript
 billeder:   AI-illustrationer mærkes «Illustration lavet med AI». Steven vises kun på rigtige fotos.
 adresser:   alle gamle adresser viderestilles i src/_redirects; slet ingen uden Stevens ja

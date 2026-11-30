@@ -10,8 +10,8 @@ description: "Seks programmer fra Steven Wensleys CV i finans, pharma, telekommu
 <div class="hero"><div class="w top-p"><div><span class="eyebrow">Programledelse og PMO</span><h1>Komplekse programmer i finans, pharma og den offentlige sektor.</h1>
 <p class="lead">Jeg skaber overblik og styring, når mange teams, leverandører og lande skal levere i samme rækkefølge: i finans, pharma, telekommunikation og offentlig infrastruktur.</p>
 <div class="acts"><a class="btn" href="{{ site.cta.url }}">{{ site.cta.text }}</a></div></div>
-{#- BYG-1408 (Sirius' gennemgang af #132): tre dokumenterede størrelser som separate mål med hver sin sammenhæng, aldrig som søjler eller en sum. Hvert mål linker til sin case. -#}
-<ul class="maal" aria-label="Tre størrelser fra casene">{% for t in cases.noegletal %}<li><a class="maal-a" href="#{{ t.case }}"><span class="maal-v">{{ t.vaerdi }}</span><span class="maal-t">{{ t.tekst }}</span></a></li>{% endfor %}</ul></div></div>
+{#- BYG-1408 (Sirius' gennemgang af #132 og 30/11): tre dokumenterede størrelser af forskellig art som separate mål med hver sin sammenhæng, aldrig som søjler eller en sum. Hvert mål linker synligt til sin case. -#}
+<ul class="maal" aria-label="Tre resultater og størrelser fra casene">{% for t in cases.noegletal %}<li><a class="maal-a" href="#{{ t.case }}"><span class="maal-v">{{ t.vaerdi }}{% if t.efter %} <span class="maal-e">{{ t.efter }}</span>{% endif %}</span><span class="maal-t">{{ t.tekst }}</span><span class="maal-l">Se casen</span></a></li>{% endfor %}</ul></div></div>
 
 <section class="alt"><div class="w"><h2>Seks programmer</h2>
 <div class="cases">{% for c in cases.cases %}{% if c.id == cases.fremhaevet %}{% set tal = null %}{% for t in cases.noegletal %}{% if t.case == c.id %}{% set tal = t %}{% endif %}{% endfor %}{{ fremhaevet(c, tal, "h3") }}{% endif %}{% endfor %}{% for c in cases.cases %}{% if c.id != cases.fremhaevet %}{{ raekke(c, true, "h3") }}{% endif %}{% endfor %}</div></div></section>
@@ -20,13 +20,13 @@ description: "Seks programmer fra Steven Wensleys CV i finans, pharma, telekommu
 {%- from "arbejdsform.njk" import spor %}
 <section id="arbejdsform" class="mork"><div class="w"><h2>Hvad der sker, når I tager kontakt</h2>
 <p class="intro">Fire trin. Hvert trin siger, hvad jeg gør, og hvad I står med bagefter.</p>
-{% for s in arbejdsform.spor %}{% if s.id == "programledelse" %}{{ spor(s, "h3", false) }}{% endif %}{% endfor %}</div></section>
+{% for s in arbejdsform.spor %}{% if s.id == "programledelse" %}{{ spor(s, "h3", false, "tvaers") }}{% endif %}{% endfor %}</div></section>
 
-{#- Karrierelinjen med årstal fra CV'erne; en post med en case linker til den. -#}
+{#- Karrierelinjen med årstal fra CV'erne på en lodret akse, nyeste først (Sirius 30/11: tydelig nutid, klikbare cases markeret). En post med en case har en udfyldt prik og et synligt link til casen. -#}
 <section id="karriere" class="alt"><div class="w"><h2>Karriere</h2>
-<ol class="karriere">{% for k in cases.karriere %}<li><span class="k-p">{{ k.periode }}</span><span class="k-r"><strong>{% if k.case %}<a href="#{{ k.case }}">{{ k.kunde }}</a>{% else %}{{ k.kunde }}{% endif %}</strong> {{ k.rolle }}</span></li>{% endfor %}</ol></div></section>
+<ol class="karriere">{% for k in cases.karriere %}<li{% if k.case %} class="k-c"{% endif %}><span class="k-p">{{ k.periode }}{% if k.periode.endsWith("–") %}<span class="k-nu">i dag</span>{% endif %}</span><span class="k-r"><strong>{{ k.kunde }}</strong> {{ k.rolle }}{% if k.case %} <a class="k-l" href="#{{ k.case }}">Se casen</a>{% endif %}</span></li>{% endfor %}</ol></div></section>
 
 <section><div class="w g2"><div><h2>Certificeringer</h2><p class="intro">Metoderne bag styringen: PRINCE2 og PMP til projekter og programmer, SAFe og Scrum, når arbejdet er agilt eller skaleret.</p></div>
-<ul class="chips">{% for k in cases.certificeringer %}<li>{{ k.navn }} <span>erhvervet {{ k.aar }}</span></li>{% endfor %}</ul></div></section>
+<ul class="cert">{% for k in cases.certificeringer %}<li>{{ k.navn }} <span>erhvervet {{ k.aar }}</span></li>{% endfor %}</ul></div></section>
 
 <section id="kontakt"><div class="w"><div class="band"><h2>Har I et program, der skal leveres?</h2><p>Fortæl mig, hvor programmet står, og hvad der skal ske. Så taler vi om, hvad der skal til, og om jeg er den rette.</p><a class="btn" href="{{ site.cta.url }}">{{ site.cta.text }}</a></div></div></section>
