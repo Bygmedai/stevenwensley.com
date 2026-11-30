@@ -40,7 +40,8 @@ description: "Jeg leder komplekse IT-programmer og hjælper ledere med at tage a
 {#- BYG-1405: figuren får sin egen overskrift. BYG-1219 og BYG-1217: linjen om AI-overblikket og månedsbriefet (Steven 21/11: to links, én linje) står nu her ved eksemplet, som bygger på overblikket; toppen har kun én lille linje. Intet tal fra høsten her; et tal kommer først med fra en frossen udgave (CLAUDE.md § 2). -#}
 <div class="w eks-w"><h2>Et eksempel fra en rigtig kommune</h2>
 <p class="intro">Høje-Taastrup har skrevet en forventet besparelse fra AI ind i sit budgetforslag. Kommunen er en af tre i analysen <a href="/analyser/gevinsten-staar-i-budgettet/">Budgettet regner med AI. Hvem leverer gevinsten?</a></p>
-<p class="micro">Bygger på <a href="{{ site.overblik }}">AI-overblikket</a> om AI i det offentlige i Danmark, med kilden ved hvert tal. <a href="{{ site.maanedsbrief }}">Få månedens ændringer på mail</a>.</p>
+{%- from "maanedsbrief.njk" import tilmeld with context %}
+<p class="micro">Bygger på <a href="{{ site.overblik }}">AI-overblikket</a> om AI i det offentlige i Danmark, med kilden ved hvert tal. {{ tilmeld("Få månedens ændringer på mail") }}</p>
 <div class="eks"><div><h3>Besparelsen er tegnet ind. Arbejdet skal følge efter.</h3>
 <p>Høje-Taastrups ØU10-forslag regner med en årlig investering på {{ e.investeringLabel }} mio. kr. i AI. Samtidig regner det med at nedlægge {{ e.aar[0].stillinger }} stillinger i {{ e.aar[0].aar }}, stigende til {{ e.aar[3].stillinger }} i {{ e.aar[3].aar }}.</p>
 <p>Figuren viser en forventning til økonomien. At få den til at holde kræver beslutninger om opgaver, bemanding og opfølgning.</p>

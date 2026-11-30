@@ -1,0 +1,6 @@
+{#- Månedsbriefet (BYG-1217): tilmelding med en mail til sitets ene adresse; ingen formular og intet script.
+    Linket åbner kun noget, når browseren har et mailprogram tilknyttet. Bruger man mail i browseren, sker der ofte intet (Steven 30/11 2026).
+    Derfor står adressen og emnet også som tekst, så man altid kan skrive selv. Emnet er det samme som i linket (prøves i tests/ny.unit.mjs). -#}
+{%- macro tilmeld(linktekst) -%}
+<a href="{{ site.maanedsbrief }}">{{ linktekst }}</a>: skriv «Tilmeld månedsbriefet» til {{ site.email }}.
+{%- endmacro -%}
