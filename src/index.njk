@@ -56,6 +56,12 @@ description: "Jeg leder komplekse IT-programmer og hjælper organisationer med a
 <p class="fig-r">Forslaget omtaler også en administrativ rammebesparelse på {{ e.rammebesparelse2026Label }} i 2026. Den er ikke særskilt opgjort i tabellen.</p>
 <p class="fig-k">Kilde: <a href="{{ e.kildeUrl }}">Høje-Taastrup · ØU10, Budgetforslag 2026–2029 · s. 1–2</a>. Læst {{ e.laest }}.</p></figure></div></div></section>
 
+{#- BYG-1407: arbejdsformen, fire trin pr. dør (src/_data/arbejdsform.json). Sirius' designnote, afsnit 2: «03 arbejdsform» før «04 mennesket bag». -#}
+{%- from "arbejdsform.njk" import spor %}
+<section id="arbejdsform"><div class="w"><span class="eyebrow">Arbejdsform</span><h2>Hvad der sker, når I tager kontakt</h2>
+<p class="intro">Fire trin for hver dør. Hvert trin siger, hvad jeg gør, og hvad I står med bagefter.</p>
+<div class="spor2">{% for s in arbejdsform.spor %}{{ spor(s, "h3", true) }}{% endfor %}</div></div></section>
+
 {#- BYG-1405: «Historiker. Digter. Programleder.» står nu under navnet i toppen; om-afsnittet får det stående portræt. -#}
 <section><div class="w g2"><figure class="pt"><img src="/assets/img/steven-staaende.jpg" width="341" height="512" alt="Steven Wensley stående i lyseblå skjorte og jeans" loading="lazy"></figure><div><h2>Mennesket bag</h2><p>Jeg er historiker fra Københavns Universitet, digter som T.K. Bars og har 20 års erfaring med IT-programmer. Jeg leder selv arbejde med AI-agenter i BygMedAI og bygger AI-overblikket over det offentlige Danmark.</p>
 <p><a href="{{ site.linkedin }}">Se anbefalingerne fra blandt andre NNIT, TCS og Nordea på LinkedIn.</a></p>

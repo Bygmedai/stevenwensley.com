@@ -1,0 +1,59 @@
+{
+  "_kommentar": "Arbejdsformen i fire trin pr. dør (BYG-1407, Sirius' designnote v1.0 afsnit 5). Hvert trin har en handling (hvad Steven gør) og en leverance (hvad kunden står med bagefter). Ingen varigheder ud over den første samtale, som sitet allerede tilbyder (30 minutter, gratis). AI-forløbet kan ende med stop. Ordene er et udkast; Steven ejer dem og godkender i PR'en. tests/arbejdsform.unit.mjs holder siderne op mod filen.",
+  "spor": [
+    {
+      "id": "programledelse",
+      "navn": "Programledelse og PMO",
+      "url": "/programledelse/",
+      "trin": [
+        {
+          "navn": "Situationsbillede",
+          "handling": "Jeg sætter mig ind i programmet: plan, økonomi, risici, leverandører og de mennesker, der skal levere.",
+          "leverance": "Et prioriteret billede af, hvor programmet står, og hvad der skal ske først."
+        },
+        {
+          "navn": "Etabler styringen",
+          "handling": "Sammen med jer sætter jeg roller, beslutningsfora og en fast rytme for opfølgning.",
+          "leverance": "En styringsmodel, der virker: hvem beslutter hvad, hvornår og på hvilket grundlag."
+        },
+        {
+          "navn": "Gennemfør",
+          "handling": "Jeg driver arbejdet frem, følger op på leverancerne og tager fat i afvigelser, før de vokser.",
+          "leverance": "Synlig fremdrift og afvigelser, der bliver håndteret."
+        },
+        {
+          "navn": "Overdrag",
+          "handling": "Jeg overdrager styringen til jeres egne folk og til driften.",
+          "leverance": "En organisation, der kan fortsætte uden mig."
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "navn": "AI og ledelse",
+      "url": "/saadan-kan-jeg-hjaelpe/",
+      "trin": [
+        {
+          "navn": "Afklar problemet",
+          "handling": "Første samtale: 30 minutter, gratis. Tag en opgave, en plan eller en budgetlinje med.",
+          "leverance": "En fælles forståelse af problemet, og om jeg er den rette til at hjælpe."
+        },
+        {
+          "navn": "Placér ansvaret",
+          "handling": "Vi afgør, hvilke opgaver AI skal ændre, hvem der ejer den tid, det frigør, og hvem der skriver under.",
+          "leverance": "Et beslutningskort: opgaverne, ejerne og grænserne."
+        },
+        {
+          "navn": "Prøv det i virkeligheden",
+          "handling": "En afgrænset pilot på én opgave, med kriterier, I har aftalt på forhånd.",
+          "leverance": "Et resultat, I kan bedømme efter jeres egne kriterier."
+        },
+        {
+          "navn": "Forankr eller stop",
+          "handling": "Holder piloten, gør vi den til en del af arbejdet. Holder den ikke, stopper vi.",
+          "leverance": "En beslutning: en ny arbejdsgang med en ansvarlig, eller et begrundet stop."
+        }
+      ]
+    }
+  ]
+}

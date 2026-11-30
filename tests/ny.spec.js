@@ -177,3 +177,30 @@ test('tastatur: fra «Spring til indhold» når man de to døre i rækkefølge, 
   expect(naaet.map((x) => x[0])).toEqual(['Programledelse og PMO', 'AI og ledelse']);
   for (const [, outline] of naaet) expect(outline).not.toBe('none');
 });
+
+// BYG-1407: arbejdsformen kan læses på telefonen uden vandret scroll, og trinene står i én kolonne.
+test('arbejdsformen på telefon: én kolonne, ingen vandret scroll, fire nummererede trin i hvert spor', async ({ browser }) => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await ctx.newPage();
+  for (const [p, antal] of [['/', 2], ['/programledelse/', 1]]) {
+    await page.goto(BASE + p);
+    await page.evaluate(() => document.fonts.ready);
+    const spor = page.locator('#arbejdsform .spor');
+    await expect(spor).toHaveCount(antal);
+    const sektion = page.locator('#arbejdsform');
+    expect(await sektion.evaluate((e) => e.scrollWidth <= e.clientWidth), p).toBe(true);
+    for (const s of await spor.all()) {
+      const li = s.locator('ol.trin4 > li');
+      await expect(li).toHaveCount(4);
+      // Numrene er en CSS-tæller; browseren oplyser udtrykket, ikke tallet. Hvert trin tæller op fra en nulstillet liste (01–04 ses på billederne i PR'en).
+      expect(await s.locator('ol.trin4').evaluate((o) => getComputedStyle(o).counterReset)).toMatch(/^t\b/);
+      const numre = await li.evaluateAll((l) => l.map((x) => [getComputedStyle(x).counterIncrement, getComputedStyle(x, '::before').content]));
+      for (const [inc, indhold] of numre) { expect(inc).toMatch(/^t\b/); expect(indhold).toBe('counter(t, decimal-leading-zero)'); }
+      const x = await li.evaluateAll((l) => [...new Set(l.map((e) => Math.round(e.getBoundingClientRect().x)))]);
+      expect(x.length, `${p}: trinene står i én kolonne`).toBe(1);
+      const skrift = await li.first().locator('p').first().evaluate((e) => parseFloat(getComputedStyle(e).fontSize));
+      expect(skrift).toBeGreaterThanOrEqual(15);
+    }
+  }
+  await ctx.close();
+});

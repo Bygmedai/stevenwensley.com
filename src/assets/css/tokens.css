@@ -135,3 +135,16 @@ ul.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px
 @media(max-width:640px){.cases{grid-template-columns:1fr}.case{padding:20px}}
 /* BYG-1406: menupunkterne står på én linje i telefonmenuen («Programledelse & PMO»). */
 .mnav nav a{white-space:nowrap}
+
+/* BYG-1407: arbejdsformen. Fire nummererede trin pr. dør med en tynd linje imellem; handling og «I står med». Ingen scripts, ingen bevægelse. */
+.spor2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5);margin-top:var(--s3)}
+.spor{min-width:0;max-width:640px}.spor h3{font-size:20px;margin:0 0 var(--s3)}.spor h3 a{color:var(--fg);text-decoration:none}.spor h3 a::after{content:" →";color:var(--acc)}.spor h3 a:hover{color:var(--acc)}
+.trin4{list-style:none;margin:0;padding:0;counter-reset:t}
+.trin4 li{counter-increment:t;position:relative;padding:0 0 var(--s3) 60px;min-height:40px}
+.trin4 li::before{content:counter(t,decimal-leading-zero);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--acc);background:#fff;color:var(--acc);font-weight:700;font-size:14px;line-height:37px;text-align:center;font-variant-numeric:tabular-nums}
+.trin4 li:not(:last-child)::after{content:"";position:absolute;left:20px;top:46px;bottom:6px;border-left:1.5px solid var(--line)}
+.trin4 strong{display:block;font-size:18px;line-height:1.3;letter-spacing:-.01em;padding-top:8px}
+.trin4 p{margin:6px 0 0;color:var(--mut);font-size:15.5px;line-height:1.55}
+.trin4 p.lev{color:var(--fg)}.trin4 p.lev span{display:block;font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--acc);margin-bottom:2px}
+@media(max-width:960px){.spor2{grid-template-columns:1fr;gap:var(--s4)}}
+@media(max-width:640px){.trin4 li{padding-left:52px}.trin4 li::before{width:36px;height:36px;line-height:33px;font-size:13px}.trin4 li:not(:last-child)::after{left:18px;top:42px}}
