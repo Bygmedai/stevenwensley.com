@@ -230,3 +230,31 @@ ul.chips li span{font-weight:400;color:var(--mut);margin-left:4px;font-variant-n
   .dor{padding:14px 18px;gap:2px 14px}.dor-n{font-size:26px}.dor strong{font-size:19px}.dor-t{font-size:14.5px;margin-top:4px}}
 /* Portrættet er mindre end overskriften på skærm, så overskriften forbliver LCP-elementet (prøves i tests/ny.spec.js). */
 @media(min-width:961px){.top-pt{max-width:260px}}
+
+/* ===== RETNING B (udforskning, flettes ikke): mørk og arkitektonisk. Blæk som grund, præcise linjer, ingen runde hjørner, stor typografi. ===== */
+:root{--bg:#19212B;--soft:#1F2934;--fg:#F5F1E8;--mut:#A9B0BA;--line:#3A4655;--flade:#1F2934;--r:0px}
+.sw{--acc:#C9A877;--acc-soft:#263544}
+body{background:var(--bg);color:var(--fg);background-image:linear-gradient(90deg,rgba(245,241,232,.035) 1px,transparent 1px);background-size:calc((min(100vw,1180px) - 48px)/12) 100%;background-position:center top}
+header{background:rgba(25,33,43,.92);border-bottom:1px solid var(--line)}
+.brand{color:var(--fg)}.brand b{color:var(--acc)}
+nav a{color:var(--mut);letter-spacing:.06em;text-transform:uppercase;font-size:13px}nav a:hover,nav a.on{color:var(--fg)}
+.mnav summary{color:var(--fg)}.mnav nav{background:var(--skifer)}.mnav nav a{color:var(--fg)}
+h1{font-size:clamp(44px,6.6vw,96px);line-height:.98;letter-spacing:-.025em;max-width:13ch}.top h1{font-size:clamp(44px,5.8vw,84px)}
+h2{font-size:clamp(34px,4vw,56px)}
+.lead,.intro,.micro{color:var(--mut)}
+.btn{background:var(--papir);color:var(--blaek);border-radius:0}.btn:hover{background:var(--acc);color:var(--blaek)}
+.btn.ghost{color:var(--fg);box-shadow:inset 0 0 0 1px var(--fg)}
+section.alt{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.dor{border-radius:0;box-shadow:inset 0 0 0 1px var(--line)}.dor-p{background:transparent;box-shadow:inset 0 0 0 1px var(--acc)}.dor-a{background:transparent;color:var(--fg)}.dor-a .dor-t,.dor-p .dor-t{color:var(--mut)}.dor-a .dor-n{color:var(--acc)}
+.top-pt img,figure.pt img{box-shadow:none;outline:1px solid var(--line);outline-offset:10px;filter:grayscale(.15)}
+.bevis{background:transparent;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.card,.case-f,ul.qs li,.eks,.cross,ul.chips li,.tbl{background:transparent;border-color:var(--line);border-radius:0}
+.case-r{border-color:var(--line)}.case-d dt,dl.kv dt{color:var(--acc)}
+.tal-v,.maal-v{color:var(--acc)}
+.band{background:transparent;border:1px solid var(--acc);border-radius:0}.band .btn{background:var(--papir)}
+.mork{background:var(--blaek);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.trin4 li::before{background:var(--bg)}
+.fig-l .l::before{border-top-color:var(--fg)}.fig-i{stroke:var(--fg)}.fig-il{stroke:var(--bg)}.fig-v,.fig-x{fill:var(--fg)}
+figure.ill img{outline:1px solid var(--line)}
+footer{border-top-color:var(--line)}
+a:focus-visible,summary:focus-visible,.btn:focus-visible,.dor:focus-visible{outline-color:var(--acc)}
