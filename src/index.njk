@@ -16,7 +16,7 @@ description: "Jeg leder komplekse IT-programmer og hjælper organisationer med a
 <section class="bevis" aria-label="Erfaring i korte træk"><div class="w"><ul>{% for p in beviser.punkter %}<li>{{ p.tekst }}</li>{% endfor %}</ul></div></section>
 {#- BYG-1406: tre af casene fra src/_data/cases.json (listen «forside»); alle seks står på /programledelse/. -#}
 {%- from "case.njk" import kort %}
-<section class="erfaring"><div class="w"><span class="eyebrow">Dokumenteret erfaring</span><h2>Programmer, jeg har haft ansvar i</h2>
+<section class="erfaring"><div class="w"><span class="eyebrow">Erfaring</span><h2>Programmer, jeg har haft ansvar i</h2>
 <div class="cases">{% for id in cases.forside %}{% for c in cases.cases %}{% if c.id == id %}{{ kort(c, false, "h3") }}{% endif %}{% endfor %}{% endfor %}</div>
 <p class="mt"><a href="/programledelse/">Se alle seks programmer og certificeringerne →</a></p></div></section>
 
