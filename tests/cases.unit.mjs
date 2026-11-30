@@ -60,7 +60,7 @@ test("karrierelinjen har periode, kunde, rolle og kilde, og dens links peger på
 
 test("/programledelse/ viser alle seks cases i dataenes rækkefølge, med resultat kun hvor CV'et siger det", () => {
   const h = read("programledelse/index.html");
-  const kort = [...h.matchAll(/<article class="case" id="([^"]+)">([\s\S]*?)<\/article>/g)];
+  const kort = [...h.matchAll(/<article class="case[^"]*" id="([^"]+)">([\s\S]*?)<\/article>/g)];
   assert.deepEqual(kort.map((m) => m[1]), data.cases.map((c) => c.id));
   for (const [i, c] of data.cases.entries()) {
     const k = kort[i][2];
@@ -76,7 +76,7 @@ test("forsiden viser de tre udvalgte cases og linker til alle seks", () => {
   for (const id of data.forside) assert.ok(data.cases.some((c) => c.id === id), `forsiden nævner ${id}, som ikke findes`);
   const h = read("index.html");
   const afsnit = h.slice(h.indexOf('<section class="erfaring">'), h.indexOf("</section>", h.indexOf('<section class="erfaring">')));
-  assert.deepEqual([...afsnit.matchAll(/<article class="case" id="([^"]+)">/g)].map((m) => m[1]), data.forside);
+  assert.deepEqual([...afsnit.matchAll(/<article class="case[^"]*" id="([^"]+)">/g)].map((m) => m[1]), data.forside);
   assert.match(afsnit, /<a href="\/programledelse\/">/);
   // Afsnittet står lige efter bevisbjælken (Sirius' designnote, afsnit 2: «01 dokumenteret erfaring»).
   assert.ok(h.indexOf('<section class="bevis"') < h.indexOf('<section class="erfaring">'));
@@ -98,4 +98,24 @@ test("/programledelse/ står i sitemap og har et rasterdelebillede", () => {
   const h = read("programledelse/index.html");
   assert.match(h, /<meta property="og:image" content="https:\/\/stevenwensley\.com\/assets\/img\/og-programledelse\.jpg">/);
   assert.match(h, /<link rel="canonical" href="https:\/\/stevenwensley\.com\/programledelse\/">/);
+});
+
+// BYG-1408 (Sirius' gennemgang af #132): én fremhævet case og tre nøgletal som separate mål. Hvert tal står i sin case; intet lægges sammen.
+test("den fremhævede case og nøgletallene kommer fra casene", () => {
+  const ids = new Set(data.cases.map((c) => c.id));
+  assert.ok(ids.has(data.fremhaevet), "den fremhævede case findes");
+  assert.equal(data.fremhaevet, data.forside[0], "forsiden begynder med den fremhævede case");
+  assert.equal(data.noegletal.length, 3);
+  for (const t of data.noegletal) {
+    assert.ok(ids.has(t.case), `${t.vaerdi}: casen ${t.case} findes ikke`);
+    const c = data.cases.find((x) => x.id === t.case);
+    const tal = t.vaerdi.match(/\d+/)[0];
+    assert.ok(`${c.scale} ${c.outcome || ""} ${c.context}`.includes(tal), `${t.vaerdi} står ikke i casen ${t.case}`);
+    assert.ok(udfyldt(t.tekst), `${t.vaerdi}: sammenhængen mangler`);
+  }
+  const h = read("programledelse/index.html");
+  const maal = [...h.matchAll(/<a class="maal-a" href="#([^"]+)"><span class="maal-v">([^<]+)<\/span>/g)].map((m) => [m[1], m[2]]);
+  assert.deepEqual(maal, data.noegletal.map((t) => [t.case, esc(t.vaerdi)]));
+  assert.match(h, new RegExp(`<article class="case case-f" id="${data.fremhaevet}">`));
+  assert.match(read("index.html"), new RegExp(`<article class="case case-f" id="${data.fremhaevet}">`));
 });

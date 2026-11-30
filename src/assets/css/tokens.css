@@ -1,157 +1,232 @@
-/* Design B v2 "Nordisk lys" (BYG-991). Fælles tokens med bygmedai.dk; .sw = blå accent #1d4ed8.
-   Bruges af hele sitet (layout.njk). Inter er selvhostet (OFL, se /assets/fonts/OFL-Inter.txt). */
+/* BYG-1408 «Blæk, papir og bronze» (Sirius' designnote v1.0, ratificeret af Steven 30/11 2026). Afløser «Nordisk lys» (BYG-991).
+   Bruges af hele sitet (layout.njk). Skrifterne er selvhostede (OFL): Inter til brødtekst, Source Serif 4 til overskrifter og store tal.
+   Kontrast (WCAG AA, beregnet i tests/visuelt.unit.mjs): blæk på papir 14,4:1, dæmpet #4A5260 på papir 7,0:1, mørk bronze #76592D på papir 5,8:1.
+   Bronze #AD8955 bruges kun til streger og pynt på lys bund og som tekst på blæk (5,0:1). Ingen scripts; bevægelse kun i CSS og aldrig med reduced motion. */
+
+/* 1. Skrifter */
 @font-face{font-family:Inter;src:url(/assets/fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2190-2193}
 @font-face{font-family:Inter;src:url(/assets/fonts/inter-latin-ext-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-024F}
-:root{--bg:#fff;--soft:#f3f6fa;--fg:#0f1b2d;--mut:#4b5870;--line:#dde4ee;--r:14px;--max:1160px;--s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:72px;--s6:112px;--font:Inter,system-ui,sans-serif}
-.sw{--acc:#1d4ed8;--acc-soft:#e8eefd}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.65 var(--font);font-feature-settings:"cv11","ss01"}
-a{color:var(--acc)}.w{max-width:var(--max);margin:0 auto;padding:0 var(--s3)}
-header{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
-.hd{display:flex;align-items:center;justify-content:space-between;height:72px;gap:var(--s3)}
-.brand{font-weight:700;font-size:19px;letter-spacing:-.02em;color:var(--fg);text-decoration:none}.brand b{color:var(--acc)}
-nav{display:flex;gap:28px;align-items:center}nav a{color:var(--mut);text-decoration:none;font-size:15px;font-weight:500}nav a.on{color:var(--fg)}
-.btn{display:inline-block;background:var(--acc);color:#fff;padding:14px 24px;border-radius:999px;text-decoration:none;font-weight:600;font-size:16px;border:0}
-.btn.sm{padding:10px 18px;font-size:14px}.btn.ghost{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--line)}
-.eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:var(--s2)}
-h1{font-size:clamp(38px,6.2vw,72px);line-height:1.04;letter-spacing:-.035em;font-weight:700;margin:0 0 var(--s3);max-width:15ch}
-h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;letter-spacing:-.025em;font-weight:700;margin:0 0 var(--s2);max-width:22ch}
+@font-face{font-family:"Source Serif 4";src:url(/assets/fonts/source-serif-4-latin-600-normal.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Source Serif 4";src:url(/assets/fonts/source-serif-4-latin-ext-600-normal.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+/* 2. Tokens */
+:root{
+  --blaek:#19212B;--skifer:#263544;--papir:#F5F1E8;--sand:#E8E1D4;--bronze:#AD8955;--flade:#FBF8F2;
+  --bg:var(--papir);--soft:var(--sand);--fg:var(--blaek);--mut:#4A5260;--line:#D6CCBA;
+  --mork-fg:var(--papir);--mork-mut:#A9B0BA;--mork-acc:#C9A877;
+  --r:4px;--max:1180px;--s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:80px;--s6:120px;
+  --font:Inter,system-ui,sans-serif;--serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --t:180ms;--ease:cubic-bezier(.2,.6,.2,1);
+  /* Pennen: en streg, der ender i en spids. Bruges ved arbejdsformen og ved afslutningen (data-URI; CSP tillader img-src data:). */
+  --pen-spids:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 24'%3E%3Cpath d='M8 24 0 9 3 0h10l3 9z' fill='%23AD8955'/%3E%3Cpath d='M8 23V11' stroke='%2319212B' stroke-width='1.2'/%3E%3Ccircle cx='8' cy='9' r='1.7' fill='%2319212B'/%3E%3C/svg%3E");
+  --pen-streg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 24'%3E%3Cpath d='M0 12h104' stroke='%23AD8955' stroke-width='1.5'/%3E%3Cpath d='M132 12 117 4l-11 3v10l11 3z' fill='%23AD8955'/%3E%3Cpath d='M131 12h-17' stroke='%2319212B' stroke-width='1.2'/%3E%3Ccircle cx='114' cy='12' r='1.7' fill='%2319212B'/%3E%3C/svg%3E");
+}
+.sw{--acc:#76592D;--acc-soft:#EFE6D6}
+
+/* 3. Grundlag */
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 18px/1.65 var(--font);font-feature-settings:"cv11","ss01"}
+a{color:var(--acc);text-decoration-line:underline;text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-color:currentColor;transition:color var(--t) var(--ease),text-decoration-color var(--t) var(--ease),text-decoration-thickness var(--t) var(--ease)}
+a:hover{color:var(--fg);text-decoration-color:var(--bronze);text-decoration-thickness:2px}
+.w{max-width:var(--max);margin:0 auto;padding:0 var(--s3)}
+h1,h2{font-family:var(--serif);font-weight:600;color:inherit}
+h1{font-size:clamp(38px,5.4vw,72px);line-height:1.04;letter-spacing:-.018em;margin:0 0 var(--s3);max-width:16ch}
+h2{font-size:clamp(30px,3.3vw,46px);line-height:1.1;letter-spacing:-.012em;margin:0 0 var(--s2);max-width:22ch}
 h3{font-size:20px;line-height:1.3;letter-spacing:-.01em;margin:0 0 var(--s1)}
 .lead{font-size:clamp(18px,1.6vw,21px);color:var(--mut);max-width:60ch;margin:0 0 var(--s4)}
-.hero{padding:var(--s6) 0 var(--s5)}.acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.micro{font-size:14px;color:var(--mut);margin-top:var(--s2)}
-section{padding:var(--s5) 0}section.alt{background:var(--soft)}.intro{color:var(--mut);max-width:62ch;margin:0 0 var(--s4)}
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}.g2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5);align-items:start}
-.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px}.card p{color:var(--mut);margin:0;font-size:16px}.card p+p{margin-top:var(--s2)}
-ul.qs{list-style:none;padding:0;margin:0;display:grid;gap:12px}ul.qs li{padding:20px 24px;border-left:3px solid var(--acc);background:#fff;border-radius:0 var(--r) var(--r) 0;font-size:19px;font-weight:600}
-dl.kv{margin:0;display:grid;gap:14px}dl.kv dt{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--acc)}dl.kv dd{margin:2px 0 0;color:var(--mut);font-size:15.5px}
-details{border-bottom:1px solid var(--line);padding:22px 0}summary{font-weight:600;font-size:19px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}summary::after{content:"+";color:var(--acc);font-size:24px;line-height:1}details[open] summary::after{content:"–"}details p{color:var(--mut);margin:12px 0 0;max-width:68ch}
-.band{background:var(--fg);color:#fff;border-radius:24px;padding:var(--s5) var(--s4);text-align:center}.band h2{margin:0 auto var(--s2)}.band p{color:#c9d2e0;margin:0 auto var(--s3);max-width:52ch}.band .btn{background:#fff;color:var(--fg)}
-footer{border-top:1px solid var(--line);padding:var(--s4) 0;color:var(--mut);font-size:14px}footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-@media(max-width:960px){.g3{grid-template-columns:1fr}.g2{grid-template-columns:1fr;gap:var(--s4)}}
-@media(max-width:640px){nav a:not(.btn){display:none}.hero{padding:var(--s5) 0 var(--s4)}section{padding:56px 0}.band{padding:var(--s4) var(--s3);border-radius:18px}.card{padding:22px}.hd{height:64px}}
-
-/* Tilføjet i build (BYG-991): skip-link, fokus og fodmenu. */
-.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:10;border-radius:6px}
-a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:4px}
-footer nav{gap:18px;flex-wrap:wrap}footer nav a{font-size:14px}
-@media(max-width:640px){footer nav a:not(.btn){display:inline}}
-/* Opfølgning på QA (PR #109): ankre under sticky header, mobilmenu uden JS, kort-overskrifter som h2, gamle teksters elementer. */
-[id]{scroll-margin-top:88px}
-.card h2{font-size:20px;line-height:1.3;letter-spacing:-.01em;margin:0 0 var(--s1);max-width:none}
-.mnav{display:none;position:relative}
-.mnav summary{list-style:none;cursor:pointer;font-size:15px;font-weight:600;color:var(--fg);padding:9px 14px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--line);display:block}
-.mnav summary::-webkit-details-marker{display:none}.mnav summary::after{content:none}
-.mnav[open] summary{box-shadow:inset 0 0 0 1.5px var(--acc)}
-.mnav nav{position:absolute;right:0;top:calc(100% + 10px);background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px;display:grid;gap:4px;min-width:220px;box-shadow:0 10px 30px rgba(15,27,45,.12)}
-.mnav nav a{display:block;padding:10px 12px;border-radius:8px;color:var(--fg);font-size:16px}
-.mnav nav a.on{background:var(--acc-soft)}
-.hdr{display:flex;align-items:center;gap:10px}
-details.mnav{border:0;padding:0}
-@media(max-width:640px){.dnav{display:none}.mnav{display:block}.mnav nav a:not(.btn){display:block}}
-ul.qs li .qd{display:block;font-size:16px;font-weight:400;color:var(--mut);margin-top:6px;line-height:1.6}
-.card p.price{margin-top:var(--s2)}
-.cross{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);flex-wrap:wrap;border:1px solid var(--line);border-radius:var(--r);padding:24px 28px;background:#fff;margin-top:var(--s4)}
-.cross p{margin:0;color:var(--mut)}.cross strong{color:var(--fg)}
+.intro{color:var(--mut);max-width:62ch;margin:0 0 var(--s4)}
+.micro{font-size:14px;color:var(--mut);margin-top:var(--s2)}
 .mt{margin-top:var(--s3)}
-.mnav summary::after,.mnav[open] summary::after{content:none}
-@media(max-width:640px){.brand{font-size:17px;white-space:nowrap}.hd{gap:12px}.hdr{gap:8px}.hdr .btn.sm{padding:9px 13px;font-size:13.5px;white-space:nowrap}.mnav summary{padding:8px 12px;font-size:14px}}
-@media(max-width:380px){.w{padding:0 16px}.brand{font-size:16px}}
-@media(max-width:370px){.hdr .btn.sm{display:none}}
-/* Portræt og illustration (BYG-991, ingen pladsholdere). */
-figure.pt{margin:0}figure.pt img{display:block;width:100%;max-width:341px;height:auto;border-radius:var(--r);margin:0 auto}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:var(--s2)}
+.eyebrow::before{content:"";width:28px;height:1.5px;background:var(--bronze);flex:none}
+[id]{scroll-margin-top:88px}
+
+/* 4. Fokus og spring til indhold */
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:var(--papir);color:var(--fg);padding:8px 12px;z-index:10;border-radius:var(--r)}
+a:focus-visible,summary:focus-visible,.btn:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:2px}
+
+/* 5. Top og menu */
+header{position:sticky;top:0;background:rgba(245,241,232,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
+.hd{display:flex;align-items:center;justify-content:space-between;height:72px;gap:var(--s3)}
+.brand{font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:-.01em;color:var(--fg);text-decoration:none}.brand b{font-weight:600;color:var(--acc)}
+nav{display:flex;gap:28px;align-items:center}nav a{color:var(--mut);text-decoration:none;font-size:15px;font-weight:500}nav a:hover{color:var(--fg)}nav a.on{color:var(--fg);text-decoration:underline;text-decoration-color:var(--bronze);text-decoration-thickness:2px;text-underline-offset:.45em}
+.hdr{display:flex;align-items:center;gap:10px}
+.mnav{display:none;position:relative}details.mnav{border:0;padding:0}
+.mnav summary{list-style:none;cursor:pointer;font-size:15px;font-weight:600;color:var(--fg);padding:9px 14px;border-radius:var(--r);box-shadow:inset 0 0 0 1.5px var(--line);display:block}
+.mnav summary::-webkit-details-marker{display:none}.mnav summary::after,.mnav[open] summary::after{content:none}
+.mnav[open] summary{box-shadow:inset 0 0 0 1.5px var(--fg)}
+.mnav nav{position:absolute;right:0;top:calc(100% + 10px);background:var(--flade);border:1px solid var(--line);border-radius:var(--r);padding:12px;display:grid;gap:4px;min-width:220px;box-shadow:0 14px 34px -12px rgba(25,33,43,.28)}
+.mnav nav a{display:block;padding:10px 12px;border-radius:2px;color:var(--fg);font-size:16px;white-space:nowrap}.mnav nav a.on{background:var(--acc-soft);text-decoration:none}
+
+/* 6. Knapper */
+.btn{display:inline-block;background:var(--blaek);color:var(--papir);padding:14px 24px;border-radius:var(--r);text-decoration:none;font-weight:600;font-size:16px;border:0;transition:background var(--t) var(--ease),color var(--t) var(--ease),transform var(--t) var(--ease),box-shadow var(--t) var(--ease)}
+.btn:hover{background:var(--skifer);color:var(--papir);transform:translateY(-1px);box-shadow:0 8px 18px -10px rgba(25,33,43,.6)}
+.btn.sm{padding:10px 18px;font-size:14px}
+.btn.ghost{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--fg)}.btn.ghost:hover{background:var(--fg);color:var(--papir)}
+
+/* 7. Flader: papir (standard), sand (.alt) og blæk (.mork). Skiftet følger indholdets funktion: beviser og forløb står mørkt. */
+section{padding:var(--s5) 0}section.alt{background:var(--soft)}
+.mork{background:var(--blaek);color:var(--mork-fg)}
+.mork .lead,.mork .intro,.mork p{color:var(--mork-mut)}.mork a{color:var(--mork-acc)}.mork a:hover{color:var(--papir)}.mork .eyebrow{color:var(--mork-acc)}
+.mork a:focus-visible,.mork .btn:focus-visible{outline-color:var(--bronze)}
+
+/* 8. Gitter og kort */
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}.g2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5);align-items:start}
+.card{background:var(--flade);border:1px solid var(--line);border-radius:var(--r);padding:28px}.card p{color:var(--mut);margin:0;font-size:16px}.card p+p{margin-top:var(--s2)}
+.card h2{font-family:var(--font);font-size:20px;line-height:1.3;letter-spacing:-.01em;margin:0 0 var(--s1);max-width:none}
+.card h2 a,.card h4 a{color:var(--fg);text-decoration:none}.card h2 a:hover,.card h4 a:hover{color:var(--acc)}
+.card p.price{margin-top:var(--s2);color:var(--fg);font-weight:600;font-size:15.5px;line-height:1.6}.card p.mt{margin-top:var(--s2)}.card p.mt0{margin:0;color:var(--fg);font-weight:600;font-size:15px}
+.card h4{font-size:20px;line-height:1.3;letter-spacing:-.01em;margin:0 0 var(--s1)}
+.trin{display:block;margin:var(--s4) 0 var(--s2)}.hylde{gap:var(--s3);align-items:stretch}.hylde .card{display:flex;flex-direction:column}.hylde .card .acts{margin-top:auto;padding-top:var(--s3)}
+section p.price{color:var(--fg);font-weight:600}
+ul.qs{list-style:none;padding:0;margin:0;display:grid;gap:12px}ul.qs li{padding:20px 24px;background:var(--flade);border:1px solid var(--line);border-radius:var(--r);font-size:19px;font-weight:600}
+ul.qs li .qd{display:block;font-size:16px;font-weight:400;color:var(--mut);margin-top:6px;line-height:1.6}
+dl.kv{margin:0;display:grid;gap:14px}dl.kv dt{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--acc)}dl.kv dd{margin:2px 0 0;color:var(--mut);font-size:16px}
+details{border-bottom:1px solid var(--line);padding:22px 0}summary{font-weight:600;font-size:19px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}summary::after{content:"+";color:var(--acc);font-size:24px;line-height:1}details[open] summary::after{content:"–"}details p{color:var(--mut);margin:12px 0 0;max-width:68ch}
+.acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cross{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);flex-wrap:wrap;border:1px solid var(--line);border-radius:var(--r);padding:24px 28px;background:var(--flade);margin-top:var(--s4)}.cross p{margin:0;color:var(--mut)}.cross strong{color:var(--fg)}
+.txt{max-width:760px}.txt h2{font-size:26px;letter-spacing:-.005em;margin:var(--s4) 0 var(--s1);max-width:none}.txt p{color:var(--mut);margin:0 0 var(--s2)}
+.tbl{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums;background:var(--flade);border:1px solid var(--line);border-radius:var(--r)}
+.tbl caption{text-align:left;font-size:14px;color:var(--mut);padding:0 0 10px}.tbl th,.tbl td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line)}.tbl td{text-align:right;font-weight:600}
+.tbl thead th{color:var(--mut);font-weight:600;font-size:14px}.tbl tbody tr:last-child th,.tbl tbody tr:last-child td{border-bottom:0}
+blockquote.cit{margin:var(--s3) 0;padding:4px 0 4px var(--s3);border-left:2px solid var(--bronze)}blockquote.cit p{color:var(--fg);font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.45;margin:0}blockquote.cit footer{border:0;padding:8px 0 0;font-size:14px;color:var(--mut)}
+
+/* 9. Afslutningen: kontaktfeltet med pennens streg. */
+.band{background:var(--blaek);color:var(--papir);border-radius:var(--r);padding:var(--s5) var(--s4);text-align:center}
+.band::before{content:"";display:block;width:132px;height:24px;margin:0 auto var(--s3);background:var(--pen-streg) no-repeat center/contain}
+.band h2{margin:0 auto var(--s2)}.band p{color:var(--mork-mut);margin:0 auto var(--s3);max-width:52ch}
+.band .btn{background:var(--papir);color:var(--blaek)}.band .btn:hover{background:var(--sand)}.band .btn:focus-visible{outline-color:var(--bronze)}
+
+/* 10. Billeder og figurer */
+figure.pt{margin:0}figure.pt img{display:block;width:100%;max-width:341px;height:auto;border-radius:var(--r);margin:0 auto;box-shadow:14px 14px 0 0 var(--sand)}
 figure.ill{margin:var(--s3) 0 0}figure.ill img{display:block;width:100%;height:auto;border-radius:var(--r)}figure.ill figcaption{font-size:13px;color:var(--mut);margin-top:8px}
-.card p.price{color:var(--fg);font-weight:600;font-size:15.5px;line-height:1.6}
-@media(max-width:960px){figure.pt img{max-width:260px;margin:0}}
-/* S647: eksemplet med tal på forsiden. Én farve for søjlerne, mørk stiplet linje for investeringen. Ingen scripts. */
-.eks{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--s5);align-items:start;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:var(--s4);margin-top:var(--s4)}
-.eks h3{font-size:clamp(22px,2.4vw,28px);line-height:1.2;letter-spacing:-.02em;margin:0 0 var(--s2)}.eks p{color:var(--mut);margin:0 0 var(--s2)}.eks p.mt{margin:var(--s3) 0 0;font-weight:600}
+.eks{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--s5);align-items:start;background:var(--flade);border:1px solid var(--line);border-radius:var(--r);padding:var(--s4);margin-top:var(--s4)}.eks>*{min-width:0}
+.eks h3{font-family:var(--serif);font-weight:600;font-size:clamp(22px,2.4vw,30px);line-height:1.2;letter-spacing:-.01em;margin:0 0 var(--s2)}.eks p{color:var(--mut);margin:0 0 var(--s2)}.eks p.mt{margin:var(--s3) 0 0;font-weight:600}
+.eks-w{margin-top:var(--s5)}.eks-w .intro{margin-bottom:0}.eks-w .micro{margin-top:var(--s1)}.eks-w .eks{margin-top:var(--s3)}
 .fig{margin:0}.fig svg{display:block;width:100%;height:auto;max-width:560px;font-family:var(--font)}
 .fig-t{font-size:18px;font-weight:700;letter-spacing:-.01em;line-height:1.3;color:var(--fg)}.fig-t span{display:block;font-size:14px;font-weight:400;letter-spacing:0;color:var(--mut);margin-top:2px}
 .fig-l{list-style:none;display:flex;flex-wrap:wrap;gap:6px 20px;padding:0;margin:12px 0 4px;font-size:14px;color:var(--mut)}.fig-l li{display:flex;align-items:center;gap:8px}
-.fig-l li::before{content:"";flex:none;width:14px}.fig-l .b::before{height:14px;border-radius:3px;background:var(--acc)}.fig-l .l::before{width:22px;border-top:2px dashed var(--fg)}
+.fig-l li::before{content:"";flex:none;width:14px}.fig-l .b::before{height:14px;border-radius:2px;background:var(--acc)}.fig-l .l::before{width:22px;border-top:2px dashed var(--fg)}
 .fig-g line{stroke:var(--line);stroke-width:1}.fig-g text{font-size:12px;fill:var(--mut)}
 .fig-b{fill:var(--acc)}.fig-v{font-size:16px;font-weight:700;fill:var(--fg)}.fig-x{font-size:14px;font-weight:600;fill:var(--fg)}.fig-s{font-size:12px;fill:var(--mut)}
-.fig-i{stroke:var(--fg);stroke-width:2;stroke-dasharray:6 4}.fig-il{font-size:12.5px;font-weight:600;fill:var(--fg);paint-order:stroke;stroke:#fff;stroke-width:3px}
-details.fig-d{border:0;padding:0;margin-top:8px}.fig-d summary{font-size:14px;font-weight:600;justify-content:flex-start;gap:8px}.fig-d summary::after{font-size:16px}
+.fig-i{stroke:var(--fg);stroke-width:2;stroke-dasharray:6 4}.fig-il{font-size:12.5px;font-weight:600;fill:var(--fg);paint-order:stroke;stroke:var(--flade);stroke-width:3px}
+details.fig-d{border:0;padding:0;margin-top:8px;overflow-x:auto}.fig-d summary{font-size:14px;font-weight:600;justify-content:flex-start;gap:8px}.fig-d summary::after{font-size:16px}
 .fig-d table{border-collapse:collapse;width:100%;max-width:560px;font-size:14px;margin-top:10px;font-variant-numeric:tabular-nums}.fig-d th,.fig-d td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--line)}.fig-d th:first-child{text-align:left}.fig-d thead th{color:var(--mut);font-weight:600}.fig-d p{font-size:13px;margin:8px 0 0}
-.fig-k{font-size:13px;color:var(--mut);margin:12px 0 0}
-.fig-r{color:var(--mut);margin:16px 0 0}
-@media(max-width:960px){.eks{grid-template-columns:1fr;gap:var(--s4);padding:var(--s3)}}
-@media(max-width:640px){.eks{padding:20px 16px}.fig-d table{font-size:13px}.fig-d th,.fig-d td{padding:6px 3px}}
-.fig-d{overflow-x:auto}.eks>*{min-width:0}
-/* Fire menupunkter: den foldede menu bruges op til 900 px, så knappen altid er på skærmen. */
-@media(max-width:900px){.dnav{display:none}.mnav{display:block}}
-/* Løbende tekst (privatliv). */
-.txt{max-width:760px}.txt h2{font-size:22px;letter-spacing:-.01em;margin:var(--s4) 0 var(--s1);max-width:none}.txt p{color:var(--mut);margin:0 0 var(--s2)}
-/* Salgsplanen 19/11 2026: analyser og Gevinstgennemgangen. Kun nye klasser; intet eksisterende ændres. */
-.card p.mt{margin-top:var(--s2)}.card p.mt0{margin:0;color:var(--fg);font-weight:600;font-size:15px}
-.card h2 a{color:var(--fg);text-decoration:none}.card h2 a:hover{color:var(--acc)}
-.tbl{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums;background:#fff;border:1px solid var(--line);border-radius:var(--r)}
-.tbl caption{text-align:left;font-size:14px;color:var(--mut);padding:0 0 10px}
-.tbl th,.tbl td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line)}.tbl td{text-align:right;font-weight:600}
-.tbl thead th{color:var(--mut);font-weight:600;font-size:14px}.tbl tbody tr:last-child th,.tbl tbody tr:last-child td{border-bottom:0}
-blockquote.cit{margin:var(--s3) 0;padding:4px 0 4px var(--s3);border-left:3px solid var(--acc)}
-blockquote.cit p{color:var(--fg);font-size:18px;line-height:1.55;margin:0}blockquote.cit footer{border:0;padding:8px 0 0;font-size:14px;color:var(--mut)}
-section p.price{color:var(--fg);font-weight:600}
+.fig-k{font-size:13px;color:var(--mut);margin:12px 0 0}.fig-r{color:var(--mut);margin:16px 0 0}
 
-/* BYG-1220: hylden i trin. Trinnet er en lille overskrift over sine kort; kortets titel ser ud som før (h3 i et kort). */
-.trin{display:block;margin:var(--s4) 0 var(--s2)}.hylde{gap:var(--s3);align-items:stretch}.card h4{font-size:20px;line-height:1.3;letter-spacing:-.01em;margin:0 0 var(--s1)}.card h4 a{color:var(--fg);text-decoration:none}.card h4 a:hover{color:var(--acc)}.hylde .card{display:flex;flex-direction:column}.hylde .card .acts{margin-top:auto;padding-top:var(--s3)}
-
-/* BYG-1405: toppen med portræt og to døre, og bevisbjælken lige under. Farver og skrifter er uændrede (dem tager BYG-1408).
-   Portrættet holdes mindre end overskriften, så overskriften bliver ved med at være LCP-elementet. */
-.hero:has(>.top){padding:64px 0 var(--s4)}
+/* 11. Forsidens top: portræt, fælles position og to døre med hver sin identitet (BYG-1405, BYG-1408).
+   Portrættet holdes mindre end overskriften, så overskriften er LCP-elementet. */
+.hero{padding:var(--s6) 0 var(--s5)}
+.hero:has(>.top){padding:64px 0 var(--s5)}
 .top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:var(--s5);align-items:center}.top-t{min-width:0}
 .top .lead{margin-bottom:var(--s3)}
-.doere{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.dor{display:block;padding:18px 20px;border:1.5px solid var(--line);border-radius:var(--r);background:#fff;color:var(--fg);text-decoration:none}
-.dor strong{display:block;font-size:18px;line-height:1.3;letter-spacing:-.01em}.dor strong::after{content:" →";color:var(--acc)}
-.dor span{display:block;color:var(--mut);font-size:15px;line-height:1.5;margin-top:4px}
-.dor:hover{border-color:var(--acc)}.dor:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-.top-pt{margin:0;justify-self:end;width:100%;max-width:280px}.top-pt img{display:block;width:100%;height:auto;border-radius:var(--r)}
-.top-pt figcaption{margin-top:12px;font-size:15px;line-height:1.45;color:var(--mut)}.top-pt figcaption strong{display:block;color:var(--fg);font-size:17px}
-.bevis{padding:var(--s3) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.doere{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dor{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;align-items:start;align-content:start;padding:22px 24px;border-radius:var(--r);text-decoration:none;transition:transform var(--t) var(--ease),box-shadow var(--t) var(--ease),background var(--t) var(--ease)}
+.dor-n{grid-row:span 2;font-family:var(--serif);font-weight:600;font-size:34px;line-height:1;font-variant-numeric:lining-nums tabular-nums}
+.dor strong{display:block;font-family:var(--serif);font-weight:600;font-size:22px;line-height:1.2}.dor strong::after{content:" →"}
+.dor-t{display:block;font-size:15px;line-height:1.5;margin-top:6px}
+.dor-p{background:var(--blaek);color:var(--papir)}.dor-p .dor-n{color:var(--bronze)}.dor-p .dor-t{color:var(--mork-mut)}
+.dor-a{background:var(--sand);color:var(--fg);box-shadow:inset 0 0 0 1px var(--line)}.dor-a .dor-n{color:var(--acc)}.dor-a .dor-t{color:var(--mut)}
+.dor:hover{color:inherit;transform:translateY(-2px);box-shadow:0 14px 28px -16px rgba(25,33,43,.55)}.dor-p:hover{color:var(--papir)}.dor-a:hover{box-shadow:inset 0 0 0 1px var(--bronze),0 14px 28px -16px rgba(25,33,43,.45)}
+.dor:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.top-k{margin-top:var(--s3);flex-wrap:nowrap;gap:var(--s3)}.top-k .micro{margin:0;max-width:44ch;line-height:1.5}
+.top-pt{margin:0;justify-self:end;width:100%;max-width:280px}.top-pt img{display:block;width:100%;height:auto;border-radius:var(--r);box-shadow:14px 14px 0 0 var(--sand)}
+.top-pt figcaption{margin-top:22px;font-size:15px;line-height:1.45;color:var(--mut)}.top-pt figcaption strong{display:block;font-family:var(--serif);font-weight:600;color:var(--fg);font-size:20px}
+
+/* 12. Bevisbjælken står mørkt: fire korte fakta lige under toppen. */
+.bevis{padding:28px 0;background:var(--blaek);color:var(--papir)}
 .bevis ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2) var(--s3)}
 .bevis li{position:relative;padding-left:26px;font-size:15.5px;font-weight:600;line-height:1.45}
-.bevis li::before{content:"";position:absolute;left:4px;top:3px;width:6px;height:12px;border:solid var(--acc);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
-.eks-w{margin-top:var(--s5)}.eks-w .intro{margin-bottom:0}.eks-w .micro{margin-top:var(--s1)}.eks-w .eks{margin-top:var(--s3)}
-/* De blå kantstreger på spørgsmålskortene er væk; kortene har samme kant som de andre kort. */
-ul.qs li{border:1px solid var(--line);border-radius:var(--r)}
-@media(max-width:960px){.top{grid-template-columns:1fr;gap:var(--s4)}.top-pt{justify-self:start;max-width:none;display:grid;grid-template-columns:112px 1fr;gap:var(--s2);align-items:center}.top-pt figcaption{margin:0}.bevis ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.hero:has(>.top){padding:40px 0 var(--s4)}.doere{grid-template-columns:1fr}.top .lead{margin-bottom:var(--s3)}.bevis ul{grid-template-columns:1fr;gap:10px}}
-/* Sirius 30/11: den primære kontaktknap står under dørene, med den lille linje ved siden af (under den på telefon). */
-.top-k{margin-top:var(--s3);flex-wrap:nowrap;gap:var(--s3)}.top-k .micro{margin:0;max-width:44ch;line-height:1.5}
-@media(max-width:640px){.top-k{flex-wrap:wrap;gap:12px}}
+.bevis li::before{content:"";position:absolute;left:4px;top:3px;width:6px;height:12px;border:solid var(--bronze);border-width:0 2px 2px 0;transform:rotate(45deg)}
 
-/* BYG-1406: casene (forsiden og /programledelse/) og certificeringerne. Farver og skrifter som før; tal står med tabeltal. */
+/* 13. Casene: én fremhævet med store tal, resten som redaktionelle rækker (BYG-1406, BYG-1408). */
 .erfaring{padding-top:var(--s5)}
-.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3);margin-top:var(--s3)}
-.case{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;min-width:0}
-.case-s{font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
-.case h3,.case h2{font-size:20px;line-height:1.3;letter-spacing:-.01em;margin:0 0 var(--s1);max-width:none}
-.case-c{color:var(--mut);font-size:15.5px;margin:0 0 var(--s2)}
-.case-d{margin:0;display:grid;gap:10px;font-variant-numeric:tabular-nums}.case-d dt{font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--acc)}.case-d dd{margin:2px 0 0;font-size:15.5px;line-height:1.5}
-.case-d div:first-child dd{font-weight:600}
-ul.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px;align-content:start}ul.chips li{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:600;background:#fff}
-@media(max-width:960px){.cases{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.cases{grid-template-columns:1fr}.case{padding:20px}}
-/* BYG-1406: menupunkterne står på én linje i telefonmenuen («Programledelse & PMO»). */
-.mnav nav a{white-space:nowrap}
+.cases{margin-top:var(--s3)}
+.case{min-width:0}
+.case-s{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
+.case h3{font-family:var(--serif);font-weight:600;font-size:24px;line-height:1.2;letter-spacing:-.005em;margin:0 0 var(--s1)}
+.case-c{color:var(--mut);font-size:16px;margin:0 0 var(--s2)}
+.case-d{margin:0;display:grid;gap:12px;font-variant-numeric:tabular-nums}.case-d dt{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}.case-d dd{margin:2px 0 0;font-size:16px;line-height:1.5}
+.case-d .omf dd{font-weight:600}
+.case-f{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s5);background:var(--flade);border:1px solid var(--line);border-radius:var(--r);padding:var(--s4);margin-bottom:var(--s4);position:relative}
+.case-f::before{content:"";position:absolute;left:var(--s4);top:0;width:56px;height:3px;background:var(--bronze)}
+.case-f h3{font-size:clamp(28px,3vw,40px)}
+.tal{margin:var(--s3) 0 0}.tal-v{display:block;font-family:var(--serif);font-weight:600;font-size:clamp(44px,5.6vw,76px);line-height:1;letter-spacing:-.02em;font-variant-numeric:lining-nums}.tal-t{display:block;color:var(--mut);font-size:15px;margin-top:8px;max-width:30ch}
+.case-f .res dd{font-family:var(--serif);font-weight:600;font-size:clamp(22px,2.2vw,28px);line-height:1.3}
+.case-r{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--s4);padding:28px 0;border-top:1px solid var(--line)}.case-r:last-child{border-bottom:1px solid var(--line)}
+.case-r .case-d{grid-template-columns:minmax(0,4fr) minmax(0,4fr) minmax(0,2fr);gap:var(--s3)}.case-r .case-d .res{grid-column:1/-1}
+.case-r .case-c{margin:0;font-size:15.5px}
+ul.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px;align-content:start}ul.chips li{border:1px solid var(--line);border-radius:var(--r);padding:9px 16px;font-size:15px;font-weight:600;background:var(--flade)}
 
-/* BYG-1407: arbejdsformen. Fire nummererede trin pr. dør med en tynd linje imellem; handling og «I står med». Ingen scripts, ingen bevægelse. */
+/* 14. /programledelse/: toppen med de dokumenterede størrelser som separate mål, aldrig som søjler eller en sum. */
+.top-p{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--s5);align-items:end}.top-p>*{min-width:0}
+ul.maal{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+ul.maal li{padding:20px 0;border-bottom:1px solid var(--line)}
+.maal-v{display:block;font-family:var(--serif);font-weight:600;font-size:clamp(36px,4.4vw,58px);line-height:1.02;letter-spacing:-.02em;font-variant-numeric:lining-nums}
+.maal-t{display:block;color:var(--mut);font-size:15px;line-height:1.5;margin-top:6px;max-width:36ch}
+
+/* 15. Arbejdsformen: fire sammenhængende trin på blæk, bundet af pennens streg, der ender i en spids (BYG-1407, BYG-1408). */
 .spor2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5);margin-top:var(--s3)}
-.spor{min-width:0;max-width:640px}.spor h3{font-size:20px;margin:0 0 var(--s3)}.spor h3 a{color:var(--fg);text-decoration:none}.spor h3 a::after{content:" →";color:var(--acc)}.spor h3 a:hover{color:var(--acc)}
+.spor{min-width:0;max-width:640px}.spor h3{font-family:var(--serif);font-weight:600;font-size:26px;margin:0 0 var(--s3)}.spor h3 a{color:inherit;text-decoration:none}.spor h3 a::after{content:" →";color:var(--bronze)}.spor h3 a:hover{text-decoration:underline;text-decoration-color:var(--bronze)}
 .trin4{list-style:none;margin:0;padding:0;counter-reset:t}
-.trin4 li{counter-increment:t;position:relative;padding:0 0 var(--s3) 60px;min-height:40px}
-.trin4 li::before{content:counter(t,decimal-leading-zero);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--acc);background:#fff;color:var(--acc);font-weight:700;font-size:14px;line-height:37px;text-align:center;font-variant-numeric:tabular-nums}
-.trin4 li:not(:last-child)::after{content:"";position:absolute;left:20px;top:46px;bottom:6px;border-left:1.5px solid var(--line)}
-.trin4 strong{display:block;font-size:18px;line-height:1.3;letter-spacing:-.01em;padding-top:8px}
-.trin4 p{margin:6px 0 0;color:var(--mut);font-size:15.5px;line-height:1.55}
-.trin4 p.lev{color:var(--fg)}.trin4 p.lev span{display:block;font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--acc);margin-bottom:2px}
-@media(max-width:960px){.spor2{grid-template-columns:1fr;gap:var(--s4)}}
-@media(max-width:640px){.trin4 li{padding-left:52px}.trin4 li::before{width:36px;height:36px;line-height:33px;font-size:13px}.trin4 li:not(:last-child)::after{left:18px;top:42px}}
+.trin4 li{counter-increment:t;position:relative;padding:0 0 var(--s4) 64px;min-height:44px}
+.trin4 li::before{content:counter(t,decimal-leading-zero);position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--bronze);background:var(--bg);color:var(--acc);font-family:var(--serif);font-weight:600;font-size:17px;line-height:41px;text-align:center;font-variant-numeric:lining-nums tabular-nums}
+.trin4 li:not(:last-child)::after{content:"";position:absolute;left:21px;top:46px;bottom:2px;border-left:1.5px solid var(--bronze)}
+.trin4 li:last-child{padding-bottom:var(--s3)}.trin4 li:last-child::after{content:"";position:absolute;left:14px;top:48px;width:16px;height:24px;background:var(--pen-spids) no-repeat center/contain}
+.trin4 strong{display:block;font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.25;padding-top:8px}
+.trin4 p{margin:6px 0 0;color:var(--mut);font-size:16px;line-height:1.55}
+.trin4 p.lev{color:var(--fg)}.trin4 p.lev span{display:block;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin-bottom:2px}
+.mork .trin4 li::before{background:var(--blaek);color:var(--bronze)}.mork .trin4 p{color:var(--mork-mut)}.mork .trin4 p.lev{color:var(--papir)}.mork .trin4 p.lev span{color:var(--mork-acc)}
 
-/* Karrierelinjen på /programledelse/ (årstal fra CV'erne) og certificeringernes år. */
-ol.karriere{list-style:none;margin:var(--s3) 0 0;padding:0;border-top:1px solid var(--line);max-width:860px}
-ol.karriere li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:var(--s3);padding:14px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.5}
-.k-p{font-weight:600;font-variant-numeric:tabular-nums;color:var(--mut)}.k-r{color:var(--mut)}.k-r strong{color:var(--fg);margin-right:6px}
+/* 16. Foden */
+footer{border-top:1px solid var(--line);padding:var(--s4) 0;color:var(--mut);font-size:14px}footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer nav{gap:18px;flex-wrap:wrap}footer nav a{font-size:14px}
+
+/* 17. Bevægelse: kun overgange på hover og fokus (150–220 ms). Intet bevæger sig, når brugeren har bedt om reduced motion. */
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.btn:hover,.dor:hover{transform:none}}
+
+/* 18. Skærmbredder */
+@media(max-width:960px){.g3{grid-template-columns:1fr}.g2{grid-template-columns:1fr;gap:var(--s4)}figure.pt img{max-width:260px;margin:0}
+  .eks{grid-template-columns:1fr;gap:var(--s4);padding:var(--s3)}
+  .top{grid-template-columns:1fr;gap:var(--s4)}.top-pt{justify-self:start;max-width:none;display:grid;grid-template-columns:112px 1fr;gap:var(--s3);align-items:center}.top-pt figcaption{margin:0}.top-pt img{box-shadow:8px 8px 0 0 var(--sand)}
+  .bevis ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .case-f{grid-template-columns:1fr;gap:var(--s3)}.case-r{grid-template-columns:1fr;gap:var(--s2)}
+  .top-p{grid-template-columns:1fr;gap:var(--s4);align-items:start}
+  .spor2{grid-template-columns:1fr;gap:var(--s4)}}
+@media(max-width:900px){.dnav{display:none}.mnav{display:block}}
+@media(max-width:640px){nav a:not(.btn){display:none}.dnav{display:none}.mnav{display:block}.mnav nav a:not(.btn){display:block}footer nav a:not(.btn){display:inline}
+  .hero{padding:var(--s5) 0 var(--s4)}.hero:has(>.top){padding:40px 0 var(--s4)}section{padding:56px 0}.band{padding:var(--s4) var(--s3)}.card{padding:22px}.hd{height:64px}
+  .doere{grid-template-columns:1fr}.top-k{flex-wrap:wrap;gap:12px}.bevis ul{grid-template-columns:1fr;gap:10px}
+  .brand{font-size:19px;white-space:nowrap}.hd{gap:12px}.hdr{gap:8px}.hdr .btn.sm{padding:9px 13px;font-size:13.5px;white-space:nowrap}.mnav summary{padding:8px 12px;font-size:14px}
+  .eks{padding:20px 16px}.fig-d table{font-size:13px}.fig-d th,.fig-d td{padding:6px 3px}
+  .case-f{padding:var(--s3) 20px}.case-f::before{left:20px}.case-r .case-d{grid-template-columns:1fr;gap:10px}
+  ul.maal li{padding:14px 0}
+  .trin4 li{padding-left:56px}.trin4 li::before{width:40px;height:40px;line-height:37px;font-size:15px}.trin4 li:not(:last-child)::after{left:19px;top:42px}.trin4 li:last-child::after{left:12px;top:44px}}
+@media(max-width:380px){.w{padding:0 16px}.brand{font-size:17px}}
+@media(max-width:370px){.hdr .btn.sm{display:none}}
+
+/* 19. Karrierelinjen på /programledelse/ (årstal fra CV'erne) og certificeringernes år. */
+ol.karriere{list-style:none;margin:var(--s3) 0 0;padding:0;border-top:1px solid var(--line);max-width:900px}
+ol.karriere li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:var(--s3);padding:16px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.5}
+.k-p{font-family:var(--serif);font-weight:600;font-size:18px;font-variant-numeric:lining-nums tabular-nums;color:var(--acc)}.k-r{color:var(--mut)}.k-r strong{color:var(--fg);margin-right:6px}
 ul.chips li span{font-weight:400;color:var(--mut);margin-left:4px;font-variant-numeric:tabular-nums}
 @media(max-width:640px){ol.karriere li{grid-template-columns:1fr;gap:2px}}
+.maal-a{display:block;color:inherit;text-decoration:none}.maal-a:hover .maal-v{color:var(--acc)}.maal-a:hover .maal-t{color:var(--fg)}
+.maal-v,.maal-t{transition:color var(--t) var(--ease)}
+
+/* Iteration 1 efter egne skærmbilleder (BYG-1408): resultatet er det vigtigste i en række; bevisbjælken får luft. */
+.case-r .res{padding-bottom:4px}.case-r .res dd{font-family:var(--serif);font-weight:600;font-size:19px;line-height:1.35;color:var(--fg)}
+.case-r .res dt::before{content:"";display:inline-block;width:18px;height:1.5px;background:var(--bronze);vertical-align:middle;margin-right:8px}
+.bevis{padding:32px 0}.bevis li{font-size:16px}
+
+/* Iteration 2: toppen holder BYG-1405's krav. Begge døre i første skærmbillede ned til 360×740, og bevisbjælken i første skærmbillede ved 1440×900. */
+.hero:has(>.top){padding:52px 0 44px}
+.top h1{font-size:clamp(38px,4.6vw,64px)}
+.top .lead{margin-bottom:20px}
+.dor{padding:18px 22px}.dor-n{font-size:30px}.dor strong{font-size:21px}
+.top-k{margin-top:20px}
+.bevis{padding:22px 0}.bevis li{font-size:15px}
+@media(max-width:640px){.hero:has(>.top){padding:28px 0 36px}.top h1{margin-bottom:16px}.top .lead{font-size:17px;margin-bottom:18px}.doere{gap:10px}
+  .dor{padding:14px 18px;gap:2px 14px}.dor-n{font-size:26px}.dor strong{font-size:19px}.dor-t{font-size:14.5px;margin-top:4px}}
+/* Portrættet er mindre end overskriften på skærm, så overskriften forbliver LCP-elementet (prøves i tests/ny.spec.js). */
+@media(min-width:961px){.top-pt{max-width:260px}}

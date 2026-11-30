@@ -33,10 +33,12 @@ test("alle interne links og billeder peger på noget, der findes", () => {
   assert.deepEqual(døde, []);
 });
 
-test("accent #1d4ed8 i .sw, Inter selvhostet", () => {
+// BYG-1408: «Blæk, papir og bronze» afløser «Nordisk lys»; accenten er mørk bronze (AA på papir), og begge skrifter er selvhostede.
+test("accent #76592D i .sw, Inter og Source Serif 4 selvhostet", () => {
   const css = read("assets/css/tokens.css");
-  assert.match(css, /\.sw\{--acc:#1d4ed8/);
+  assert.match(css, /\.sw\{--acc:#76592D/);
   assert.match(css, /url\(\/assets\/fonts\/inter-latin-wght-normal\.woff2\)/);
+  assert.match(css, /url\(\/assets\/fonts\/source-serif-4-latin-600-normal\.woff2\)/);
 });
 
 test("forsiden: konflikterne før de tre spørgsmål, og procesafsnittet er væk", () => {

@@ -20,7 +20,8 @@ import { chromium } from "@playwright/test";
 
 const BRED = 1200, HØJ = 630;
 const STANDARD_EYEBROW = "AI, magt og ledelse";
-const FOD = "AI flytter magt. Tag ledelsen.";
+// BYG-1408 (Sirius' gennemgang af #132): foden siger sitets fælles position, ikke AI-sloganet alene.
+const FOD = "Programledelse, PMO og AI-rådgivning";
 // Fast liste: én fil pr. side i sitemap. Navnet følger adressen (se ogFil i tests/og.unit.mjs).
 const SIDER = ["/", "/programledelse/", "/saadan-kan-jeg-hjaelpe/", "/oplaeg/", "/spoergsmaal/", "/om-mig/", "/kontakt/", "/privatliv/", "/analyser/", "/analyser/gevinsten-staar-i-budgettet/"];
 export const ogFil = (url) => `/assets/img/og-${url === "/" ? "forside" : url.replace(/^\/|\/$/g, "").replace(/\//g, "-")}.jpg`;
@@ -50,15 +51,17 @@ const font = (f) => pathToFileURL(resolve("src/assets/fonts", f)).href;
 const side = ({ overskrift, eyebrow, linje }) => `<!doctype html><html lang="da"><head><meta charset="utf-8"><style>
 @font-face{font-family:Inter;src:url(${font("inter-latin-wght-normal.woff2")}) format("woff2");font-weight:100 900}
 @font-face{font-family:Inter;src:url(${font("inter-latin-ext-wght-normal.woff2")}) format("woff2");font-weight:100 900;unicode-range:U+0100-024F}
+@font-face{font-family:"Source Serif 4";src:url(${font("source-serif-4-latin-600-normal.woff2")}) format("woff2");font-weight:600}
+@font-face{font-family:"Source Serif 4";src:url(${font("source-serif-4-latin-ext-600-normal.woff2")}) format("woff2");font-weight:600;unicode-range:U+0100-02AF}
 *{box-sizing:border-box;margin:0}
-body{width:${BRED}px;height:${HØJ}px;background:#fff;color:#0f1b2d;font-family:Inter,sans-serif;font-feature-settings:"cv11","ss01";padding:64px 80px 56px;display:flex;flex-direction:column;border-left:14px solid #1d4ed8}
+body{width:${BRED}px;height:${HØJ}px;background:#F5F1E8;color:#19212B;font-family:Inter,sans-serif;font-feature-settings:"cv11","ss01";padding:64px 80px 56px;display:flex;flex-direction:column;border-left:14px solid #19212B}
 .top{display:flex;justify-content:space-between;align-items:center;gap:40px}
-.brand{font-weight:700;font-size:30px;letter-spacing:-.02em}.brand b{color:#1d4ed8}
-.eb{font-size:19px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#1d4ed8;text-align:right}
+.brand{font-family:"Source Serif 4",serif;font-weight:600;font-size:32px;letter-spacing:-.01em}.brand b{font-weight:600;color:#76592D}
+.eb{font-size:18px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#76592D;text-align:right}
 .midt{flex:1;display:flex;flex-direction:column;justify-content:center;gap:22px}
-h1{font-weight:700;letter-spacing:-.035em;line-height:1.06;max-width:960px}
-.linje{font-size:30px;line-height:1.3;color:#4b5870;font-weight:500;max-width:960px}
-.fod{display:flex;justify-content:space-between;border-top:3px solid #1d4ed8;padding-top:22px;font-size:22px;color:#4b5870}
+h1{font-family:"Source Serif 4",serif;font-weight:600;letter-spacing:-.018em;line-height:1.06;max-width:960px}
+.linje{font-size:30px;line-height:1.3;color:#4A5260;font-weight:500;max-width:960px}
+.fod{display:flex;justify-content:space-between;border-top:3px solid #AD8955;padding-top:22px;font-size:22px;color:#4A5260}
 </style></head><body>
 <div class="top"><div class="brand">Steven <b>Wensley</b></div><div class="eb">${html(eyebrow)}</div></div>
 <div class="midt"><h1 id="h">${html(overskrift)}</h1>${linje ? `<p class="linje">${html(linje)}</p>` : ""}</div>

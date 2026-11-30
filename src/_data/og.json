@@ -5,7 +5,7 @@
     "overskrift": "Kompleksitet fritager ingen for ansvar.",
     "eyebrow": "Programledelse og AI-rådgivning",
     "linje": null,
-    "sha256": "5f40a3d36b88bd259aa9d15490328e0dea3b25086667b30d4cfc1f7b1ee9aa40"
+    "sha256": "b4e9cbba5e7416be444a9264a37ecc57b87a5c246837b2ea365230936d23ecb2"
   },
   "sider": {
     "/": {
@@ -13,70 +13,70 @@
       "overskrift": "Kompleksitet fritager ingen for ansvar.",
       "eyebrow": "Programledelse og AI-rådgivning",
       "linje": null,
-      "sha256": "5f40a3d36b88bd259aa9d15490328e0dea3b25086667b30d4cfc1f7b1ee9aa40"
+      "sha256": "b4e9cbba5e7416be444a9264a37ecc57b87a5c246837b2ea365230936d23ecb2"
     },
     "/programledelse/": {
       "fil": "/assets/img/og-programledelse.jpg",
       "overskrift": "Komplekse programmer i finans, pharma og den offentlige sektor.",
       "eyebrow": "Programledelse og PMO",
       "linje": null,
-      "sha256": "3043ad298c88e5008a8d5599aff7586aeaa156375e11ecb0a781965d916e3fa3"
+      "sha256": "fd128e1030801be982bea23b6932bd5d72ce021d1c06d73988c8d7af000c0bdf"
     },
     "/saadan-kan-jeg-hjaelpe/": {
       "fil": "/assets/img/og-saadan-kan-jeg-hjaelpe.jpg",
       "overskrift": "Det skal virke, når mødet er slut.",
       "eyebrow": "Rådgivning og lederforløb",
       "linje": null,
-      "sha256": "580cf0452a54205dfc6af0fa37b37adc5d1ca2d16fedff2a9f94d8d5d70e8615"
+      "sha256": "877c08b93b980ee5d049c1df33a23ba5eb25c80f292341b50904d11219d4dcdf"
     },
     "/oplaeg/": {
       "fil": "/assets/img/og-oplaeg.jpg",
       "overskrift": "Lad os tale om det, AI gør ved jer.",
       "eyebrow": "Oplæg",
       "linje": null,
-      "sha256": "e05d7fc20dee18a734eb33f888b3e7f309b171281c7f781a9cbeac85f0b5c34b"
+      "sha256": "fe61455c3cdde8a941e164a07ed384f2264578c8f7ffac8d05b76637e877ab95"
     },
     "/spoergsmaal/": {
       "fil": "/assets/img/og-spoergsmaal.jpg",
       "overskrift": "Det praktiske, før vi tager fat",
       "eyebrow": "Spørgsmål",
       "linje": null,
-      "sha256": "e4409b46c12bda030a67e21d2b971eef972cbeef878985b7415ccaec2a53d1c7"
+      "sha256": "0d7f86107639c1a3caf8d5a87a9825710259f25d4ce1469f33debeb150073ecc"
     },
     "/om-mig/": {
       "fil": "/assets/img/og-om-mig.jpg",
       "overskrift": "Historiker. Digter. Programleder.",
       "eyebrow": "Om mig",
       "linje": null,
-      "sha256": "6958f200e460f2b444e71ff0ee967b5285aa4ff13ca3d0e85b4be12e0998ffcb"
+      "sha256": "d5530bb60be8105e00e321894cf089c3efc9a6682ce9d9c5daed22862950fbae"
     },
     "/kontakt/": {
       "fil": "/assets/img/og-kontakt.jpg",
       "overskrift": "Lad os tage fat.",
       "eyebrow": "Kontakt",
       "linje": null,
-      "sha256": "03902e54b3e4735e2418c4fe453b0032b6c9e233244071a3961dfa5b5143ac13"
+      "sha256": "9617d1c76bb53d7ca64c596774170b99bac980f9494ce1da8edbc825bafa71aa"
     },
     "/privatliv/": {
       "fil": "/assets/img/og-privatliv.jpg",
       "overskrift": "Privatliv",
       "eyebrow": "AI, magt og ledelse",
       "linje": null,
-      "sha256": "0878c119b54bae5b9d2b7460273e5295e03e2019e46722d5bfad2e3f24d8f20d"
+      "sha256": "ccdf0a748834a4face2df0ec4cf46957268e46f9fb11d46adce767e94184f03d"
     },
     "/analyser/": {
       "fil": "/assets/img/og-analyser.jpg",
       "overskrift": "Fra AI-løfter til ledelsesbeslutninger.",
       "eyebrow": "Analyser",
       "linje": null,
-      "sha256": "c92273ebd55922d1298ba0fea8e03a950b7c1695472d66bb8452e20f28dd8057"
+      "sha256": "c6b2ff5f2b300e4adab214718671d70d229eb6e86211f627e8757dd7684c5005"
     },
     "/analyser/gevinsten-staar-i-budgettet/": {
       "fil": "/assets/img/og-analyser-gevinsten-staar-i-budgettet.jpg",
       "overskrift": "Budgettet regner med AI. Hvem leverer gevinsten?",
       "eyebrow": "Analyse · 19. november 2026",
       "linje": "Tre kommuners budgetmateriale regner med gevinster fra AI.",
-      "sha256": "b74e2283fa43ec37134dca8b3b516690567026b66000de7ab137fd0e0ffa4eda"
+      "sha256": "642a9143c6c0efa4078b6d61938e7b6f6ffc815bc570a36dcc8dd923ab98de5d"
     }
   }
 }
