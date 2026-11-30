@@ -1,0 +1,5 @@
+{#- BYG-1407: ét spor i arbejdsformen fra src/_data/arbejdsform.json: fire nummererede trin, hver med handling og leverance. hn er overskriftsniveauet for sporets navn; vis_navn = false udelader navnet (på sporets egen side). -#}
+{%- macro spor(s, hn, vis_navn) -%}
+<div class="spor" id="arbejdsform-{{ s.id }}">{% if vis_navn %}<{{ hn }}><a href="{{ s.url }}">{{ s.navn }}</a></{{ hn }}>{% endif %}
+<ol class="trin4" role="list">{% for t in s.trin %}<li><strong>{{ t.navn }}</strong><p>{{ t.handling }}</p><p class="lev"><span>I står med</span> {{ t.leverance }}</p></li>{% endfor %}</ol></div>
+{%- endmacro -%}
