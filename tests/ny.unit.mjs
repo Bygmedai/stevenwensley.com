@@ -15,7 +15,7 @@ for (const side of NY) {
     assert.match(h, /<html lang="da">/);
     assert.doesNotMatch(h, /<meta name="robots"/);
     assert.equal((h.match(/<h1[\s>]/g) || []).length, 1);
-    assert.match(h, /href="\/assets\/css\/tokens\.css"/);
+    assert.match(h, /href="\/assets\/css\/tokens\.css\?v=[0-9a-f]{10}"/);
     assert.match(h, /<body class="sw">/);
     assert.doesNotMatch(h.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, ""), /<script/i);
     assert.doesNotMatch(h, /fonts\.googleapis|fonts\.gstatic/);
