@@ -116,3 +116,62 @@ test('menuen ved 800px: foldet menu, og knappen er på skærmen', async ({ brows
   expect(btn && btn.x + btn.width).toBeLessThanOrEqual(800);
   await ctx.close();
 });
+
+// BYG-1405: toppen med portræt og to døre (Sirius' designnote v1.0, afsnit 2 og 7).
+test('forsiden på telefon: begge døre står i første skærmbillede, før portrættet', async ({ browser }) => {
+  for (const [w, h] of [[390, 844], [360, 740]]) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h } });
+    const page = await ctx.newPage();
+    await page.goto(BASE + '/');
+    await page.evaluate(() => document.fonts.ready);
+    const doere = page.locator('.top .dor');
+    await expect(doere).toHaveCount(2);
+    for (const d of await doere.all()) {
+      const b = await d.boundingBox();
+      expect(b && b.y + b.height, `${w}x${h}`).toBeLessThanOrEqual(h);
+    }
+    const sidste = await doere.nth(1).boundingBox();
+    const pt = await page.locator('.top-pt').boundingBox();
+    expect(pt && sidste && pt.y).toBeGreaterThan(sidste.y + sidste.height);
+    await ctx.close();
+  }
+});
+
+test('forsiden på skærm: portrættet står i toppens højre halvdel, og bevisbjælken lige under', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(BASE + '/');
+  const pt = await page.locator('.top-pt img').boundingBox();
+  const h1 = await page.locator('h1').boundingBox();
+  expect(pt && pt.x).toBeGreaterThan(720);
+  expect(pt && h1 && pt.y).toBeLessThan(h1.y + h1.height);
+  // Overskriften fylder mere end portrættet, så den er LCP-elementet.
+  expect(pt && h1 && pt.width * pt.height).toBeLessThan(h1.width * h1.height);
+  const bevis = await page.locator('.bevis').boundingBox();
+  expect(bevis && bevis.y + bevis.height).toBeLessThanOrEqual(900);
+  await expect(page.locator('.bevis li')).toHaveCount(4);
+});
+
+test('spørgsmålskortene har ingen blå kantstreg', async ({ page }) => {
+  for (const p of ['/', '/saadan-kan-jeg-hjaelpe/', '/analyser/gevinsten-staar-i-budgettet/']) {
+    await page.goto(BASE + p);
+    const kanter = await page.locator('ul.qs li').evaluateAll((li) => li.map((e) => { const s = getComputedStyle(e); return [s.borderLeftColor, s.borderLeftWidth]; }));
+    expect(kanter.length, p).toBeGreaterThan(0);
+    for (const [farve, bredde] of kanter) {
+      expect(farve, p).not.toBe('rgb(29, 78, 216)');
+      expect(parseFloat(bredde), p).toBeLessThanOrEqual(1);
+    }
+  }
+});
+
+test('tastatur: fra «Spring til indhold» når man de to døre i rækkefølge, med synligt fokus', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(BASE + '/');
+  const naaet = [];
+  for (let i = 0; i < 15 && naaet.length < 2; i++) {
+    await page.keyboard.press('Tab');
+    const f = await page.evaluate(() => { const a = document.activeElement; return a && a.classList.contains('dor') ? [a.querySelector('strong').textContent, getComputedStyle(a).outlineStyle] : null; });
+    if (f) naaet.push(f);
+  }
+  expect(naaet.map((x) => x[0])).toEqual(['Programledelse og PMO', 'AI og ledelse']);
+  for (const [, outline] of naaet) expect(outline).not.toBe('none');
+});

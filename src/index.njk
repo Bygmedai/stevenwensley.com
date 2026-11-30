@@ -1,22 +1,25 @@
 ---
 permalink: /
 layout: layout.njk
-title: "AI, magt og ledelse · Steven Wensley"
-description: "AI flytter magt. Tag ledelsen. Rådgivning, lederforløb og oplæg om at ændre arbejdet med AI. 20 års erfaring med at få beslutninger gennemført."
+title: "Programledelse og AI-rådgivning · Steven Wensley"
+description: "Jeg leder komplekse IT-programmer og hjælper organisationer med at tage ansvar for det, kunstig intelligens ændrer. 20 års programledelse og PMO i finans og offentlig sektor."
 ---
-{#- Tekst: tekstgrundlaget, revision 2 (Sirius 20/11 2026), felterne X og F. -#}
-<div class="hero"><div class="w"><span class="eyebrow">AI-rådgivning for ledergrupper</span><h1>AI flytter magt. Tag ledelsen.</h1>
-<p class="lead">Med AI kan I løse mere og arbejde anderledes. Det kræver, at nogen vælger opgaverne, sætter retningen og står på mål for resultatet. Jeg hjælper ledergrupper med at tage de beslutninger — og få dem ud i arbejdet.</p>
-<div class="acts"><a class="btn" href="{{ site.cta.url }}">{{ site.cta.text }}</a>{% if hylde.proevSelv %}<a class="btn ghost" href="/saadan-kan-jeg-hjaelpe/#proev-selv">Prøv selv</a>{% endif %}<a class="btn ghost" href="/analyser/gevinsten-staar-i-budgettet/">Læs analysen</a></div>
-<p class="micro">Første samtale: 30 minutter. Gratis.</p>
-{#- BYG-1219 og BYG-1217: én linje om AI-overblikket og månedsbriefet (Steven 21/11: to links, én linje). Intet tal fra høsten her; et tal kommer først med fra en frossen udgave (CLAUDE.md § 2). Tilmelding med en mail; adressen står i site.maanedsbrief. -#}
-<p class="micro">Bygger på <a href="{{ site.overblik }}">AI-overblikket</a> om AI i det offentlige i Danmark, med kilden ved hvert tal. <a href="{{ site.maanedsbrief }}">Få månedens ændringer på mail</a>.</p>
-<p class="micro">Jeg sælger ingen licenser og får ingen provision fra leverandører.</p></div></div>
+{#- Tekst: tekstgrundlaget, revision 2 (Sirius 20/11 2026), felterne X og F.
+    BYG-1405 (Sirius' designnote v1.0, ratificeret 30/11 2026): fælles position, portræt og to døre i toppen; bevisbjælken lige under. Teksten er et udkast til Stevens ja i PR'en.
+    Døren til programledelse peger på erfaringen på Om mig, indtil /programledelse/ (BYG-1406) findes. Portrættet må ikke blive LCP-elementet: det er mindre end overskriften. -#}
+<div class="hero"><div class="w top"><div class="top-t"><span class="eyebrow">Programledelse og AI-rådgivning</span><h1>Kompleksitet fritager ingen for ansvar.</h1>
+<p class="lead">Jeg leder komplekse programmer og hjælper organisationer med at tage ansvar for det, kunstig intelligens ændrer.</p>
+<div class="doere"><a class="dor" href="/om-mig/#erfaring"><strong>Programledelse og PMO</strong><span>Store IT-programmer og porteføljer i finans og det offentlige.</span></a><a class="dor" href="/saadan-kan-jeg-hjaelpe/"><strong>AI og ledelse</strong><span>Rådgivning og lederforløb, når AI ændrer arbejdet.</span></a></div>
+<p class="micro">Første samtale: 30 minutter. Gratis. Ingen licenssalg og ingen provision fra leverandører.</p></div>
+<figure class="top-pt"><img src="/assets/img/steven-skjorte.jpg" width="341" height="512" alt="Steven Wensley i lyseblå skjorte" loading="lazy" decoding="async"><figcaption><strong>Steven Wensley</strong>Historiker. Digter. Programleder.</figcaption></figure></div></div>
+{#- Bevisbjælken: punkterne og deres kilder står i src/_data/beviser.json. Kilderne vises ikke. -#}
+<section class="bevis" aria-label="Erfaring i korte træk"><div class="w"><ul>{% for p in beviser.punkter %}<li>{{ p.tekst }}</li>{% endfor %}</ul></div></section>
 
 <section class="alt"><div class="w"><h2>Her bliver AI en ledelsesopgave</h2><div class="g3">
 <div class="card"><h3>Licensen er købt. Forandringen mangler.</h3><p>At give medarbejderne adgang er begyndelsen. Hvad skal de gøre anderledes, og hvilke opgaver kan I nu løse, som I før måtte lade ligge?</p></div>
 <div class="card"><h3>Besparelsen står i budgettet. Nogen skal levere den.</h3><p>En forventet besparelse skal omsættes til en ændret arbejdsgang. Hvem har ansvaret for, at den hænger sammen — også efter licenser, oplæring og drift er betalt?</p><p class="mt"><a href="/saadan-kan-jeg-hjaelpe/#gevinstgennemgang">Se Gevinstgennemgangen →</a></p></div>
-<div class="card"><h3>Hvem bestemmer, hvad der er godt nok?</h3><p>Når AI leverer et udkast, skal nogen kunne bedømme det. Hvis fagpersonen mangler tid, indsigt eller mandat til at sige nej, er kontrollen mest en underskrift.</p></div></div></div></section>
+<div class="card"><h3>Hvem bestemmer, hvad der er godt nok?</h3><p>Når AI leverer et udkast, skal nogen kunne bedømme det. Hvis fagpersonen mangler tid, indsigt eller mandat til at sige nej, er kontrollen mest en underskrift.</p></div></div>{% if hylde.proevSelv %}
+<p class="mt"><a class="btn ghost" href="/saadan-kan-jeg-hjaelpe/#proev-selv">Prøv selv</a></p>{% endif %}</div></section>
 
 
 <section class="alt"><div class="w g2"><div><h2>Tre spørgsmål, I skal tage stilling til</h2>
@@ -28,7 +31,11 @@ description: "AI flytter magt. Tag ledelsen. Rådgivning, lederforløb og oplæg
 </ul></div>
 {#- Eksemplet med tal (S647): tallene står i src/_data/eksempel.json og er afskrevet fra AI-overblikket. Ingen scripts; svævetekst via <title>, og tallene står også som tabel. -#}
 {%- set e = eksempel -%}{%- set px = 190 / e.skalaMax -%}{%- set y0 = 220 -%}
-<div class="w"><div class="eks"><div><h3>Besparelsen er tegnet ind. Arbejdet skal følge efter.</h3>
+{#- BYG-1405: figuren får sin egen overskrift. BYG-1219 og BYG-1217: linjen om AI-overblikket og månedsbriefet (Steven 21/11: to links, én linje) står nu her ved eksemplet, som bygger på overblikket; toppen har kun én lille linje. Intet tal fra høsten her; et tal kommer først med fra en frossen udgave (CLAUDE.md § 2). -#}
+<div class="w eks-w"><h2>Et eksempel fra en rigtig kommune</h2>
+<p class="intro">Høje-Taastrup har skrevet en forventet besparelse fra AI ind i sit budgetforslag. Kommunen er en af tre i analysen <a href="/analyser/gevinsten-staar-i-budgettet/">Budgettet regner med AI. Hvem leverer gevinsten?</a></p>
+<p class="micro">Bygger på <a href="{{ site.overblik }}">AI-overblikket</a> om AI i det offentlige i Danmark, med kilden ved hvert tal. <a href="{{ site.maanedsbrief }}">Få månedens ændringer på mail</a>.</p>
+<div class="eks"><div><h3>Besparelsen er tegnet ind. Arbejdet skal følge efter.</h3>
 <p>Høje-Taastrups ØU10-forslag regner med en årlig investering på {{ e.investeringLabel }} mio. kr. i AI. Samtidig regner det med at nedlægge {{ e.aar[0].stillinger }} stillinger i {{ e.aar[0].aar }}, stigende til {{ e.aar[3].stillinger }} i {{ e.aar[3].aar }}.</p>
 <p>Figuren viser en forventning til økonomien. At få den til at holde kræver beslutninger om opgaver, bemanding og opfølgning.</p>
 <p class="mt"><a href="{{ e.overblikUrl }}">Se budgetforslaget og kilderne →</a></p></div>
@@ -44,7 +51,8 @@ description: "AI flytter magt. Tag ledelsen. Rådgivning, lederforløb og oplæg
 <p class="fig-r">Forslaget omtaler også en administrativ rammebesparelse på {{ e.rammebesparelse2026Label }} i 2026. Den er ikke særskilt opgjort i tabellen.</p>
 <p class="fig-k">Kilde: <a href="{{ e.kildeUrl }}">Høje-Taastrup · ØU10, Budgetforslag 2026–2029 · s. 1–2</a>. Læst {{ e.laest }}.</p></figure></div></div></section>
 
-<section><div class="w g2"><figure class="pt"><img src="/assets/img/steven-skjorte.jpg" width="341" height="512" alt="Steven Wensley i lyseblå skjorte" loading="lazy"></figure><div><h2>Historiker. Digter. Programleder.</h2><p>Jeg er historiker fra Københavns Universitet, digter som T.K. Bars og har 20 års erfaring med IT-programmer. Jeg leder selv arbejde med AI-agenter i BygMedAI og bygger AI-overblikket over det offentlige Danmark.</p>
+{#- BYG-1405: «Historiker. Digter. Programleder.» står nu under navnet i toppen; om-afsnittet får det stående portræt. -#}
+<section><div class="w g2"><figure class="pt"><img src="/assets/img/steven-staaende.jpg" width="341" height="512" alt="Steven Wensley stående i lyseblå skjorte og jeans" loading="lazy"></figure><div><h2>Mennesket bag</h2><p>Jeg er historiker fra Københavns Universitet, digter som T.K. Bars og har 20 års erfaring med IT-programmer. Jeg leder selv arbejde med AI-agenter i BygMedAI og bygger AI-overblikket over det offentlige Danmark.</p>
 <p><a href="{{ site.linkedin }}">Se anbefalingerne fra blandt andre NNIT, TCS og Nordea på LinkedIn.</a></p>
 <dl class="kv">
 <div><dt>Hvad bygger det på?</dt><dd>Jeg undersøger belægget, før et velformuleret svar bliver til en beslutning.</dd></div>

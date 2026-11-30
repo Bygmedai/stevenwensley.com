@@ -47,12 +47,15 @@ test("forsiden: konflikterne før de tre spørgsmål, og procesafsnittet er væk
   assert.doesNotMatch(t, /Vi tager jeres arbejde med ind i rummet|Se former og priser/);
 });
 
-test("forsiden, revision 2: position, uafhængighed, analysen og bemærkningen ved figuren", () => {
+test("forsiden, revision 2 og BYG-1405: position, uafhængighed, analysen og bemærkningen ved figuren", () => {
   const h = read("index.html"), t = tekst(h);
-  assert.match(h, /<h1>AI flytter magt\. Tag ledelsen\.<\/h1>/);
+  // BYG-1405: den fælles position (Sirius' designnote v1.0) står i toppen; to døre i stedet for AI alene.
+  assert.match(h, /<h1>Kompleksitet fritager ingen for ansvar\.<\/h1>/);
   assert.ok(t.includes("Første samtale: 30 minutter. Gratis."));
-  assert.ok(t.includes("Jeg sælger ingen licenser og får ingen provision fra leverandører."));
-  assert.match(h, /<a class="btn ghost" href="\/analyser\/gevinsten-staar-i-budgettet\/">Læs analysen<\/a>/);
+  assert.ok(t.includes("Ingen licenssalg og ingen provision fra leverandører."));
+  // Analyselinks har beskrivende titler: linket bærer analysens overskrift, ikke «Læs analysen».
+  assert.match(h, /<a href="\/analyser\/gevinsten-staar-i-budgettet\/">Budgettet regner med AI\. Hvem leverer gevinsten\?<\/a>/);
+  assert.doesNotMatch(h, />Læs analysen</);
   // Rammebesparelsen står direkte under figuren ved kilden, ikke i det lukkede felt og ikke i småt.
   const fig = h.slice(h.indexOf('<figure class="fig">'), h.indexOf("</figure>", h.indexOf('<figure class="fig">')));
   const note = fig.indexOf('<p class="fig-r">Forslaget omtaler også en administrativ rammebesparelse');
@@ -247,11 +250,15 @@ test("AI-overblikket står på Om mig, i foden og ved figuren, og krydslinks sig
   }
 });
 
-// BYG-1219: toppen af forsiden siger, at rådgivningen bygger på AI-overblikket. Linjen har intet tal, før tallet står i en frossen udgave.
-test("forsidens top har én linje om AI-overblikket, med link og uden tal", () => {
+// BYG-1219: forsiden siger, at arbejdet bygger på AI-overblikket. Linjen har intet tal, før tallet står i en frossen udgave.
+// BYG-1405: toppen har kun én lille linje; linjen om AI-overblikket står ved eksemplet fra Høje-Taastrup, som bygger på overblikket.
+test("forsiden har én linje om AI-overblikket ved eksemplet, med link og uden tal", () => {
   const h = read("index.html");
-  const top = h.slice(h.indexOf('<div class="hero">'), h.indexOf("</div></div>", h.indexOf('<div class="hero">')));
-  const linjer = [...top.matchAll(/<p class="micro">([^]*?)<\/p>/g)].map((m) => m[1]).filter((x) => x.includes("AI-overblikket"));
+  const eks = h.slice(h.indexOf('<div class="w eks-w">'), h.indexOf('<div class="eks">'));
+  assert.ok(eks.length > 0);
+  const alle = [...h.matchAll(/<p class="micro">([^]*?)<\/p>/g)].map((m) => m[1]).filter((x) => x.includes("AI-overblikket"));
+  assert.equal(alle.length, 1);
+  const linjer = [...eks.matchAll(/<p class="micro">([^]*?)<\/p>/g)].map((m) => m[1]).filter((x) => x.includes("AI-overblikket"));
   assert.equal(linjer.length, 1);
   // Steven 21/11: linjen om AI-overblikket og linket til månedsbriefet står som én linje med to links.
   assert.match(linjer[0], /^Bygger på <a href="https:\/\/bygmedai\.dk\/indsigt\/offentlig-ai\/">AI-overblikket<\/a> om AI i det offentlige i Danmark, med kilden ved hvert tal\. <a href="mailto:[^"]+">Få månedens ændringer på mail<\/a>\.$/);
