@@ -1,0 +1,41 @@
+{
+  "_kommentar": "Bevisbjælken under toppen af forsiden (BYG-1405). Hvert punkt har en kilde i Stevens CV (Steven_Wensley_ICT_Project_Management_PMO, november 2026); Haruki har læst punkterne ud af CV'et i BYG-1405 og BYG-1406. Kilden vises ikke på siden. tests/beviser.unit.mjs fejler, hvis et punkt mangler tekst eller kilde, eller hvis kildehenvisningen slipper ud i HTML'en. Ordlyden er et udkast, som Steven godkender i PR'en.",
+  "punkter": [
+    {
+      "id": "erfaring",
+      "tekst": "20 års erfaring med IT-projekter og programmer",
+      "kilde": {
+        "type": "cv",
+        "reference": "Stevens bekræftelse 30/11 2026 (PR #131, formidlet af Sirius): første job i 2006, altså 20 år. CV'ets resumé («more than 18 years») rettes ved næste CV-opdatering. Ordlyden siger IT-projekter og programmer, ikke 20 års programledelse og PMO, indtil CV'et viser, at rollen i 2006 var projekt- eller programledelse.",
+        "verified": true
+      }
+    },
+    {
+      "id": "certificeringer",
+      "tekst": "PM², PRINCE2 Practitioner og Scrum (PSPO, PAL, SPS)",
+      "kilde": {
+        "type": "cv",
+        "reference": "CV: certificeringerne PM² Foundation, PRINCE2 Practitioner og Scrum PSPO, PAL og SPS (BYG-1405 punkt 2, BYG-1406 punkt 3).",
+        "verified": true
+      }
+    },
+    {
+      "id": "brancher",
+      "tekst": "Finans og offentlig sektor, blandt andre Nordea, SDC og DSB",
+      "kilde": {
+        "type": "cv",
+        "reference": "CV: «Offentlig sektor og finans» (BYG-1405 punkt 2); opgaverne for SDC, Nordea Markets og DSB via Tata Consultancy Services (BYG-1406 punkt 2). Kundenavne efter Stevens beslutning 30/11.",
+        "verified": true
+      }
+    },
+    {
+      "id": "sted",
+      "tekst": "København",
+      "kilde": {
+        "type": "cv",
+        "reference": "CV: «København» (BYG-1405 punkt 2).",
+        "verified": true
+      }
+    }
+  ]
+}

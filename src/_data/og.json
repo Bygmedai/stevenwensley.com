@@ -2,18 +2,18 @@
   "_kommentar": "Lavet af scripts/og.mjs (npm run og). Hver side har sit eget delebillede; «overskrift», «eyebrow» og «linje» er de tekster, billedet er lavet ud fra, og «sha256» er billedfilens fingeraftryk. tests/og.unit.mjs holder dem op mod siderne. Ret ikke i hånden.",
   "reserve": {
     "fil": "/assets/img/og.jpg",
-    "overskrift": "AI flytter magt. Tag ledelsen.",
-    "eyebrow": "AI-rådgivning for ledergrupper",
+    "overskrift": "Kompleksitet fritager ingen for ansvar.",
+    "eyebrow": "Programledelse og AI-rådgivning",
     "linje": null,
-    "sha256": "bebc94b37d3eff573ea6f7e23602bc527bc6b59518636f1889467264b1536f96"
+    "sha256": "5f40a3d36b88bd259aa9d15490328e0dea3b25086667b30d4cfc1f7b1ee9aa40"
   },
   "sider": {
     "/": {
       "fil": "/assets/img/og-forside.jpg",
-      "overskrift": "AI flytter magt. Tag ledelsen.",
-      "eyebrow": "AI-rådgivning for ledergrupper",
+      "overskrift": "Kompleksitet fritager ingen for ansvar.",
+      "eyebrow": "Programledelse og AI-rådgivning",
       "linje": null,
-      "sha256": "bebc94b37d3eff573ea6f7e23602bc527bc6b59518636f1889467264b1536f96"
+      "sha256": "5f40a3d36b88bd259aa9d15490328e0dea3b25086667b30d4cfc1f7b1ee9aa40"
     },
     "/saadan-kan-jeg-hjaelpe/": {
       "fil": "/assets/img/og-saadan-kan-jeg-hjaelpe.jpg",
