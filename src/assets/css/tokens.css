@@ -98,7 +98,7 @@ section p.price{color:var(--fg);font-weight:600}
 
 /* BYG-1405: toppen med portræt og to døre, og bevisbjælken lige under. Farver og skrifter er uændrede (dem tager BYG-1408).
    Portrættet holdes mindre end overskriften, så overskriften bliver ved med at være LCP-elementet. */
-.hero:has(>.top){padding:88px 0 var(--s4)}
+.hero:has(>.top){padding:64px 0 var(--s4)}
 .top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:var(--s5);align-items:center}.top-t{min-width:0}
 .top .lead{margin-bottom:var(--s3)}
 .doere{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -117,3 +117,6 @@ section p.price{color:var(--fg);font-weight:600}
 ul.qs li{border:1px solid var(--line);border-radius:var(--r)}
 @media(max-width:960px){.top{grid-template-columns:1fr;gap:var(--s4)}.top-pt{justify-self:start;max-width:none;display:grid;grid-template-columns:112px 1fr;gap:var(--s2);align-items:center}.top-pt figcaption{margin:0}.bevis ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.hero:has(>.top){padding:40px 0 var(--s4)}.doere{grid-template-columns:1fr}.top .lead{margin-bottom:var(--s3)}.bevis ul{grid-template-columns:1fr;gap:10px}}
+/* Sirius 30/11: den primære kontaktknap står under dørene, med den lille linje ved siden af (under den på telefon). */
+.top-k{margin-top:var(--s3);flex-wrap:nowrap;gap:var(--s3)}.top-k .micro{margin:0;max-width:44ch;line-height:1.5}
+@media(max-width:640px){.top-k{flex-wrap:wrap;gap:12px}}

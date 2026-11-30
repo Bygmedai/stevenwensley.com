@@ -3,10 +3,10 @@
   "punkter": [
     {
       "id": "erfaring",
-      "tekst": "20 års programledelse og PMO",
+      "tekst": "20 års erfaring med IT-projekter og programmer",
       "kilde": {
         "type": "cv",
-        "reference": "CV: COYS v/ Wensley fra 2006. Resuméet siger «more than 18 years»; Steven vælger mellem 20 år og 18+ år (Harukis kommentar i BYG-1405).",
+        "reference": "Stevens bekræftelse 30/11 2026 (PR #131, formidlet af Sirius): første job i 2006, altså 20 år. CV'ets resumé («more than 18 years») rettes ved næste CV-opdatering. Ordlyden siger IT-projekter og programmer, ikke 20 års programledelse og PMO, indtil CV'et viser, at rollen i 2006 var projekt- eller programledelse.",
         "verified": true
       }
     },

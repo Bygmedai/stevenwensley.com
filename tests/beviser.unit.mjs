@@ -49,14 +49,27 @@ test("nuværende kunder nævnes ikke på nogen side", () => {
   for (const f of html) assert.doesNotMatch(read(f), /\bEEA\b|\bDXC\b/, f);
 });
 
-test("toppen har begge døre, programledelse først, og kun én lille linje", () => {
+// Sirius' gennemgang af #131 (30/11): dørenes destinationer er låst og prøvet, og der er en direkte kontaktvej i toppen og der, hvor dørene lander.
+const site = JSON.parse(readFileSync("src/_data/site.json", "utf8"));
+const kontakt = (h) => h.includes(`<a class="btn" href="${site.cta.url}">${site.cta.text}</a>`);
+
+test("toppen har begge døre med låste destinationer, programledelse først, én kontaktknap og én lille linje", () => {
   const doere = [...top.matchAll(/<a class="dor" href="([^"]+)"><strong>([^<]+)<\/strong>/g)].map((m) => [m[2], m[1]]);
-  assert.deepEqual(doere.map((d) => d[0]), ["Programledelse og PMO", "AI og ledelse"]);
-  assert.equal(doere[1][1], "/saadan-kan-jeg-hjaelpe/");
-  // Indtil /programledelse/ findes (BYG-1406), går døren til erfaringen på Om mig, og ankeret findes dér.
-  if (doere[0][1] === "/om-mig/#erfaring") assert.match(read("om-mig/index.html"), /<section id="erfaring">/);
+  // Indtil /programledelse/ findes (BYG-1406), går døren til erfaringen på Om mig. BYG-1406 ændrer destinationen her.
+  assert.deepEqual(doere, [["Programledelse og PMO", "/om-mig/#erfaring"], ["AI og ledelse", "/saadan-kan-jeg-hjaelpe/"]]);
+  assert.equal((top.match(/<a class="btn/g) || []).length, 1);
+  assert.ok(kontakt(top), "kontaktknappen står i toppen");
   assert.equal((top.match(/<p class="micro">/g) || []).length, 1);
-  assert.doesNotMatch(top, /<a class="btn/);
+});
+
+test("dørene lander et sted med en direkte kontaktvej", () => {
+  const om = read("om-mig/index.html");
+  const erfaring = om.match(/<section id="erfaring">([\s\S]*?)<\/section>/);
+  assert.ok(erfaring, "ankeret #erfaring findes på Om mig");
+  assert.ok(kontakt(erfaring[1]), "kontaktknappen står i afsnittet, døren lander i");
+  const raad = read("saadan-kan-jeg-hjaelpe/index.html");
+  const main = raad.slice(raad.indexOf("<main"), raad.indexOf("</main>"));
+  assert.match(main, new RegExp(`href="${site.cta.url}"`), "Rådgivning har en kontaktvej i selve siden");
 });
 
 test("portrættet står i toppen med navn og «Historiker. Digter. Programleder.», og det er ikke det store billede", () => {
