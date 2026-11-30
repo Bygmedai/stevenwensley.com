@@ -54,7 +54,8 @@ const site = JSON.parse(readFileSync("src/_data/site.json", "utf8"));
 const kontakt = (h) => h.includes(`<a class="btn" href="${site.cta.url}">${site.cta.text}</a>`);
 
 test("toppen har begge døre med låste destinationer, programledelse først, én kontaktknap og én lille linje", () => {
-  const doere = [...top.matchAll(/<a class="dor" href="([^"]+)"><strong>([^<]+)<\/strong>/g)].map((m) => [m[2], m[1]]);
+  // BYG-1408: hver dør har sin egen klasse (dor-p, dor-a) og et nummer foran navnet.
+  const doere = [...top.matchAll(/<a class="dor[^"]*" href="([^"]+)">(?:<span class="dor-n"[^>]*>\d+<\/span>)?<strong>([^<]+)<\/strong>/g)].map((m) => [m[2], m[1]]);
   // BYG-1406: døren til programledelse går til /programledelse/ (før: erfaringen på Om mig).
   assert.deepEqual(doere, [["Programledelse og PMO", "/programledelse/"], ["AI og ledelse", "/saadan-kan-jeg-hjaelpe/"]]);
   assert.equal((top.match(/<a class="btn/g) || []).length, 1);

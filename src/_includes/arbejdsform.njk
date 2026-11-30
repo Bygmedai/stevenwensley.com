@@ -1,5 +1,9 @@
-{#- BYG-1407: ét spor i arbejdsformen fra src/_data/arbejdsform.json: fire nummererede trin, hver med handling og leverance. hn er overskriftsniveauet for sporets navn; vis_navn = false udelader navnet (på sporets egen side). -#}
-{%- macro spor(s, hn, vis_navn) -%}
-<div class="spor" id="arbejdsform-{{ s.id }}">{% if vis_navn %}<{{ hn }}><a href="{{ s.url }}">{{ s.navn }}</a></{{ hn }}>{% endif %}
-<ol class="trin4" role="list">{% for t in s.trin %}<li><strong>{{ t.navn }}</strong><p>{{ t.handling }}</p><p class="lev"><span>I står med</span> {{ t.leverance }}</p></li>{% endfor %}</ol></div>
+{#- BYG-1407 og BYG-1408: ét spor i arbejdsformen fra src/_data/arbejdsform.json: fire nummererede trin, hver med handling og leverance.
+    hn er overskriftsniveauet for sporets navn; vis_navn = false udelader navnet (på sporets egen side).
+    form: «tvaers» lægger de fire trin på tværs (to gange to på mellemstore skærme, lodret på telefon); «kort» viser kun trinnavn og leverance (afsnittets indledning siger, at det er det, I står med)
+    og linker til den fulde udgave på sporets egen side (forsiden, Sirius 30/11). -#}
+{%- macro spor(s, hn, vis_navn, form) -%}
+<div class="spor{% if form %} spor-{{ form }}{% endif %}" id="arbejdsform-{{ s.id }}">{% if vis_navn %}<{{ hn }}><a href="{{ s.url }}">{{ s.navn }}</a></{{ hn }}>{% endif %}
+<ol class="trin4{% if form == 'tvaers' %} tvaers{% endif %}" role="list">{% for t in s.trin %}<li><strong>{{ t.navn }}</strong>{% if form == "kort" %}<p class="lev">{{ t.leverance }}</p>{% else %}<p>{{ t.handling }}</p><p class="lev"><span>I står med</span> {{ t.leverance }}</p>{% endif %}</li>{% endfor %}</ol>
+{%- if form == "kort" %}<p class="spor-l"><a href="{{ s.url }}#arbejdsform">Se hele forløbet: {{ s.navn }}</a></p>{% endif %}</div>
 {%- endmacro -%}

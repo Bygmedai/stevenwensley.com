@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="t d">
+  <title id="t">Talerstolen</title>
+  <desc id="d">En talerstol med mikrofon og et åbent manuskript foran rækker af tilhørere set bagfra. På en af de forreste rækker rækker én tilhører hånden op. Illustration lavet med AI.</desc>
+  <!-- BYG-1408: erstatter LEGO-billedet på Oplæg. Tegnet i paletten blæk, skifer, papir, sand og bronze. -->
+  <rect width="1600" height="900" fill="#E8E1D4"/>
+  <!-- Scenen -->
+  <rect x="0" y="0" width="1600" height="430" fill="#F5F1E8"/>
+  <path d="M0 430 H1600" stroke="#19212B" stroke-opacity=".2" stroke-width="2"/>
+  <path d="M640 120 L960 120 L1040 430 L560 430 Z" fill="#FBF8F2"/>
+  <path d="M640 120 L960 120 L1040 430 L560 430 Z" fill="none" stroke="#AD8955" stroke-opacity=".5" stroke-width="2" stroke-dasharray="3 10"/>
+  <!-- Talerstolen -->
+  <g transform="translate(800 0)">
+    <path d="M-120 250 L120 250 L96 430 L-96 430 Z" fill="#FBF8F2" stroke="#19212B" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M-140 236 L140 236 L128 262 L-128 262 Z" fill="#19212B"/>
+    <line x1="-60" y1="300" x2="60" y2="300" stroke="#AD8955" stroke-width="4" stroke-linecap="round"/>
+    <!-- Manuskriptet -->
+    <path d="M-92 236 L-14 222 L-14 236 Z" fill="#F5F1E8" stroke="#19212B" stroke-width="2"/>
+    <path d="M92 236 L14 222 L14 236 Z" fill="#F5F1E8" stroke="#19212B" stroke-width="2"/>
+    <!-- Mikrofonen -->
+    <path d="M70 236 C 70 200, 52 180, 22 168" fill="none" stroke="#19212B" stroke-width="4" stroke-linecap="round"/>
+    <rect x="-2" y="150" width="34" height="22" rx="11" transform="rotate(-24 15 161)" fill="#263544"/>
+  </g>
+  <!-- Tilhørerne bagfra, tre rækker -->
+  <g fill="#263544">
+    <g opacity=".55">
+      <circle cx="250" cy="520" r="26"/><circle cx="400" cy="516" r="26"/><circle cx="550" cy="520" r="26"/><circle cx="700" cy="516" r="26"/>
+      <circle cx="900" cy="520" r="26"/><circle cx="1050" cy="516" r="26"/><circle cx="1200" cy="520" r="26"/><circle cx="1350" cy="516" r="26"/>
+      <rect x="206" y="548" width="88" height="70" rx="34"/><rect x="356" y="544" width="88" height="70" rx="34"/><rect x="506" y="548" width="88" height="70" rx="34"/><rect x="656" y="544" width="88" height="70" rx="34"/>
+      <rect x="856" y="548" width="88" height="70" rx="34"/><rect x="1006" y="544" width="88" height="70" rx="34"/><rect x="1156" y="548" width="88" height="70" rx="34"/><rect x="1306" y="544" width="88" height="70" rx="34"/>
+    </g>
+    <g opacity=".78">
+      <circle cx="170" cy="640" r="32"/><circle cx="350" cy="636" r="32"/><circle cx="530" cy="640" r="32"/><circle cx="710" cy="636" r="32"/>
+      <circle cx="890" cy="640" r="32"/><circle cx="1070" cy="636" r="32"/><circle cx="1250" cy="640" r="32"/><circle cx="1430" cy="636" r="32"/>
+      <rect x="116" y="674" width="108" height="90" rx="42"/><rect x="296" y="670" width="108" height="90" rx="42"/><rect x="476" y="674" width="108" height="90" rx="42"/><rect x="656" y="670" width="108" height="90" rx="42"/>
+      <rect x="836" y="674" width="108" height="90" rx="42"/><rect x="1016" y="670" width="108" height="90" rx="42"/><rect x="1196" y="674" width="108" height="90" rx="42"/><rect x="1376" y="670" width="108" height="90" rx="42"/>
+    </g>
+    <g fill="#19212B">
+      <circle cx="260" cy="790" r="40"/><circle cx="480" cy="786" r="40"/><circle cx="700" cy="790" r="40"/>
+      <circle cx="1120" cy="790" r="40"/><circle cx="1340" cy="786" r="40"/>
+      <rect x="192" y="832" width="136" height="90" rx="52"/><rect x="412" y="828" width="136" height="90" rx="52"/><rect x="632" y="832" width="136" height="90" rx="52"/>
+      <rect x="1052" y="832" width="136" height="90" rx="52"/><rect x="1272" y="828" width="136" height="90" rx="52"/>
+    </g>
+  </g>
+  <!-- Én tilhører rækker hånden op -->
+  <g>
+    <circle cx="910" cy="786" r="40" fill="#19212B"/>
+    <rect x="842" y="828" width="136" height="90" rx="52" fill="#19212B"/>
+    <path d="M958 842 C 984 790, 990 720, 984 656" fill="none" stroke="#19212B" stroke-width="22" stroke-linecap="round"/>
+    <circle cx="984" cy="642" r="17" fill="#AD8955"/>
+  </g>
+</svg>

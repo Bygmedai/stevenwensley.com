@@ -1,4 +1,4 @@
-{#- Design B v2 "Nordisk lys" (BYG-991). I produktion fra 14/11 2026 (S647). Ingen scripts i siderne; Cloudflare Web Analytics sættes på ved udrulning. -#}
+{#- «Blæk, papir og bronze» (BYG-1408), afløser «Nordisk lys» (BYG-991). Ingen scripts i siderne; Cloudflare Web Analytics sættes på ved udrulning. -#}
 <!doctype html>
 <html lang="da">
 <head>
@@ -24,7 +24,8 @@
 {%- endif %}
 <link rel="icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+{#- BYG-1408: kun serif-skriften forudindlæses. Overskriften (LCP-elementet) står i serif; med begge skrifter forudindlæst gik LCP over 1 sekund på telefonprofilen. -#}
+<link rel="preload" href="/assets/fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/tokens.css">
 {#- Strukturerede data til søgemaskiner: data, ikke kode (se src/_data/ld.js). -#}
 <script type="application/ld+json">{{ ld.person | dump | replace("</", "<\\/") | safe }}</script>
@@ -48,7 +49,7 @@
 <main id="indhold">
 {{ content | safe }}
 </main>
-<footer><div class="w"><span><strong>Steven Wensley</strong> · AI, magt og ledelse. · {{ site.firma }} · CVR {{ site.cvr }} · <a href="mailto:{{ site.email }}">{{ site.email }}</a> · <a href="tel:{{ site.telefonLink }}">{{ site.telefon | replace(" ", "&nbsp;") | safe }}</a></span>
+<footer><div class="w"><span><strong>Steven Wensley</strong> · Programledelse, PMO og AI-rådgivning. · {{ site.firma }} · CVR {{ site.cvr }} · <a href="mailto:{{ site.email }}">{{ site.email }}</a> · <a href="tel:{{ site.telefonLink }}">{{ site.telefon | replace(" ", "&nbsp;") | safe }}</a></span>
 <nav aria-label="Fodmenu"><a href="/oplaeg/">Oplæg</a><a href="/spoergsmaal/">Spørgsmål og svar</a><a href="{{ site.overblik }}">AI i det offentlige</a><a href="{{ site.linkedin }}">LinkedIn</a><a href="{{ site.cta.url }}">Kontakt</a><a href="/privatliv/">Privatliv</a></nav></div></footer>
 </body>
 </html>

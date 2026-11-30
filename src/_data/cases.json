@@ -1,9 +1,30 @@
 {
-  "_kommentar": "Cases, karrierelinje og certificeringer fra Stevens CV'er: de tre PDF-udgaver fra 2026 («Projektleder Mainframe Migration», «Delivery Coordinator», «PMO Lead Finans»), som er enige med hinanden. Steven 30/11 2026: casene kommer fra disse CV'er; PDF'ernes tal gælder, hvor Word-udgaven 2026-09 afviger; TCS-opgaven var for Banedanmark. Felterne i cases følger Sirius' designnote v1.0, afsnit 4: id, sector, title, context, responsibility, scale, duration, outcome og source. outcome er null, medmindre CV'et selv siger resultatet; intet resultat opfindes. Nuværende kunder nævnes ikke. source vises aldrig på siden. tests/cases.unit.mjs fejler, hvis en case, en karrierepost eller en certificering mangler et felt eller sin kilde. «forside» er de tre cases, forsiden viser. En karrierepost med «case» linker til casen på /programledelse/.",
+  "_kommentar": "Cases, karrierelinje og certificeringer fra Stevens CV'er: de tre PDF-udgaver fra 2026 («Projektleder Mainframe Migration», «Delivery Coordinator», «PMO Lead Finans»), som er enige med hinanden. Steven 30/11 2026: casene kommer fra disse CV'er; PDF'ernes tal gælder, hvor Word-udgaven 2026-09 afviger; TCS-opgaven var for Banedanmark. Felterne i cases følger Sirius' designnote v1.0, afsnit 4: id, sector, title, context, responsibility, scale, duration, outcome og source. outcome er null, medmindre CV'et selv siger resultatet; intet resultat opfindes. Nuværende kunder nævnes ikke. source vises aldrig på siden. tests/cases.unit.mjs fejler, hvis en case, en karrierepost eller en certificering mangler et felt eller sin kilde. «forside» er de tre cases, forsiden viser. En karrierepost med «case» linker til casen på /programledelse/. «fremhaevet» er casen, der står stort (BYG-1408). «noegletal» er tre størrelser, afskrevet fra casenes omfang og resultat: «vaerdi» og «efter» udgør målet, «tekst» er sammenhængen. Sirius 30/11: tre forskellige former for kompetence (et resultat mod budgettet, et omfang og en driftssikkerhed); de vises hver for sig, aldrig som søjler eller en sum. Den fremhævede cases nøgletal er dens resultat. tests/cases.unit.mjs kontrollerer, at hvert tal står i sin case.",
   "forside": [
     "nuuday",
     "banedanmark",
     "nne"
+  ],
+  "fremhaevet": "nuuday",
+  "noegletal": [
+    {
+      "case": "nuuday",
+      "vaerdi": "6 mio. kr.",
+      "efter": "under budget",
+      "tekst": "Transitionen af mainframe og datacenter hos Nuuday / TDC Group, med et budget på 33 mio. kr."
+    },
+    {
+      "case": "banedanmark",
+      "vaerdi": "16 teams",
+      "efter": "i 4 lande",
+      "tekst": "Et kritisk program i krise for Banedanmark, hvor leveranceplanen blev genvundet."
+    },
+    {
+      "case": "nne",
+      "vaerdi": "0",
+      "efter": "uplanlagt nedetid",
+      "tekst": "På de produktionskritiske systemer under transitionen hos NNE (Novo Nordisk Engineering)."
+    }
   ],
   "cases": [
     {

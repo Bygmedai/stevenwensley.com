@@ -9,26 +9,27 @@ description: "Jeg leder komplekse IT-programmer og hjælper organisationer med a
     Døren til programledelse peger på /programledelse/ (BYG-1406). Den primære kontaktknap står under dørene (Sirius' gennemgang 30/11: en direkte kontaktvej). Portrættet må ikke blive LCP-elementet: det er mindre end overskriften. -#}
 <div class="hero"><div class="w top"><div class="top-t"><span class="eyebrow">Programledelse og AI-rådgivning</span><h1>Kompleksitet fritager ingen for ansvar.</h1>
 <p class="lead">Jeg leder komplekse programmer og hjælper organisationer med at tage ansvar for det, kunstig intelligens ændrer.</p>
-<div class="doere"><a class="dor" href="/programledelse/"><strong>Programledelse og PMO</strong><span>Store IT-programmer og porteføljer i finans og det offentlige.</span></a><a class="dor" href="/saadan-kan-jeg-hjaelpe/"><strong>AI og ledelse</strong><span>Rådgivning og lederforløb, når AI ændrer arbejdet.</span></a></div>
+<div class="doere"><a class="dor dor-p" href="/programledelse/"><span class="dor-n" aria-hidden="true">01</span><strong>Programledelse og PMO</strong><span class="dor-t">Store IT-programmer og porteføljer i finans og det offentlige.</span></a><a class="dor dor-a" href="/saadan-kan-jeg-hjaelpe/"><span class="dor-n" aria-hidden="true">02</span><strong>AI og ledelse</strong><span class="dor-t">Rådgivning og lederforløb, når AI ændrer arbejdet.</span></a></div>
 <div class="acts top-k"><a class="btn" href="{{ site.cta.url }}">{{ site.cta.text }}</a><p class="micro">Første samtale: 30 minutter. Gratis. Ingen licenssalg og ingen provision fra leverandører.</p></div></div>
 <figure class="top-pt"><img src="/assets/img/steven-skjorte.jpg" width="341" height="512" alt="Steven Wensley i lyseblå skjorte" loading="lazy" decoding="async"><figcaption><strong>Steven Wensley</strong>Historiker. Digter. Programleder.</figcaption></figure></div></div>
 {#- Bevisbjælken: punkterne og deres kilder står i src/_data/beviser.json. Kilderne vises ikke. -#}
 <section class="bevis" aria-label="Erfaring i korte træk"><div class="w"><ul>{% for p in beviser.punkter %}<li>{{ p.tekst }}</li>{% endfor %}</ul></div></section>
-{#- BYG-1406: tre af casene fra src/_data/cases.json (listen «forside»); alle seks står på /programledelse/. -#}
-{%- from "case.njk" import kort %}
-<section class="erfaring"><div class="w"><span class="eyebrow">Erfaring</span><h2>Programmer, jeg har haft ansvar i</h2>
-<div class="cases">{% for id in cases.forside %}{% for c in cases.cases %}{% if c.id == id %}{{ kort(c, false, "h3") }}{% endif %}{% endfor %}{% endfor %}</div>
-<p class="mt"><a href="/programledelse/">Se alle seks programmer, karrieren og certificeringerne →</a></p></div></section>
+{#- BYG-1406 og BYG-1408: tre af casene fra src/_data/cases.json (listen «forside»). Den første står stort med sit nøgletal; de to andre som rækker. Alle seks står på /programledelse/. -#}
+{%- from "case.njk" import fremhaevet, raekke %}
+<section class="erfaring"><div class="w"><span class="eyebrow">01 · Erfaring</span><h2>Programmer, jeg har haft ansvar i</h2>
+<div class="cases">{% for id in cases.forside %}{% for c in cases.cases %}{% if c.id == id %}{% set tal = null %}{% for t in cases.noegletal %}{% if t.case == id %}{% set tal = t %}{% endif %}{% endfor %}{% if id == cases.fremhaevet %}{{ fremhaevet(c, tal, "h3", false) }}{% else %}{{ raekke(c, false, "h3") }}{% endif %}{% endif %}{% endfor %}{% endfor %}</div>
+{#- Sirius 30/11: en kontaktvej lige efter casene, så en rekrutterer ikke skal helt til bunden. -#}
+<div class="acts mt efter-cases"><a href="/programledelse/">Se alle seks programmer, karrieren og certificeringerne →</a><a class="btn" href="{{ site.cta.url }}">{{ site.cta.text }}</a></div></div></section>
 
-<section class="alt"><div class="w"><h2>Her bliver AI en ledelsesopgave</h2><div class="g3">
+<section class="alt"><div class="w"><span class="eyebrow">02 · AI som ledelsesopgave</span><h2>Her bliver AI en ledelsesopgave</h2><div class="g3">
 <div class="card"><h3>Licensen er købt. Forandringen mangler.</h3><p>At give medarbejderne adgang er begyndelsen. Hvad skal de gøre anderledes, og hvilke opgaver kan I nu løse, som I før måtte lade ligge?</p></div>
 <div class="card"><h3>Besparelsen står i budgettet. Nogen skal levere den.</h3><p>En forventet besparelse skal omsættes til en ændret arbejdsgang. Hvem har ansvaret for, at den hænger sammen — også efter licenser, oplæring og drift er betalt?</p><p class="mt"><a href="/saadan-kan-jeg-hjaelpe/#gevinstgennemgang">Se Gevinstgennemgangen →</a></p></div>
 <div class="card"><h3>Hvem bestemmer, hvad der er godt nok?</h3><p>Når AI leverer et udkast, skal nogen kunne bedømme det. Hvis fagpersonen mangler tid, indsigt eller mandat til at sige nej, er kontrollen mest en underskrift.</p></div></div>{% if hylde.proevSelv %}
 <p class="mt"><a class="btn ghost" href="/saadan-kan-jeg-hjaelpe/#proev-selv">Prøv selv</a></p>{% endif %}</div></section>
 
 
-<section class="alt"><div class="w g2"><div><h2>Tre spørgsmål, I skal tage stilling til</h2>
-<figure class="ill"><img src="/assets/img/hvem-holder-pennen.jpg" srcset="/assets/img/hvem-holder-pennen-800.jpg 800w, /assets/img/hvem-holder-pennen.jpg 1600w" sizes="(max-width: 960px) 100vw, 46vw" width="1600" height="900" loading="lazy" alt="Legetøjsfigurer i jakkesæt sidder om et mødebord, mens en lille robot holder fyldepennen over kontrakten."><figcaption>Hvem holder pennen? Illustration lavet med AI.</figcaption></figure></div>
+<section><div class="w g2"><div><h2>Tre spørgsmål, I skal tage stilling til</h2>
+<figure class="ill"><img src="/assets/img/hvem-holder-pennen.svg" width="1600" height="900" loading="lazy" alt="Et dokument med to underskriftslinjer. Den første er udfyldt af en maskine, den anden er tom. En fyldepen ligger klar over den tomme linje, men ingen holder den."><figcaption>Hvem holder pennen? Illustration lavet med AI.</figcaption></figure></div>
 <ul class="qs">
 <li>Hvem ejer den tid, AI frigør?<span class="qd">Bedre service, nye opgaver eller en besparelse? Beslut det, før den sparede tid bliver opslugt af den næste opgave i indbakken.</span></li>
 <li>Hvem skriver under, når maskinen har lavet arbejdet?<span class="qd">En underskrift er kun en kontrol, hvis den ansvarlige kan gennemskue arbejdet og afvise resultatet. Ellers har I placeret et navn under maskinens vurdering.</span></li>
@@ -58,12 +59,14 @@ description: "Jeg leder komplekse IT-programmer og hjælper organisationer med a
 
 {#- BYG-1407: arbejdsformen, fire trin pr. dør (src/_data/arbejdsform.json). Sirius' designnote, afsnit 2: «03 arbejdsform» før «04 mennesket bag». -#}
 {%- from "arbejdsform.njk" import spor %}
-<section id="arbejdsform"><div class="w"><span class="eyebrow">Arbejdsform</span><h2>Hvad der sker, når I tager kontakt</h2>
-<p class="intro">Fire trin for hver dør. Hvert trin siger, hvad jeg gør, og hvad I står med bagefter.</p>
-<div class="spor2">{% for s in arbejdsform.spor %}{{ spor(s, "h3", true) }}{% endfor %}</div></div></section>
+<section id="arbejdsform" class="mork"><div class="w"><span class="eyebrow">03 · Arbejdsform</span><h2>Hvad der sker, når I tager kontakt</h2>
+<p class="intro">Fire trin for hver dør, og hvad I står med efter hvert trin. Hele forløbet står på dørens egen side.</p>
+{#- Sirius 30/11: forsiden viser kun trinnavn og leverance; den fulde arbejdsform står på /programledelse/ og /saadan-kan-jeg-hjaelpe/. Kontakten følger lige efter. -#}
+<div class="spor2">{% for s in arbejdsform.spor %}{{ spor(s, "h3", true, "kort") }}{% endfor %}</div>
+<div class="acts mork-k"><a class="btn" href="{{ site.cta.url }}">{{ site.cta.text }}</a><p class="micro">Første samtale: 30 minutter. Gratis.</p></div></div></section>
 
 {#- BYG-1405: «Historiker. Digter. Programleder.» står nu under navnet i toppen; om-afsnittet får det stående portræt. -#}
-<section><div class="w g2"><figure class="pt"><img src="/assets/img/steven-staaende.jpg" width="341" height="512" alt="Steven Wensley stående i lyseblå skjorte og jeans" loading="lazy"></figure><div><h2>Mennesket bag</h2><p>Jeg er historiker fra Københavns Universitet, digter som T.K. Bars og har 20 års erfaring med IT-programmer. Jeg leder selv arbejde med AI-agenter i BygMedAI og bygger AI-overblikket over det offentlige Danmark.</p>
+<section class="alt"><div class="w g2"><figure class="pt"><img src="/assets/img/steven-staaende.jpg" width="341" height="512" alt="Steven Wensley stående i lyseblå skjorte og jeans" loading="lazy"></figure><div><span class="eyebrow">04 · Om Steven</span><h2>Mennesket bag</h2><p>Jeg er historiker fra Københavns Universitet, digter som T.K. Bars og har 20 års erfaring med IT-programmer. Jeg leder selv arbejde med AI-agenter i BygMedAI og bygger AI-overblikket over det offentlige Danmark.</p>
 <p><a href="{{ site.linkedin }}">Se anbefalingerne fra blandt andre NNIT, TCS og Nordea på LinkedIn.</a></p>
 <dl class="kv">
 <div><dt>Hvad bygger det på?</dt><dd>Jeg undersøger belægget, før et velformuleret svar bliver til en beslutning.</dd></div>

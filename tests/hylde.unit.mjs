@@ -28,7 +28,8 @@ test("hvert kort hører til et trin, og et kort til salg har tekst, priser og é
 test("siden viser kun trin med kort til salg, i rækkefølgen fra listen", () => {
   const h = read(SIDE);
   const vist = [...h.matchAll(/<h3 class="eyebrow trin" id="([^"]+)">/g)].map((m) => m[1]);
-  const forventet = trin.filter((t) => kort.some((k) => k.trin === t.id && k.tilSalg)).map((t) => t.id);
+  // Hovedydelsen (fremhaevet) står over hylden og tæller ikke med her (BYG-1408).
+  const forventet = trin.filter((t) => kort.some((k) => k.trin === t.id && k.tilSalg && !k.fremhaevet)).map((t) => t.id);
   assert.deepEqual(vist, forventet);
   assert.deepEqual(vist, hylde.trin.map((t) => t.id));
 });
@@ -46,6 +47,27 @@ test("hvert kort til salg står med titel, pris og handling under sit trin", () 
       assert.ok(blok.includes(`<a class="btn ghost" href="${k.handling.url}">${k.handling.tekst}</a>`), `handlingen for ${k.titel}`);
     }
   }
+});
+
+// BYG-1408 (Sirius 30/11): højst én hovedydelse. Den er til salg, står i sit eget afsnit med titel, pris og handling og står ikke igen på hylden.
+test("hovedydelsen står over hylden med pris og handling og ikke igen på hylden", () => {
+  const fremhaevede = kort.filter((k) => k.fremhaevet);
+  assert.ok(fremhaevede.length <= 1, "højst én hovedydelse");
+  if (!fremhaevede.length) return assert.equal(hylde.fremhaevet, null);
+  const k = fremhaevede[0];
+  assert.equal(k.tilSalg, true, "hovedydelsen er til salg");
+  const h = read(SIDE);
+  const afsnit = h.slice(h.indexOf(`<section id="${k.anker.slice(1)}" class="hoved">`), h.indexOf("</section>", h.indexOf(`id="${k.anker.slice(1)}"`)));
+  assert.ok(afsnit.length > 0, "hovedydelsens afsnit findes");
+  // Overskriften har en blød bindestreg (Gevinst&shy;gennemgangen), så den kan knække ved 320 px.
+  assert.ok(tekst(afsnit).replace(/&shy;|\u00ad/g, "").includes(k.titel), "titlen");
+  for (const p of k.priser) assert.ok(tekst(afsnit).includes(p.tekst), p.tekst);
+  assert.ok(afsnit.includes(`<a class="btn" href="${k.handling.url}">${k.handling.tekst}</a>`), "handlingen");
+  const hylden = h.slice(h.indexOf('<section id="ydelser"'), h.indexOf("</section>", h.indexOf('<section id="ydelser"')));
+  assert.ok(!tekst(hylden).includes(k.titel), "hovedydelsen står ikke igen på hylden");
+  // Hovedydelsen står før hylden, og dens pris er stadig med i de strukturerede data (ld.js bruger hylde.priser).
+  assert.ok(h.indexOf('class="hoved"') < h.indexOf('<section id="ydelser"'));
+  for (const p of k.priser) assert.ok(hylde.priser.some((x) => x.tekst === p.tekst), p.tekst);
 });
 
 // Alt herunder udledes af salgsstatus (Sirius 21/11): sættes et færdigt kort til salg, skal prøverne bestå uden at blive rettet.
