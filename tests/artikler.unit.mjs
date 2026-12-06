@@ -13,7 +13,7 @@ const fm = (f) => {
   const v = (k) => (s.match(new RegExp(`^\\s*${k}:\\s*"?([^"\\n]*)"?$`, "m")) || [])[1];
   return { permalink: v("permalink"), overskrift: v("overskrift"), dato: v("dato"), linkedin: v("linkedin") };
 };
-const artikler = readdirSync("src/artikler").filter((f) => f.endsWith(".njk")).map(fm);
+const artikler = readdirSync("src/artikler").filter((f) => f.endsWith(".njk") && f !== "index.njk").map(fm);
 
 test("ti artikler, hver med dato, overskrift og adressen på LinkedIn-kopien", () => {
   assert.equal(artikler.length, 10);
@@ -43,12 +43,21 @@ test("hver artikel er original her: canonical til sig selv, artikel med udgivels
   }
 });
 
-test("/analyser/ viser alle artikler, nyeste først", () => {
-  const h = read("analyser/index.html");
-  const blok = h.slice(h.indexOf('<section id="artikler">'));
-  const vist = [...blok.matchAll(/<h3><a href="([^"]+)">/g)].map((m) => m[1]);
+test("/artikler/ viser alle artikler, nyeste først; /analyser/ og forsiden viser de tre nyeste", () => {
   const forventet = [...artikler].sort((x, y) => y.dato.localeCompare(x.dato)).map((a) => a.permalink);
-  assert.deepEqual(vist, forventet);
+  const vist = (h) => [...h.slice(h.indexOf('<div class="g3 art-k">')).matchAll(/<h3><a href="([^"]+)">/g)].map((m) => m[1]);
+  assert.deepEqual(vist(read("artikler/index.html")), forventet);
+  for (const side of ["analyser/index.html", "index.html"]) {
+    const h = read(side);
+    const blok = h.slice(h.indexOf('<section id="artikler">'), h.indexOf("</section>", h.indexOf('<section id="artikler">')));
+    assert.deepEqual(vist(blok), forventet.slice(0, 3), side);
+    assert.match(blok, /<a href="\/artikler\/">Alle artikler →<\/a>/, side);
+  }
+});
+
+test("menuen har Artikler lige efter Analyser", () => {
+  const h = read("index.html");
+  assert.match(h, /<a href="\/analyser\/"[^>]*>Analyser<\/a><a href="\/artikler\/"[^>]*>Artikler<\/a>|href="\/analyser\/"[^>]*>Analyser<\/a>\s*<a href="\/artikler\/"/);
 });
 
 test("links til bygmedai.dk går til AI-overblikket", () => {
@@ -56,4 +65,9 @@ test("links til bygmedai.dk går til AI-overblikket", () => {
     const h = read(`${a.permalink.slice(1)}index.html`);
     for (const [, href] of h.matchAll(/href="(https?:\/\/(?:www\.)?bygmedai\.dk[^"]*)"/gi)) assert.ok(href.includes("/indsigt/offentlig-ai/") || href.includes("/fabrikken/"), `${a.permalink} → ${href}`);
   }
+});
+
+test("ingen opfordring til at skrive i kommentarerne: dem er der ingen af her", () => {
+  // Steven 6/12: linjerne skal ud.
+  for (const a of artikler) assert.doesNotMatch(read(`${a.permalink.slice(1)}index.html`), /kommentarerne/, a.permalink);
 });

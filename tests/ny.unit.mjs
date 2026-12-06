@@ -168,10 +168,11 @@ test("én mailadresse på hele sitet, den samme som på bygmedai.dk", () => {
   }
 });
 
-// BYG-1406 (Sirius' designnote v1.0, afsnit 2): menuen er de to døre, Analyser og Om Steven; Kontakt er knappen i toppen og står i telefonmenuen.
+// BYG-1406 (Sirius' designnote v1.0, afsnit 2): menuen er de to døre, Analyser og Om Steven;
+// Steven 6/12 2026: Artikler står i menuen efter Analyser, så artiklerne kan findes. Kontakt er knappen i toppen og står i telefonmenuen.
 // Oplæg står ikke længere i menuen, men i foden, så siden stadig kan findes.
-test("menuen er de to døre, Analyser og Om Steven, og oplæg står i foden", () => {
-  const forventet = [["/programledelse/", "Programledelse &amp; PMO"], ["/saadan-kan-jeg-hjaelpe/", "AI &amp; ledelse"], ["/analyser/", "Analyser"], ["/om-mig/", "Om Steven"]];
+test("menuen er de to døre, Analyser, Artikler og Om Steven, og oplæg står i foden", () => {
+  const forventet = [["/programledelse/", "Programledelse &amp; PMO"], ["/saadan-kan-jeg-hjaelpe/", "AI &amp; ledelse"], ["/analyser/", "Analyser"], ["/artikler/", "Artikler"], ["/om-mig/", "Om Steven"]];
   for (const side of NY) {
     const h = read(side);
     assert.doesNotMatch(h, /Sådan arbejder jeg/, side);

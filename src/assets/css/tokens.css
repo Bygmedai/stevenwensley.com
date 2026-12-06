@@ -212,7 +212,8 @@ footer nav{gap:18px;flex-wrap:wrap}footer nav a{font-size:14px}
   .case-f{grid-template-columns:1fr;gap:var(--s3)}.case-r{grid-template-columns:1fr;gap:var(--s2)}
   .top-p{grid-template-columns:1fr;gap:var(--s4);align-items:start}
   .spor2{grid-template-columns:1fr;gap:var(--s4)}}
-@media(max-width:900px){.dnav{display:none}.mnav{display:block}}
+/* Fem punkter i menuen (Artikler, 6/12 2026) kræver 907 px; telefonmenuen tager over under 940 px, så der er luft til skriftforskelle. */
+@media(max-width:940px){.dnav{display:none}.mnav{display:block}}
 @media(max-width:640px){nav a:not(.btn){display:none}.dnav{display:none}.mnav{display:block}.mnav nav a:not(.btn){display:block}footer nav a:not(.btn){display:inline}
   .hero{padding:var(--s5) 0 var(--s4)}.hero:has(>.top){padding:40px 0 var(--s4)}section{padding:56px 0}.band{padding:var(--s4) var(--s3)}.card{padding:22px}.hd{height:64px}
   .doere{grid-template-columns:1fr}.top-k{flex-wrap:wrap;gap:12px}.bevis ul{grid-template-columns:1fr;gap:10px}
