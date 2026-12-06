@@ -1,5 +1,5 @@
 {
-  "_kommentar": "Hylden (BYG-1220): ydelserne i tre trin. Et kort vises kun, når «tilSalg» er sand; et trin vises kun, når det har et kort til salg (Steven 20/11: «Vi skal kun have de rigtige produkter på hylderne»). Hver pris-«tekst» skal stå ordret på /saadan-kan-jeg-hjaelpe/; prøverne fejler, hvis prisen her og prisen på siden skilles ad, og kun priser til salg kommer med i de strukturerede data. Priserne er ekskl. moms. Et kort, der sættes til salg, skal have tekst, priser og handling, og tekst og priser kræver Stevens ja. En handling med «faktura»: true bliver et maillink til sitets adresse med emne og bestillingsfelter (BYG-1221); hylde.js laver adressen. Et kort med «fremhaevet»: true står som sidens hovedydelse over hylden og ikke igen på hylden (Sirius 30/11); dets pris og handling står stadig ordret på siden og i de strukturerede data.",
+  "_kommentar": "Hylden (BYG-1220): ydelserne i tre trin. Et kort vises kun, når «tilSalg» er sand; et trin vises kun, når det har et kort til salg (Steven 20/11: «Vi skal kun have de rigtige produkter på hylderne»). Hver pris-«tekst» skal stå ordret på /saadan-kan-jeg-hjaelpe/; prøverne fejler, hvis prisen her og prisen på siden skilles ad, og kun priser til salg kommer med i de strukturerede data. Priserne er ekskl. moms. Et kort, der sættes til salg, skal have tekst, priser og handling, og tekst og priser kræver Stevens ja. En handling med «faktura»: true bliver et maillink til sitets adresse med emne og bestillingsfelter (BYG-1221); hylde.js laver adressen. Et kort med «fremhaevet»: true står som sidens hovedydelse over hylden og ikke igen på hylden (Sirius 30/11); dets pris og handling står stadig ordret på siden og i de strukturerede data. Et kort med «anker», der begynder med «/», har sin egen side (Gevinstprøven, BYG-1506). Siden bygges kun, når kortet er til salg, eller på en preview (src/_data/udkast.js), og den står aldrig i sitemap eller de strukturerede data, før kortet er til salg. «indhold» under en pris er det, prisen dækker; det står på siden ved prisen.",
   "side": "/saadan-kan-jeg-hjaelpe/",
   "trin": [
     {
@@ -37,6 +37,35 @@
       "_afventer": "BYG-1223: program, sted og vilkår, og Stevens ja. Harukis forslag: 25. maj og 10. juni 2027, København, 12 pladser, 6.500 kr. pr. plads ekskl. moms (ikke godkendt).",
       "tekst": "",
       "priser": [],
+      "handling": {
+        "tekst": "Bestil på faktura",
+        "faktura": true
+      }
+    },
+    {
+      "id": "gevinstproeven",
+      "trin": "afgraenset-opgave",
+      "tilSalg": false,
+      "titel": "Gevinstprøven",
+      "anker": "/gevinstproeven/",
+      "_afventer": "BYG-1506: siden er bygget og vises kun på previews, så længe kortet ikke er til salg. Før salg: redskabet (BYG-1507), prøven hele vejen igennem (BYG-1508) og Stevens ja. Priserne er Stevens ja 6/12 2026.",
+      "tekst": "Mål selv, hvad én AI-anvendelse giver: før, i fire uger med AI og efter. Resultatet står på én side, hvor hvert tal er målt, skønnet eller ikke målt. <a href=\"/gevinstproeven/\">Se Gevinstprøven</a>",
+      "priser": [
+        {
+          "navn": "Gevinstprøven",
+          "pris": 15000,
+          "fra": false,
+          "tekst": "Gevinstprøven: 15.000 kr. ekskl. moms",
+          "indhold": "Redskabet, målesættet og et opstartsmøde."
+        },
+        {
+          "navn": "Gevinstprøven med gennemgang",
+          "pris": 35000,
+          "fra": false,
+          "tekst": "Gevinstprøven med gennemgang: 35.000 kr. ekskl. moms",
+          "indhold": "Desuden gennemgår jeg jeres resultatside og skriver under på, at metoden er fulgt."
+        }
+      ],
       "handling": {
         "tekst": "Bestil på faktura",
         "faktura": true
