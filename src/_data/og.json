@@ -2,18 +2,18 @@
   "_kommentar": "Lavet af scripts/og.mjs (npm run og). Hver side har sit eget delebillede; «overskrift», «eyebrow» og «linje» er de tekster, billedet er lavet ud fra, og «sha256» er billedfilens fingeraftryk. tests/og.unit.mjs holder dem op mod siderne. Ret ikke i hånden.",
   "reserve": {
     "fil": "/assets/img/og.jpg",
-    "overskrift": "Kompleksitet fritager ingen for ansvar.",
-    "eyebrow": "Programledelse og AI-rådgivning",
+    "overskrift": "Gevinsten står i budgettet. Nogen skal levere den.",
+    "eyebrow": "AI i det offentlige · rådgivning og programledelse",
     "linje": null,
-    "sha256": "b4e9cbba5e7416be444a9264a37ecc57b87a5c246837b2ea365230936d23ecb2"
+    "sha256": "ddc8b8f529b935afb1f24548ed9db19c67db029cd70cb41707c2a83bdc8badf7"
   },
   "sider": {
     "/": {
       "fil": "/assets/img/og-forside.jpg",
-      "overskrift": "Kompleksitet fritager ingen for ansvar.",
-      "eyebrow": "Programledelse og AI-rådgivning",
+      "overskrift": "Gevinsten står i budgettet. Nogen skal levere den.",
+      "eyebrow": "AI i det offentlige · rådgivning og programledelse",
       "linje": null,
-      "sha256": "b4e9cbba5e7416be444a9264a37ecc57b87a5c246837b2ea365230936d23ecb2"
+      "sha256": "ddc8b8f529b935afb1f24548ed9db19c67db029cd70cb41707c2a83bdc8badf7"
     },
     "/programledelse/": {
       "fil": "/assets/img/og-programledelse.jpg",

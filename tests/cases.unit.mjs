@@ -93,9 +93,10 @@ test("forsiden viser de tre udvalgte cases og linker til alle seks", () => {
   // Sirius 30/11: hver case på forsiden har et synligt link til hele casen, og kontakten står lige efter casene.
   for (const id of data.forside) assert.match(afsnit, new RegExp(`<p class="case-l"><a href="/programledelse/#${id}">Hele casen<span class="vh"> om [^<]+</span></a></p>`), id);
   assert.match(afsnit, /<div class="acts mt efter-cases"><a href="\/programledelse\/">[^<]+<\/a><a class="btn" href="\/kontakt\/">Lad os tale<\/a><\/div>/);
-  // Afsnittet står lige efter bevisbjælken (Sirius' designnote, afsnit 2: «01 dokumenteret erfaring»).
+  // Afsnittet står lige efter bevisbjælken og gevinsthullet (kladde 6/12; før: lige efter bevisbjælken, Sirius' designnote, afsnit 2).
   assert.ok(h.indexOf('<section class="bevis"') < h.indexOf('<section class="erfaring">'));
-  assert.equal(h.indexOf("<section", h.indexOf('<section class="bevis"') + 1), h.indexOf('<section class="erfaring">'));
+  assert.equal(h.indexOf("<section", h.indexOf('<section class="bevis"') + 1), h.indexOf('<section class="hul"'));
+  assert.equal(h.indexOf("<section", h.indexOf('<section class="hul"') + 1), h.indexOf('<section class="erfaring">'));
 });
 
 test("kildehenvisningerne kommer ikke ud i den offentlige HTML", () => {
