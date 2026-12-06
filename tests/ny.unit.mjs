@@ -317,6 +317,8 @@ test("gevinsthullet: tallene står med dato, kilde og forbehold, og kommer fra o
   assert.ok(o.maalt <= o.forventet && o.forventet <= o.myndigheder && o.kommuner + o.regioner + o.statslige === o.myndigheder);
   assert.ok(hul.includes(`<p class="tal-v">${o.forventet}</p>`) && hul.includes(`<p class="tal-v">${o.maalt}</p>`));
   assert.ok(hul.includes(`pr. ${o.aflaest}`), "datoen står ved tallene");
+  assert.ok(o.maaltOekonomi <= o.maalt);
+  if (o.maaltOekonomi === 0) assert.ok(hul.includes("Ingen har opgjort en økonomisk gevinst."));
   assert.ok(hul.includes(`href="${o.kildeUrl}"`), "kilden er linket");
   assert.ok(hul.includes("betyder ikke, at myndigheden ikke måler"), "forbeholdet står");
   assert.ok(hul.includes('href="/saadan-kan-jeg-hjaelpe/#gevinstgennemgang"'));
