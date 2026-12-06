@@ -1,7 +1,7 @@
 // stevenwensley.com med det nye design i produktion (S647, 14/11 2026). Kræver et build (_site).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { createRequire } from "node:module";
 
@@ -13,9 +13,13 @@ const HOVED = ["index.html", "programledelse/index.html", "saadan-kan-jeg-hjaelp
 // BYG-1506: et kort til salg med sin egen side (anker «/…») er en af sitets sider; før salg findes siden ikke i bygget.
 const PRODUKTER = JSON.parse(readFileSync("src/_data/ydelser.json", "utf8")).kort.filter((k) => k.tilSalg && (k.anker || "").startsWith("/")).map((k) => `${k.anker.slice(1)}index.html`);
 const SIDER = [...HOVED, "privatliv/index.html", "analyser/index.html", "analyser/gevinsten-staar-i-budgettet/index.html", ...PRODUKTER];
+// Artiklerne (6/12 2026): Stevens egne tekster, høstet fra LinkedIn. De følger sidens faste regler (én h1, dansk, kontakt, canonical, sitemap, ingen scripts, ingen døde links).
+// Ordreglerne for det gamle site og tallet for erfaringen (20 år) prøves ikke på dem: de er hans ordrette tekster med dato, og ordvalget er hans afgørelse.
+const ARTIKLER = existsSync(join(SITE, "artikler")) ? readdirSync(join(SITE, "artikler")).map((d) => `artikler/${d}/index.html`) : [];
+const ALLE = [...SIDER, ...ARTIKLER];
 const sti = (side) => "/" + side.replace("index.html", "");
 
-for (const side of SIDER) {
+for (const side of ALLE) {
   test(`${side}: én h1, dansk, knap til kontakt og rigtigt CVR`, () => {
     const h = read(side);
     assert.equal((h.match(/<h1[\s>]/g) || []).length, 1);
@@ -27,7 +31,7 @@ for (const side of SIDER) {
 
 test("alle interne links og billeder peger på noget, der findes", () => {
   const døde = [];
-  for (const side of [...SIDER, "404.html"]) {
+  for (const side of [...ALLE, "404.html"]) {
     for (const [, url] of read(side).matchAll(/(?:href|src)="(\/[^"#?]*)"/g)) {
       const mål = url.endsWith("/") ? join(SITE, url, "index.html") : join(SITE, url);
       if (!existsSync(mål)) døde.push(`${side} → ${url}`);
@@ -39,7 +43,7 @@ test("alle interne links og billeder peger på noget, der findes", () => {
 test("produktion: ingen noindex, canonical og eget delebillede, og alle sider i sitemap", () => {
   const sm = read("sitemap.xml");
   const billeder = new Set();
-  for (const side of SIDER) {
+  for (const side of ALLE) {
     const h = read(side);
     assert.doesNotMatch(h, /<meta name="robots"/, side);
     assert.ok(h.includes(`<link rel="canonical" href="${URL}${sti(side)}">`), side);
@@ -50,7 +54,8 @@ test("produktion: ingen noindex, canonical og eget delebillede, og alle sider i 
     assert.ok(sm.includes(`<loc>${URL}${sti(side)}</loc>`), `${side} i sitemap`);
   }
   assert.equal(billeder.size, HOVED.length, "hver hovedside har sit eget delebillede");
-  assert.equal((sm.match(/<loc>/g) || []).length, SIDER.length);
+  assert.equal((sm.match(/<loc>/g) || []).length, ALLE.length);
+  assert.equal(ARTIKLER.length, 10, "de ti artikler fra LinkedIn");
   assert.match(read("404.html"), /<meta name="robots" content="noindex, nofollow">/);
 });
 
@@ -108,7 +113,7 @@ test("gamle adresser virker også med skråstreg til sidst, og ingen regel skygg
 test("ingen serverfunktioner og ingen scripts i siderne", () => {
   assert.equal(existsSync("functions"), false);
   // Kun datablokke til søgemaskiner (application/ld+json) er tilladt; de køres ikke.
-  for (const side of [...SIDER, "404.html"]) assert.doesNotMatch(read(side).replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, ""), /<script/i, side);
+  for (const side of [...ALLE, "404.html"]) assert.doesNotMatch(read(side).replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, ""), /<script/i, side);
 });
 
 test("oplæg har prisen ekskl. moms, og de gamle priser er væk", () => {
