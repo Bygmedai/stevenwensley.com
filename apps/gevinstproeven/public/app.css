@@ -1,0 +1,162 @@
+/* Gevinstprøven (BYG-1507). Sitets «Blæk, papir og bronze» (BYG-1408) i et værktøj: samme farver, kontraster og skrifter.
+   Kun dette stilark; ingen inline-stil (CSP style-src 'self'). Udskriften viser kun resultatsiden på én A4-side. */
+
+@font-face{font-family:Inter;src:url(fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2190-2193,U+2212}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-ext-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-024F}
+@font-face{font-family:"Source Serif 4";src:url(fonts/source-serif-4-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:"Source Serif 4";src:url(fonts/source-serif-4-latin-ext-600-normal.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0100-02AF}
+
+:root{
+  --blaek:#19212B;--papir:#F5F1E8;--sand:#E8E1D4;--bronze:#AD8955;--flade:#FBF8F2;
+  --fg:var(--blaek);--mut:#4A5260;--line:#D6CCBA;--acc:#76592D;--acc-soft:#EFE6D6;
+  --ok:#2F5D3A;--ok-soft:#E3EDE2;--adv:#8A3B12;--adv-soft:#F6E4D8;
+  --r:4px;--max:1080px;
+  --font:Inter,system-ui,sans-serif;--serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papir);color:var(--fg);font:400 17px/1.6 var(--font);font-feature-settings:"cv11","ss01"}
+.w{max-width:var(--max);margin:0 auto;padding:0 16px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;line-height:1.15}
+h1{font-size:clamp(30px,5vw,46px);margin:32px 0 12px}
+h2{font-size:clamp(22px,3vw,28px);margin:0 0 10px}
+h3{font-size:19px;margin:22px 0 8px}
+h1:focus,main:focus{outline:none}
+a{color:var(--acc);text-underline-offset:.2em}
+a:hover{color:var(--fg)}
+.lead{font-size:18px;color:var(--mut);max-width:64ch;margin:0 0 24px}
+.intro{color:var(--mut);max-width:68ch;margin:0 0 14px}
+.hj{font-size:14.5px;color:var(--mut);margin:2px 0 6px;max-width:68ch}
+.lille{font-size:14px;color:var(--mut)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:var(--papir);padding:8px 12px;z-index:10}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+/* Top og faner */
+.top{background:var(--flade);border-bottom:1px solid var(--line)}
+.hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;padding-top:12px;padding-bottom:6px}
+.brand{font-family:var(--serif);font-weight:600;font-size:21px;color:var(--fg);text-decoration:none}.brand b{font-weight:600;color:var(--acc)}
+.status{margin:0;font-size:13.5px;color:var(--mut)}
+.faner ul{list-style:none;margin:0;padding:0 0 0;display:flex;gap:4px 18px;flex-wrap:wrap}
+.faner a{display:inline-block;padding:10px 0 9px;color:var(--mut);text-decoration:none;font-size:15px;font-weight:500;border-bottom:2px solid transparent}
+.faner a:hover{color:var(--fg)}
+.faner a[aria-current="page"]{color:var(--fg);border-bottom-color:var(--bronze)}
+
+/* Afsnit og felter */
+main{padding-bottom:40px}
+.afsnit{border-top:1px solid var(--line);padding:22px 0 8px;margin-top:18px}
+.felter{display:grid;grid-template-columns:1fr;gap:4px 20px}
+.felt{margin:0 0 14px;min-width:0}
+label,legend{display:block;font-weight:600;font-size:15.5px;margin:0 0 4px}
+.kr{font-weight:400;color:var(--mut);font-size:14px}
+input[type=text],input[type=date],select,textarea{display:block;width:100%;max-width:100%;font:inherit;font-size:16px;color:var(--fg);background:#fff;border:1.5px solid var(--line);border-radius:var(--r);padding:9px 11px;min-height:44px}
+textarea{min-height:84px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:1px;border-color:var(--acc)}
+input:disabled,select:disabled,textarea:disabled{background:var(--sand);color:var(--mut)}
+[aria-invalid="true"]{border-color:var(--adv)}
+.fejl{color:var(--adv);font-size:14.5px;margin:4px 0 0}
+fieldset{border:1px solid var(--line);border-radius:var(--r);padding:12px 14px 4px;margin:0 0 14px}
+@media (min-width:720px){
+  .felter{grid-template-columns:1fr 1fr}
+  .felt.bred{grid-column:1/-1}
+  .tider .felter{grid-template-columns:repeat(3,1fr)}
+}
+
+/* Knapper og noter */
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:var(--r);border:0;background:var(--blaek);color:var(--papir);font:inherit;font-size:15.5px;font-weight:600;text-decoration:none;cursor:pointer}
+.btn:hover{background:#263544;color:var(--papir)}
+.btn.g{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--fg)}
+.btn.g:hover{background:var(--acc-soft)}
+.lnk{background:none;border:0;padding:6px 4px;min-height:32px;font:inherit;font-size:15px;color:var(--acc);text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.lnk:hover{color:var(--fg)}
+.note{border-left:4px solid var(--bronze);background:var(--flade);padding:12px 16px;margin:14px 0;max-width:76ch}
+.note p{margin:0 0 6px}.note p:last-child{margin:0}.note ul{margin:6px 0 0;padding-left:20px}
+.note.ok{border-left-color:var(--ok);background:var(--ok-soft)}
+.note.advar{border-left-color:var(--adv);background:var(--adv-soft)}
+.besked{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);max-width:calc(100% - 32px);width:max-content;margin:0;background:var(--blaek);color:var(--papir);padding:12px 18px;border-radius:var(--r);box-shadow:0 10px 28px -10px rgba(25,33,43,.5);z-index:20;font-size:15px}
+
+/* Lister og tabeller */
+.koder{list-style:none;padding:0;margin:0 0 8px;display:flex;flex-wrap:wrap;gap:8px}
+.koder li{display:flex;align-items:center;gap:4px;background:var(--flade);border:1px solid var(--line);border-radius:var(--r);padding:2px 4px 2px 10px}
+.kode{font-weight:700}
+.fakta{list-style:none;padding:0;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--mut);font-size:15px}
+.aaben-navn{font-family:var(--serif);font-weight:600;font-size:20px;margin:0 0 6px}
+.lokale{list-style:none;padding:0;margin:0}.lokale li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.trin{padding-left:22px;max-width:72ch}.trin li{margin:0 0 8px}
+.rul{overflow-x:auto;max-width:100%;margin:0 0 12px;position:relative}
+.tabel{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--flade)}
+.tabel.smal{width:auto;min-width:min(100%,520px)}
+.tabel th,.tabel td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top;white-space:nowrap}
+.tabel thead th{font-weight:600;color:var(--mut);font-size:13.5px;border-bottom:1.5px solid var(--fg)}
+.tal{font-variant-numeric:tabular-nums}
+td.tal{text-align:right}
+td.ok{color:var(--ok);font-weight:600}
+.handl{white-space:nowrap}
+.regler{max-width:76ch}
+
+/* Mærker ved tallene */
+.m{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;border-radius:3px;padding:1px 6px;margin-left:6px;vertical-align:.1em;white-space:nowrap;border:1px solid var(--line);color:var(--mut);background:#fff}
+.m-maalt{border-color:var(--ok);color:var(--ok)}
+.m-beregnet{border-color:var(--acc);color:var(--acc)}
+.m-skoennet{border-style:dashed;border-color:var(--acc);color:var(--acc)}
+.m-ikke{border-style:dashed;border-color:var(--adv);color:var(--adv)}
+.m-kendt{border-color:var(--fg);color:var(--fg)}
+.m-forventet{border-color:var(--mut)}
+
+/* Resultatsiden */
+.rside{background:#fff;border:1px solid var(--line);padding:20px 16px;margin:8px 0 24px;font-size:15.5px}
+.rside h2{font-size:26px;margin:0 0 4px}
+.rside h3{font-size:16.5px;margin:16px 0 6px}
+.rside p{margin:0 0 6px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:0 0 6px}
+.rs-meta{color:var(--mut);font-size:14px}
+.rs-konklusion{border-left:4px solid var(--bronze);background:var(--flade);padding:10px 14px;margin:12px 0;font-weight:500}
+.rs-konklusion.k-utilstraekkeligt,.rs-konklusion.k-ingen_gevinst,.rs-konklusion.k-tid_fejl_steget,.rs-konklusion.k-tid_kvalitet_ikke_maalt{border-left-color:var(--adv)}
+.rs-to{display:grid;grid-template-columns:1fr;gap:0 24px}
+.rs-tabel{border-collapse:collapse;width:100%;font-size:14px}
+.rs-tabel th,.rs-tabel td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.rs-tabel thead th{font-size:13px;color:var(--mut);border-bottom:1.5px solid var(--fg)}
+.rs-tabel thead th[scope=col]{text-align:right}
+.rs-tabel td.tal{text-align:right}
+.rs-pris{list-style:none;padding:0;margin:0 0 6px;font-size:14.5px}
+.rs-pris li{display:flex;flex-wrap:wrap;gap:2px 8px;padding:3px 0;border-bottom:1px solid var(--line)}
+.rs-pris li>span:first-child{flex:1 1 14em}
+.rs-forbehold{margin:0;padding-left:18px;font-size:14px}
+.rs-underskrift{display:flex;gap:40px;flex-wrap:wrap;margin-top:28px!important}
+.rs-underskrift span{border-top:1px solid var(--fg);padding-top:4px;min-width:14em;font-size:14px;white-space:pre}
+.rs-fod{font-size:12px;color:var(--mut);border-top:1px solid var(--line);padding-top:6px;margin-top:12px}
+@media (min-width:720px){.rs-to{grid-template-columns:1fr 1fr}.rside{padding:28px 32px}.rs-tabel td.tal{white-space:nowrap}}
+
+.fod{color:var(--mut);font-size:13.5px;border-top:1px solid var(--line);padding-top:12px;padding-bottom:24px}
+
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Udskrift: kun resultatsiden, på én A4-side, uden at forbehold skjules (MAALESAET.md §10). */
+@page{size:A4;margin:9mm 12mm}
+@media print{
+  body{background:#fff;font-size:9.5pt}
+  .top,.fod,.besked,.skip,.rs-handl,main>div>:not(.rside){display:none!important}
+  main{padding:0;max-width:none}
+  .w{padding:0;max-width:none}
+  .rside{border:0;padding:0;margin:0;font-size:9pt;line-height:1.3}
+  .rside h2{font-size:16pt}
+  .rside h3{font-size:10.5pt;margin:4pt 0 2pt}
+  .rside p{margin:0 0 3pt}
+  .rs-meta,.lille,.rs-forbehold,.rs-tabel,.rs-pris{font-size:8pt}
+  .rs-konklusion{margin:4pt 0;padding:4pt 8pt;background:none;border-left-width:3pt}
+  .rs-to{grid-template-columns:1fr 1fr;gap:0 14pt}
+  .rs-tabel th,.rs-tabel td{padding:1.5pt 4pt}
+  .rs-tabel td.tal{white-space:nowrap}
+  .rs-pris{columns:2;column-gap:14pt}
+  .rs-pris li{padding:1pt 0;break-inside:avoid}
+  .m{font-size:6.5pt;padding:0 3pt;margin-left:3pt;background:none}
+  .rs-underskrift{margin-top:10pt!important}
+  .rs-underskrift span{padding-top:2pt}
+  .rs-forbehold{columns:2;column-gap:14pt}
+  .rs-forbehold li{break-inside:avoid}
+  .rs-fod{font-size:7.5pt;margin-top:6pt;padding-top:3pt}
+  .m{line-height:1.2}
+  a{color:inherit;text-decoration:none}
+}

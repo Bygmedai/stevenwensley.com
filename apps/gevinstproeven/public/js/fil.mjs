@@ -1,0 +1,111 @@
+// Gevinstprøven · prøvefilen (BYG-1507, MAALESAET.md v1 §13 og Sirius' afgørelse C). Del af lagringslaget.
+// Filen har skemaversion, metodeversion og en kontrolsum (SHA-256 via Web Crypto). Kontrolsummen kan vise, at filen er
+// ændret, uden at summen er regnet om. Den er ikke en manipulationssikring og kaldes ikke sådan.
+import { SKEMA, METODE, VAERKTOEJ } from "./model.mjs";
+import { payloadFejl, ID } from "./validering.mjs";
+
+const TIDSPUNKT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,3})?Z$/;
+export const MAKS_BYTES = 20 * 1024 * 1024;
+const FELTER = ["schemaVersion", "methodVersion", "toolVersion", "trialId", "createdAt", "exportedAt", "payload", "integrity"];
+
+// Deterministisk serialisering: nøgler sorteret (JavaScripts standardsortering af UTF-16-kodeenheder), ingen mellemrum,
+// tal som JSON-tal, tekst normaliseret til NFC. Samme prøve giver altid de samme bytes.
+export function kanonisk(v) {
+  if (v === null) return "null";
+  if (typeof v === "boolean") return v ? "true" : "false";
+  if (typeof v === "number") {
+    if (!Number.isFinite(v)) throw new TypeError("Et tal i prøven er ikke endeligt");
+    return JSON.stringify(v);
+  }
+  if (typeof v === "string") return JSON.stringify(v.normalize("NFC"));
+  if (Array.isArray(v)) return `[${v.map(kanonisk).join(",")}]`;
+  if (typeof v === "object") return `{${Object.keys(v).sort().map((k) => `${JSON.stringify(k.normalize("NFC"))}:${kanonisk(v[k])}`).join(",")}}`;
+  throw new TypeError(`Prøven indeholder en værdi af typen ${typeof v}`);
+}
+
+export async function sha256(tekst) {
+  const h = await globalThis.crypto.subtle.digest("SHA-256", new TextEncoder().encode(tekst));
+  return [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+// Kontrolsummen dækker skemaversion, metodeversion, prøvens id, oprettelsestidspunkt og hele payload.
+// exportedAt og toolVersion er ikke med, så samme prøve giver samme sum ved hver eksport.
+const daekket = (f) => ({ schemaVersion: f.schemaVersion, methodVersion: f.methodVersion, trialId: f.trialId, createdAt: f.createdAt, payload: f.payload });
+export const kontrolsum = (f) => sha256(kanonisk(daekket(f)));
+
+// En prøve i redskabet: { trialId, createdAt, methodVersion, payload }.
+export async function lavFil(proeve, exportedAt) {
+  const f = {
+    schemaVersion: SKEMA,
+    methodVersion: proeve.methodVersion,
+    toolVersion: VAERKTOEJ,
+    trialId: proeve.trialId,
+    createdAt: proeve.createdAt,
+    exportedAt,
+    payload: proeve.payload,
+  };
+  f.integrity = { algorithm: "SHA-256", digest: await kontrolsum(f) };
+  return f;
+}
+
+// Filen skrives læseligt. Kontrolsummen regnes på den deterministiske form, så indrykningen er ligegyldig.
+export const filTekst = (f) => `${JSON.stringify(f, null, 2)}\n`;
+
+export const filnavn = (proeve) => {
+  const navn = (proeve.payload.anvendelse.loesning || "proeve").normalize("NFKD").replace(/[^\w-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40).toLowerCase() || "proeve";
+  return `gevinstproeven-${navn}-${proeve.trialId.slice(0, 8)}.json`;
+};
+
+// Læs en fil. Alt valideres, før noget gives videre: format, datatyper, versioner og kontrolsum.
+// Svaret er { ok: true, proeve } eller { ok: false, fejl: [tekster] }. En afvist fil ændrer intet.
+export async function laesFil(tekst) {
+  const nej = (...fejl) => ({ ok: false, fejl });
+  if (typeof tekst !== "string") return nej("Filen kunne ikke læses som tekst.");
+  if (new TextEncoder().encode(tekst).length > MAKS_BYTES) return nej("Filen er større end 20 MB og er ikke en prøvefil fra redskabet.");
+  let f;
+  try { f = JSON.parse(tekst); } catch { return nej("Filen er ikke en prøvefil: den er ikke gyldig JSON."); }
+  if (f === null || typeof f !== "object" || Array.isArray(f)) return nej("Filen er ikke en prøvefil.");
+  const ukendte = Object.keys(f).filter((k) => !FELTER.includes(k));
+  const mangler = FELTER.filter((k) => !Object.prototype.hasOwnProperty.call(f, k));
+  if (mangler.includes("schemaVersion")) return nej("Filen er ikke en prøvefil: den har ingen skemaversion.");
+  if (f.schemaVersion !== SKEMA) return nej(`Filen har skemaversion ${JSON.stringify(f.schemaVersion)}, som denne version af redskabet ikke kender. Den er ikke åbnet.`);
+  if (ukendte.length || mangler.length) return nej(...ukendte.map((k) => `Filen har et felt, redskabet ikke kender: ${k}.`), ...mangler.map((k) => `Filen mangler feltet ${k}.`));
+  if (f.methodVersion !== METODE) return nej(`Filen er lavet efter metodeversion ${JSON.stringify(f.methodVersion)}. Denne version af redskabet regner efter metodeversion ${METODE} og åbner den ikke.`);
+  const fejl = [];
+  if (typeof f.toolVersion !== "string" || !/^\d+\.\d+\.\d+$/.test(f.toolVersion)) fejl.push("Redskabets version i filen har en ukendt form.");
+  if (typeof f.trialId !== "string" || !ID.test(f.trialId)) fejl.push("Prøvens id har en ukendt form.");
+  for (const k of ["createdAt", "exportedAt"]) if (typeof f[k] !== "string" || !TIDSPUNKT.test(f[k])) fejl.push(`Tidspunktet ${k} har en ukendt form.`);
+  const i = f.integrity;
+  if (!i || typeof i !== "object" || Array.isArray(i) || Object.keys(i).sort().join() !== "algorithm,digest" || i.algorithm !== "SHA-256" || typeof i.digest !== "string" || !/^[0-9a-f]{64}$/.test(i.digest)) fejl.push("Filens kontrolsum har en ukendt form.");
+  if (fejl.length) return nej(...fejl);
+  let sum;
+  try { sum = await kontrolsum(f); } catch { return nej("Filen indeholder værdier, redskabet ikke kan læse."); }
+  if (sum !== i.digest) return nej("Kontrolsummen passer ikke: filen er ændret, efter den blev gemt, uden at summen er regnet om. Den er ikke åbnet.");
+  const pf = payloadFejl(f.payload);
+  if (pf.length) return nej(...pf.slice(0, 20).map((e) => `${e.felt} ${e.besked}.`), ...(pf.length > 20 ? [`… og ${pf.length - 20} fejl mere.`] : []));
+  return { ok: true, proeve: { trialId: f.trialId, createdAt: f.createdAt, methodVersion: f.methodVersion, payload: f.payload }, exportedAt: f.exportedAt };
+}
+
+// Læg registreringerne fra en anden fil af samme prøve til den åbne (en medarbejders delfil, MAALESAET.md §11).
+// Opgave-id'et forhindrer dobbelttælling. Findes en opgave begge steder med forskellige værdier, vinder den senest
+// opdaterede. Afgrænsningen og prisen i den anden fil bruges ikke. Funktionen ændrer ikke sine argumenter.
+export function flet(aaben, anden, nu) {
+  if (aaben.trialId !== anden.trialId) return { ok: false, fejl: ["Filen hører til en anden prøve. Kun registreringer fra samme prøve kan lægges til."] };
+  const payload = structuredClone(aaben.payload);
+  const efterId = new Map(payload.opgaver.map((o, i) => [o.id, i]));
+  const tal = { tilfoejet: 0, opdateret: 0, uaendret: 0, beholdt: 0 };
+  for (const o of anden.payload.opgaver) {
+    if (!efterId.has(o.id)) { payload.opgaver.push(structuredClone(o)); efterId.set(o.id, payload.opgaver.length - 1); tal.tilfoejet++; continue; }
+    const i = efterId.get(o.id);
+    if (kanonisk(payload.opgaver[i]) === kanonisk(o)) tal.uaendret++;
+    else if (o.opdateret > payload.opgaver[i].opdateret) { payload.opgaver[i] = structuredClone(o); tal.opdateret++; }
+    else tal.beholdt++;
+  }
+  payload.medarbejdere = [...new Set([...payload.medarbejdere, ...anden.payload.medarbejdere])].sort((a, b) => a.length - b.length || a.localeCompare(b, "da"));
+  if (payload.opgaver.length && !payload.laast) payload.laast = nu;
+  // Registreringerne skal også passe til den åbne prøves afgrænsning (fx dens kategorier for kompleksitet).
+  const pf = payloadFejl(payload);
+  if (pf.length) return { ok: false, fejl: ["Registreringerne i filen passer ikke til den åbne prøve og er ikke lagt til.", ...pf.slice(0, 10).map((e) => `${e.felt} ${e.besked}.`)] };
+  const felter = (p) => { const { opgaver, medarbejdere, laast, aendringer, ...rest } = p; return kanonisk(rest); };
+  return { ok: true, proeve: { ...aaben, payload }, ...tal, afgraensningAfviger: felter(aaben.payload) !== felter(anden.payload) };
+}
