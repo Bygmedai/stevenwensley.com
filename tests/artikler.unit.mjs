@@ -71,3 +71,16 @@ test("ingen opfordring til at skrive i kommentarerne: dem er der ingen af her", 
   // Steven 6/12: linjerne skal ud.
   for (const a of artikler) assert.doesNotMatch(read(`${a.permalink.slice(1)}index.html`), /kommentarerne/, a.permalink);
 });
+
+// QA 6/12 2026: importen fra LinkedIn lagde fire lister to gange, først som ét langt afsnit og lige under som liste
+// (bl.a. kildelisterne i «Kære offentlige leder» og «Boblen kan briste»). Ingen tekst må stå både som afsnit og som liste.
+test("ingen artikel viser en liste to gange: som afsnit og som liste", () => {
+  const tekst = (h) => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  for (const a of artikler) {
+    const h = read(a.permalink.slice(1) + "index.html");
+    for (const m of h.matchAll(/<p>((?:(?!<\/p>).)*)<\/p>\s*<(ul|ol)>((?:(?!<\/\2>).)*)<\/\2>/gs)) {
+      const punkter = [...m[3].matchAll(/<li>((?:(?!<\/li>).)*)<\/li>/gs)].map((x) => tekst(x[1]));
+      assert.notEqual(tekst(m[1]), punkter.join(" "), `${a.permalink}: «${tekst(m[1]).slice(0, 50)}…» står både som afsnit og som liste`);
+    }
+  }
+});
