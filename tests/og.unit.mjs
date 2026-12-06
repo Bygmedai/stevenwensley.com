@@ -81,7 +81,7 @@ test("reservebilledet er forsidens, og det gamle budskab er væk", () => {
 
 test("analysen og artiklerne er artikler, resten er website", () => {
   for (const url of sider) {
-    const type = (url.startsWith("/analyser/") && url !== "/analyser/") || url.startsWith("/artikler/") ? "article" : "website";
+    const type = (url.startsWith("/analyser/") && url !== "/analyser/") || (url.startsWith("/artikler/") && url !== "/artikler/") ? "article" : "website";
     assert.match(html(url), new RegExp(`<meta property="og:type" content="${type}">`), url);
   }
 });

@@ -78,6 +78,13 @@
       "linje": "Tre kommuners budgetmateriale regner med gevinster fra AI.",
       "sha256": "642a9143c6c0efa4078b6d61938e7b6f6ffc815bc570a36dcc8dd923ab98de5d"
     },
+    "/artikler/": {
+      "fil": "/assets/img/og-artikler.jpg",
+      "overskrift": "Artikler om AI, ledelse og ansvar",
+      "eyebrow": "Artikler",
+      "linje": null,
+      "sha256": "97c52847f057fbc48c9e7912ef517eb23b3d9fe8fafc754f4c298ca4ec6bbecc"
+    },
     "/artikler/ai-arbejder-mens-vi-sover/": {
       "fil": "/assets/img/og-artikler-ai-arbejder-mens-vi-sover.jpg",
       "overskrift": "AI arbejder allerede, mens vi sover. Men hvad får vi egentlig ud af det?",
