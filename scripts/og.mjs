@@ -89,7 +89,8 @@ async function tegn(data, fil) {
     }
   }, !!data.linje);
   const buf = await p.screenshot({ type: "jpeg", quality: 88 });
-  writeFileSync(`src${fil}`, buf);
+  // Et produkts billede ligger i src/produkter/ og kopieres kun med ud, når siden bygges (eleventy.config.js, BYG-1506).
+  writeFileSync(PRODUKTER.some((u) => ogFil(u) === fil) ? `src/produkter/${fil.split("/").pop()}` : `src${fil}`, buf);
   return { fil, ...data, sha256: createHash("sha256").update(buf).digest("hex") };
 }
 

@@ -49,7 +49,7 @@
       "titel": "Gevinstprøven",
       "anker": "/gevinstproeven/",
       "_afventer": "BYG-1506: siden er bygget og vises kun på previews, så længe kortet ikke er til salg. Før salg: redskabet (BYG-1507), prøven hele vejen igennem (BYG-1508) og Stevens ja. Priserne er Stevens ja 6/12 2026.",
-      "tekst": "Mål selv, hvad én AI-anvendelse giver: før, i fire uger med AI og efter. Resultatet står på én side, hvor hvert tal er målt, skønnet eller ikke målt. <a href=\"/gevinstproeven/\">Se Gevinstprøven</a>",
+      "tekst": "Mål selv, hvad én AI-anvendelse giver: arbejdet uden AI og med AI, med al tiden talt med. Resultatet står på én side, hvor hvert tal er målt, beregnet, skønnet eller ikke målt. <a href=\"/gevinstproeven/\">Se Gevinstprøven</a>",
       "priser": [
         {
           "navn": "Gevinstprøven",
@@ -63,7 +63,7 @@
           "pris": 35000,
           "fra": false,
           "tekst": "Gevinstprøven med gennemgang: 35.000 kr. ekskl. moms",
-          "indhold": "Desuden gennemgår jeg jeres resultatside og skriver under på, at metoden er fulgt."
+          "indhold": "Desuden gennemgår jeg i to timer jeres måle- og beregningsgrundlag sammen med jer, fx på skærmdeling, og skriver under på gennemgangen. Har metoden ikke kunnet følges, står afvigelserne i gennemgangen."
         }
       ],
       "handling": {

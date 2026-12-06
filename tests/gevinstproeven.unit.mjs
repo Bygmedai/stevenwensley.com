@@ -20,8 +20,11 @@ const tekst = (h) => h.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/
 const sider = (site) => readdirSync(site, { recursive: true }).filter((f) => f.endsWith(".html"));
 const ld = (h) => [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
 
-// Byg en kopi af sitet med et ændret kort og et givet miljø. Kopien deler node_modules med repoet.
-function byg(navn, { tilSalg, env }) {
+// Sætningen om økonomiske gevinster følger maaltOekonomi (tekst v1, Sirius' afgørelse G 6/12).
+const oekonomi = (m) => m === 0 ? "Ingen offentlig opgørelse af en økonomisk gevinst er fundet i de gennemgåede kilder." : `${m} har opgjort en økonomisk gevinst.`;
+
+// Byg en kopi af sitet med et ændret kort, evt. ændrede tal fra overblikket, og et givet miljø. Kopien deler node_modules med repoet.
+function byg(navn, { tilSalg, env, overblik }) {
   const rod = mkdtempSync(join(tmpdir(), `gevinstproeven-${navn}-`));
   for (const f of ["src", "scripts", "tests", "eleventy.config.js", "package.json", "CNAME", "BingSiteAuth.xml", "favicon.ico", "apple-touch-icon.png"]) if (existsSync(f)) cpSync(f, join(rod, f), { recursive: true });
   symlinkSync(resolve("node_modules"), join(rod, "node_modules"));
@@ -29,6 +32,10 @@ function byg(navn, { tilSalg, env }) {
   const d = JSON.parse(readFileSync(p, "utf8"));
   d.kort.find((k) => k.id === "gevinstproeven").tilSalg = tilSalg;
   writeFileSync(p, JSON.stringify(d, null, 2));
+  if (overblik) {
+    const q = join(rod, "src/_data/overblikket.json");
+    writeFileSync(q, JSON.stringify({ ...JSON.parse(readFileSync(q, "utf8")), ...overblik }, null, 2));
+  }
   const rent = Object.fromEntries(Object.entries(process.env).filter(([k]) => !["CF_PAGES_BRANCH", "VIS_UDKAST"].includes(k)));
   // Samme byg som CI og Cloudflare: Eleventy og kontrollen af nøglefilerne.
   execFileSync(process.execPath, ["scripts/build-publish.mjs"], { cwd: rod, env: { ...rent, ...env }, stdio: "pipe" });
@@ -59,6 +66,8 @@ test("main-bygget: siden findes, når kortet er til salg, og ellers findes den i
   assert.equal(findes, kort.tilSalg === true, findes ? "siden er bygget, men kortet er ikke til salg" : "kortet er til salg, men siden mangler");
   if (kort.tilSalg) return;
   assert.doesNotMatch(readFileSync(join(site, "sitemap.xml"), "utf8"), /gevinstproeven/);
+  // Haruki 6/12: heller ikke delebilledet eller nogen anden fil må kunne hentes, før kortet er til salg.
+  assert.deepEqual(readdirSync(site, { recursive: true }).filter((f) => /gevinstpr/i.test(f)), [], "filer med produktets navn i bygget");
   for (const f of sider(site)) {
     const h = readFileSync(join(site, f), "utf8");
     assert.doesNotMatch(h, /href="[^"]*\/gevinstproeven\//, `${f} peger på siden`);
@@ -74,9 +83,11 @@ test("preview: siden kan ses, mærket som udkast, med noindex, uden for sitemap,
     assert.match(h, /<div class="udkast-m" role="note">/);
     assert.match(h, /<meta name="robots" content="noindex, nofollow">/);
     assert.match(h, /<h1>Mål, hvad jeres AI faktisk giver\.<\/h1>/);
+    assert.ok(existsSync(join(site, "assets/img/og-gevinstproeven.jpg")), "previewet har sidens delebillede");
     // Tallene står med dato og kommer fra overblikket.json.
     const t = tekst(h);
     assert.ok(t.includes(`Af ${o.myndigheder} myndigheder i AI-overblikket har ${o.forventet} skrevet en forventet gevinst fra AI ind i egne dokumenter, ${o.forventetOekonomi} af dem økonomisk.`), "tallene");
+    assert.ok(t.includes(`${o.maalt} ${o.maalt === 1 ? "myndighed har" : "har"} opgjort effekten med tal. ${oekonomi(o.maaltOekonomi)}`), "de målte");
     assert.ok(t.includes(`aflæst ${o.aflaest}`), "datoen");
     for (const p of kort.priser) assert.ok(t.includes(p.tekst), p.tekst);
     assert.doesNotMatch(readFileSync(join(site, "sitemap.xml"), "utf8"), /gevinstproeven/);
@@ -88,12 +99,25 @@ test("preview: siden kan ses, mærket som udkast, med noindex, uden for sitemap,
   } finally { ryd(); }
 });
 
+test("sætningen om økonomiske gevinster følger maaltOekonomi og står aldrig fast", () => {
+  // Byg med det modsatte af det, data siger nu, så begge grene er prøvet, uanset hvad overblikket viser.
+  const m = o.maaltOekonomi === 0 ? 2 : 0;
+  const { site, ryd } = byg("oekonomi", { tilSalg: false, env: { CF_PAGES_BRANCH: "vilde/byg-1506-gevinstproeven-side" }, overblik: { maaltOekonomi: m } });
+  try {
+    const t = tekst(readFileSync(join(site, "gevinstproeven/index.html"), "utf8"));
+    assert.ok(t.includes(oekonomi(m)), oekonomi(m));
+    assert.ok(!t.includes(oekonomi(o.maaltOekonomi)), `den anden gren står stadig: ${oekonomi(o.maaltOekonomi)}`);
+  } finally { ryd(); }
+});
+
 test("modprøve med kortet til salg: siden står i sitemap uden udkastmærke, og priserne står ordret ens på siden, i hylden og i de strukturerede data", () => {
   const { site, ryd } = byg("til-salg", { tilSalg: true, env: { CF_PAGES_BRANCH: "main" } });
   try {
     const h = readFileSync(join(site, "gevinstproeven/index.html"), "utf8");
     assert.doesNotMatch(h, /udkast-m|name="robots"/);
     assert.match(h, /<link rel="canonical" href="https:\/\/stevenwensley\.com\/gevinstproeven\/">/);
+    assert.match(h, /<meta property="og:image" content="https:\/\/stevenwensley\.com\/assets\/img\/og-gevinstproeven\.jpg">/);
+    assert.ok(existsSync(join(site, "assets/img/og-gevinstproeven.jpg")), "delebilledet er med, når kortet er til salg");
     assert.match(readFileSync(join(site, "sitemap.xml"), "utf8"), /<loc>https:\/\/stevenwensley\.com\/gevinstproeven\/<\/loc>/);
     const r = readFileSync(join(site, "saadan-kan-jeg-hjaelpe/index.html"), "utf8");
     assert.match(r, /<h4><a href="\/gevinstproeven\/">Gevinstprøven<\/a><\/h4>/, "hylden linker til siden");
