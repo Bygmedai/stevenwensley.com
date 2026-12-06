@@ -85,4 +85,10 @@ description: "Jeg følger, hvad 178 myndigheder skriver om AI, og hjælper leder
 </dl>
 <p class="mt"><a href="/om-mig/">Mød mig →</a></p></div></div></section>
 
+{#- Artiklerne (6/12 2026): de tre nyeste fra /artikler/, så forsiden viser, hvad Steven mener nu. -#}
+{%- from "artikler.njk" import kort %}
+<section id="artikler"><div class="w"><span class="eyebrow">Artikler</span><h2>Det skriver jeg om lige nu</h2>
+{{ kort((collections.artikel | reverse).slice(0, 3)) }}
+<p class="mt"><a href="/artikler/">Alle artikler →</a></p></div></section>
+
 <section id="kontakt"><div class="w"><div class="band"><h2>Hvilken beslutning skubber I foran jer?</h2><p>Tag en opgave, en plan eller en budgetlinje med. Så taler vi om, hvad der skal ændres, og om jeg er den rette til at hjælpe.</p><a class="btn" href="{{ site.cta.url }}">{{ site.cta.text }}</a></div></div></section>

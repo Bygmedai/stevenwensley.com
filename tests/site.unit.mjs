@@ -10,10 +10,10 @@ const URL = "https://stevenwensley.com";
 const read = (p) => readFileSync(join(SITE, p), "utf8");
 const HOVED = ["index.html", "programledelse/index.html", "saadan-kan-jeg-hjaelpe/index.html", "oplaeg/index.html", "spoergsmaal/index.html", "om-mig/index.html", "kontakt/index.html"];
 // Analyserne (salgsplanen 19/11 2026) skal overholde de samme regler som resten af sitet.
-const SIDER = [...HOVED, "privatliv/index.html", "analyser/index.html", "analyser/gevinsten-staar-i-budgettet/index.html"];
+const SIDER = [...HOVED, "privatliv/index.html", "analyser/index.html", "analyser/gevinsten-staar-i-budgettet/index.html", "artikler/index.html"];
 // Artiklerne (6/12 2026): Stevens egne tekster, høstet fra LinkedIn. De følger sidens faste regler (én h1, dansk, kontakt, canonical, sitemap, ingen scripts, ingen døde links).
 // Ordreglerne for det gamle site prøves ikke på dem: de er hans tekster, og ordvalget er hans afgørelse. Tallet for erfaringen (20 år) prøves også her.
-const ARTIKLER = existsSync(join(SITE, "artikler")) ? readdirSync(join(SITE, "artikler")).map((d) => `artikler/${d}/index.html`) : [];
+const ARTIKLER = existsSync(join(SITE, "artikler")) ? readdirSync(join(SITE, "artikler"), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `artikler/${d.name}/index.html`) : [];
 const ALLE = [...SIDER, ...ARTIKLER];
 const sti = (side) => "/" + side.replace("index.html", "");
 

@@ -12,7 +12,7 @@ for (const p of PAGES) {
     expect(res && res.status()).toBe(200);
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('header a.btn[href="/kontakt/"]')).toBeVisible();
-    await expect(page.locator('nav[aria-label="Hovedmenu"] a')).toHaveCount(4);
+    await expect(page.locator('nav[aria-label="Hovedmenu"] a')).toHaveCount(5);
     await expect(page.locator('footer')).toContainText('CVR 37244449');
     expect(fejl).toEqual([]);
   });
