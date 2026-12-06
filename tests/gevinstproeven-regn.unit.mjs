@@ -2,11 +2,11 @@
 // og Sirius' acceptprøver (SIRIUS-AFGOERELSE-2026-12-06.md, afsnit H). Data er syntetiske (tests/gevinstproeven-data.mjs).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { beregn, percentil, samletTid } from "../apps/gevinstproeven/public/js/regn.mjs";
+import { beregn, percentil, samletTid, gulvTal } from "../apps/gevinstproeven/public/js/regn.mjs";
 import { opgaveFejl, afgraensningFejl } from "../apps/gevinstproeven/public/js/validering.mjs";
 import { tomPayload, tomOpgave } from "../apps/gevinstproeven/public/js/model.mjs";
 import { maaltTekster, udenforTekst } from "../apps/gevinstproeven/public/js/resultat.mjs";
-import { serie, proeve, medPris, opgave, hverdage, gennemfoert } from "./gevinstproeven-data.mjs";
+import { serie, proeve, medPris, opgave, hverdage, gennemfoert, PERIODER } from "./gevinstproeven-data.mjs";
 
 const naer = (a, b, besked) => assert.ok(Math.abs(a - b) < 1e-9, `${besked}: ${a} ≠ ${b}`);
 // 30 opgaver på hver side, fem medarbejdere og 15 dage: over gulvet.
@@ -54,36 +54,68 @@ test("H · nul eller negativ nettogevinst bevares, og der er ingen prisbrøk og 
   }
 });
 
-test("en tidsforskel, der ikke står alene, kaldes ikke gevinst og giver ingen pris pr. frigjort time (Harukis fund 1)", () => {
+test("A1 · en positiv tidsforskel, der ikke står alene, giver ingen afledte beløb: ingen måned, værdisat tid eller pris pr. time", () => {
   const u = over("uden", () => [10, 2, 0], (i) => ({ fejl: i < 3 }));
   const tilfaelde = {
-    tid_fejl_steget: over("med", () => [8, 2, 0], (i) => ({ fejl: i < 8 })),
-    tid_kvalitet_ikke_maalt: over("med", () => [8, 2, 0], () => ({ kontrolleret: false, fejl: null })),
+    fejl_steget: over("med", () => [8, 2, 0], (i) => ({ fejl: i < 8 })),
+    kvalitet_ikke_maalt: over("med", () => [8, 2, 0], () => ({ kontrolleret: false, fejl: null })),
   };
-  for (const [konklusion, m] of Object.entries(tilfaelde)) {
+  for (const [grund, m] of Object.entries(tilfaelde)) {
     const r = beregn(proeve([...u, ...m], (p) => { medPris(p); p.timesats = { kroner: 450, kilde: "Syntetisk" }; }).payload);
-    assert.equal(r.konklusion, konklusion);
-    assert.equal(r.pris.prTime.beregnet, false, konklusion);
-    assert.equal(r.pris.prTime.grund, "tid_staar_ikke_alene", konklusion);
-    const ord = maaltTekster(r).map(([x]) => x);
-    assert.deepEqual(ord.slice(0, 2), ["Tidsforskel pr. opgave: 2 minutter kortere med AI", "Tidsforskel pr. måned: 13,3 timer ved 400 opgaver"], konklusion);
-    assert.doesNotMatch(ord.join(" "), /Gevinst|frigjort/, konklusion);
+    assert.equal(r.tid.prOpgave, 2, `${grund}: tidsforskellen vises stadig`);
+    assert.equal(r.maaned, null, grund);
+    assert.equal(r.vaerdisat, null, grund);
+    assert.equal(r.pris.prTime.beregnet, false, grund);
+    assert.equal(r.pris.prTime.grund, grund);
+    assert.deepEqual(maaltTekster(r).map(([x]) => x), ["Tidsforskel pr. opgave: 2 minutter kortere med AI"], grund);
+    assert.ok(r.foelsomhed && r.sider.uden.median !== null, `${grund}: følsomhed og median bevares`);
   }
-  // Modprøve: en gevinst, der står alene, hedder gevinst og frigjort tid og har en pris pr. time.
-  const g = beregn(proeve([...u, ...over("med", () => [8, 2, 0], (i) => ({ fejl: i < 2 }))], medPris).payload);
+  // Modprøve: en gevinst, der står alene, giver måned, værdisat tid og pris pr. time.
+  const g = beregn(proeve([...u, ...over("med", () => [8, 2, 0], (i) => ({ fejl: i < 2 }))], (p) => { medPris(p); p.timesats = { kroner: 450, kilde: "Syntetisk" }; }).payload);
   assert.equal(g.konklusion, "gevinst");
   assert.deepEqual(maaltTekster(g).map(([x]) => x).slice(0, 2), ["Gevinst pr. opgave: 2 minutter", "Pr. måned: 13,3 timer frigjort ved 400 opgaver"]);
-  assert.equal(g.pris.prTime.beregnet, true);
+  assert.ok(g.vaerdisat && g.pris.prTime.beregnet);
 });
 
-test("registreringer uden for deres måleperiode tælles og siges (Harukis fund 3)", () => {
-  const u = over("uden", () => [10, 2, 0]);
+test("S3 · delvis kvalitetskontrol uden en beskrevet udvælgelse er et utilstrækkeligt kvalitetsgrundlag", () => {
+  const u = over("uden", () => [10, 2, 0], (i) => ({ kontrolleret: i === 0, fejl: i === 0 ? false : null }));
+  const m = over("med", () => [8, 2, 0], (i) => ({ kontrolleret: i === 0, fejl: i === 0 ? false : null }));
+  const uden = beregn(proeve([...u, ...m], medPris).payload);
+  assert.equal(uden.sider.uden.kontroldaekning, 1 / 30);
+  assert.equal(uden.kvalitet, "delvis_uden_regel");
+  assert.equal(uden.konklusion, "tid_kvalitet_ikke_maalt");
+  assert.equal(uden.maaned, null);
+  assert.equal(uden.pris.prTime.grund, "kvalitet_delvis");
+  // Med en beskrevet udvælgelse holdes fejlandelene op mod hinanden som ellers.
+  const med = beregn(proeve([...u, ...m], (p) => { medPris(p); p.kvalitet.udvaelgelse = "Første opgave hver dag"; }).payload);
+  assert.equal(med.kvalitet, "ikke_steget");
+  assert.equal(med.konklusion, "gevinst");
+});
+
+test("A3 · en opgave uden for sin måleperiode bevares, men indgår ikke i gulv, tid, fejl og følsomhed", () => {
+  const u = over("uden", (i) => (i === 0 ? [99, 2, 0] : [10, 2, 0]), (i) => ({ fejl: i === 0 }));
   u[0] = { ...u[0], dato: "2026-02-10" }; // en opgave uden AI dateret i perioden med AI
-  const r = beregn(proeve([...u, ...over("med", () => [8, 2, 0])]).payload);
+  const p = proeve([...u, ...over("med", () => [8, 2, 0])]).payload;
+  const r = beregn(p);
   assert.deepEqual(r.udenforPeriode, { uden: 1, med: 0 });
-  assert.equal(r.sider.uden.registreret, 30, "den tæller med");
-  assert.match(udenforTekst(r), /^Bemærk: 1 registrering ligger uden for sin måleperiode \(uden AI 1, med AI 0\) og tæller med\.$/);
-  assert.equal(udenforTekst(beregn(proeve([...over("uden", () => [10, 2, 0]), ...over("med", () => [8, 2, 0])]).payload)), null);
+  assert.equal(p.opgaver.length, 60, "bevaret i prøven");
+  assert.equal(r.sider.uden.registreret, 29, "udeladt af siden");
+  assert.equal(r.sider.uden.gennemsnit, 12, "den lange tid tæller ikke");
+  assert.equal(r.sider.uden.fejl, 0, "dens fejl tæller ikke");
+  assert.equal(r.gulvNaaet, false, "29 opgaver er under gulvet");
+  assert.equal(r.konklusion, "utilstraekkeligt");
+  assert.match(udenforTekst(r), /^Bemærk: 1 registrering ligger uden for sin måleperiode \(uden AI 1, med AI 0\)\. Den er bevaret i prøven, men udeladt af beregningen\.$/);
+});
+
+test("A3 · registreringen og regnemodulet tæller gulvet ens, også når afgrænsningen ændres bagefter", () => {
+  const p = proeve([...over("uden", () => [10, 2, 0]), ...over("med", () => [8, 2, 0])]).payload;
+  const ens = () => { const r = beregn(p); const g = gulvTal(p); assert.deepEqual(g, { uden: { opgaver: r.sider.uden.maalt, medarbejdere: r.sider.uden.medarbejdere, dage: r.sider.uden.dage }, med: { opgaver: r.sider.med.maalt, medarbejdere: r.sider.med.medarbejdere, dage: r.sider.med.dage } }); return g; };
+  assert.equal(ens().uden.opgaver, 30);
+  p.perioder.uden.til = "2026-01-20"; // perioden forkortes, efter der er registreret
+  const g = ens();
+  assert.ok(g.uden.opgaver < 30, "færre opgaver indgår");
+  assert.equal(beregn(p).konklusion, "utilstraekkeligt");
+  assert.equal(p.opgaver.length, 60, "intet slettes");
 });
 
 test("H · manglende kontroltid: ingen påstand om nettogevinst, og den manglende tid bliver ikke nul", () => {
@@ -155,20 +187,58 @@ test("H · uens perioder for pris og effekt: ingen pris pr. frigjort time", () =
   assert.equal(r.pris.prTime.grund, "uens_perioder");
 });
 
-test("pris pr. frigjort time: kendte beløb over de timer, der omregnes til samme periode, og titlen kender sine dele", () => {
+test("pris pr. frigjort time: løbende, kendte beløb over de timer, der omregnes til prisens periode; engangsudgifter står for sig", () => {
   const r = beregn(proeve([...over("uden", () => [10, 2, 0]), ...over("med", () => [8, 2, 0])], medPris).payload);
   const t = r.pris.prTime;
   const maaneder = 89 / (365.25 / 12); // 1. februar til 30. april 2026
   naer(t.maaneder, maaneder, "måneder");
   naer(t.timer, ((2 * 400) / 60) * maaneder, "timer");
-  assert.equal(t.sum, 42000);
-  naer(t.kroner, 42000 / t.timer, "kroner pr. time");
-  assert.deepEqual(t.med, ["licens", "oplaering"]);
-  assert.deepEqual(t.udeladt, ["anskaffelse", "projekttid", "drift"]);
+  assert.equal(t.sum, 30000, "kun licensen; oplæringen er en engangsudgift");
+  naer(t.kroner, 30000 / t.timer, "kroner pr. time");
+  assert.deepEqual(t.med, ["licens"]);
+  assert.deepEqual(t.engang, ["oplaering"]);
+  assert.equal(t.beloebstype, "faktisk");
+  assert.deepEqual(t.udeladt, ["anskaffelse", "oplaering", "projekttid", "drift"]);
   // Projekttid, der er talt med andetsteds, kommer ikke med igen.
   const p = proeve([...over("uden", () => [10, 2, 0]), ...over("med", () => [8, 2, 0])], medPris).payload;
   p.pris.dele.projekttid = { ...p.pris.dele.licens, beloeb: 5000, taltAndetsteds: true };
   assert.ok(beregn(p).pris.prTime.udeladt.includes("projekttid"));
+});
+
+test("S1 · intet prisforhold for en anden enhed, uforenelige beløbstyper, kun engangsudgifter eller en periode, der ikke dækker målingen", () => {
+  const grund = (tilpas) => { const p = proeve([...over("uden", () => [10, 2, 0]), ...over("med", () => [8, 2, 0])], medPris).payload; tilpas(p); return beregn(p).pris.prTime; };
+  assert.equal(grund(() => {}).beregnet, true, "modprøve");
+  assert.equal(grund((p) => { p.pris.afgraensning.sammeSomMaalingen = false; }).grund, "anden_afgraensning");
+  assert.equal(grund((p) => { p.pris.afgraensning.sammeSomMaalingen = null; }).grund, "anden_afgraensning");
+  assert.equal(grund((p) => { p.pris.dele.drift = { ...p.pris.dele.licens, beloeb: 8000, beloebstype: "budget" }; }).grund, "uens_beloebstyper");
+  assert.equal(grund((p) => { p.pris.dele.licens.hyppighed = "engang"; }).grund, "kun_engangsudgifter");
+  assert.equal(grund((p) => { p.pris.dele.licens.hyppighed = ""; }).grund, "mangler_hyppighed");
+  assert.equal(grund((p) => { p.pris.afgraensning.fra = "2026-02-15"; p.pris.dele.licens.fra = "2026-02-15"; }).grund, "periode_daekker_ikke_maalingen");
+});
+
+test("S2 · omregning til en måned kræver en kilde og den målte arbejdsgang", () => {
+  const r = (tilpas) => { const p = proeve([...over("uden", () => [10, 2, 0]), ...over("med", () => [8, 2, 0])], (x) => { medPris(x); x.timesats = { kroner: 450, kilde: "Syntetisk" }; }).payload; tilpas(p); return beregn(p); };
+  assert.ok(r(() => {}).maaned, "modprøve");
+  const udenKilde = r((p) => { p.maanedligMaengde.kilde = ""; });
+  assert.equal(udenKilde.maaned, null);
+  assert.equal(udenKilde.vaerdisat, null);
+  assert.equal(udenKilde.maanedGrund, "ingen_kilde");
+  assert.ok(maaltTekster(udenKilde).some(([x]) => x === "Ingen omregning til en måned: opgavemængden har ingen kilde."));
+  assert.equal(r((p) => { p.maanedligMaengde.sammeArbejdsgang = false; }).maanedGrund, "anden_arbejdsgang");
+  assert.equal(r((p) => { p.maanedligMaengde.antal = null; }).maanedGrund, "ingen_maengde");
+});
+
+test("valg 3 og 8 · en sammenligningsgruppe i forskellige perioder og en tid over et døgn giver advarsler, ikke afvisninger", () => {
+  const p = proeve([...over("uden", () => [10, 2, 0]), ...over("med", (i) => (i === 0 ? [1500, 2, 0] : [8, 2, 0]))]).payload;
+  p.sammenligning = "comparison_group";
+  const r = beregn(p);
+  assert.deepEqual(r.advarsler, ["sammenligningsgruppe_uden_samme_periode"], "januar og februar overlapper ikke");
+  assert.equal(r.overEtDoegn, 1);
+  p.perioder.uden = { fra: "2026-02-09", til: "2026-02-27" };
+  assert.deepEqual(beregn(p).advarsler, [], "samme periode efter indkøringen");
+  p.sammenligning = "before_after";
+  p.perioder.uden = { ...PERIODER.uden };
+  assert.deepEqual(beregn(p).advarsler, [], "før og efter må ligge i hver sin periode");
 });
 
 test("fejl: andel blandt kontrollerede; stiger fejlene eller mangler kvaliteten, står tiden ikke alene", () => {
@@ -222,12 +292,16 @@ test("validering af en opgave: tilstand, grund, fejl, medarbejder og periode", (
   assert.deepEqual(felter({ ...ok, tilstand: "" }), ["tilstand"]);
   assert.deepEqual(felter({ ...ok, tilstand: "fravalgt", grund: "" }), ["grund"]);
   assert.deepEqual(felter({ ...ok, tilstand: "fravalgt", grund: "virkede_ikke" }), []);
+  // Valg 1 (Sirius): «Løsningen var ikke tilgængelig» er en grund til fravalg, ikke til «ikke egnet».
+  assert.deepEqual(felter({ ...ok, tilstand: "fravalgt", grund: "ikke_tilgaengelig" }), []);
+  assert.deepEqual(felter({ ...ok, tilstand: "ikke_egnet", grund: "ikke_tilgaengelig" }), ["grund"]);
   assert.deepEqual(felter({ ...ok, kontrolleret: false }), ["fejl"]);
   assert.deepEqual(felter({ ...ok, medarbejder: "Q" }), ["medarbejder"]);
   assert.deepEqual(felter({ ...ok, dato: "2026-03-10" }), ["dato"]);
   assert.deepEqual(felter({ ...ok, side: "uden", dato: "2026-01-06" }), ["tilstand"]);
   assert.deepEqual(felter({ ...ok, udfoerelse: -1 }), ["udfoerelse"]);
-  assert.deepEqual(felter({ ...ok, kontrol: 1441 }), ["kontrol"]);
+  // Valg 8 (Sirius): over et døgn er en advarsel, ikke en afvisning.
+  assert.deepEqual(felter({ ...ok, kontrol: 1441 }), []);
   assert.deepEqual(felter({ ...ok, dato: "2026-02-30" }), ["dato"]);
   assert.deepEqual(felter({ ...tomOpgave(), id: ok.id, side: "uden", dato: "2026-01-06", medarbejder: "A", opdateret: ok.opdateret }), [], "alle tider tomme er tilladt: ikke målt");
 });

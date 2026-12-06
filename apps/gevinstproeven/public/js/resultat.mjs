@@ -4,7 +4,7 @@
 // eller ikke målt (§9 regel 11), og hver prisdel faktisk, budget, skøn eller ikke kendt.
 import { h, tal, kr, pct, dato, periode, kortPeriode, tidspunkt, maerke } from "./dom.mjs";
 import { beregn } from "./regn.mjs";
-import { SAMMENLIGNING, TILSTANDE, PRISDELE, BELOEBSTYPER, DAEKNING, FRIGJORT, GULV, UNDERSKRIFT, navnPaa } from "./model.mjs";
+import { SAMMENLIGNING, TILSTANDE, PRISDELE, BELOEBSTYPER, DAEKNING, FRIGJORT, GULV, UNDERSKRIFT, IKKE_UNDERSKREVET, navnPaa } from "./model.mjs";
 import { FELTNAVNE } from "./registrering.mjs";
 
 const minutter = (x) => (x === null || x === undefined ? "ikke målt" : `${tal(x)} min.`);
@@ -31,12 +31,17 @@ export function konklusionstekst(r) {
   const kortere = `Med AI tog en opgave i gennemsnit ${tal(g)} minutter kortere tid end uden, når al tiden er talt med`;
   if (r.konklusion === "gevinst") return `${kortere}, og andelen af fejl steg ikke.`;
   if (r.konklusion === "tid_fejl_steget") return `${kortere}, men andelen af fejl steg fra ${pct(U.fejlAndel)} til ${pct(M.fejlAndel)}. Tidsforskellen står derfor ikke alene som en gevinst.`;
+  if (r.kvalitet === "delvis_uden_regel") return `${kortere}, men kun en del af opgaverne er kontrolleret, og det er ikke beskrevet, hvordan de blev valgt. Tidsforskellen står derfor ikke alene som en gevinst.`;
   return `${kortere}, men kvaliteten er ikke målt på begge sider. Tidsforskellen står derfor ikke alene som en gevinst.`;
 }
 
-// Blokken «Målt»: ordene følger konklusionen (MAALESAET.md §9 regel 6 og 10). Kun en gevinst, der står alene, kaldes gevinst
-// og frigjort tid. Steg fejlene, eller er kvaliteten ikke målt, er det en tidsforskel; ved nul eller merforbrug står
-// forskellen pr. opgave alene uden omregning (Harukis gennemgang af #146, fund 1 og 2).
+// Blokken «Målt» efter Sirius' tabel (A1): tidsforskellen pr. opgave vises altid over gulvet; omregning til måned, værdisat
+// tid og pris pr. frigjort time kun ved en gevinst, der står alene. Ved nul står «ingen forskel», ved merforbrug merforbruget.
+const MAANEDGRUND = {
+  ingen_maengde: "der er ingen opgavemængde pr. måned",
+  ingen_kilde: "opgavemængden har ingen kilde",
+  anden_arbejdsgang: "det er ikke angivet, at opgavemængden gælder den målte arbejdsgang",
+};
 export function maaltTekster(r) {
   const g = r.tid;
   if (!g) return [["Gevinst pr. opgave: ikke beregnet, fordi gulvet ikke er nået.", "ikke målt"]];
@@ -44,16 +49,29 @@ export function maaltTekster(r) {
   if (r.konklusion === "gevinst") ud.push([`Gevinst pr. opgave: ${tal(g.prOpgave)} minutter`, "beregnet"]);
   else if (r.konklusion === "ingen_gevinst") ud.push([Math.abs(g.prOpgave) < 0.05 ? "Ingen forskel pr. opgave" : `Merforbrug pr. opgave: ${tal(abs(g.prOpgave))} minutter`, "beregnet"]);
   else ud.push([`Tidsforskel pr. opgave: ${tal(g.prOpgave)} minutter kortere med AI`, "beregnet"]);
-  if (r.maaned) ud.push([r.konklusion === "gevinst" ? `Pr. måned: ${tal(r.maaned.timer)} timer frigjort ved ${tal(r.maaned.antal, 0)} opgaver` : `Tidsforskel pr. måned: ${tal(r.maaned.timer)} timer ved ${tal(r.maaned.antal, 0)} opgaver`, "skønnet"]);
+  if (r.maaned) ud.push([`Pr. måned: ${tal(r.maaned.timer)} timer frigjort ved ${tal(r.maaned.antal, 0)} opgaver`, "skønnet"]);
+  else if (r.konklusion === "gevinst" && MAANEDGRUND[r.maanedGrund]) ud.push([`Ingen omregning til en måned: ${MAANEDGRUND[r.maanedGrund]}.`, "ikke målt"]);
   if (r.vaerdisat) ud.push([`Værdisat tid: ${kr(r.vaerdisat.kroner)} pr. måned ved ${kr(r.vaerdisat.sats)} i timen, ikke en kontant besparelse`, "skønnet"]);
   return ud;
 }
 
-// Registreringer uden for deres måleperiode tæller med, men det skal kunne ses (Harukis fund 3).
+// Registreringer uden for deres måleperiode er bevaret i prøven, men udeladt af beregningen (Sirius A3).
 export function udenforTekst(r) {
   const n = r.udenforPeriode.uden + r.udenforPeriode.med;
   if (!n) return null;
-  return `Bemærk: ${n} ${n === 1 ? "registrering ligger" : "registreringer ligger"} uden for ${n === 1 ? "sin" : "deres"} måleperiode (uden AI ${r.udenforPeriode.uden}, med AI ${r.udenforPeriode.med}) og tæller med.`;
+  return n === 1
+    ? `Bemærk: 1 registrering ligger uden for sin måleperiode (uden AI ${r.udenforPeriode.uden}, med AI ${r.udenforPeriode.med}). Den er bevaret i prøven, men udeladt af beregningen.`
+    : `Bemærk: ${n} registreringer ligger uden for deres måleperiode (uden AI ${r.udenforPeriode.uden}, med AI ${r.udenforPeriode.med}). De er bevaret i prøven, men udeladt af beregningen.`;
+}
+
+// Advarslerne under «Tid og fejl»: opgaver uden for perioden, en sammenligningsgruppe uden samme periode (valg 3) og tider
+// over et døgn (valg 8).
+export function advarsler(r) {
+  return [
+    udenforTekst(r),
+    r.advarsler.includes("sammenligningsgruppe_uden_samme_periode") ? "Bemærk: sammenligningsgruppen er ikke målt i samme periode efter indkøringen. En sammenligningsgruppe måles samtidig." : null,
+    r.overEtDoegn ? `Bemærk: ${r.overEtDoegn} ${r.overEtDoegn === 1 ? "registrering har" : "registreringer har"} en tid over 1.440 minutter. Kontrollér ${r.overEtDoegn === 1 ? "den" : "dem"}.` : null,
+  ].filter(Boolean);
 }
 
 export function modsatTekst(r) {
@@ -78,7 +96,7 @@ export function forbehold(r) {
     "Prøven viser ikke en årsagseffekt.",
     "Prøven måler fejl efter jeres egne kriterier, ikke kvaliteten for borgeren.",
     "Kvartilerne beskriver, hvor forskellige opgaverne er. De er ikke usikkerheden på gevinsten.",
-    `Gulvet på ${GULV.opgaver} opgaver, ${GULV.medarbejdere} medarbejdere og ${GULV.dage} arbejdsdage er et praktisk minimum, ikke en statistisk garanti.`,
+    `Gulvet (${GULV.opgaver} opgaver, ${GULV.medarbejdere} medarbejdere og ${GULV.dage} dage pr. side) er et praktisk minimum, ikke en statistisk garanti.`,
     r.maaned ? "Kapaciteten pr. måned er en omregning af fire ugers måling, ikke en måling over en måned eller et år." : null,
     "Tiden er ikke omregnet til en kontant besparelse. Der er ingen lønbesparelse, ROI eller tilbagebetalingstid.",
   ].filter(Boolean);
@@ -87,7 +105,15 @@ export function forbehold(r) {
 const PRISGRUND = {
   ingen_maanedlig_kapacitet: "Der er ingen beregnet kapacitet pr. måned.",
   ingen_positiv_gevinst: "Kapacitetsgevinsten er nul eller negativ.",
-  tid_staar_ikke_alene: "Tidsforskellen står ikke alene som en gevinst, fordi fejlene steg eller kvaliteten ikke er målt.",
+  under_gulvet: "Gulvet er ikke nået.",
+  fejl_steget: "Fejlene steg, så tidsforskellen står ikke alene som en gevinst.",
+  kvalitet_ikke_maalt: "Kvaliteten er ikke målt på begge sider, så tidsforskellen står ikke alene som en gevinst.",
+  kvalitet_delvis: "Kun en del af opgaverne er kontrolleret uden en beskrevet udvælgelse, så tidsforskellen står ikke alene som en gevinst.",
+  anden_afgraensning: "Det er ikke angivet, at prisen gælder den samme organisatoriske enhed og arbejdsgang, som er målt.",
+  periode_daekker_ikke_maalingen: "Prisens periode dækker ikke perioden med AI.",
+  kun_engangsudgifter: "De kendte beløb er engangsudgifter, og de står for sig.",
+  mangler_hyppighed: "En prisdel med beløb mangler at sige, om den er engang eller løbende.",
+  uens_beloebstyper: "Prisdelene blander faktisk afholdte beløb, budget og skøn.",
   ingen_prisperiode: "Prisens periode er ikke angivet.",
   ingen_kendte_beloeb: "Ingen prisdel har et kendt beløb.",
   uens_perioder: "Prisdelene gælder ikke samme periode som prisens afgrænsning.",
@@ -129,27 +155,29 @@ export function resultatside(proeve, r, sum) {
         h("tbody", {},
           raekke("Målte opgaver (registreret)", `${U.maalt} (${U.registreret})`, `${M.maalt} (${M.registreret})`, maerke("målt")),
           raekke("Medarbejdere og arbejdsdage", `${U.medarbejdere} og ${U.dage}`, `${M.medarbejdere} og ${M.dage}`, maerke("målt")),
-          raekke("Målingens datoer", kortPeriode(U.fra, U.til), kortPeriode(M.fra, M.til), maerke("målt")),
           raekke("Typisk opgave (median)", minutter(U.median), minutter(M.median), maerkTal(U.median ?? M.median, "beregnet")),
           raekke("Variation (25.–75. percentil)", U.q1 === null ? "ikke målt" : `${tal(U.q1)}–${tal(U.q3)} min.`, M.q1 === null ? "ikke målt" : `${tal(M.q1)}–${tal(M.q3)} min.`, maerkTal(U.q1 ?? M.q1, "beregnet")),
           raekke("Gennemsnitlig samlet tid", minutter(U.gennemsnit), minutter(M.gennemsnit), maerkTal(U.gennemsnit ?? M.gennemsnit, "beregnet")),
+          raekke("Kontrolleret", `${U.kontrolleret} af ${U.registreret} (${pct(U.kontroldaekning)})`, `${M.kontrolleret} af ${M.registreret} (${pct(M.kontroldaekning)})`, maerke("målt")),
           raekke("Fejl blandt kontrollerede", `${U.fejl} af ${U.kontrolleret} (${pct(U.fejlAndel)})`, `${M.fejl} af ${M.kontrolleret} (${pct(M.fejlAndel)})`, maerke(U.kontrolleret && M.kontrolleret ? "beregnet" : "ikke målt")))),
       h("p", { class: "lille" }, `Med AI efter indkøringen: ${TILSTANDE.map((t) => `${smaat(t.navn)} ${r.tilstande[t.kode]}`).join(" · ")}${r.tilstandMangler ? ` · uden tilstand ${r.tilstandMangler}` : ""}. Indkøringen: ${r.indkoering.registreret} registreringer, ikke med i målingen. `, maerke("målt")),
-      udenforTekst(r) ? h("p", { class: "lille advar-l" }, udenforTekst(r)) : null),
+      advarsler(r).map((t) => h("p", { class: "lille advar-l" }, t))),
     h("section", {}, h("h3", {}, "Prisen i sine dele"),
       h("ul", { class: "rs-pris" }, r.pris.dele.map((d) => h("li", {}, h("span", {}, PRISDELE.find((x) => x.kode === d.kode).navn), " ", h("span", { class: "tal" }, prisdelTekst(d)), " ", prisMaerke(d)))),
-      h("p", { class: "lille" }, `Prisens dækning: ${navnPaa(DAEKNING, r.pris.daekning).toLowerCase() || "ikke angivet"}. Periode: ${periode(r.pris.afgraensning.fra, r.pris.afgraensning.til)}${r.pris.afgraensning.organisation ? `, ${r.pris.afgraensning.organisation}` : ""}. Prisen er ikke trukket fra gevinsten.`),
+      h("p", { class: "lille" }, `Dækning: ${navnPaa(DAEKNING, r.pris.daekning).toLowerCase() || "ikke angivet"} · ${kortPeriode(r.pris.afgraensning.fra, r.pris.afgraensning.til).replace("ikke målt", "periode ikke angivet")}${r.pris.afgraensning.organisation ? ` · ${r.pris.afgraensning.organisation}` : ""}. Prisen er ikke trukket fra gevinsten.`),
       r.pris.prTime.beregnet
-        ? h("p", {}, `Pris pr. frigjort time (${r.pris.prTime.med.map((k) => DELNAVN[k]).join("; ")}): ${kr(r.pris.prTime.kroner)} ${r.pris.prTime.moms === "med" ? "med" : "uden"} moms `, maerke("skønnet"))
+        ? h("p", {}, `Pris pr. frigjort time (${r.pris.prTime.med.map((k) => DELNAVN[k]).join("; ")}; ${navnPaa(BELOEBSTYPER, r.pris.prTime.beloebstype).toLowerCase()}): ${kr(r.pris.prTime.kroner)} ${r.pris.prTime.moms === "med" ? "med" : "uden"} moms. ${r.pris.prTime.engang.length ? `Engangsudgifter står for sig: ${r.pris.prTime.engang.map((k) => DELNAVN[k]).join("; ")}. ` : ""}`, maerke("skønnet"))
         : h("p", { class: "lille" }, `Ingen pris pr. frigjort time. ${PRISGRUND[r.pris.prTime.grund] || ""}`)),
     // Korte tekster står i to spalter; lange i fuld bredde, så siden kan holde (Harukis fund 4).
     h("div", { class: (p.andreAendringer.length + p.frigjortTid.beskrivelse.length > 240 || p.aendringer.length) ? "rs-en" : "rs-to" },
       h("section", {}, h("h3", {}, "Det, der ellers ændrede sig"), h("p", {}, p.andreAendringer || "Intet registreret."),
-        p.aendringer.length ? h("p", { class: "lille" }, `Ændret i afgrænsningen efter den første registrering: ${aendringerKort(p.aendringer)}. Hver ændring står i beregningsgrundlaget.`) : h("p", { class: "lille" }, "Afgrænsningen er ikke ændret efter den første registrering.")),
-      h("section", {}, h("h3", {}, "Den frigjorte tid"), h("p", {}, p.frigjortTid.status ? `${navnPaa(FRIGJORT, p.frigjortTid.status)}. ${p.frigjortTid.beskrivelse}` : "Ikke angivet."))),
+        p.aendringer.length ? h("p", { class: "lille" }, `Ændret efter første registrering: ${aendringerKort(p.aendringer)}. Alle ændringer står i beregningsgrundlaget.`) : h("p", { class: "lille" }, "Afgrænsningen er ikke ændret efter den første registrering.")),
+      // Sirius A1: uden en gevinst, der står alene, er det opfølgning på en forventning, ikke en realiseret effekt.
+      h("section", {}, h("h3", {}, r.konklusion === "gevinst" ? "Den frigjorte tid" : "Opfølgning på den forventede gevinst"), h("p", {}, p.frigjortTid.status ? `${navnPaa(FRIGJORT, p.frigjortTid.status)}. ${p.frigjortTid.beskrivelse}` : "Ikke angivet."))),
     h("section", {}, h("h3", {}, "Det, prøven ikke kan sige"), h("ul", { class: "rs-forbehold" }, forbehold(r).map((x) => h("li", {}, x)))),
     p.udgave === "stor" ? h("section", { class: "rs-gennemgang" }, h("h3", {}, "Gennemgang af måle- og beregningsgrundlaget"),
-      h("p", {}, UNDERSKRIFT),
+      // Valg 6 (Sirius): redskabet hævder ikke, at gennemgangen har fundet sted. Rapporten står som ikke underskrevet.
+      h("p", {}, h("span", { class: "advar-l" }, IKKE_UNDERSKREVET), ` Erklæring til underskrift: «${UNDERSKRIFT}»`),
       p.gennemgang.afvigelser ? h("p", {}, `Afvigelser: ${p.gennemgang.afvigelser}`) : null,
       h("p", { class: "rs-underskrift" }, h("span", {}, `Dato: ${dato(p.gennemgang.dato) || "                    "}`), h("span", {}, "Steven Wensley"))) : null);
 }
@@ -162,7 +190,7 @@ export function grundlag(proeve, r) {
   return h("section", { class: "afsnit", "aria-labelledby": "g-titel" },
     h("h2", { id: "g-titel" }, "Beregningsgrundlaget"),
     h("p", { class: "intro" }, "Det hele står også i prøvefilen. Resultaterne genberegnes altid fra registreringerne; et resultat gemmes ikke i filen."),
-    udenforTekst(r) ? h("p", { class: "note advar" }, udenforTekst(r), " De er markeret i listen over registrerede opgaver.") : null,
+    udenforTekst(r) ? h("p", { class: "note advar" }, udenforTekst(r), r.udenforPeriode.uden + r.udenforPeriode.med === 1 ? " Den er markeret i listen over registrerede opgaver." : " De er markeret i listen over registrerede opgaver.") : null,
     h("h3", {}, "Siderne"),
     h("div", { class: "rul", tabindex: "0", role: "region", "aria-label": "Siderne" }, h("table", { class: "tabel" },
       h("thead", {}, h("tr", {}, h("th", {}, h("span", { class: "vh" }, "Mål")), h("th", { scope: "col" }, "Uden AI"), h("th", { scope: "col" }, "Med AI"))),
@@ -176,6 +204,7 @@ export function grundlag(proeve, r) {
         tr("Medarbejdere", `${U.medarbejdere} (gulv ${GULV.medarbejdere})`, `${M.medarbejdere} (gulv ${GULV.medarbejdere})`),
         tr("Arbejdsdage", `${U.dage} (gulv ${GULV.dage})`, `${M.dage} (gulv ${GULV.dage})`),
         tr("Gulvet nået", U.gulv.naaet ? "ja" : "nej", M.gulv.naaet ? "ja" : "nej"),
+        tr("Målingens datoer", kortPeriode(U.fra, U.til), kortPeriode(M.fra, M.til)),
         tr("Median", minutter(U.median), minutter(M.median)),
         tr("25. og 75. percentil", U.q1 === null ? "ikke målt" : `${tal(U.q1, 2)} og ${tal(U.q3, 2)}`, M.q1 === null ? "ikke målt" : `${tal(M.q1, 2)} og ${tal(M.q3, 2)}`),
         tr("Gennemsnit", minutter(U.gennemsnit), minutter(M.gennemsnit)),

@@ -1,9 +1,9 @@
 // Gevinstprøven · registreringen (BYG-1507): afgrænsningen (MAALESAET.md §3–4), opgaverne (§5–7) og prisen og opfølgningen
 // (§8, §10, §12). Laget læser og skriver prøven gennem «app» og kender ikke lageret.
 import { h, laesTal, visTal, tal, dato, periode } from "./dom.mjs";
-import { hent, tomOpgave, SAMMENLIGNING, TILSTANDE, GRUNDE, PRISDELE, BELOEBSTYPER, DAEKNING, FRIGJORT, GULV, navnPaa } from "./model.mjs";
+import { hent, tomOpgave, SAMMENLIGNING, TILSTANDE, GRUNDE, PRISDELE, BELOEBSTYPER, DAEKNING, FRIGJORT, GULV, navnPaa, udenforPeriode, iIndkoering } from "./model.mjs";
 import { opgaveFejl, afgraensningFejl, KODE, MAKS_MINUTTER } from "./validering.mjs";
-import { samletTid, iIndkoering } from "./regn.mjs";
+import { samletTid, gulvTal, metodeAdvarsler } from "./regn.mjs";
 
 const JA_NEJ = [{ kode: "ja", navn: "Ja" }, { kode: "nej", navn: "Nej" }];
 const MOMS = [{ kode: "uden", navn: "Uden moms" }, { kode: "med", navn: "Med moms" }];
@@ -40,6 +40,7 @@ export const AFSNIT = [
     { sti: "kvalitet.faerdig", label: "Hvad er en færdig og fagligt acceptabel opgave?", type: "tekstfelt", kraevet: true },
     { sti: "kvalitet.opdages", label: "Hvordan opdages en fejl?", type: "tekstfelt", kraevet: true },
     { sti: "kvalitet.fejl", label: "Hvilke fejl tælles?", type: "tekstfelt", kraevet: true },
+    { sti: "kvalitet.udvaelgelse", label: "Hvis ikke alle opgaver kontrolleres: hvordan vælges de kontrollerede?", type: "tekstfelt", hjaelp: "Fx «hver tredje opgave efter dato» eller «alle opgaver fra to faste dage». Samme regel uden og med AI. Kontrolleres kun en del uden en beskrevet regel, tæller kontrollen ikke som en måling af kvaliteten." },
   ] },
   { titel: "Kompleksiteten", tekst: "Kun hvis kompleksiteten betyder meget for tiden: højst tre kategorier, defineret nu, fx enkel, almindelig og kompleks. Lad felterne stå tomme, hvis I ikke bruger kategorier.", kompleksitet: true, felter: [] },
   { titel: "Den forventede gevinst", tekst: "Det er påstanden, prøven holder op mod data, som den står i budgettet eller beslutningen.", felter: [
@@ -71,13 +72,15 @@ export const PRISAFSNIT = [
   { titel: "Prisens afgrænsning", tekst: "Prisen står for sig selv og bliver ikke trukket fra gevinsten. Kontrol og genarbejde står ikke som en prisdel; de er talt med i tiden.", felter: [
     { sti: "pris.afgraensning.fra", label: "Prisens periode begynder", type: "dato" },
     { sti: "pris.afgraensning.til", label: "Prisens periode slutter", type: "dato" },
-    { sti: "pris.afgraensning.organisation", label: "Den organisatoriske afgrænsning", max: 100 },
+    { sti: "pris.afgraensning.organisation", label: "Den organisatoriske afgrænsning", max: 60 },
+    { sti: "pris.afgraensning.sammeSomMaalingen", label: "Gælder prisen den samme organisatoriske enhed og arbejdsgang, som er målt?", type: "bool", hjaelp: "Kun når svaret er ja, regnes en pris pr. frigjort time. En pris for hele forvaltningen kan ikke deles med tiden i et pilotteam." },
     { sti: "pris.daekning", label: "Prisens dækning", type: "valg", valg: DAEKNING },
   ] },
   ...PRISDELE.map((d) => ({ titel: d.navn, felter: PRISFELTER(d.kode), del: d.kode })),
   { titel: "Omregningen til en måned", tekst: "Gevinsten pr. opgave ganges med den sammenlignelige månedlige mængde af opgaver i hele den AI-understøttede arbejdsgang, ikke kun dem, hvor AI lykkedes. Resultatet er et skøn.", felter: [
-    { sti: "maanedligMaengde.antal", label: "Opgaver pr. måned i hele arbejdsgangen", type: "tal" },
-    { sti: "maanedligMaengde.kilde", label: "Hvor tallet kommer fra", max: 400 },
+    { sti: "maanedligMaengde.antal", label: "Opgaver pr. måned i den målte arbejdsgang", type: "tal" },
+    { sti: "maanedligMaengde.kilde", label: "Hvor tallet kommer fra", max: 400, hjaelp: "Uden en kilde omregnes der ikke til en måned." },
+    { sti: "maanedligMaengde.sammeArbejdsgang", label: "Gælder tallet den arbejdsgang, der er målt?", type: "bool" },
   ] },
   { titel: "Værdisat tid", tekst: "Valgfrit. Redskabet omregner ikke tid til kroner af sig selv. Med en timesats og dens kilde vises værdisat tid som et skøn, ikke en kontant besparelse.", felter: [
     { sti: "timesats.kroner", label: "Timesats i kr.", type: "tal" },
@@ -93,7 +96,7 @@ export const PRISAFSNIT = [
 ];
 const GENNEMGANG = { titel: "Gennemgangen", tekst: "Steven gennemgår måle- og beregningsgrundlaget sammen med jer, fx på skærmdeling. Han modtager og opbevarer ikke prøvefilen.", felter: [
   { sti: "gennemgang.dato", label: "Gennemgangens dato", type: "dato" },
-  { sti: "gennemgang.afvigelser", label: "Afvigelser fra metoden, som gennemgangen fandt", type: "tekstfelt", max: 300, hjaelp: "Har metoden ikke kunnet følges, står afvigelserne her og på resultatsiden." },
+  { sti: "gennemgang.afvigelser", label: "Afvigelser fra metoden, som gennemgangen fandt", type: "tekstfelt", max: 200, hjaelp: "Har metoden ikke kunnet følges, står afvigelserne her og på resultatsiden." },
 ] };
 
 // Feltets navn, som det står i loggen over ændringer.
@@ -165,6 +168,7 @@ export function visAfgraensning(app) {
   return h("div", {},
     h("h1", { tabindex: "-1" }, "Afgræns anvendelsen, før der måles"),
     h("p", { class: "lead" }, "Skriv det ned, før den første opgave registreres. Når den første registrering er gemt, er afgrænsningen låst: en ændring bagefter står med dato på resultatsiden."),
+    metodeAdvarsler(p).includes("sammenligningsgruppe_uden_samme_periode") ? h("p", { class: "note advar" }, "Sammenligningsgruppen er valgt, men perioderne uden og med AI ligger ikke samtidig efter indkøringen. En sammenligningsgruppe måles i samme periode.") : null,
     p.laast ? h("p", { class: "note" }, `Afgrænsningen er låst siden ${dato(p.laast.slice(0, 10))}. I kan stadig rette, men hver ændring skrives i prøven og står på resultatsiden.`) : null,
     mangler.length ? h("div", { class: "note advar", role: "note" }, h("p", {}, `Før der kan registreres, mangler ${mangler.length === 1 ? "ét felt" : `${mangler.length} felter`}:`),
       h("ul", {}, mangler.map((e) => h("li", {}, h("a", { href: `#${idFor(e.felt)}`, onclick: (ev) => { ev.preventDefault(); document.getElementById(idFor(e.felt))?.focus(); } }, FELTNAVNE[e.felt] || e.felt), e.besked === "skal udfyldes, før der måles" ? null : ` ${e.besked}`)))) : h("p", { class: "note ok" }, "Afgrænsningen er udfyldt. I kan begynde at registrere."),
@@ -189,6 +193,7 @@ function medarbejdere(app) {
   return h("section", { class: "afsnit", "aria-labelledby": "a-medarbejdere" },
     h("h2", { id: "a-medarbejdere" }, "Medarbejderne"),
     h("p", { class: "intro" }, "Medarbejderne står med bogstaver, ikke navne. I et lille team kan et bogstav stadig pege på en person, og det skal medarbejderne vide. Fortæl også MED-udvalget, at I måler arbejdstid på én opgavetype i fire uger, og at resultatet handler om anvendelsen, ikke om den enkelte medarbejder."),
+    h("p", { class: "intro" }, "Den ansvarlige fordeler bogstaverne her, før kopier af prøvefilen sendes ud til medarbejderne. To medarbejdere må ikke selv tage det samme bogstav."),
     h("ul", { class: "koder" }, p.medarbejdere.map((k) => h("li", {}, h("span", { class: "kode" }, k),
       brugt.has(k) ? null : h("button", { type: "button", class: "lnk", "aria-label": `Fjern ${k}`, onclick: () => { app.aendr("medarbejdere", p.medarbejdere.filter((x) => x !== k)); app.vis(undefined, { fokus: "tilfoej-medarbejder" }); app.besked(`Medarbejder ${k} er fjernet.`); } }, "Fjern")))),
     h("p", {}, h("button", { type: "button", class: "btn g", id: "tilfoej-medarbejder", onclick: () => { const k = naesteKode(p.medarbejdere); if (k && KODE.test(k)) { app.aendr("medarbejdere", [...p.medarbejdere, k]); app.vis(undefined, { fokus: "tilfoej-medarbejder" }); app.besked(`Medarbejder ${k} er tilføjet.`); } } }, "Tilføj en medarbejder")));
@@ -245,7 +250,7 @@ function opgaveForm(app, rettes, forrige) {
     for (const k of ["udfoerelse", "kontrol", "genarbejde"]) {
       const r = laesTal(f[`o-${k}`].value);
       if (!r.ok) fejl.push({ felt: k, besked: "skal være et tal i minutter eller tomt" });
-      else if (r.v !== null && (r.v < 0 || r.v > MAKS_MINUTTER)) fejl.push({ felt: k, besked: `skal ligge mellem 0 og ${MAKS_MINUTTER} minutter` });
+      else if (r.v !== null && r.v < 0) fejl.push({ felt: k, besked: "må ikke være negativ" });
       t[k] = r.ok ? r.v : null;
     }
     const side = f["o-side"].value;
@@ -272,6 +277,9 @@ function opgaveForm(app, rettes, forrige) {
       fejlliste.focus?.();
       return;
     }
+    // Valg 8 (Sirius): over et døgn er en advarsel, ikke et loft.
+    const lang = ["udfoerelse", "kontrol", "genarbejde"].filter((k) => typeof ny[k] === "number" && ny[k] > MAKS_MINUTTER);
+    if (lang.length && !globalThis.confirm(`En tid er over ${MAKS_MINUTTER.toLocaleString("da-DK")} minutter, altså mere end et døgn. Gem opgaven alligevel?`)) return;
     app.gemOpgave(ny);
     app.vis(undefined, { forrige: ny, fokus: "o-udfoerelse" });
     const s = app.p().opgaver;
@@ -291,9 +299,9 @@ function opgaveliste(app) {
     liste.length ? h("div", { class: "rul", tabindex: "0", role: "region", "aria-label": "Registrerede opgaver" }, h("table", { class: "tabel opgaver" },
       h("thead", {}, h("tr", {}, ["Dato", "Side", "Medarb.", "Udførelse", "Kontrol", "Genarb.", "I alt", "Kontrolleret", "Fejl", "Med AI"].map((x) => h("th", { scope: "col" }, x)), h("th", { scope: "col" }, h("span", { class: "vh" }, "Handlinger")))),
       h("tbody", {}, liste.map((o) => {
-        const ude = !!p.perioder[o.side]?.fra && (o.dato < p.perioder[o.side].fra || o.dato > p.perioder[o.side].til);
+        const ude = udenforPeriode(o, p);
         return h("tr", {},
-          h("td", {}, o.dato, ude ? h("span", { class: "m m-ikke" }, "uden for perioden") : null, iIndkoering(o, p) ? h("span", { class: "m m-andet" }, "indkøring") : null),
+          h("td", {}, o.dato, ude ? h("span", { class: "m m-ikke" }, "uden for perioden, udeladt") : null, iIndkoering(o, p) ? h("span", { class: "m m-andet" }, "indkøring") : null),
           h("td", {}, o.side === "uden" ? "Uden AI" : "Med AI"),
           h("td", {}, o.medarbejder),
           ...[o.udfoerelse, o.kontrol, o.genarbejde, samletTid(o)].map((x) => h("td", { class: "tal" }, tal(x))),
@@ -307,10 +315,9 @@ function opgaveliste(app) {
 
 // Status for gulvet, så den ansvarlige kan se, hvor langt hver side er.
 function gulvstatus(p) {
-  const tael = (side) => {
-    const m = p.opgaver.filter((o) => o.side === side && !iIndkoering(o, p) && samletTid(o) !== null);
-    return { opgaver: m.length, medarbejdere: new Set(m.map((o) => o.medarbejder)).size, dage: new Set(m.map((o) => o.dato)).size };
-  };
+  // Samme tal som regnemodulet: gulvTal bruger den fælles regel for, hvad der indgår (Sirius A3).
+  const g = gulvTal(p);
+  const tael = (side) => g[side];
   const raekke = (navn, s) => h("tr", {}, h("th", { scope: "row" }, navn), ...["opgaver", "medarbejdere", "dage"].map((k) => h("td", { class: `tal${s[k] >= GULV[k] ? " ok" : ""}` }, `${s[k]} af ${GULV[k]}`)));
   return h("section", { class: "afsnit", "aria-labelledby": "a-gulv" },
     h("h2", { id: "a-gulv" }, "Gulvet"),

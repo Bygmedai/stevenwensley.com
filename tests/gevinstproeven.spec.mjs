@@ -129,7 +129,7 @@ test("hele forløbet fra opstart: afgrænsning, registrering, rettelse, delfil u
   await page.goto(`${server.url}/#resultat`);
   await page.evaluate(() => document.fonts.ready);
   await expect(page.locator(".rs-konklusion p").first()).toHaveText(konklusionstekst(beregn(slut.proeve.payload)));
-  await expect(page.locator(".rs-id")).toContainText(`Metodeversion 1.0 · kontrolsum ${(await kontrolsum({ ...slut.proeve, schemaVersion: 1 })).slice(0, 16)}`);
+  await expect(page.locator(".rs-id")).toContainText(`Metodeversion 1.1 · kontrolsum ${(await kontrolsum({ ...slut.proeve, schemaVersion: 1 })).slice(0, 16)}`);
   expect(sider(await page.pdf({ format: "A4", preferCSSPageSize: true }))).toBe(1);
 });
 
@@ -214,11 +214,11 @@ test("H · print: resultatsiden er én læselig A4-side, også i den store udgav
     Object.assign(p.forventet, { tekst: tekst(graenser ? 300 : 260) });
     p.andreAendringer = tekst(graenser ? 500 : 480);
     p.frigjortTid.beskrivelse = tekst(300);
-    p.gennemgang = { dato: "2026-03-10", afvigelser: tekst(graenser ? 300 : 200) };
+    p.gennemgang = { dato: "2026-03-10", afvigelser: tekst(200) };
     if (graenser) {
       p.anvendelse = { loesning: tekst(60), arbejdsgang: tekst(100), brugere: tekst(80) };
       p.myndighed = tekst(80); p.ansvarlig = { navn: tekst(80), rolle: tekst(80) };
-      p.forventet.kilde.dokument = tekst(100); p.pris.afgraensning.organisation = tekst(100);
+      p.forventet.kilde.dokument = tekst(100); p.pris.afgraensning.organisation = tekst(60);
       p.aendringer = ["myndighed", "opgaveenhed", "andreAendringer", "holdeOpMed", "udvaelgelse"].map((felt, i) => ({ felt, fra: "", til: "x", tidspunkt: `2026-02-1${i}T09:00:00.000Z` }));
     }
   };
@@ -250,7 +250,7 @@ test("en slettet opgave kommer ikke igen med en delfil, og en tæller viser tegn
   await page.goto(`${server.url}/#proeven`);
   await page.locator("#laeg-til-input").setInputFiles(await fil(pr));
   await expect(page.locator("#besked")).toContainText("0 opgaver er lagt til");
-  await expect(page.locator("#besked")).toContainText("1 er ikke lagt til, fordi de er slettet i den åbne prøve");
+  await expect(page.locator("#besked")).toContainText("1 opgave er ikke lagt til, fordi den er slettet.");
   await expect(page.locator(".fakta")).toContainText(`${pr.payload.opgaver.length - 1} registrerede opgaver`);
   await page.goto(`${server.url}/#afgraensning`);
   await expect(page.locator("#f-anvendelse-loesning-t")).toHaveText(`${pr.payload.anvendelse.loesning.length} af 60 tegn`);
@@ -259,17 +259,45 @@ test("en slettet opgave kommer ikke igen med en delfil, og en tæller viser tegn
   await expect(page.locator("#f-anvendelse-loesning")).toHaveAttribute("maxlength", "60");
 });
 
-test("en opgave uden for sin måleperiode siges ved importen, ved den åbne prøve og på resultatsiden", async ({ page }) => {
+test("A3 · en opgave uden for sin måleperiode bevares, udelades af beregningen og siges ved importen, ved prøven og på resultatsiden", async ({ page }) => {
   const pr = gennemfoert();
   pr.payload.opgaver[0].dato = "2026-02-10"; // en opgave uden AI dateret i perioden med AI
   await page.goto(`${server.url}/#proeven`);
   await page.locator("#aabn-fil-input").setInputFiles(await fil(pr));
-  await expect(page.locator("#besked")).toContainText("1 registrering ligger uden for sin måleperiode. De tæller med, og resultatsiden siger det.");
-  await expect(page.locator(".fakta")).toContainText("1 uden for deres måleperiode");
+  await expect(page.locator("#besked")).toContainText("1 registrering ligger uden for sin måleperiode. Den er bevaret, men udeladt af beregningen, og resultatsiden siger det.");
+  await expect(page.locator(".fakta")).toContainText("1 uden for sin måleperiode og udeladt");
   await page.goto(`${server.url}/#resultat`);
-  await expect(page.locator("#resultatside")).toContainText("Bemærk: 1 registrering ligger uden for sin måleperiode (uden AI 1, med AI 0) og tæller med.");
+  await expect(page.locator("#resultatside")).toContainText("Bemærk: 1 registrering ligger uden for sin måleperiode (uden AI 1, med AI 0). Den er bevaret i prøven, men udeladt af beregningen.");
+  await expect(page.locator("#resultatside .rs-tabel")).toContainText("39 (39)");
   await page.goto(`${server.url}/#registrering`);
   await expect(page.locator(".opgaver tbody tr").filter({ hasText: "uden for perioden" })).toHaveCount(1);
+});
+
+test("S4 · en konflikt fra en delfil overskriver ikke den åbne prøve, og den ansvarlige kan vælge den indkommende", async ({ page }) => {
+  const pr = gennemfoert();
+  await aabn(page, pr);
+  const del = structuredClone(pr);
+  del.payload.opgaver[0] = { ...del.payload.opgaver[0], udfoerelse: 25, opdateret: "2027-01-01T00:00:00.000Z" };
+  await page.locator("#laeg-til-input").setInputFiles(await fil(del));
+  await expect(page.locator("#besked")).toContainText("1 opgave findes i begge filer med forskellige værdier. Den åbne prøves udgave er beholdt");
+  const panel = page.locator("section[aria-labelledby=a-konflikter]");
+  await expect(panel).toContainText("Den åbne: udførelse 16. Den indkommende: udførelse 25.");
+  expect((await laesFil(await hentFil(page))).proeve.payload.opgaver[0].udfoerelse).toBe(16);
+  await page.locator("#laeg-til-input").setInputFiles(await fil(del));
+  await page.getByRole("button", { name: "Brug den indkommende" }).click();
+  await expect(page.locator("#besked")).toContainText("Den indkommende udgave er brugt");
+  await expect(panel).toHaveCount(0);
+  expect((await laesFil(await hentFil(page))).proeve.payload.opgaver[0].udfoerelse).toBe(25);
+});
+
+test("valg 6 · den store udgave står som ikke underskrevet, og redskabet hævder ikke, at gennemgangen har fundet sted", async ({ page }) => {
+  const pr = gennemfoert();
+  pr.payload.udgave = "stor";
+  await aabn(page, pr);
+  await page.goto(`${server.url}/#resultat`);
+  const g = page.locator(".rs-gennemgang");
+  await expect(g).toContainText("Ikke underskrevet. Erklæringen gælder først, når Steven Wensley har skrevet under nedenfor.");
+  await expect(g).toContainText("Erklæring til underskrift: «Jeg har gennemgået prøvens fremlagte måle- og beregningsgrundlag.");
 });
 
 test("tastatur, navne og telefon: alle felter har et navn, og ingen side ruller vandret ved 390 px", async ({ page }) => {

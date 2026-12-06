@@ -109,22 +109,28 @@ export async function laesFil(tekst, { feltnavn } = {}) {
 }
 
 // Læg registreringerne fra en anden fil af samme prøve til den åbne (en medarbejders delfil, MAALESAET.md §11).
-// Opgave-id'et forhindrer dobbelttælling. Findes en opgave begge steder med forskellige værdier, vinder den senest
-// opdaterede. En opgave, den ansvarlige har slettet i den åbne prøve, lægges ikke til igen. Afgrænsningen og prisen i den
-// anden fil bruges ikke. Funktionen ændrer ikke sine argumenter.
+// - Nye opgave-id'er lægges til; identiske registreringer ignoreres, så en fil, der lægges til igen, ikke tæller dobbelt.
+// - Sletninger følger med begge veje (Harukis fund 7): de to lister over slettede id'er forenes, og en opgave, der er
+//   slettet i en af filerne, er væk fra den åbne prøve og lægges ikke til igen.
+// - Findes samme opgave i begge filer med forskellige værdier, beholdes den åbne prøves udgave (Sirius S4). Konflikten gives
+//   tilbage, så den ansvarlige kan se den og vælge den indkommende med vaelgIndkommende(). Computerens ur afgør intet.
+// Afgrænsningen og prisen i den anden fil bruges ikke. Funktionen ændrer ikke sine argumenter.
 export function flet(aaben, anden, nu, { feltnavn } = {}) {
   if (aaben.trialId !== anden.trialId) return { ok: false, fejl: ["Filen hører til en anden prøve. Kun registreringer fra samme prøve kan lægges til."] };
   const payload = structuredClone(aaben.payload);
+  const slettet = new Set([...payload.slettet, ...anden.payload.slettet]);
+  const foer = payload.opgaver.length;
+  payload.opgaver = payload.opgaver.filter((o) => !slettet.has(o.id));
+  payload.slettet = [...slettet];
+  const tal = { tilfoejet: 0, uaendret: 0, slettede: 0, fjernet: foer - payload.opgaver.length };
+  const konflikter = [];
   const efterId = new Map(payload.opgaver.map((o, i) => [o.id, i]));
-  const tal = { tilfoejet: 0, opdateret: 0, uaendret: 0, beholdt: 0, slettede: 0 };
-  const slettet = new Set(payload.slettet);
   for (const o of anden.payload.opgaver) {
     if (slettet.has(o.id)) { tal.slettede++; continue; }
     if (!efterId.has(o.id)) { payload.opgaver.push(structuredClone(o)); efterId.set(o.id, payload.opgaver.length - 1); tal.tilfoejet++; continue; }
-    const i = efterId.get(o.id);
-    if (kanonisk(payload.opgaver[i]) === kanonisk(o)) tal.uaendret++;
-    else if (o.opdateret > payload.opgaver[i].opdateret) { payload.opgaver[i] = structuredClone(o); tal.opdateret++; }
-    else tal.beholdt++;
+    const egen = payload.opgaver[efterId.get(o.id)];
+    if (kanonisk(egen) === kanonisk(o)) tal.uaendret++;
+    else konflikter.push({ id: o.id, aaben: structuredClone(egen), indkommende: structuredClone(o) });
   }
   payload.medarbejdere = [...new Set([...payload.medarbejdere, ...anden.payload.medarbejdere])].sort((a, b) => a.length - b.length || a.localeCompare(b, "da"));
   if (payload.opgaver.length && !payload.laast) payload.laast = nu;
@@ -132,5 +138,16 @@ export function flet(aaben, anden, nu, { feltnavn } = {}) {
   const pf = payloadFejl(payload);
   if (pf.length) return { ok: false, fejl: ["Registreringerne i filen passer ikke til den åbne prøve og er ikke lagt til.", ...beskrivAlle(pf, payload, feltnavn)] };
   const felter = (p) => { const { opgaver, medarbejdere, laast, aendringer, slettet: s, ...rest } = p; return kanonisk(rest); };
-  return { ok: true, proeve: { ...aaben, payload }, ...tal, afgraensningAfviger: felter(aaben.payload) !== felter(anden.payload) };
+  return { ok: true, proeve: { ...aaben, payload }, ...tal, konflikter, afgraensningAfviger: felter(aaben.payload) !== felter(anden.payload) };
+}
+
+// Den ansvarlige vælger den indkommende udgave af en opgave i en konflikt. Den valideres mod den åbne prøve, før den bruges.
+export function vaelgIndkommende(proeve, opgave, { feltnavn } = {}) {
+  const payload = structuredClone(proeve.payload);
+  const i = payload.opgaver.findIndex((o) => o.id === opgave.id);
+  if (i < 0 || payload.slettet.includes(opgave.id)) return { ok: false, fejl: ["Opgaven findes ikke længere i den åbne prøve."] };
+  payload.opgaver[i] = structuredClone(opgave);
+  const pf = payloadFejl(payload);
+  if (pf.length) return { ok: false, fejl: beskrivAlle(pf, payload, feltnavn) };
+  return { ok: true, proeve: { ...proeve, payload } };
 }

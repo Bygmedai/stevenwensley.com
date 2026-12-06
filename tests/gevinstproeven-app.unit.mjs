@@ -77,3 +77,17 @@ test("sitets byg får ikke redskabet med: stevenwensley.com forbliver uden scrip
   assert.ok(!site.some((f) => /regn\.mjs|registrering\.mjs|gevinstproeven\/js/.test(f)), "redskabets filer ligger ikke i _site");
   assert.ok(!existsSync("src/apps") && !existsSync("src/gevinstproeven-redskab"), "redskabet ligger ikke under src/");
 });
+
+// Sirius' afgørelse D1: kun statiske filer. Ingen main, ingen bindinger, ingen workers.dev-adresse.
+test("wrangler.jsonc leverer kun statiske filer, som Sirius har afgjort", () => {
+  const tekst = readFileSync(join(APP, "wrangler.jsonc"), "utf8").replace(/^\s*\/\/.*$/gm, "");
+  const w = JSON.parse(tekst);
+  assert.deepEqual(w, { name: "gevinstproeven", compatibility_date: "2026-12-06", workers_dev: false, preview_urls: true, previews: {}, assets: { directory: "./dist" } });
+});
+
+test("metodeversionen i sidens fod er den, regnemodulet regner efter", async () => {
+  const { METODE } = await import("../apps/gevinstproeven/public/js/model.mjs");
+  assert.equal(METODE, "1.1");
+  assert.match(laes("index.html"), new RegExp(`metodeversion ${METODE.replace(".", "\\.")} ·`));
+});
+

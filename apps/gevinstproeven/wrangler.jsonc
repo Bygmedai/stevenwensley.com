@@ -1,0 +1,13 @@
+// Gevinstprøven på Cloudflare Workers Static Assets (Sirius' afgørelse D1, 6/12 2026).
+// Kun statiske filer: ingen main, ingen bindinger, ingen hemmeligheder. byg.mjs lægger filerne i ./dist med _headers.
+// Ingen workers.dev-adresse; previews er adgangsbeskyttede, og intet udrulles i produktion før Stevens ja.
+{
+  "name": "gevinstproeven",
+  "compatibility_date": "2026-12-06",
+  "workers_dev": false,
+  "preview_urls": true,
+  "previews": {},
+  "assets": {
+    "directory": "./dist"
+  }
+}

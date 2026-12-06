@@ -7,6 +7,7 @@ const DATO = /^\d{4}-\d{2}-\d{2}$/;
 const TIDSPUNKT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,3})?Z$/;
 export const ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 export const KODE = /^[A-ZÆØÅ]{1,3}$/;
+// Valg 8 (Sirius): en tid over et døgn er en advarsel, ikke et loft; den samlede aktive tid for alle bidragydere kan være lang.
 export const MAKS_MINUTTER = 1440;
 
 export function gyldigDato(s) {
@@ -21,7 +22,7 @@ const dato = { t: "dato" };
 const datoKraevet = { t: "dato", kraevet: true };
 const tidspunkt = { t: "tidspunkt" };
 const tal = { t: "tal" };
-const minutter = { t: "tal", max: MAKS_MINUTTER };
+const minutter = { t: "tal" };
 const bool = { t: "bool" };
 const valg = (...v) => ({ t: "valg", v });
 const obj = (felter) => ({ t: "obj", felter });
@@ -46,20 +47,20 @@ export const PAYLOAD = obj({
   opgaveenhed: tekst(), udvaelgelse: tekst(),
   perioder: obj({ uden: obj({ fra: dato, til: dato }), med: obj({ fra: dato, til: dato }), indkoeringTil: dato }),
   sammenligning: valg("", "comparison_group", "before_after_switch", "before_after"),
-  kvalitet: obj({ faerdig: tekst(), opdages: tekst(), fejl: tekst() }),
+  kvalitet: obj({ faerdig: tekst(), opdages: tekst(), fejl: tekst(), udvaelgelse: tekst() }),
   kompleksitet: liste(tekst(60), 3),
   forventet: obj({ tekst: tekst(300), minutterPrOpgave: { t: "tal", negativ: true }, kilde: obj({ dokument: tekst(100), side: tekst(60), dato }) }),
   holdeOpMed: tekst(), andreAendringer: tekst(500),
-  maanedligMaengde: obj({ antal: tal, kilde: tekst(400) }),
+  maanedligMaengde: obj({ antal: tal, kilde: tekst(400), sammeArbejdsgang: bool }),
   pris: obj({
     valuta: valg("DKK"), daekning: valg("", "komplet", "delvis", "ukendt"),
-    afgraensning: obj({ fra: dato, til: dato, organisation: tekst(100) }),
+    afgraensning: obj({ fra: dato, til: dato, organisation: tekst(60), sammeSomMaalingen: bool }),
     dele: obj(Object.fromEntries(PRISDELE.map((d) => [d.kode, PRISDEL]))),
   }),
   timesats: obj({ kroner: tal, kilde: tekst(400) }),
   frigjortTid: obj({ status: valg("", "planlagt", "besluttet", "observeret", "ikke_fulgt_op"), beskrivelse: tekst(300) }),
   udgave: valg("lille", "stor"),
-  gennemgang: obj({ dato, afvigelser: tekst(300) }),
+  gennemgang: obj({ dato, afvigelser: tekst(200) }),
   medarbejdere: liste(moenster(KODE), 500),
   opgaver: liste(OPGAVE, 100000),
   slettet: liste(moenster(ID), 100000),

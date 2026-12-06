@@ -3,7 +3,11 @@
 // Modulet kender hverken skærm eller lager. Det bruges af alle fem lag og af prøverne i tests/.
 
 export const SKEMA = 1;            // prøvefilens skemaversion (§13)
-export const METODE = "1.0";       // metodeversionen, som regnereglerne i regn.mjs følger (§9, §13)
+// Metodeversion 1.1 (Sirius' review af #146, 6/12 2026): afledte beløb kun ved en gevinst, der står alene; opgaver uden
+// for deres måleperiode udelades af beregningen; pris pr. frigjort time kræver samme afgrænsning, ens beløbstype og løbende
+// udgifter; omregning til måned kræver en kilde; delvis kvalitetskontrol kræver en beskrevet udvælgelse.
+// En fil efter metodeversion 1.0 åbnes ikke, så den aldrig stille regnes om efter de nye regler (§13).
+export const METODE = "1.1";       // metodeversionen, som regnereglerne i regn.mjs følger (§9, §13)
 export const VAERKTOEJ = "1.0.0";  // redskabets version; står i filen, men ikke i kontrolsummen
 
 // Gulvet (§5): pr. side af sammenligningen, alle tre krav.
@@ -19,26 +23,27 @@ export const SAMMENLIGNING = Object.freeze([
 
 // Opgavernes fire tilstande i den AI-understøttede arbejdsgang (§6).
 export const TILSTANDE = Object.freeze([
-  { kode: "ikke_egnet", navn: "Ikke egnet til AI" },
-  { kode: "fravalgt", navn: "AI forsøgt, fravalgt eller opgivet" },
+  { kode: "ikke_egnet", navn: "Opgaven er ikke egnet til AI" },
+  { kode: "fravalgt", navn: "AI fravalgt eller opgivet" },
   { kode: "genstart", navn: "AI forsøgt, med genstart" },
   { kode: "succes", navn: "AI brugt med succes" },
 ]);
 
-// Faste lister over grunde (§6). Listen for fravalg er målesættets. Listen for «ikke egnet» nævner målesættet uden at
-// udfylde den; den her er Vildes forslag og skal godkendes i MAALESAET.md.
+// Faste lister over grunde (§6). Listen for fravalg er målesættets plus «Løsningen var ikke tilgængelig», som Sirius har
+// flyttet hertil: en utilgængelig løsning er en driftsbegrænsning, ikke en uegnet opgave. Listen for «ikke egnet» er Vildes
+// forslag, accepteret af Sirius.
 export const GRUNDE = Object.freeze({
   fravalgt: [
     { kode: "virkede_ikke", navn: "Virkede ikke" },
     { kode: "for_langsom", navn: "For langsom" },
     { kode: "forkert_resultat", navn: "Forkert resultat" },
     { kode: "passede_ikke", navn: "Passede ikke til opgaven" },
+    { kode: "ikke_tilgaengelig", navn: "Løsningen var ikke tilgængelig" },
     { kode: "andet", navn: "Andet" },
   ],
   ikke_egnet: [
     { kode: "uden_for_loesningen", navn: "Opgaven ligger uden for det, løsningen kan" },
     { kode: "oplysninger_maa_ikke", navn: "Oplysningerne må ikke behandles i løsningen" },
-    { kode: "ikke_tilgaengelig", navn: "Løsningen var ikke tilgængelig" },
     { kode: "andet", navn: "Andet" },
   ],
 });
@@ -61,6 +66,8 @@ export const FRIGJORT = Object.freeze([
 ]);
 
 // Stevens underskrift på gennemgangen i den store udgave (§12), ordret.
+// Redskabet hævder aldrig, at gennemgangen har fundet sted (Sirius' afgørelse om valg 6): rapporten står som ikke underskrevet.
+export const IKKE_UNDERSKREVET = "Ikke underskrevet. Erklæringen gælder først, når Steven Wensley har skrevet under nedenfor.";
 export const UNDERSKRIFT = "Jeg har gennemgået prøvens fremlagte måle- og beregningsgrundlag. Min vurdering af metodens anvendelse og eventuelle afvigelser fremgår af gennemgangen. Jeg har ikke foretaget uafhængig revision af kommunens registreringer.";
 
 // Felterne i afgrænsningen (§3). Når den første registrering er gemt, låses de: en ændring bagefter skrives i «aendringer»
@@ -70,7 +77,7 @@ export const AFGRAENSNING = Object.freeze([
   "anvendelse.loesning", "anvendelse.arbejdsgang", "anvendelse.brugere",
   "opgaveenhed", "udvaelgelse",
   "perioder.uden.fra", "perioder.uden.til", "perioder.med.fra", "perioder.med.til", "perioder.indkoeringTil",
-  "sammenligning", "kvalitet.faerdig", "kvalitet.opdages", "kvalitet.fejl", "kompleksitet",
+  "sammenligning", "kvalitet.faerdig", "kvalitet.opdages", "kvalitet.fejl", "kvalitet.udvaelgelse", "kompleksitet",
   "forventet.tekst", "forventet.minutterPrOpgave", "forventet.kilde.dokument", "forventet.kilde.side", "forventet.kilde.dato",
   "holdeOpMed", "andreAendringer",
 ]);
@@ -95,16 +102,16 @@ export function tomPayload() {
     udvaelgelse: "",
     perioder: { uden: { fra: "", til: "" }, med: { fra: "", til: "" }, indkoeringTil: "" },
     sammenligning: "",
-    kvalitet: { faerdig: "", opdages: "", fejl: "" },
+    kvalitet: { faerdig: "", opdages: "", fejl: "", udvaelgelse: "" },
     kompleksitet: [],
     forventet: { tekst: "", minutterPrOpgave: null, kilde: { dokument: "", side: "", dato: "" } },
     holdeOpMed: "",
     andreAendringer: "",
-    maanedligMaengde: { antal: null, kilde: "" },
+    maanedligMaengde: { antal: null, kilde: "", sammeArbejdsgang: null },
     pris: {
       valuta: "DKK",
       daekning: "",
-      afgraensning: { fra: "", til: "", organisation: "" },
+      afgraensning: { fra: "", til: "", organisation: "", sammeSomMaalingen: null },
       dele: Object.fromEntries(PRISDELE.map((d) => [d.kode, tomPrisdel()])),
     },
     timesats: { kroner: null, kilde: "" },
@@ -138,6 +145,18 @@ export function saet(o, sti, vaerdi) {
 export function udenforPeriode(o, p) {
   const per = p.perioder[o.side];
   return !!(per && per.fra && per.til && (o.dato < per.fra || o.dato > per.til));
+}
+
+// §6: uge 1 er indkøring. Registreringer med AI til og med indkøringens sidste dag (inklusiv) tæller ikke med i målingen
+// af den stabiliserede arbejdsgang. Indkøringens timer hører til prisen (§8).
+export function iIndkoering(o, p) {
+  return o.side === "med" && !!p.perioder.indkoeringTil && o.dato <= p.perioder.indkoeringTil;
+}
+
+// Indgår opgaven i målingen? Den ene funktion, regnemodulet og registreringens gulv begge bruger (Sirius A3), så de altid
+// tæller det samme. En opgave uden for sin periode bevares i prøven, men indgår ikke; heller ikke indkøringen.
+export function indgaar(o, p) {
+  return !udenforPeriode(o, p) && !iIndkoering(o, p);
 }
 
 export const navnPaa = (liste, kode) => (liste.find((x) => x.kode === kode) || {}).navn || "";

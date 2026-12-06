@@ -29,7 +29,7 @@ export function afgraensning(p = tomPayload()) {
     udvaelgelse: "Alle samtaler i perioden",
     perioder: structuredClone(PERIODER),
     sammenligning: "before_after",
-    kvalitet: { faerdig: "Notatet er godkendt af en kollega", opdages: "Kollegakontrol af hvert notat", fejl: "Faktuelle fejl og manglende oplysninger" },
+    kvalitet: { faerdig: "Notatet er godkendt af en kollega", opdages: "Kollegakontrol af hvert notat", fejl: "Faktuelle fejl og manglende oplysninger", udvaelgelse: "" },
     forventet: { tekst: "Budgettet regner med fem minutter pr. samtale", minutterPrOpgave: 5, kilde: { dokument: "Syntetisk budgetnotat", side: "4", dato: "2025-10-01" } },
     holdeOpMed: "Efterbehandling af notater",
     andreAendringer: "Ingen",
@@ -68,10 +68,10 @@ export function proeve(opgaver = [], tilpas = () => {}) {
 // Prisen udfyldt for perioden februar til april.
 export function medPris(p) {
   p.pris.daekning = "delvis";
-  p.pris.afgraensning = { fra: "2026-02-01", til: "2026-04-30", organisation: "Jobcentret (syntetisk)" };
+  p.pris.afgraensning = { fra: "2026-02-01", til: "2026-04-30", organisation: "Jobcentret (syntetisk)", sammeSomMaalingen: true };
   p.pris.dele.licens = { beloeb: 30000, timer: null, beloebstype: "faktisk", moms: "uden", art: "udgift", hyppighed: "loebende", fra: "2026-02-01", til: "2026-04-30", taltAndetsteds: null };
   p.pris.dele.oplaering = { beloeb: 12000, timer: 40, beloebstype: "skoen", moms: "uden", art: "intern", hyppighed: "engang", fra: "2026-02-01", til: "2026-04-30", taltAndetsteds: null };
-  p.maanedligMaengde = { antal: 400, kilde: "Syntetisk sagsstatistik" };
+  p.maanedligMaengde = { antal: 400, kilde: "Syntetisk sagsstatistik", sammeArbejdsgang: true };
   return p;
 }
 
