@@ -154,6 +154,13 @@
       "eyebrow": "Artikel · 8. november 2026",
       "linje": null,
       "sha256": "8635b0707a5f0d48fda5076b2b8b4452499765288d6a6b627e3875b97b012652"
+    },
+    "/gevinstproeven/": {
+      "fil": "/assets/img/og-gevinstproeven.jpg",
+      "overskrift": "Mål, hvad jeres AI faktisk giver.",
+      "eyebrow": "Gevinstprøven",
+      "linje": null,
+      "sha256": "3016c3137f31fe74e18518ab015c6797f9d9174f0fc1baff90193965f11c1452"
     }
   }
 }
