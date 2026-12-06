@@ -1,19 +1,19 @@
 ---
 permalink: /analyser/
 layout: layout.njk
-title: "AI i det offentlige — analyser · Steven Wensley"
+title: "Analyser af AI i det offentlige · Steven Wensley"
 description: "Hvad bygger AI-planerne på, hvem skal levere gevinsten, og hvem følger op? Analyser af offentlige budgetter, beslutninger og erfaringer."
 ---
 {#- Salgsplanen trin 2 (19/11 2026): stedet, hvor analyserne bor. Tekst: tekstgrundlaget, revision 2 (Sirius 20/11 2026), felterne A. Korttitlen er analysens overskrift (artikel.overskrift).
     Bindestregen i «ledelses&shy;beslutninger» er blød: ordet er bredere end en telefon ved 38 px og knækker kun dér. -#}
 {%- set udgave = gevinstgab.udgivelse | replace("rel-ai-overblikket-", "") -%}
-<div class="hero"><div class="w"><span class="eyebrow">Analyser</span><h1>Fra AI-løfter til ledelses&shy;beslutninger.</h1>
+<div class="hero"><div class="w"><span class="eyebrow">Analyser</span><h1>Hvad AI-planerne kræver af ledelsen</h1>
 <p class="lead">Jeg læser budgetter, beslutninger og erfaringer fra det offentlige Danmark. Her undersøger jeg, hvilke krav planerne stiller til dem, der skal få arbejdet til at ændre sig.</p></div></div>
 <section class="alt"><div class="w"><div class="g3">
 <div class="card"><span class="eyebrow">19. november 2026</span><h2><a href="/analyser/gevinsten-staar-i-budgettet/">Budgettet regner med AI. Hvem leverer gevinsten?</a></h2><p>Tre kommuners budgetmateriale regner med gevinster fra AI. Analysen undersøger forudsætningerne og opfølgningen i udgave {{ udgave }} af AI-overblikket.</p></div>
 </div>
 {%- from "maanedsbrief.njk" import tilmeld with context %}
-<p class="micro mt">{{ tilmeld("Få månedens nyt om AI i det offentlige i Danmark på mail") }} <a href="/brev/">Læs brevene her</a>.</p></div></section>
+<p class="micro mt">{{ tilmeld("Få månedens nyt om AI i det offentlige i Danmark på mail") }} <a href="/brev/">Læs brevene</a>.</p></div></section>
 {#- Artiklerne (6/12 2026): de tre nyeste; alle står på /artikler/. Hver artikel er en fil i src/artikler/ med tags: artikel. -#}
 {%- from "artikler.njk" import kort %}
 <section id="artikler"><div class="w"><h2>Seneste artikler</h2>

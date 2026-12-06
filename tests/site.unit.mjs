@@ -26,7 +26,7 @@ for (const side of ALLE) {
     const h = read(side);
     assert.equal((h.match(/<h1[\s>]/g) || []).length, 1);
     assert.match(h, /<html lang="da">/);
-    assert.match(h, /<a class="btn sm" href="\/kontakt\/">Lad os tale<\/a>/);
+    assert.match(h, /<a class="btn sm" href="\/kontakt\/">Tal med mig<\/a>/);
     assert.match(h, /CVR 37244449/);
   });
 }

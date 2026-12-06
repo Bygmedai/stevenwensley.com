@@ -1,4 +1,4 @@
-// Månedsbriefet som side (BYG-1216, 6/12 2026). Steven: originalen bor her, mailen er kopien. Kræver et build (_site).
+// Månedsbrevet som side (BYG-1216, 6/12 2026). Steven: originalen bor her, mailen er kopien. Kræver et build (_site).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
@@ -37,5 +37,5 @@ test("brevet sælger ikke: ingen priser, ingen ydelser nævnt i brevets tekst", 
 });
 
 test("/analyser/ linker til brevene", () => {
-  assert.match(read("analyser/index.html"), /<a href="\/brev\/">Læs brevene her<\/a>/);
+  assert.match(read("analyser/index.html"), /<a href="\/brev\/">Læs brevene<\/a>/);
 });
