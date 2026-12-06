@@ -1,0 +1,13 @@
+---
+permalink: /artikler/
+layout: layout.njk
+title: "Artikler om AI, ledelse og ansvar · Steven Wensley"
+description: "Artikler om, hvad AI kræver af ledelsen i det offentlige og i virksomhederne: ansvar, mandat, gevinster og opfølgning. Nyeste først."
+---
+{#- Artiklernes forside (6/12 2026). Steven: originalen bor her, LinkedIn er kopien. Listen er samlingen «artikel», nyeste først. -#}
+{%- from "artikler.njk" import kort %}
+<div class="hero"><div class="w"><span class="eyebrow">Artikler</span><h1>Artikler om AI, ledelse og ansvar</h1>
+<p class="lead">Hvad kræver AI af dem, der leder? Jeg skriver om ansvar, mandat, gevinster og opfølgning. Artiklerne udgives her først og deles bagefter på LinkedIn.</p></div></div>
+<section class="alt"><div class="w">
+{{ kort(collections.artikel | reverse) }}
+</div></section>

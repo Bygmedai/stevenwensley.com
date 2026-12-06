@@ -23,7 +23,11 @@ const STANDARD_EYEBROW = "AI, magt og ledelse";
 // BYG-1408 (Sirius' gennemgang af #132): foden siger sitets fælles position, ikke AI-sloganet alene.
 const FOD = "Programledelse, PMO og AI-rådgivning";
 // Fast liste: én fil pr. side i sitemap. Navnet følger adressen (se ogFil i tests/og.unit.mjs).
-const SIDER = ["/", "/programledelse/", "/saadan-kan-jeg-hjaelpe/", "/oplaeg/", "/spoergsmaal/", "/om-mig/", "/kontakt/", "/privatliv/", "/analyser/", "/analyser/gevinsten-staar-i-budgettet/"];
+const SIDER = ["/", "/programledelse/", "/saadan-kan-jeg-hjaelpe/", "/oplaeg/", "/spoergsmaal/", "/om-mig/", "/kontakt/", "/privatliv/", "/analyser/", "/analyser/gevinsten-staar-i-budgettet/", ...artikler()];
+// Artiklerne (6/12 2026) står hver i sin fil i src/artikler/; listen følger filerne, så en ny artikel får sit billede uden at rette her.
+function artikler() {
+  return readdirSync("src/artikler").filter((f) => f.endsWith(".njk")).map((f) => readFileSync(`src/artikler/${f}`, "utf8").match(/^permalink:\s*(\S+)/m)[1]).sort();
+}
 export const ogFil = (url) => `/assets/img/og-${url === "/" ? "forside" : url.replace(/^\/|\/$/g, "").replace(/\//g, "-")}.jpg`;
 
 // En blød bindestreg (&shy;) er et knækpunkt på telefonen, ikke en del af overskriften.

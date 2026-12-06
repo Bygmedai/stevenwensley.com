@@ -1,0 +1,73 @@
+// Artiklerne (6/12 2026). Steven: «originalen bør være på min egen side og ikke på linkedin.»
+// Siden her er kilden med kanonisk adresse; LinkedIn er en kopi, der linker hjem. Kræver et build (_site).
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+
+const SITE = "_site";
+const URL = "https://stevenwensley.com";
+const read = (p) => readFileSync(join(SITE, p), "utf8");
+const fm = (f) => {
+  const s = readFileSync(join("src/artikler", f), "utf8");
+  const v = (k) => (s.match(new RegExp(`^\\s*${k}:\\s*"?([^"\\n]*)"?$`, "m")) || [])[1];
+  return { permalink: v("permalink"), overskrift: v("overskrift"), dato: v("dato"), linkedin: v("linkedin") };
+};
+const artikler = readdirSync("src/artikler").filter((f) => f.endsWith(".njk") && f !== "index.njk").map(fm);
+
+test("ti artikler, hver med dato, overskrift og adressen på LinkedIn-kopien", () => {
+  assert.equal(artikler.length, 10);
+  for (const a of artikler) {
+    assert.match(a.permalink, /^\/artikler\/[a-z0-9-]+\/$/, a.permalink);
+    assert.match(a.dato, /^\d{4}-\d\d-\d\d$/, a.permalink);
+    assert.ok(a.overskrift, a.permalink);
+    assert.match(a.linkedin, /^https:\/\/www\.linkedin\.com\/pulse\//, a.permalink);
+  }
+});
+
+test("hver artikel er original her: canonical til sig selv, artikel med udgivelsesdato, og LinkedIn står kun som kopi", () => {
+  for (const a of artikler) {
+    const h = read(`${a.permalink.slice(1)}index.html`);
+    assert.ok(h.includes(`<link rel="canonical" href="${URL}${a.permalink}">`), a.permalink);
+    assert.match(h, /<meta property="og:type" content="article">/, a.permalink);
+    const ld = [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])).flat();
+    const art = ld.find((x) => x["@type"] === "Article");
+    assert.ok(art, `${a.permalink}: Article i JSON-LD`);
+    assert.equal(art.datePublished, a.dato, a.permalink);
+    // Kopien nævnes én gang, i foden. Ingen af LinkedIns omdirigeringer er blevet hængende i teksten.
+    assert.equal((h.match(/href="https:\/\/www\.linkedin\.com\/pulse\//g) || []).length, 1, a.permalink);
+    assert.ok(h.includes(`Artiklen står også på <a href="${a.linkedin}">LinkedIn</a>`), a.permalink);
+    assert.doesNotMatch(h, /linkedin\.com\/redir|trk=|utm_source/, a.permalink);
+    // Bylinjen er taget ud: siden er hans.
+    assert.doesNotMatch(h.replace(/<[^>]+>/g, " "), /af Steven Wensley, cand\.mag|· @Steven Wensley/i, a.permalink);
+  }
+});
+
+test("/artikler/ viser alle artikler, nyeste først; /analyser/ og forsiden viser de tre nyeste", () => {
+  const forventet = [...artikler].sort((x, y) => y.dato.localeCompare(x.dato)).map((a) => a.permalink);
+  const vist = (h) => [...h.slice(h.indexOf('<div class="g3 art-k">')).matchAll(/<h3><a href="([^"]+)">/g)].map((m) => m[1]);
+  assert.deepEqual(vist(read("artikler/index.html")), forventet);
+  for (const side of ["analyser/index.html", "index.html"]) {
+    const h = read(side);
+    const blok = h.slice(h.indexOf('<section id="artikler">'), h.indexOf("</section>", h.indexOf('<section id="artikler">')));
+    assert.deepEqual(vist(blok), forventet.slice(0, 3), side);
+    assert.match(blok, /<a href="\/artikler\/">Alle artikler →<\/a>/, side);
+  }
+});
+
+test("menuen har Artikler lige efter Analyser", () => {
+  const h = read("index.html");
+  assert.match(h, /<a href="\/analyser\/"[^>]*>Analyser<\/a><a href="\/artikler\/"[^>]*>Artikler<\/a>|href="\/analyser\/"[^>]*>Analyser<\/a>\s*<a href="\/artikler\/"/);
+});
+
+test("links til bygmedai.dk går til AI-overblikket", () => {
+  for (const a of artikler) {
+    const h = read(`${a.permalink.slice(1)}index.html`);
+    for (const [, href] of h.matchAll(/href="(https?:\/\/(?:www\.)?bygmedai\.dk[^"]*)"/gi)) assert.ok(href.includes("/indsigt/offentlig-ai/") || href.includes("/fabrikken/"), `${a.permalink} → ${href}`);
+  }
+});
+
+test("ingen opfordring til at skrive i kommentarerne: dem er der ingen af her", () => {
+  // Steven 6/12: linjerne skal ud.
+  for (const a of artikler) assert.doesNotMatch(read(`${a.permalink.slice(1)}index.html`), /kommentarerne/, a.permalink);
+});

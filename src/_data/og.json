@@ -77,6 +77,83 @@
       "eyebrow": "Analyse · 19. november 2026",
       "linje": "Tre kommuners budgetmateriale regner med gevinster fra AI.",
       "sha256": "642a9143c6c0efa4078b6d61938e7b6f6ffc815bc570a36dcc8dd923ab98de5d"
+    },
+    "/artikler/": {
+      "fil": "/assets/img/og-artikler.jpg",
+      "overskrift": "Artikler om AI, ledelse og ansvar",
+      "eyebrow": "Artikler",
+      "linje": null,
+      "sha256": "97c52847f057fbc48c9e7912ef517eb23b3d9fe8fafc754f4c298ca4ec6bbecc"
+    },
+    "/artikler/ai-arbejder-mens-vi-sover/": {
+      "fil": "/assets/img/og-artikler-ai-arbejder-mens-vi-sover.jpg",
+      "overskrift": "AI arbejder allerede, mens vi sover. Men hvad får vi egentlig ud af det?",
+      "eyebrow": "Artikel · 28. oktober 2026",
+      "linje": null,
+      "sha256": "669e89198f2b047cdef85a3b55d8a7280b1cb3a2709fd9ebad4d0ecd70b47228"
+    },
+    "/artikler/ai-skal-have-et-mandat/": {
+      "fil": "/assets/img/og-artikler-ai-skal-have-et-mandat.jpg",
+      "overskrift": "AI skal ikke have en jobtitel. Den skal have et mandat.",
+      "eyebrow": "Artikel · 29. oktober 2026",
+      "linje": null,
+      "sha256": "433f2aa4be0992db4fd46ad221aaab6ad24608c3349991c1bed29fb09a9c0288"
+    },
+    "/artikler/boblen-kan-briste/": {
+      "fil": "/assets/img/og-artikler-boblen-kan-briste.jpg",
+      "overskrift": "Boblen kan briste. Datacentrene bliver bygget alligevel.",
+      "eyebrow": "Artikel · 4. november 2026",
+      "linje": null,
+      "sha256": "12adbf3977bf08f142255fa3f84a77dcfee84b5fda97cceb5e0f28214b47d099"
+    },
+    "/artikler/gevinsten-der-blev-hentet-hjem/": {
+      "fil": "/assets/img/og-artikler-gevinsten-der-blev-hentet-hjem.jpg",
+      "overskrift": "Gevinsten, der blev hentet hjem, før den blev målt",
+      "eyebrow": "Artikel · 6. december 2026",
+      "linje": null,
+      "sha256": "20ca94d604bbb01f5c1591d45b4887de05e9a21196ab164fa217d7b322ea3f21"
+    },
+    "/artikler/groen-paa-ingenting/": {
+      "fil": "/assets/img/og-artikler-groen-paa-ingenting.jpg",
+      "overskrift": "Grøn på ingenting: Den brutale sandhed om at bygge en autonom AI-softwarefabrik",
+      "eyebrow": "Artikel · 25. august 2026",
+      "linje": null,
+      "sha256": "bbfcfd8d0325a6253a45c2e7d7a5b265149dc207a601e87a402e4ed80a1f9d29"
+    },
+    "/artikler/hvad-skete-der-med-de-offentlige-ai-projekter/": {
+      "fil": "/assets/img/og-artikler-hvad-skete-der-med-de-offentlige-ai-projekter.jpg",
+      "overskrift": "Hvad skete der egentlig med alle de offentlige AI-projekter?",
+      "eyebrow": "Artikel · 21. november 2026",
+      "linje": null,
+      "sha256": "390f4870b34218b2868356ca92abe4698e413b9f33a2d4b73c33b299067f8f87"
+    },
+    "/artikler/hvem-ejer-den-tid-ai-frigoer/": {
+      "fil": "/assets/img/og-artikler-hvem-ejer-den-tid-ai-frigoer.jpg",
+      "overskrift": "Hvem ejer den tid, AI frigør?",
+      "eyebrow": "Artikel · 27. oktober 2026",
+      "linje": null,
+      "sha256": "a717c8f3b21d14960453b60435dc72160bea03c0ab9d799e5bb55a14c6416fcc"
+    },
+    "/artikler/hvem-har-givet-maskinen-lov/": {
+      "fil": "/assets/img/og-artikler-hvem-har-givet-maskinen-lov.jpg",
+      "overskrift": "Kære offentlige leder: Hvem har givet maskinen lov?",
+      "eyebrow": "Artikel · 31. oktober 2026",
+      "linje": null,
+      "sha256": "0b92e23f79d6a00073b93c81bf26bacca85047c9002f68cad235aea66aa5e9ae"
+    },
+    "/artikler/jeg-byggede-en-softwarefabrik-alene/": {
+      "fil": "/assets/img/og-artikler-jeg-byggede-en-softwarefabrik-alene.jpg",
+      "overskrift": "Jeg byggede en softwarefabrik alene. Det svære var ikke koden.",
+      "eyebrow": "Artikel · 18. august 2026",
+      "linje": null,
+      "sha256": "dc334233220c064e91dad3580561f48c3b0ca72d7aacad3a3c49c02f3d042e3c"
+    },
+    "/artikler/verdens-dyreste-intelligens/": {
+      "fil": "/assets/img/og-artikler-verdens-dyreste-intelligens.jpg",
+      "overskrift": "Vi bygger verdens dyreste intelligens. Men til hvem?",
+      "eyebrow": "Artikel · 8. november 2026",
+      "linje": null,
+      "sha256": "8635b0707a5f0d48fda5076b2b8b4452499765288d6a6b627e3875b97b012652"
     }
   }
 }
