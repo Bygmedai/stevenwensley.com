@@ -297,3 +297,5 @@ ol.karriere li:first-child::before{left:124.75px;top:18px;width:16px;height:16px
 @media(max-width:960px){.top-r{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:var(--s4)}.top-r h1{font-size:clamp(34px,5.6vw,48px)}
   .hoved-p{grid-template-columns:1fr;gap:var(--s4);padding:var(--s4) var(--s3) var(--s3)}.hoved-p::before{left:var(--s3)}}
 @media(max-width:640px){.bk{display:none}.hoved{padding-top:var(--s2)}.hoved-p{padding:var(--s3) 20px}.hoved-p::before{left:20px}.hoved-p p.price{font-size:21px}}
+/* Kladde 6/12: gevinsthullet på forsiden */
+.hul-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);max-width:760px;margin:var(--s3) 0 var(--s2)}.hul-g p{margin:0}.hul-g .tal-v{margin-bottom:8px}

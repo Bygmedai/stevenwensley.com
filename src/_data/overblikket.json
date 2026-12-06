@@ -1,0 +1,17 @@
+{
+  "_kommentar": "KLADDE til Stevens ja (BYG-1410). Tal fra AI-overblikkets kildesamling («Fra kilderne») på bygmedai.dk, aflæst på en bestemt dato. De er IKKE fra en frossen udgave og kan derfor ikke bindes med genbrug.json; det er en undtagelse fra CLAUDE.md § 2, som kræver Stevens ja. Tallene vises altid med datoen. «forventet» og «maalt» er rækkerne «Forventet gevinst» og «Opgjort effekt, målt med tal» i «Målinger i kilderne» (bygmedai-11ty scripts/figurer/hovedfigur.cjs, effektSoejler), talt efter en anden læsers godkendelse. En myndighed kan stå i flere rækker. «maaltOekonomi» er opgjort effekt med kategorien økonomi (0 pr. 6/12); «drift» er fasen «Drift dokumenteret i de fundne kilder». Rå høst (hoest/) uden anden læsers godkendelse bruges ikke her. Samme tal og ordlyd i LinkedIn-artiklen og redskabsresearchen (koordinatoren 6/12). Fravær i kilderne er ikke det samme som, at en myndighed ikke måler. Opdateres i hånden med ny dato, ellers aldrig.",
+  "aflaest": "6. december 2026",
+  "aflaestIso": "2026-12-06",
+  "kildeUrl": "https://bygmedai.dk/indsigt/offentlig-ai/",
+  "dataUrl": "https://bygmedai.dk/indsigt/offentlig-ai/fra-kilderne.json",
+  "bygmedaiCommit": "9c44f21",
+  "myndigheder": 178,
+  "kommuner": 93,
+  "regioner": 5,
+  "statslige": 80,
+  "forventet": 53,
+  "maalt": 1,
+  "drift": 44,
+  "maaltOekonomi": 0,
+  "maaltHvem": "Region Sjælland"
+}

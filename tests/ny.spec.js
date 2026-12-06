@@ -174,7 +174,7 @@ test('tastatur: fra «Spring til indhold» når man de to døre i rækkefølge, 
     const f = await page.evaluate(() => { const a = document.activeElement; return a && a.classList.contains('dor') ? [a.querySelector('strong').textContent, getComputedStyle(a).outlineStyle] : null; });
     if (f) naaet.push(f);
   }
-  expect(naaet.map((x) => x[0])).toEqual(['Programledelse og PMO', 'AI og ledelse']);
+  expect(naaet.map((x) => x[0])).toEqual(['AI og ledelse', 'Programledelse og PMO']);
   for (const [, outline] of naaet) expect(outline).not.toBe('none');
 });
 

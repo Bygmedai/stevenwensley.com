@@ -52,7 +52,7 @@ test("forsiden: konflikterne før de tre spørgsmål, og procesafsnittet er væk
 test("forsiden, revision 2 og BYG-1405: position, uafhængighed, analysen og bemærkningen ved figuren", () => {
   const h = read("index.html"), t = tekst(h);
   // BYG-1405: den fælles position (Sirius' designnote v1.0) står i toppen; to døre i stedet for AI alene.
-  assert.match(h, /<h1>Kompleksitet fritager ingen for ansvar\.<\/h1>/);
+  assert.match(h, /<h1>Gevinsten står i budgettet\. Nogen skal levere den\.<\/h1>/);
   assert.ok(t.includes("Første samtale: 30 minutter. Gratis."));
   assert.ok(t.includes("Ingen licenssalg og ingen provision fra leverandører."));
   // Analyselinks har beskrivende titler: linket bærer analysens overskrift, ikke «Læs analysen».
@@ -265,7 +265,9 @@ test("forsiden har én linje om AI-overblikket ved eksemplet, med link og uden t
   const h = read("index.html");
   const eks = h.slice(h.indexOf('<div class="w eks-w">'), h.indexOf('<div class="eks">'));
   assert.ok(eks.length > 0);
-  const alle = [...h.matchAll(/<p class="micro">([^]*?)<\/p>/g)].map((m) => m[1]).filter((x) => x.includes("AI-overblikket"));
+  // Kladde 6/12: gevinsthullet har sin egen linje med tal og dato; den prøves for sig nedenfor og tælles ikke her.
+  const uden = h.slice(0, h.indexOf('<section class="hul"')) + h.slice(h.indexOf("</section>", h.indexOf('<section class="hul"')));
+  const alle = [...uden.matchAll(/<p class="micro">([^]*?)<\/p>/g)].map((m) => m[1]).filter((x) => x.includes("AI-overblikket"));
   assert.equal(alle.length, 1);
   const linjer = [...eks.matchAll(/<p class="micro">([^]*?)<\/p>/g)].map((m) => m[1]).filter((x) => x.includes("AI-overblikket"));
   assert.equal(linjer.length, 1);
@@ -303,4 +305,21 @@ test("månedsbriefet: maillink med emne og tekst på forsiden og analyserne, og 
   assert.match(afsnit, /Jeg bruger den kun til brevet\./);
   assert.doesNotMatch(afsnit, /tilbud/i);
   assert.match(afsnit, /Grundlaget er dit samtykke/);
+});
+
+// Kladde 6/12 (BYG-1410): gevinsthullet bruger kildesamlingens tal, ikke en frossen udgave. Tallene skal stå med dato,
+// kilde og forbeholdet om, at en manglende kilde ikke er det samme som, at myndigheden ikke måler.
+test("gevinsthullet: tallene står med dato, kilde og forbehold, og kommer fra overblikket.json", () => {
+  const o = JSON.parse(readFileSync(new URL("../src/_data/overblikket.json", import.meta.url), "utf8"));
+  const h = read("index.html");
+  const hul = h.slice(h.indexOf('<section class="hul"'), h.indexOf("</section>", h.indexOf('<section class="hul"')));
+  assert.ok(hul.length > 0);
+  assert.ok(o.maalt <= o.forventet && o.forventet <= o.myndigheder && o.kommuner + o.regioner + o.statslige === o.myndigheder);
+  assert.ok(hul.includes(`<p class="tal-v">${o.forventet}</p>`) && hul.includes(`<p class="tal-v">${o.maalt}</p>`));
+  assert.ok(hul.includes(`pr. ${o.aflaest}`), "datoen står ved tallene");
+  assert.ok(o.maaltOekonomi <= o.maalt);
+  if (o.maaltOekonomi === 0) assert.ok(hul.includes("Ingen har opgjort en økonomisk gevinst."));
+  assert.ok(hul.includes(`href="${o.kildeUrl}"`), "kilden er linket");
+  assert.ok(hul.includes("betyder ikke, at myndigheden ikke måler"), "forbeholdet står");
+  assert.ok(hul.includes('href="/saadan-kan-jeg-hjaelpe/#gevinstgennemgang"'));
 });
