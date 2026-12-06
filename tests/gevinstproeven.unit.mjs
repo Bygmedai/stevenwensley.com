@@ -23,15 +23,16 @@ const ld = (h) => [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?
 // Byg en kopi af sitet med et ændret kort og et givet miljø. Kopien deler node_modules med repoet.
 function byg(navn, { tilSalg, env }) {
   const rod = mkdtempSync(join(tmpdir(), `gevinstproeven-${navn}-`));
-  for (const f of ["src", "scripts", "eleventy.config.js", "package.json", "CNAME", "BingSiteAuth.xml", "favicon.ico", "apple-touch-icon.png"]) if (existsSync(f)) cpSync(f, join(rod, f), { recursive: true });
+  for (const f of ["src", "scripts", "tests", "eleventy.config.js", "package.json", "CNAME", "BingSiteAuth.xml", "favicon.ico", "apple-touch-icon.png"]) if (existsSync(f)) cpSync(f, join(rod, f), { recursive: true });
   symlinkSync(resolve("node_modules"), join(rod, "node_modules"));
   const p = join(rod, "src/_data/ydelser.json");
   const d = JSON.parse(readFileSync(p, "utf8"));
   d.kort.find((k) => k.id === "gevinstproeven").tilSalg = tilSalg;
   writeFileSync(p, JSON.stringify(d, null, 2));
   const rent = Object.fromEntries(Object.entries(process.env).filter(([k]) => !["CF_PAGES_BRANCH", "VIS_UDKAST"].includes(k)));
-  execFileSync(process.execPath, [resolve("node_modules/@11ty/eleventy/cmd.cjs"), "--quiet"], { cwd: rod, env: { ...rent, ...env }, stdio: "pipe" });
-  return { site: join(rod, "_site"), ryd: () => rmSync(rod, { recursive: true, force: true }) };
+  // Samme byg som CI og Cloudflare: Eleventy og kontrollen af nøglefilerne.
+  execFileSync(process.execPath, ["scripts/build-publish.mjs"], { cwd: rod, env: { ...rent, ...env }, stdio: "pipe" });
+  return { rod, site: join(rod, "_site"), env: { ...rent, ...env }, ryd: () => rmSync(rod, { recursive: true, force: true }) };
 }
 
 test("udkast vises kun på previews: aldrig på main, aldrig uden at være bedt om det", () => {
@@ -105,5 +106,22 @@ test("modprøve med kortet til salg: siden står i sitemap uden udkastmærke, og
       assert.equal(t.priceSpecification.price, p.pris, p.navn);
       assert.ok(p.tekst.includes(p.pris.toLocaleString("da-DK")), `${p.navn}: tallet i teksten og i de strukturerede data er det samme`);
     }
+  } finally { ryd(); }
+});
+
+// Haruki 6/12 (#142): den dag Steven siger ja til salg, skal ét flag være hele ændringen. Prøven sætter kortet til salg i en kopi,
+// bygger som main og kører alle de andre enhedsprøver mod det byg. Fejler en af dem, mangler noget, før salget kan ske.
+test("salgsdagen er ét flag: med kortet til salg består hele prøvesuiten", () => {
+  const { rod, env, ryd } = byg("hele-suiten", { tilSalg: true, env: { CF_PAGES_BRANCH: "main" } });
+  try {
+    const filer = readdirSync(join(rod, "tests")).filter((f) => f.endsWith(".unit.mjs") && f !== "gevinstproeven.unit.mjs").map((f) => join("tests", f));
+    let ud = "";
+    // En selvstændig kørsel: uden NODE_TEST_CONTEXT sender den indre kørsel sine resultater til den ydre i stedet for at skrive dem ud.
+    const selv = Object.fromEntries(Object.entries(env).filter(([k]) => k !== "NODE_TEST_CONTEXT"));
+    try { ud = execFileSync(process.execPath, ["--test", "--test-reporter=tap", ...filer], { cwd: rod, env: selv, stdio: "pipe", encoding: "utf8" }); }
+    catch (e) { ud = `${e.stdout || ""}${e.stderr || ""}`; }
+    const fejl = [...ud.matchAll(/^not ok \d+ - (.+)$/gm)].map((m) => m[1]);
+    assert.deepEqual(fejl, [], `prøver, der fejler med kortet til salg:\n${fejl.join("\n")}`);
+    assert.match(ud, /^# fail 0$/m);
   } finally { ryd(); }
 });

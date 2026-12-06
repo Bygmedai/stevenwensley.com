@@ -10,7 +10,9 @@ const URL = "https://stevenwensley.com";
 const read = (p) => readFileSync(join(SITE, p), "utf8");
 const HOVED = ["index.html", "programledelse/index.html", "saadan-kan-jeg-hjaelpe/index.html", "oplaeg/index.html", "spoergsmaal/index.html", "om-mig/index.html", "kontakt/index.html"];
 // Analyserne (salgsplanen 19/11 2026) skal overholde de samme regler som resten af sitet.
-const SIDER = [...HOVED, "privatliv/index.html", "analyser/index.html", "analyser/gevinsten-staar-i-budgettet/index.html"];
+// BYG-1506: et kort til salg med sin egen side (anker «/…») er en af sitets sider; før salg findes siden ikke i bygget.
+const PRODUKTER = JSON.parse(readFileSync("src/_data/ydelser.json", "utf8")).kort.filter((k) => k.tilSalg && (k.anker || "").startsWith("/")).map((k) => `${k.anker.slice(1)}index.html`);
+const SIDER = [...HOVED, "privatliv/index.html", "analyser/index.html", "analyser/gevinsten-staar-i-budgettet/index.html", ...PRODUKTER];
 const sti = (side) => "/" + side.replace("index.html", "");
 
 for (const side of SIDER) {

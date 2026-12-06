@@ -29,7 +29,9 @@ const sha = (fil) => createHash("sha256").update(readFileSync(join(SITE, fil))).
 
 test("hver side i sitemap har sit eget delebillede, og ingen deler billede", () => {
   assert.ok(sider.length >= 9);
-  assert.deepEqual(Object.keys(og.sider).sort(), [...sider].sort(), "og.json og sitemap har de samme sider");
+  // BYG-1506: en produktside, der endnu ikke er til salg, har sit billede klar, men står ikke i sitemap.
+  const venter = JSON.parse(readFileSync("src/_data/ydelser.json", "utf8")).kort.filter((k) => !k.tilSalg && (k.anker || "").startsWith("/")).map((k) => k.anker);
+  assert.deepEqual(Object.keys(og.sider).sort(), [...sider, ...venter].sort(), "og.json har sitemaps sider og de produktsider, der venter på salg");
   const set = new Set();
   for (const url of sider) {
     const fil = ogBillede(html(url));

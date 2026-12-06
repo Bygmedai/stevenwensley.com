@@ -23,7 +23,9 @@ const STANDARD_EYEBROW = "AI, magt og ledelse";
 // BYG-1408 (Sirius' gennemgang af #132): foden siger sitets fælles position, ikke AI-sloganet alene.
 const FOD = "Programledelse, PMO og AI-rådgivning";
 // Fast liste: én fil pr. side i sitemap. Navnet følger adressen (se ogFil i tests/og.unit.mjs).
-const SIDER = ["/", "/programledelse/", "/saadan-kan-jeg-hjaelpe/", "/oplaeg/", "/spoergsmaal/", "/om-mig/", "/kontakt/", "/privatliv/", "/analyser/", "/analyser/gevinsten-staar-i-budgettet/"];
+// BYG-1506: et kort med sin egen side (anker «/…») får sit billede, før det sættes til salg, så salgsdagen er ét flag.
+const PRODUKTER = JSON.parse(readFileSync("src/_data/ydelser.json", "utf8")).kort.filter((k) => (k.anker || "").startsWith("/")).map((k) => k.anker);
+const SIDER = ["/", "/programledelse/", "/saadan-kan-jeg-hjaelpe/", "/oplaeg/", "/spoergsmaal/", "/om-mig/", "/kontakt/", "/privatliv/", "/analyser/", "/analyser/gevinsten-staar-i-budgettet/", ...PRODUKTER];
 export const ogFil = (url) => `/assets/img/og-${url === "/" ? "forside" : url.replace(/^\/|\/$/g, "").replace(/\//g, "-")}.jpg`;
 
 // En blød bindestreg (&shy;) er et knækpunkt på telefonen, ikke en del af overskriften.
@@ -69,7 +71,8 @@ h1{font-family:"Source Serif 4",serif;font-weight:600;letter-spacing:-.018em;lin
 </body></html>`;
 
 // Første byg uden nøglefilskontrollen: nye sider har endnu ikke deres billede.
-execSync("node -e \"require('fs').rmSync('_site',{recursive:true,force:true})\" && npx @11ty/eleventy --quiet", { stdio: "inherit" });
+// Med VIS_UDKAST=1, så produktsider, der endnu ikke er til salg, også bygges og kan læses (src/_data/udkast.js).
+execSync("node -e \"require('fs').rmSync('_site',{recursive:true,force:true})\" && npx @11ty/eleventy --quiet", { stdio: "inherit", env: { ...process.env, VIS_UDKAST: "1" } });
 const browser = await chromium.launch();
 const p = await browser.newPage({ viewport: { width: BRED, height: HØJ }, deviceScaleFactor: 1 });
 const manifest = { _kommentar: "Lavet af scripts/og.mjs (npm run og). Hver side har sit eget delebillede; «overskrift», «eyebrow» og «linje» er de tekster, billedet er lavet ud fra, og «sha256» er billedfilens fingeraftryk. tests/og.unit.mjs holder dem op mod siderne. Ret ikke i hånden.", reserve: null, sider: {} };

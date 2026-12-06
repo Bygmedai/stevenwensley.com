@@ -77,6 +77,13 @@
       "eyebrow": "Analyse · 19. november 2026",
       "linje": "Tre kommuners budgetmateriale regner med gevinster fra AI.",
       "sha256": "642a9143c6c0efa4078b6d61938e7b6f6ffc815bc570a36dcc8dd923ab98de5d"
+    },
+    "/gevinstproeven/": {
+      "fil": "/assets/img/og-gevinstproeven.jpg",
+      "overskrift": "Mål, hvad jeres AI faktisk giver.",
+      "eyebrow": "Gevinstprøven",
+      "linje": null,
+      "sha256": "3016c3137f31fe74e18518ab015c6797f9d9174f0fc1baff90193965f11c1452"
     }
   }
 }
