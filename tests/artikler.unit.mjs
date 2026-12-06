@@ -57,3 +57,8 @@ test("links til bygmedai.dk går til AI-overblikket", () => {
     for (const [, href] of h.matchAll(/href="(https?:\/\/(?:www\.)?bygmedai\.dk[^"]*)"/gi)) assert.ok(href.includes("/indsigt/offentlig-ai/") || href.includes("/fabrikken/"), `${a.permalink} → ${href}`);
   }
 });
+
+test("ingen opfordring til at skrive i kommentarerne: dem er der ingen af her", () => {
+  // Steven 6/12: linjerne skal ud.
+  for (const a of artikler) assert.doesNotMatch(read(`${a.permalink.slice(1)}index.html`), /kommentarerne/, a.permalink);
+});
