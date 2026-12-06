@@ -24,9 +24,9 @@ const STANDARD_EYEBROW = "AI, magt og ledelse";
 const FOD = "Programledelse, PMO og AI-rådgivning";
 // Fast liste: én fil pr. side i sitemap. Navnet følger adressen (se ogFil i tests/og.unit.mjs).
 const SIDER = ["/", "/programledelse/", "/saadan-kan-jeg-hjaelpe/", "/oplaeg/", "/spoergsmaal/", "/om-mig/", "/kontakt/", "/privatliv/", "/analyser/", "/analyser/gevinsten-staar-i-budgettet/", ...artikler()];
-// Artiklerne (6/12 2026) står hver i sin fil i src/artikler/; listen følger filerne, så en ny artikel får sit billede uden at rette her.
+// Artiklerne (6/12 2026) og månedsbrevene (BYG-1216) står hver i sin fil i src/artikler/ og src/brev/; listen følger filerne, så en ny artikel eller et nyt brev får sit billede uden at rette her.
 function artikler() {
-  return readdirSync("src/artikler").filter((f) => f.endsWith(".njk")).map((f) => readFileSync(`src/artikler/${f}`, "utf8").match(/^permalink:\s*(\S+)/m)[1]).sort();
+  return ["src/artikler", "src/brev"].flatMap((d) => readdirSync(d).filter((f) => f.endsWith(".njk")).map((f) => readFileSync(`${d}/${f}`, "utf8").match(/^permalink:\s*(\S+)/m)[1])).sort();
 }
 export const ogFil = (url) => `/assets/img/og-${url === "/" ? "forside" : url.replace(/^\/|\/$/g, "").replace(/\//g, "-")}.jpg`;
 

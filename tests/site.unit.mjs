@@ -14,7 +14,9 @@ const SIDER = [...HOVED, "privatliv/index.html", "analyser/index.html", "analyse
 // Artiklerne (6/12 2026): Stevens egne tekster, høstet fra LinkedIn. De følger sidens faste regler (én h1, dansk, kontakt, canonical, sitemap, ingen scripts, ingen døde links).
 // Ordreglerne for det gamle site prøves ikke på dem: de er hans tekster, og ordvalget er hans afgørelse. Tallet for erfaringen (20 år) prøves også her.
 const ARTIKLER = existsSync(join(SITE, "artikler")) ? readdirSync(join(SITE, "artikler"), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `artikler/${d.name}/index.html`) : [];
-const ALLE = [...SIDER, ...ARTIKLER];
+// Månedsbrevene (BYG-1216, 6/12 2026): Stevens godkendte breve. Samme faste regler som artiklerne.
+const BREVE = existsSync(join(SITE, "brev")) ? ["brev/index.html", ...readdirSync(join(SITE, "brev"), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `brev/${d.name}/index.html`)] : [];
+const ALLE = [...SIDER, ...ARTIKLER, ...BREVE];
 const sti = (side) => "/" + side.replace("index.html", "");
 
 for (const side of ALLE) {

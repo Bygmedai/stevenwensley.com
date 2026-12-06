@@ -154,6 +154,20 @@
       "eyebrow": "Artikel · 8. november 2026",
       "linje": null,
       "sha256": "8635b0707a5f0d48fda5076b2b8b4452499765288d6a6b627e3875b97b012652"
+    },
+    "/brev/": {
+      "fil": "/assets/img/og-brev.jpg",
+      "overskrift": "Månedsbriefet fra AI-overblikket",
+      "eyebrow": "Månedsbriefet",
+      "linje": null,
+      "sha256": "f8713a2918feefc3e5e7142387dec0b2ea35c6ba5e942e1884b784edeca5dea6"
+    },
+    "/brev/2026-12/": {
+      "fil": "/assets/img/og-brev-2026-12.jpg",
+      "overskrift": "178 myndigheder og én opgjort effekt",
+      "eyebrow": "Månedsbriefet · december 2026",
+      "linje": null,
+      "sha256": "99d7788cf83f1b4be45b8ca2b9155b8872015d9d8dc282fc90c8896ef834f264"
     }
   }
 }
