@@ -260,8 +260,8 @@ function visStart() {
         h("li", {}, h("strong", {}, "Afgræns anvendelsen."), " Opgaven, udvælgelsen, perioderne, sammenligningsmåden, kvaliteten og den gevinst, budgettet regner med. Før der måles."),
         h("li", {}, h("strong", {}, "Mål uden AI."), " Tid og fejl på mindst 30 opgaver, fordelt på mindst fem medarbejdere og fem arbejdsdage."),
         h("li", {}, h("strong", {}, "Fire uger med AI."), " Alle opgaver tæller, også dem, hvor AI blev fravalgt eller ikke lykkedes. Uge 1 er indkøring."),
-        h("li", {}, h("strong", {}, "Mål med AI."), " Samme opgaver, samme måde, samme gulv."),
-        h("li", {}, h("strong", {}, "Resultatsiden."), " Prisen i sine dele, det, der ikke kendes, som ikke kendt, og hvad I gjorde med den tid, der blev frigjort."))),
+        h("li", {}, h("strong", {}, "Mål med AI."), " Samme slags opgaver, målt på samme måde og med samme minimum som uden AI."),
+        h("li", {}, h("strong", {}, "Resultatsiden."), " Prisen delt op, det ukendte markeret som ukendt, og hvad I brugte den frigjorte tid til."))),
     h("section", { class: "afsnit", "aria-labelledby": "a-data" },
       h("h2", { id: "a-data" }, "Jeres data bliver hos jer"),
       h("p", {}, "Redskabet kører i browseren og sender ingen måledata nogen steder. Prøven gemmes i browseren, mens I arbejder, og som en fil, jeres ansvarlige ejer. Medarbejderne står med bogstaver, ikke navne. Registrér ingen navne på borgere, ingen CPR-numre og intet sagsindhold.")));
