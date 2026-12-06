@@ -10,11 +10,15 @@ const URL = "https://stevenwensley.com";
 const read = (p) => readFileSync(join(SITE, p), "utf8");
 const HOVED = ["index.html", "programledelse/index.html", "saadan-kan-jeg-hjaelpe/index.html", "oplaeg/index.html", "spoergsmaal/index.html", "om-mig/index.html", "kontakt/index.html"];
 // Analyserne (salgsplanen 19/11 2026) skal overholde de samme regler som resten af sitet.
-const SIDER = [...HOVED, "privatliv/index.html", "analyser/index.html", "analyser/gevinsten-staar-i-budgettet/index.html"];
+// BYG-1506: et kort til salg med sin egen side (anker «/…») er en af sitets sider; før salg findes siden ikke i bygget.
+const PRODUKTER = JSON.parse(readFileSync("src/_data/ydelser.json", "utf8")).kort.filter((k) => k.tilSalg && (k.anker || "").startsWith("/")).map((k) => `${k.anker.slice(1)}index.html`);
+const SIDER = [...HOVED, "privatliv/index.html", "analyser/index.html", "analyser/gevinsten-staar-i-budgettet/index.html", "artikler/index.html", ...PRODUKTER];
 // Artiklerne (6/12 2026): Stevens egne tekster, høstet fra LinkedIn. De følger sidens faste regler (én h1, dansk, kontakt, canonical, sitemap, ingen scripts, ingen døde links).
-// Ordreglerne for det gamle site og tallet for erfaringen (20 år) prøves ikke på dem: de er hans ordrette tekster med dato, og ordvalget er hans afgørelse.
-const ARTIKLER = existsSync(join(SITE, "artikler")) ? readdirSync(join(SITE, "artikler")).map((d) => `artikler/${d}/index.html`) : [];
-const ALLE = [...SIDER, ...ARTIKLER];
+// Ordreglerne for det gamle site prøves ikke på dem: de er hans tekster, og ordvalget er hans afgørelse. Tallet for erfaringen (20 år) prøves også her.
+const ARTIKLER = existsSync(join(SITE, "artikler")) ? readdirSync(join(SITE, "artikler"), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `artikler/${d.name}/index.html`) : [];
+// Månedsbrevene (BYG-1216, 6/12 2026): Stevens godkendte breve. Samme faste regler som artiklerne.
+const BREVE = existsSync(join(SITE, "brev")) ? ["brev/index.html", ...readdirSync(join(SITE, "brev"), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `brev/${d.name}/index.html`)] : [];
+const ALLE = [...SIDER, ...ARTIKLER, ...BREVE];
 const sti = (side) => "/" + side.replace("index.html", "");
 
 for (const side of ALLE) {
@@ -128,7 +132,8 @@ test("oplæg har prisen ekskl. moms, og de gamle priser er væk", () => {
 
 test("erfaringen er 20 år, samme tal overalt", () => {
   // Steven 19/11 2026: «20 år er tallet.» Forsiden og Om mig sagde 18.
-  for (const side of SIDER) assert.doesNotMatch(read(side).replace(/<[^>]+>/g, " "), /\b18 års?\b/, side);
+  // Steven 6/12: «Jeg startede i 2006.» Artiklerne er rettet til 20 og prøves med.
+  for (const side of ALLE) assert.doesNotMatch(read(side).replace(/<[^>]+>/g, " "), /\b18 års?\b/, side);
   assert.match(read("index.html"), /har 20 års erfaring med IT-programmer\./);
   assert.match(read("om-mig/index.html"), /har 20 års erfaring med projekter og programmer/);
 });

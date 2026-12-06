@@ -1,0 +1,8 @@
+{#- Kortene for artiklerne i src/artikler/ (tags: artikel). Bruges på /artikler/, /analyser/ og forsiden. -#}
+{% macro kort(liste) -%}
+<div class="g3 art-k">
+{%- for a in liste %}
+<div class="card"><span class="eyebrow">{{ a.data.datoTekst }}</span><h3><a href="{{ a.url }}">{{ a.data.artikel.overskrift }}</a></h3><p>{{ a.data.description }}</p></div>
+{%- endfor %}
+</div>
+{%- endmacro %}

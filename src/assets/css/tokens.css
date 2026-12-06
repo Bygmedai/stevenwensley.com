@@ -89,6 +89,11 @@ details{border-bottom:1px solid var(--line);padding:22px 0}summary{font-weight:6
 /* Artiklerne i src/artikler/ (6/12 2026): lange tekster med mellemrubrikker, lister og kildelister med lange adresser. */
 .artikel h3{font-size:20px;margin:var(--s3) 0 var(--s1)}.artikel ul,.artikel ol{color:var(--mut);margin:0 0 var(--s2);padding-left:1.25em}.artikel li{margin:0 0 6px}.artikel hr{border:0;border-top:1px solid var(--line);margin:var(--s4) 0}.artikel strong{color:var(--fg)}.artikel p,.artikel li{overflow-wrap:break-word}
 .art-k h3{font-family:var(--font);font-size:20px;line-height:1.3;letter-spacing:-.01em;margin:0 0 var(--s1)}.art-k h3 a{color:var(--fg);text-decoration:none}.art-k h3 a:hover{color:var(--acc)}
+/* Månedsbriefet i src/brev/ (BYG-1216, 6/12 2026): månedens graf som liste med bjælker, så den kan læses på telefonen. Den lyse bjælke er helheden. */
+.artikel .brev-r{list-style:none;padding:0;margin:var(--s3) 0 0;max-width:600px}.artikel .brev-r li{display:grid;grid-template-columns:minmax(0,1fr) 42% 2.4em;gap:12px;align-items:center;margin:0 0 10px;font-size:15px;line-height:1.35;color:var(--fg)}
+.brev-u .brev-n{padding-left:16px;color:var(--mut)}.brev-s{display:block;height:20px;border-radius:2px;background:var(--sand)}.brev-b{display:block;height:100%;border-radius:2px;background:var(--mut)}
+.brev-v{font-weight:700;font-variant-numeric:tabular-nums}.brev-f .brev-b{background:var(--acc)}.brev-f .brev-v{color:var(--acc)}
+@media(max-width:600px){.artikel .brev-r li{grid-template-columns:minmax(0,1fr) 2.4em;grid-template-areas:"n v" "s s";row-gap:6px;margin-bottom:14px}.brev-n{grid-area:n}.brev-v{grid-area:v;text-align:right}.brev-s{grid-area:s}.brev-u .brev-n{padding-left:0}}
 .tbl{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums;background:var(--flade);border:1px solid var(--line);border-radius:var(--r)}
 .tbl caption{text-align:left;font-size:14px;color:var(--mut);padding:0 0 10px}.tbl th,.tbl td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line)}.tbl td{text-align:right;font-weight:600}
 .tbl thead th{color:var(--mut);font-weight:600;font-size:14px}.tbl tbody tr:last-child th,.tbl tbody tr:last-child td{border-bottom:0}
@@ -212,7 +217,8 @@ footer nav{gap:18px;flex-wrap:wrap}footer nav a{font-size:14px}
   .case-f{grid-template-columns:1fr;gap:var(--s3)}.case-r{grid-template-columns:1fr;gap:var(--s2)}
   .top-p{grid-template-columns:1fr;gap:var(--s4);align-items:start}
   .spor2{grid-template-columns:1fr;gap:var(--s4)}}
-@media(max-width:900px){.dnav{display:none}.mnav{display:block}}
+/* Fem punkter i menuen (Artikler, 6/12 2026) kræver 907 px; telefonmenuen tager over under 940 px, så der er luft til skriftforskelle. */
+@media(max-width:940px){.dnav{display:none}.mnav{display:block}}
 @media(max-width:640px){nav a:not(.btn){display:none}.dnav{display:none}.mnav{display:block}.mnav nav a:not(.btn){display:block}footer nav a:not(.btn){display:inline}
   .hero{padding:var(--s5) 0 var(--s4)}.hero:has(>.top){padding:40px 0 var(--s4)}section{padding:56px 0}.band{padding:var(--s4) var(--s3)}.card{padding:22px}.hd{height:64px}
   .doere{grid-template-columns:1fr}.top-k{flex-wrap:wrap;gap:12px}.bevis ul{grid-template-columns:1fr;gap:10px}
@@ -302,3 +308,7 @@ ol.karriere li:first-child::before{left:124.75px;top:18px;width:16px;height:16px
 @media(max-width:640px){.bk{display:none}.hoved{padding-top:var(--s2)}.hoved-p{padding:var(--s3) 20px}.hoved-p::before{left:20px}.hoved-p p.price{font-size:21px}}
 /* Kladde 6/12: gevinsthullet på forsiden */
 .hul-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);max-width:760px;margin:var(--s3) 0 var(--s2)}.hul-g p{margin:0}.hul-g .tal-v{margin-bottom:8px}
+
+/* 22. Udkastmærket (BYG-1506): står kun på sider, der endnu ikke er til salg, og som derfor kun bygges på previews. */
+.udkast-m{background:var(--sand);border-bottom:2px solid var(--bronze);font-size:15px;padding:10px 0}.udkast-m strong{color:var(--acc);text-transform:uppercase;letter-spacing:.1em;font-size:12.5px;margin-right:8px}
+.gp-pris p.price{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.3;margin:0 0 var(--s1)}

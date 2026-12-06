@@ -13,12 +13,10 @@ description: "Hvad bygger AI-planerne på, hvem skal levere gevinsten, og hvem f
 <div class="card"><span class="eyebrow">19. november 2026</span><h2><a href="/analyser/gevinsten-staar-i-budgettet/">Budgettet regner med AI. Hvem leverer gevinsten?</a></h2><p>Tre kommuners budgetmateriale regner med gevinster fra AI. Analysen undersøger forudsætningerne og opfølgningen i udgave {{ udgave }} af AI-overblikket.</p></div>
 </div>
 {%- from "maanedsbrief.njk" import tilmeld with context %}
-<p class="micro mt">{{ tilmeld("Få månedens nyt om AI i det offentlige i Danmark på mail") }}</p></div></section>
-{#- Artiklerne (6/12 2026): høstet fra LinkedIn og bor nu her som originaler, nyeste først. Hver artikel er en fil i src/artikler/ med tags: artikel. -#}
-<section id="artikler"><div class="w"><h2>Artikler</h2>
-<p class="intro">Mine artikler om AI, ledelse og ansvar, nyeste først. De udgives her og deles på LinkedIn.</p>
-<div class="g3 art-k">
-{%- for a in collections.artikel | reverse %}
-<div class="card"><span class="eyebrow">{{ a.data.datoTekst }}</span><h3><a href="{{ a.url }}">{{ a.data.artikel.overskrift }}</a></h3><p>{{ a.data.description }}</p></div>
-{%- endfor %}
-</div></div></section>
+<p class="micro mt">{{ tilmeld("Få månedens nyt om AI i det offentlige i Danmark på mail") }} <a href="/brev/">Læs brevene her</a>.</p></div></section>
+{#- Artiklerne (6/12 2026): de tre nyeste; alle står på /artikler/. Hver artikel er en fil i src/artikler/ med tags: artikel. -#}
+{%- from "artikler.njk" import kort %}
+<section id="artikler"><div class="w"><h2>Seneste artikler</h2>
+{{ kort((collections.artikel | reverse).slice(0, 3)) }}
+<p class="mt"><a href="/artikler/">Alle artikler →</a></p>
+</div></section>
