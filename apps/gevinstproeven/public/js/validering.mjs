@@ -1,7 +1,7 @@
 // Gevinstprøven · valideringen (BYG-1507). Datatyper, manglende værdier og sammenlignelighed.
 // Bruges af registreringen (før noget gemmes) og af importen (før noget i den åbne prøve ændres, MAALESAET.md §13).
 // Ukendte felter afvises; en fil fortolkes aldrig efter bedste evne.
-import { TILSTANDE, GRUNDE, PRISDELE, KRAEVET, hent } from "./model.mjs";
+import { TILSTANDE, GRUNDE, PRISDELE, KRAEVET, hent, udenforPeriode } from "./model.mjs";
 
 const DATO = /^\d{4}-\d{2}-\d{2}$/;
 const TIDSPUNKT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,3})?Z$/;
@@ -40,28 +40,29 @@ export const OPGAVE = obj({
   tilstand: valg("", ...TILSTANDE.map((t) => t.kode)), grund: valg("", ...alleGrunde), opdateret: tidspunkt,
 });
 export const PAYLOAD = obj({
-  myndighed: tekst(200),
-  ansvarlig: obj({ navn: tekst(200), rolle: tekst(200) }),
-  anvendelse: obj({ loesning: tekst(), arbejdsgang: tekst(), brugere: tekst() }),
+  myndighed: tekst(80),
+  ansvarlig: obj({ navn: tekst(80), rolle: tekst(80) }),
+  anvendelse: obj({ loesning: tekst(60), arbejdsgang: tekst(100), brugere: tekst(80) }),
   opgaveenhed: tekst(), udvaelgelse: tekst(),
   perioder: obj({ uden: obj({ fra: dato, til: dato }), med: obj({ fra: dato, til: dato }), indkoeringTil: dato }),
   sammenligning: valg("", "comparison_group", "before_after_switch", "before_after"),
   kvalitet: obj({ faerdig: tekst(), opdages: tekst(), fejl: tekst() }),
   kompleksitet: liste(tekst(60), 3),
-  forventet: obj({ tekst: tekst(), minutterPrOpgave: { t: "tal", negativ: true }, kilde: obj({ dokument: tekst(400), side: tekst(60), dato }) }),
-  holdeOpMed: tekst(), andreAendringer: tekst(),
+  forventet: obj({ tekst: tekst(300), minutterPrOpgave: { t: "tal", negativ: true }, kilde: obj({ dokument: tekst(100), side: tekst(60), dato }) }),
+  holdeOpMed: tekst(), andreAendringer: tekst(500),
   maanedligMaengde: obj({ antal: tal, kilde: tekst(400) }),
   pris: obj({
     valuta: valg("DKK"), daekning: valg("", "komplet", "delvis", "ukendt"),
-    afgraensning: obj({ fra: dato, til: dato, organisation: tekst(400) }),
+    afgraensning: obj({ fra: dato, til: dato, organisation: tekst(100) }),
     dele: obj(Object.fromEntries(PRISDELE.map((d) => [d.kode, PRISDEL]))),
   }),
   timesats: obj({ kroner: tal, kilde: tekst(400) }),
-  frigjortTid: obj({ status: valg("", "planlagt", "besluttet", "observeret", "ikke_fulgt_op"), beskrivelse: tekst() }),
+  frigjortTid: obj({ status: valg("", "planlagt", "besluttet", "observeret", "ikke_fulgt_op"), beskrivelse: tekst(300) }),
   udgave: valg("lille", "stor"),
-  gennemgang: obj({ dato, afvigelser: tekst() }),
+  gennemgang: obj({ dato, afvigelser: tekst(300) }),
   medarbejdere: liste(moenster(KODE), 500),
   opgaver: liste(OPGAVE, 100000),
+  slettet: liste(moenster(ID), 100000),
   laast: tidspunkt,
   aendringer: liste(obj({ felt: tekst(100), fra: tekst(), til: tekst(), tidspunkt: { t: "tidspunkt", kraevet: true } }), 10000),
 });
@@ -100,8 +101,9 @@ export function proev(v, s, sti = "") {
   }
 }
 
-// Reglerne for én opgave ud over datatyperne. «indenforPeriode» kræves ved registrering; ved import er en opgave uden for
-// perioden en advarsel, så en ændret afgrænsning ikke gør en gemt fil ulæselig.
+// Reglerne for én opgave ud over datatyperne. «indenforPeriode» kræves ved registrering. Ved import afvises en opgave uden
+// for perioden ikke, så en ændret afgrænsning ikke gør en gemt fil ulæselig; den tæller med, og redskabet siger det ved
+// importen, ved den åbne prøve og på resultatsiden (udenforPeriode i model.mjs).
 export function opgaveFejl(o, p, { indenforPeriode = true } = {}) {
   const fejl = proev(o, OPGAVE, "");
   const f = (felt, besked) => fejl.push({ felt, besked });
@@ -117,10 +119,7 @@ export function opgaveFejl(o, p, { indenforPeriode = true } = {}) {
     if (grunde) { if (!grunde.some((g) => g.kode === o.grund)) f("grund", "skal vælges fra listen"); }
     else if (o.grund !== "") f("grund", "hører ikke til den valgte tilstand");
   } else if (o.tilstand !== "" || o.grund !== "") f("tilstand", "registreres kun for opgaver med AI");
-  if (indenforPeriode) {
-    const per = p.perioder[o.side];
-    if (per && per.fra && per.til && (o.dato < per.fra || o.dato > per.til)) f("dato", `ligger uden for måleperioden ${o.side === "uden" ? "uden" : "med"} AI`);
-  }
+  if (indenforPeriode && udenforPeriode(o, p)) f("dato", `ligger uden for måleperioden ${o.side === "uden" ? "uden" : "med"} AI`);
   return fejl;
 }
 

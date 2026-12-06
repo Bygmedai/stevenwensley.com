@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { beregn, percentil, samletTid } from "../apps/gevinstproeven/public/js/regn.mjs";
 import { opgaveFejl, afgraensningFejl } from "../apps/gevinstproeven/public/js/validering.mjs";
 import { tomPayload, tomOpgave } from "../apps/gevinstproeven/public/js/model.mjs";
+import { maaltTekster, udenforTekst } from "../apps/gevinstproeven/public/js/resultat.mjs";
 import { serie, proeve, medPris, opgave, hverdage, gennemfoert } from "./gevinstproeven-data.mjs";
 
 const naer = (a, b, besked) => assert.ok(Math.abs(a - b) < 1e-9, `${besked}: ${a} ≠ ${b}`);
@@ -37,15 +38,52 @@ test("H · positiv median, negativ samlet effekt: begge vises, og der er ingen g
   assert.equal(r.konklusion, "ingen_gevinst");
 });
 
-test("H · nul eller negativ nettogevinst bevares, og der er ingen prisbrøk", () => {
+test("H · nul eller negativ nettogevinst bevares, og der er ingen prisbrøk og ingen omregning", () => {
   for (const [u, m] of [[10, 10], [10, 13]]) {
-    const r = beregn(proeve([...over("uden", () => [u, 2, 0]), ...over("med", () => [m, 2, 0])], medPris).payload);
+    const r = beregn(proeve([...over("uden", () => [u, 2, 0]), ...over("med", () => [m, 2, 0])], (p) => { medPris(p); p.timesats = { kroner: 450, kilde: "Syntetisk" }; }).payload);
     assert.equal(r.tid.prOpgave, u - m);
     assert.equal(r.konklusion, "ingen_gevinst");
-    assert.equal(r.maaned.minutter, (u - m) * 400, "omregningen til en måned bevarer nul og fortegn");
+    // Harukis fund 2: regel 5 og 9 regnes kun ved en positiv gevinst; merforbruget pr. opgave står alene.
+    assert.equal(r.maaned, null, "ingen omregning til en måned");
+    assert.equal(r.vaerdisat, null, "ingen værdisat tid");
     assert.equal(r.pris.prTime.beregnet, false);
     assert.equal(r.pris.prTime.grund, "ingen_positiv_gevinst");
+    const ord = maaltTekster(r).map(([x]) => x).join(" | ");
+    assert.equal(ord, u === m ? "Ingen forskel pr. opgave" : "Merforbrug pr. opgave: 3 minutter");
+    assert.doesNotMatch(ord, /frigjort|Gevinst|brugt ekstra|-/);
   }
+});
+
+test("en tidsforskel, der ikke står alene, kaldes ikke gevinst og giver ingen pris pr. frigjort time (Harukis fund 1)", () => {
+  const u = over("uden", () => [10, 2, 0], (i) => ({ fejl: i < 3 }));
+  const tilfaelde = {
+    tid_fejl_steget: over("med", () => [8, 2, 0], (i) => ({ fejl: i < 8 })),
+    tid_kvalitet_ikke_maalt: over("med", () => [8, 2, 0], () => ({ kontrolleret: false, fejl: null })),
+  };
+  for (const [konklusion, m] of Object.entries(tilfaelde)) {
+    const r = beregn(proeve([...u, ...m], (p) => { medPris(p); p.timesats = { kroner: 450, kilde: "Syntetisk" }; }).payload);
+    assert.equal(r.konklusion, konklusion);
+    assert.equal(r.pris.prTime.beregnet, false, konklusion);
+    assert.equal(r.pris.prTime.grund, "tid_staar_ikke_alene", konklusion);
+    const ord = maaltTekster(r).map(([x]) => x);
+    assert.deepEqual(ord.slice(0, 2), ["Tidsforskel pr. opgave: 2 minutter kortere med AI", "Tidsforskel pr. måned: 13,3 timer ved 400 opgaver"], konklusion);
+    assert.doesNotMatch(ord.join(" "), /Gevinst|frigjort/, konklusion);
+  }
+  // Modprøve: en gevinst, der står alene, hedder gevinst og frigjort tid og har en pris pr. time.
+  const g = beregn(proeve([...u, ...over("med", () => [8, 2, 0], (i) => ({ fejl: i < 2 }))], medPris).payload);
+  assert.equal(g.konklusion, "gevinst");
+  assert.deepEqual(maaltTekster(g).map(([x]) => x).slice(0, 2), ["Gevinst pr. opgave: 2 minutter", "Pr. måned: 13,3 timer frigjort ved 400 opgaver"]);
+  assert.equal(g.pris.prTime.beregnet, true);
+});
+
+test("registreringer uden for deres måleperiode tælles og siges (Harukis fund 3)", () => {
+  const u = over("uden", () => [10, 2, 0]);
+  u[0] = { ...u[0], dato: "2026-02-10" }; // en opgave uden AI dateret i perioden med AI
+  const r = beregn(proeve([...u, ...over("med", () => [8, 2, 0])]).payload);
+  assert.deepEqual(r.udenforPeriode, { uden: 1, med: 0 });
+  assert.equal(r.sider.uden.registreret, 30, "den tæller med");
+  assert.match(udenforTekst(r), /^Bemærk: 1 registrering ligger uden for sin måleperiode \(uden AI 1, med AI 0\) og tæller med\.$/);
+  assert.equal(udenforTekst(beregn(proeve([...over("uden", () => [10, 2, 0]), ...over("med", () => [8, 2, 0])]).payload)), null);
 });
 
 test("H · manglende kontroltid: ingen påstand om nettogevinst, og den manglende tid bliver ikke nul", () => {

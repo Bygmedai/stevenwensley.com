@@ -113,6 +113,7 @@ export function tomPayload() {
     gennemgang: { dato: "", afvigelser: "" },
     medarbejdere: [],
     opgaver: [],
+    slettet: [],
     laast: "",
     aendringer: [],
   };
@@ -131,6 +132,12 @@ export function saet(o, sti, vaerdi) {
   const sidste = dele.pop();
   const m = dele.reduce((v, k) => v[k], o);
   m[sidste] = vaerdi;
+}
+
+// Ligger opgaven uden for måleperioden for sin side? En periode, der ikke er udfyldt, siger intet.
+export function udenforPeriode(o, p) {
+  const per = p.perioder[o.side];
+  return !!(per && per.fra && per.til && (o.dato < per.fra || o.dato > per.til));
 }
 
 export const navnPaa = (liste, kode) => (liste.find((x) => x.kode === kode) || {}).navn || "";

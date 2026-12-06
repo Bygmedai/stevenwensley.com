@@ -51,14 +51,36 @@ export async function lavFil(proeve, exportedAt) {
 // Filen skrives læseligt. Kontrolsummen regnes på den deterministiske form, så indrykningen er ligegyldig.
 export const filTekst = (f) => `${JSON.stringify(f, null, 2)}\n`;
 
+// Filnavnet: æ, ø og å skrives ae, oe og aa, før resten af navnet gøres til almindelige tegn.
+const TRANSLIT = { æ: "ae", ø: "oe", å: "aa", Æ: "Ae", Ø: "Oe", Å: "Aa" };
 export const filnavn = (proeve) => {
-  const navn = (proeve.payload.anvendelse.loesning || "proeve").normalize("NFKD").replace(/[^\w-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40).toLowerCase() || "proeve";
+  const navn = (proeve.payload.anvendelse.loesning || "proeve").replace(/[æøåÆØÅ]/g, (c) => TRANSLIT[c]).normalize("NFKD").replace(/[^\w-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40).toLowerCase() || "proeve";
   return `gevinstproeven-${navn}-${proeve.trialId.slice(0, 8)}.json`;
 };
 
+// En fejl i payload sagt, så en ansvarlig i en kommune kan finde den: hvilken opgave (dato, side og medarbejder) og hvilket
+// felt, med feltets navn fra skærmen, ikke den interne sti. «feltnavn» giver navnet på et felt i afgrænsningen eller prisen.
+const OPGAVEFELT = { id: "opgave-id'et", side: "siden", dato: "datoen", medarbejder: "medarbejderen", kompleksitet: "kompleksiteten", udfoerelse: "udførelsen", kontrol: "kontroltiden", genarbejde: "genarbejdet", kontrolleret: "svaret på, om den blev kontrolleret", fejl: "fejlen", tilstand: "tilstanden", grund: "grunden", opdateret: "tidspunktet for sidste ændring" };
+const datoTekst = (s) => (typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(`${s}T00:00:00Z`)) ? new Date(`${s}T00:00:00Z`).toLocaleDateString("da-DK", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) : "en ukendt dato");
+export function beskriv(e, payload, feltnavn = () => "") {
+  const m = /^payload\.opgaver\[(\d+)\](?:\.([A-Za-z]+))?/.exec(e.felt);
+  if (m) {
+    const o = payload && Array.isArray(payload.opgaver) ? payload.opgaver[Number(m[1])] : null;
+    const hvem = o && typeof o === "object"
+      ? `Opgaven fra ${datoTekst(o.dato)}${o.side === "uden" ? " uden AI" : o.side === "med" ? " med AI" : ""}${typeof o.medarbejder === "string" && /^[A-ZÆØÅ]{1,3}$/.test(o.medarbejder) ? `, medarbejder ${o.medarbejder}` : ""}`
+      : `Opgave nr. ${Number(m[1]) + 1}`;
+    const felt = m[2] ? (OPGAVEFELT[m[2]] || `feltet «${m[2]}»`) : "";
+    return `${hvem}: ${felt ? `${felt} ` : ""}${e.besked}.`;
+  }
+  const sti = e.felt.replace(/^payload\.?/, "").replace(/\[\d+\]$/, "");
+  const navn = sti ? feltnavn(sti) || `Feltet «${sti}»` : "Prøven";
+  return `${navn} ${e.besked}.`;
+}
+const beskrivAlle = (pf, payload, feltnavn) => [...pf.slice(0, 20).map((e) => beskriv(e, payload, feltnavn)), ...(pf.length > 20 ? [`… og ${pf.length - 20} fejl mere.`] : [])];
+
 // Læs en fil. Alt valideres, før noget gives videre: format, datatyper, versioner og kontrolsum.
 // Svaret er { ok: true, proeve } eller { ok: false, fejl: [tekster] }. En afvist fil ændrer intet.
-export async function laesFil(tekst) {
+export async function laesFil(tekst, { feltnavn } = {}) {
   const nej = (...fejl) => ({ ok: false, fejl });
   if (typeof tekst !== "string") return nej("Filen kunne ikke læses som tekst.");
   if (new TextEncoder().encode(tekst).length > MAKS_BYTES) return nej("Filen er større end 20 MB og er ikke en prøvefil fra redskabet.");
@@ -82,19 +104,22 @@ export async function laesFil(tekst) {
   try { sum = await kontrolsum(f); } catch { return nej("Filen indeholder værdier, redskabet ikke kan læse."); }
   if (sum !== i.digest) return nej("Kontrolsummen passer ikke: filen er ændret, efter den blev gemt, uden at summen er regnet om. Den er ikke åbnet.");
   const pf = payloadFejl(f.payload);
-  if (pf.length) return nej(...pf.slice(0, 20).map((e) => `${e.felt} ${e.besked}.`), ...(pf.length > 20 ? [`… og ${pf.length - 20} fejl mere.`] : []));
+  if (pf.length) return nej(...beskrivAlle(pf, f.payload, feltnavn));
   return { ok: true, proeve: { trialId: f.trialId, createdAt: f.createdAt, methodVersion: f.methodVersion, payload: f.payload }, exportedAt: f.exportedAt };
 }
 
 // Læg registreringerne fra en anden fil af samme prøve til den åbne (en medarbejders delfil, MAALESAET.md §11).
 // Opgave-id'et forhindrer dobbelttælling. Findes en opgave begge steder med forskellige værdier, vinder den senest
-// opdaterede. Afgrænsningen og prisen i den anden fil bruges ikke. Funktionen ændrer ikke sine argumenter.
-export function flet(aaben, anden, nu) {
+// opdaterede. En opgave, den ansvarlige har slettet i den åbne prøve, lægges ikke til igen. Afgrænsningen og prisen i den
+// anden fil bruges ikke. Funktionen ændrer ikke sine argumenter.
+export function flet(aaben, anden, nu, { feltnavn } = {}) {
   if (aaben.trialId !== anden.trialId) return { ok: false, fejl: ["Filen hører til en anden prøve. Kun registreringer fra samme prøve kan lægges til."] };
   const payload = structuredClone(aaben.payload);
   const efterId = new Map(payload.opgaver.map((o, i) => [o.id, i]));
-  const tal = { tilfoejet: 0, opdateret: 0, uaendret: 0, beholdt: 0 };
+  const tal = { tilfoejet: 0, opdateret: 0, uaendret: 0, beholdt: 0, slettede: 0 };
+  const slettet = new Set(payload.slettet);
   for (const o of anden.payload.opgaver) {
+    if (slettet.has(o.id)) { tal.slettede++; continue; }
     if (!efterId.has(o.id)) { payload.opgaver.push(structuredClone(o)); efterId.set(o.id, payload.opgaver.length - 1); tal.tilfoejet++; continue; }
     const i = efterId.get(o.id);
     if (kanonisk(payload.opgaver[i]) === kanonisk(o)) tal.uaendret++;
@@ -105,7 +130,7 @@ export function flet(aaben, anden, nu) {
   if (payload.opgaver.length && !payload.laast) payload.laast = nu;
   // Registreringerne skal også passe til den åbne prøves afgrænsning (fx dens kategorier for kompleksitet).
   const pf = payloadFejl(payload);
-  if (pf.length) return { ok: false, fejl: ["Registreringerne i filen passer ikke til den åbne prøve og er ikke lagt til.", ...pf.slice(0, 10).map((e) => `${e.felt} ${e.besked}.`)] };
-  const felter = (p) => { const { opgaver, medarbejdere, laast, aendringer, ...rest } = p; return kanonisk(rest); };
+  if (pf.length) return { ok: false, fejl: ["Registreringerne i filen passer ikke til den åbne prøve og er ikke lagt til.", ...beskrivAlle(pf, payload, feltnavn)] };
+  const felter = (p) => { const { opgaver, medarbejdere, laast, aendringer, slettet: s, ...rest } = p; return kanonisk(rest); };
   return { ok: true, proeve: { ...aaben, payload }, ...tal, afgraensningAfviger: felter(aaben.payload) !== felter(anden.payload) };
 }

@@ -1,10 +1,10 @@
 // Gevinstprøven · redskabet i browseren (BYG-1507). Binder de fem lag sammen: registrering, validering, regnemodul,
 // lagring og resultat. Redskabet laver ingen netværkskald; CSP'en i _headers forbyder dem (connect-src 'none').
 import { h, dato, tidspunkt } from "./dom.mjs";
-import { tomPayload, METODE, SKEMA, AFGRAENSNING, hent, saet } from "./model.mjs";
+import { tomPayload, METODE, SKEMA, AFGRAENSNING, hent, saet, udenforPeriode } from "./model.mjs";
 import { lavFil, filTekst, filnavn, laesFil, flet, kontrolsum, kanonisk, MAKS_BYTES } from "./fil.mjs";
 import { lagerVirker, gemLokalt, lokaleProever, hentLokalt, sletLokalt, sletAlle, hentNed } from "./lagring.mjs";
-import { visAfgraensning, visRegistrering, visPris } from "./registrering.mjs";
+import { visAfgraensning, visRegistrering, visPris, FELTNAVNE } from "./registrering.mjs";
 import { visResultat } from "./resultat.mjs";
 
 const RUTER = [
@@ -19,6 +19,9 @@ const RUTER = [
 const S = { proeve: null, meta: { gemt: "", eksporteret: "" }, lager: false, uGemt: false, fejl: [] };
 const nu = () => new Date().toISOString();
 const rute = () => (RUTER.some((r) => `#${r.id}` === location.hash) ? location.hash.slice(1) : "proeven");
+const feltnavn = (sti) => FELTNAVNE[sti] || "";
+const antalUdenfor = (p) => p.opgaver.filter((o) => udenforPeriode(o, p)).length;
+const udenforBesked = (p) => { const n = antalUdenfor(p); return n ? ` ${n} ${n === 1 ? "registrering ligger" : "registreringer ligger"} uden for ${n === 1 ? "sin" : "deres"} måleperiode. De tæller med, og resultatsiden siger det.` : ""; };
 const somTekst = (v) => (Array.isArray(v) ? v.join(", ") : v === true ? "ja" : v === false ? "nej" : v === null || v === undefined ? "" : String(v));
 
 function gemIBrowseren() {
@@ -51,7 +54,13 @@ const app = {
     if (!p.laast) p.laast = nu();
     aendret();
   },
-  sletOpgave(id) { S.proeve.payload.opgaver = S.proeve.payload.opgaver.filter((o) => o.id !== id); aendret(); },
+  // En slettet opgave huskes, så den ikke kommer igen med næste delfil (Harukis forslag 5).
+  sletOpgave(id) {
+    const p = S.proeve.payload;
+    p.opgaver = p.opgaver.filter((o) => o.id !== id);
+    if (!p.slettet.includes(id)) p.slettet.push(id);
+    aendret();
+  },
   vis: (r, opts) => vis(r ?? rute(), opts),
   besked,
   kontrolsum: () => kontrolsum({ schemaVersion: SKEMA, methodVersion: S.proeve.methodVersion, trialId: S.proeve.trialId, createdAt: S.proeve.createdAt, payload: S.proeve.payload }),
@@ -122,7 +131,7 @@ function nyProeve() {
 async function laes(fil) {
   if (!fil) return null;
   if (fil.size > MAKS_BYTES) { S.fejl = ["Filen er større end 20 MB og er ikke en prøvefil fra redskabet."]; return null; }
-  const r = await laesFil(await fil.text());
+  const r = await laesFil(await fil.text(), { feltnavn });
   if (!r.ok) { S.fejl = r.fejl; return null; }
   return r;
 }
@@ -139,19 +148,19 @@ async function aabnFil(fil) {
   S.uGemt = false;
   gemIBrowseren();
   vis("proeven");
-  besked(`Prøven er åbnet: ${r.proeve.payload.opgaver.length} registrerede opgaver. Resultatet regnes om fra registreringerne.`);
+  besked(`Prøven er åbnet: ${r.proeve.payload.opgaver.length} registrerede opgaver. Resultatet regnes om fra registreringerne.${udenforBesked(r.proeve.payload)}`);
 }
 
 // Læg registreringer fra en medarbejders fil til den åbne prøve (MAALESAET.md §11).
 async function laegTil(fil) {
   const r = await laes(fil);
   if (!r) { vis("proeven"); return; }
-  const f = flet(S.proeve, r.proeve, nu());
+  const f = flet(S.proeve, r.proeve, nu(), { feltnavn });
   if (!f.ok) { S.fejl = f.fejl; vis("proeven"); return; }
   S.proeve = f.proeve;
   aendret();
   vis("proeven");
-  besked(`${f.tilfoejet} opgaver er lagt til, ${f.opdateret} er opdateret, ${f.uaendret} fandtes allerede${f.beholdt ? `, og ${f.beholdt} er beholdt, fordi den åbne udgave er nyere` : ""}.${f.afgraensningAfviger ? " Afgrænsningen og prisen i filen afviger fra den åbne prøve og er ikke taget med." : ""}`);
+  besked(`${f.tilfoejet} opgaver er lagt til, ${f.opdateret} er opdateret, ${f.uaendret} fandtes allerede${f.beholdt ? `, og ${f.beholdt} er beholdt, fordi den åbne udgave er nyere` : ""}.${f.slettede ? ` ${f.slettede} er ikke lagt til, fordi de er slettet i den åbne prøve.` : ""}${f.afgraensningAfviger ? " Afgrænsningen og prisen i filen afviger fra den åbne prøve og er ikke taget med." : ""}${udenforBesked(S.proeve.payload)}`);
 }
 
 async function gemFil() {
@@ -178,6 +187,7 @@ function aabenProeve() {
     h("ul", { class: "fakta" },
       h("li", {}, `Startet ${dato(S.proeve.createdAt.slice(0, 10))}`),
       h("li", {}, `${p.opgaver.length} registrerede opgaver`),
+      antalUdenfor(p) ? h("li", { class: "advar-l" }, `${antalUdenfor(p)} uden for deres måleperiode`) : null,
       h("li", {}, S.meta.eksporteret ? `Sidst gemt som fil ${tidspunkt(S.meta.eksporteret)}${S.uGemt ? ", ændret siden" : ""}` : "Ikke gemt som fil endnu")),
     h("p", { class: "acts" },
       h("button", { type: "button", class: "btn", id: "gem-fil", onclick: gemFil }, "Gem prøvefil"),

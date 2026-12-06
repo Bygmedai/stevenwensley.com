@@ -126,7 +126,10 @@ td.ok{color:var(--ok);font-weight:600}
 .rs-forbehold{margin:0;padding-left:18px;font-size:14px}
 .rs-underskrift{display:flex;gap:40px;flex-wrap:wrap;margin-top:28px!important}
 .rs-underskrift span{border-top:1px solid var(--fg);padding-top:4px;min-width:14em;font-size:14px;white-space:pre}
-.rs-fod{font-size:12px;color:var(--mut);border-top:1px solid var(--line);padding-top:6px;margin-top:12px}
+.rs-id{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;align-items:baseline;font-size:12px;color:var(--mut);margin:0 0 4px!important}
+.rs-id .eyebrow{margin:0}
+.advar-l{color:var(--adv)!important;font-weight:600}
+.taeller{font-size:13px;color:var(--mut);margin:4px 0 0;text-align:right}
 @media (min-width:720px){.rs-to{grid-template-columns:1fr 1fr}.rside{padding:28px 32px}.rs-tabel td.tal{white-space:nowrap}}
 
 .fod{color:var(--mut);font-size:13.5px;border-top:1px solid var(--line);padding-top:12px;padding-bottom:24px}
@@ -140,23 +143,24 @@ td.ok{color:var(--ok);font-weight:600}
   .top,.fod,.besked,.skip,.rs-handl,main>div>:not(.rside){display:none!important}
   main{padding:0;max-width:none}
   .w{padding:0;max-width:none}
-  .rside{border:0;padding:0;margin:0;font-size:9pt;line-height:1.3}
-  .rside h2{font-size:16pt}
-  .rside h3{font-size:10.5pt;margin:4pt 0 2pt}
+  .rside{border:0;padding:0;margin:0;font-size:8.5pt;line-height:1.27}
+  .rside h2{font-size:15pt}
+  .rside h3{font-size:10pt;margin:4pt 0 1.5pt}
   .rside p{margin:0 0 3pt}
   .rs-meta,.lille,.rs-forbehold,.rs-tabel,.rs-pris{font-size:8pt}
   .rs-konklusion{margin:4pt 0;padding:4pt 8pt;background:none;border-left-width:3pt}
   .rs-to{grid-template-columns:1fr 1fr;gap:0 14pt}
-  .rs-tabel th,.rs-tabel td{padding:1.5pt 4pt}
+  .rs-tabel th,.rs-tabel td{padding:1pt 4pt}
   .rs-tabel td.tal{white-space:nowrap}
   .rs-pris{columns:2;column-gap:14pt}
   .rs-pris li{padding:1pt 0;break-inside:avoid}
   .m{font-size:6.5pt;padding:0 3pt;margin-left:3pt;background:none}
-  .rs-underskrift{margin-top:10pt!important}
+  .rs-underskrift{margin-top:7pt!important}
   .rs-underskrift span{padding-top:2pt}
-  .rs-forbehold{columns:2;column-gap:14pt}
-  .rs-forbehold li{break-inside:avoid}
-  .rs-fod{font-size:7.5pt;margin-top:6pt;padding-top:3pt}
+  .rs-forbehold{padding:0;list-style:none}
+  .rs-forbehold li{display:inline}
+  .rs-forbehold li+li::before{content:" "}
+  .rs-id{font-size:7.5pt}
   .m{line-height:1.2}
   a{color:inherit;text-decoration:none}
 }

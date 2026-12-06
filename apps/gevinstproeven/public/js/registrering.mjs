@@ -13,14 +13,14 @@ const HYPPIGHED = [{ kode: "engang", navn: "Engang" }, { kode: "loebende", navn:
 // Felterne i afgrænsningen, i den rækkefølge målesættet beskriver dem.
 export const AFSNIT = [
   { titel: "Hvem og hvad", felter: [
-    { sti: "myndighed", label: "Myndigheden", kraevet: true, max: 200 },
-    { sti: "ansvarlig.navn", label: "Den ansvarlige, med navn", kraevet: true, max: 200, hjaelp: "Én navngiven person ejer den samlede prøvefil og står for resultatet." },
-    { sti: "ansvarlig.rolle", label: "Den ansvarliges rolle", max: 200 },
+    { sti: "myndighed", label: "Myndigheden", kraevet: true, max: 80 },
+    { sti: "ansvarlig.navn", label: "Den ansvarlige, med navn", kraevet: true, max: 80, hjaelp: "Én navngiven person ejer den samlede prøvefil og står for resultatet." },
+    { sti: "ansvarlig.rolle", label: "Den ansvarliges rolle", max: 80 },
   ] },
   { titel: "Anvendelsen", tekst: "En anvendelse er fire ting på én gang: løsningen, arbejdsgangen, hvem der bruger den, og perioden.", felter: [
-    { sti: "anvendelse.loesning", label: "Løsningen", kraevet: true, hjaelp: "Fx tale til tekst eller Copilot." },
-    { sti: "anvendelse.arbejdsgang", label: "Arbejdsgangen", kraevet: true, hjaelp: "Fx samtaler i jobcentret med færdigt notat." },
-    { sti: "anvendelse.brugere", label: "Hvem der bruger den", kraevet: true, hjaelp: "Fx tolv sagsbehandlere." },
+    { sti: "anvendelse.loesning", label: "Løsningen", kraevet: true, max: 60, hjaelp: "Fx tale til tekst eller Copilot." },
+    { sti: "anvendelse.arbejdsgang", label: "Arbejdsgangen", kraevet: true, max: 100, hjaelp: "Fx samtaler i jobcentret med færdigt notat." },
+    { sti: "anvendelse.brugere", label: "Hvem der bruger den", kraevet: true, max: 80, hjaelp: "Fx tolv sagsbehandlere." },
   ] },
   { titel: "Det, der måles", felter: [
     { sti: "opgaveenhed", label: "Opgaveenheden", type: "tekstfelt", kraevet: true, hjaelp: "Den ene ting, der tælles og tages tid på, fx «én samtale med færdigt notat». Den er den samme uden og med AI." },
@@ -43,15 +43,15 @@ export const AFSNIT = [
   ] },
   { titel: "Kompleksiteten", tekst: "Kun hvis kompleksiteten betyder meget for tiden: højst tre kategorier, defineret nu, fx enkel, almindelig og kompleks. Lad felterne stå tomme, hvis I ikke bruger kategorier.", kompleksitet: true, felter: [] },
   { titel: "Den forventede gevinst", tekst: "Det er påstanden, prøven holder op mod data, som den står i budgettet eller beslutningen.", felter: [
-    { sti: "forventet.tekst", label: "Hvad budgettet eller beslutningen regner med", type: "tekstfelt", kraevet: true },
+    { sti: "forventet.tekst", label: "Hvad budgettet eller beslutningen regner med", type: "tekstfelt", kraevet: true, max: 300 },
     { sti: "forventet.minutterPrOpgave", label: "Den forventede gevinst i minutter pr. opgave, hvis den kan siges sådan", type: "tal", negativ: true },
-    { sti: "forventet.kilde.dokument", label: "Kilden: dokumentet", kraevet: true, max: 400 },
+    { sti: "forventet.kilde.dokument", label: "Kilden: dokumentet", kraevet: true, max: 100 },
     { sti: "forventet.kilde.side", label: "Kilden: side", max: 60 },
     { sti: "forventet.kilde.dato", label: "Kilden: dato", type: "dato", kraevet: true },
   ] },
   { titel: "Før I måler", felter: [
     { sti: "holdeOpMed", label: "Det arbejde, I vil holde op med, hvis gevinsten kommer", type: "tekstfelt", kraevet: true, hjaelp: "Uden det kan frigjort tid ikke følges." },
-    { sti: "andreAendringer", label: "Hvad ellers ændrer sig i perioden", type: "tekstfelt", hjaelp: "Fx ny lov, nye kolleger, ferie eller en omlægning. Det står på resultatsiden, fordi det kan forklare forskellen." },
+    { sti: "andreAendringer", label: "Hvad ellers ændrer sig i perioden", type: "tekstfelt", max: 500, hjaelp: "Fx ny lov, nye kolleger, ferie eller en omlægning. Det står på resultatsiden, fordi det kan forklare forskellen." },
   ] },
 ];
 
@@ -71,7 +71,7 @@ export const PRISAFSNIT = [
   { titel: "Prisens afgrænsning", tekst: "Prisen står for sig selv og bliver ikke trukket fra gevinsten. Kontrol og genarbejde står ikke som en prisdel; de er talt med i tiden.", felter: [
     { sti: "pris.afgraensning.fra", label: "Prisens periode begynder", type: "dato" },
     { sti: "pris.afgraensning.til", label: "Prisens periode slutter", type: "dato" },
-    { sti: "pris.afgraensning.organisation", label: "Den organisatoriske afgrænsning", max: 400 },
+    { sti: "pris.afgraensning.organisation", label: "Den organisatoriske afgrænsning", max: 100 },
     { sti: "pris.daekning", label: "Prisens dækning", type: "valg", valg: DAEKNING },
   ] },
   ...PRISDELE.map((d) => ({ titel: d.navn, felter: PRISFELTER(d.kode), del: d.kode })),
@@ -85,7 +85,7 @@ export const PRISAFSNIT = [
   ] },
   { titel: "Den frigjorte tid", tekst: "Hvad er der sket med den eventuelt frigjorte tid? Prøven kræver ikke, at gevinsten er hentet hjem efter fire uger. Den viser forskellen på målt og realiseret.", felter: [
     { sti: "frigjortTid.status", label: "Hvor langt er I?", type: "valg", valg: FRIGJORT },
-    { sti: "frigjortTid.beskrivelse", label: "Kort beskrivelse", type: "tekstfelt", hjaelp: "Fx mere tid til borgerne, kortere ventetid eller lavere udgifter." },
+    { sti: "frigjortTid.beskrivelse", label: "Kort beskrivelse", type: "tekstfelt", max: 300, hjaelp: "Fx mere tid til borgerne, kortere ventetid eller lavere udgifter." },
   ] },
   { titel: "Udgaven", felter: [
     { sti: "udgave", label: "Udgaven", type: "valg", valg: [{ kode: "lille", navn: "Gevinstprøven" }, { kode: "stor", navn: "Gevinstprøven med gennemgang" }], udenTom: true },
@@ -93,7 +93,7 @@ export const PRISAFSNIT = [
 ];
 const GENNEMGANG = { titel: "Gennemgangen", tekst: "Steven gennemgår måle- og beregningsgrundlaget sammen med jer, fx på skærmdeling. Han modtager og opbevarer ikke prøvefilen.", felter: [
   { sti: "gennemgang.dato", label: "Gennemgangens dato", type: "dato" },
-  { sti: "gennemgang.afvigelser", label: "Afvigelser fra metoden, som gennemgangen fandt", type: "tekstfelt", hjaelp: "Har metoden ikke kunnet følges, står afvigelserne her og på resultatsiden." },
+  { sti: "gennemgang.afvigelser", label: "Afvigelser fra metoden, som gennemgangen fandt", type: "tekstfelt", max: 300, hjaelp: "Har metoden ikke kunnet følges, står afvigelserne her og på resultatsiden." },
 ] };
 
 // Feltets navn, som det står i loggen over ændringer.
@@ -106,7 +106,8 @@ export function felt(app, def, { laast = false } = {}) {
   const id = idFor(def.sti);
   const v = hent(app.p(), def.sti);
   const fejl = h("p", { class: "fejl", id: `${id}-fejl`, hidden: true });
-  const beskrevet = [def.hjaelp ? `${id}-hj` : null, `${id}-fejl`].filter(Boolean).join(" ");
+  const taeller = def.max && def.max <= 500 ? h("p", { class: "taeller", id: `${id}-t` }, `${String(v ?? "").length} af ${def.max} tegn`) : null;
+  const beskrevet = [def.hjaelp ? `${id}-hj` : null, taeller ? `${id}-t` : null, `${id}-fejl`].filter(Boolean).join(" ");
   const faelles = { id, "aria-describedby": beskrevet, disabled: laast, "aria-required": def.kraevet ? "true" : null };
   let input;
   if (def.type === "tekstfelt") input = h("textarea", { ...faelles, rows: 3, maxlength: def.max || 4000, value: v ?? "" });
@@ -115,6 +116,7 @@ export function felt(app, def, { laast = false } = {}) {
   else if (def.type === "valg") input = h("select", faelles, def.udenTom ? null : h("option", { value: "" }, "Vælg"), def.valg.map((x) => h("option", { value: x.kode, selected: x.kode === v }, x.navn)));
   else if (def.type === "bool") input = h("select", faelles, h("option", { value: "" }, "Vælg"), JA_NEJ.map((x) => h("option", { value: x.kode, selected: (v === true && x.kode === "ja") || (v === false && x.kode === "nej") }, x.navn)));
   else input = h("input", { ...faelles, type: "text", maxlength: def.max || 4000, value: v ?? "" });
+  if (taeller) input.addEventListener("input", () => { taeller.textContent = `${input.value.length} af ${def.max} tegn`; });
   input.addEventListener("change", () => {
     let ny = input.value;
     if (def.type === "tal") {
@@ -135,7 +137,7 @@ export function felt(app, def, { laast = false } = {}) {
   return h("div", { class: `felt${def.type === "tekstfelt" ? " bred" : ""}` },
     h("label", { for: id }, def.label, def.kraevet ? h("span", { class: "kr" }, " (skal udfyldes)") : null),
     def.hjaelp ? h("p", { class: "hj", id: `${id}-hj` }, def.hjaelp) : null,
-    input, fejl);
+    input, taeller, fejl);
 }
 
 function afsnit(app, a, laast = false) {

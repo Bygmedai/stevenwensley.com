@@ -2,7 +2,7 @@
 // Rene funktioner: ingen DOM, intet lager, intet netværk. Samme input giver samme output, og hvert tal på resultatsiden
 // regnes her fra registreringerne. Resultatfelter i en importeret fil bruges aldrig (§13).
 // Modulet returnerer tal og koder; ordene står i resultat.mjs.
-import { GULV, METODE, PRISDELE, TILSTANDE } from "./model.mjs";
+import { GULV, METODE, PRISDELE, TILSTANDE, udenforPeriode } from "./model.mjs";
 
 export const REGLER = METODE;
 
@@ -71,8 +71,9 @@ export function side(opgaver) {
 const dageI = (fra, til) => Math.round((Date.parse(`${til}T00:00:00Z`) - Date.parse(`${fra}T00:00:00Z`)) / 86400000) + 1;
 const MAANED_DAGE = 365.25 / 12;
 
-// Regel 10 og §8: prisen i sine dele og pris pr. frigjort time.
-export function pris(p, maaned) {
+// Regel 10 og §8: prisen i sine dele og pris pr. frigjort time. Pris pr. frigjort time kun ved en gevinst, der står
+// alene (regel 6): er tidsforskellen nul eller negativ, steg fejlene, eller er kvaliteten ikke målt, beregnes den ikke.
+export function pris(p, maaned, konklusion = "gevinst") {
   const af = p.pris.afgraensning;
   const dele = PRISDELE.map((d) => {
     const x = p.pris.dele[d.kode];
@@ -81,7 +82,9 @@ export function pris(p, maaned) {
   });
   const prTime = { beregnet: false, grund: "" };
   const med = dele.filter((d) => d.beloeb !== null && !(d.kode === "projekttid" && d.taltAndetsteds === true));
-  if (!maaned) prTime.grund = "ingen_maanedlig_kapacitet";
+  if (konklusion === "ingen_gevinst") prTime.grund = "ingen_positiv_gevinst";
+  else if (konklusion === "tid_fejl_steget" || konklusion === "tid_kvalitet_ikke_maalt") prTime.grund = "tid_staar_ikke_alene";
+  else if (!maaned) prTime.grund = "ingen_maanedlig_kapacitet";
   else if (!(maaned.minutter > 0)) prTime.grund = "ingen_positiv_gevinst";
   else if (!af.fra || !af.til || af.til < af.fra) prTime.grund = "ingen_prisperiode";
   else if (!med.length) prTime.grund = "ingen_kendte_beloeb";
@@ -134,8 +137,9 @@ export function beregn(p) {
   const konklusion = !tid ? "utilstraekkeligt" : tid.prOpgave <= 0 ? "ingen_gevinst" : kvalitet === "ikke_steget" ? "gevinst" : kvalitet === "steget" ? "tid_fejl_steget" : "tid_kvalitet_ikke_maalt";
 
   // Regel 5: kapacitet pr. måned = gevinst pr. opgave × den sammenlignelige månedlige mængde i hele arbejdsgangen. Skønnet.
+  // Kun ved en positiv tidsforskel: ved nul eller merforbrug står forskellen pr. opgave alene (Harukis gennemgang af #146).
   const antal = p.maanedligMaengde.antal;
-  const maaned = tid && typeof antal === "number" && antal > 0 ? { minutter: tid.prOpgave * antal, timer: (tid.prOpgave * antal) / 60, antal } : null;
+  const maaned = tid && tid.prOpgave > 0 && typeof antal === "number" && antal > 0 ? { minutter: tid.prOpgave * antal, timer: (tid.prOpgave * antal) / 60, antal } : null;
 
   // Regel 9: værdisat tid kun med en timesats, der har en kilde. Skønnet, ikke en kontant besparelse.
   const sats = p.timesats;
@@ -160,6 +164,8 @@ export function beregn(p) {
     indkoering: { registreret: indkoering.length },
     tilstande,
     tilstandMangler: med.filter((o) => !o.tilstand).length,
+    // Registreringer uden for deres sides måleperiode. De tæller med; redskabet siger det ved import og på resultatsiden.
+    udenforPeriode: { uden: uden.filter((o) => udenforPeriode(o, p)).length, med: medAlle.filter((o) => udenforPeriode(o, p)).length },
     gulvNaaet,
     kvalitet,
     tid,
@@ -167,6 +173,6 @@ export function beregn(p) {
     maaned,
     vaerdisat,
     foelsomhed,
-    pris: pris(p, maaned),
+    pris: pris(p, maaned, konklusion),
   };
 }

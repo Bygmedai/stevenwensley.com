@@ -34,6 +34,28 @@ export function konklusionstekst(r) {
   return `${kortere}, men kvaliteten er ikke målt på begge sider. Tidsforskellen står derfor ikke alene som en gevinst.`;
 }
 
+// Blokken «Målt»: ordene følger konklusionen (MAALESAET.md §9 regel 6 og 10). Kun en gevinst, der står alene, kaldes gevinst
+// og frigjort tid. Steg fejlene, eller er kvaliteten ikke målt, er det en tidsforskel; ved nul eller merforbrug står
+// forskellen pr. opgave alene uden omregning (Harukis gennemgang af #146, fund 1 og 2).
+export function maaltTekster(r) {
+  const g = r.tid;
+  if (!g) return [["Gevinst pr. opgave: ikke beregnet, fordi gulvet ikke er nået.", "ikke målt"]];
+  const ud = [];
+  if (r.konklusion === "gevinst") ud.push([`Gevinst pr. opgave: ${tal(g.prOpgave)} minutter`, "beregnet"]);
+  else if (r.konklusion === "ingen_gevinst") ud.push([Math.abs(g.prOpgave) < 0.05 ? "Ingen forskel pr. opgave" : `Merforbrug pr. opgave: ${tal(abs(g.prOpgave))} minutter`, "beregnet"]);
+  else ud.push([`Tidsforskel pr. opgave: ${tal(g.prOpgave)} minutter kortere med AI`, "beregnet"]);
+  if (r.maaned) ud.push([r.konklusion === "gevinst" ? `Pr. måned: ${tal(r.maaned.timer)} timer frigjort ved ${tal(r.maaned.antal, 0)} opgaver` : `Tidsforskel pr. måned: ${tal(r.maaned.timer)} timer ved ${tal(r.maaned.antal, 0)} opgaver`, "skønnet"]);
+  if (r.vaerdisat) ud.push([`Værdisat tid: ${kr(r.vaerdisat.kroner)} pr. måned ved ${kr(r.vaerdisat.sats)} i timen, ikke en kontant besparelse`, "skønnet"]);
+  return ud;
+}
+
+// Registreringer uden for deres måleperiode tæller med, men det skal kunne ses (Harukis fund 3).
+export function udenforTekst(r) {
+  const n = r.udenforPeriode.uden + r.udenforPeriode.med;
+  if (!n) return null;
+  return `Bemærk: ${n} ${n === 1 ? "registrering ligger" : "registreringer ligger"} uden for ${n === 1 ? "sin" : "deres"} måleperiode (uden AI ${r.udenforPeriode.uden}, med AI ${r.udenforPeriode.med}) og tæller med.`;
+}
+
 export function modsatTekst(r) {
   if (!r.tid || !r.tid.modsat) return null;
   const m = r.tid.medianForskel;
@@ -45,7 +67,8 @@ export function modsatTekst(r) {
 function aendringerKort(aendringer) {
   const pr = new Map();
   for (const a of aendringer) { const x = pr.get(a.felt) || { n: 0, senest: "" }; x.n++; if (a.tidspunkt > x.senest) x.senest = a.tidspunkt; pr.set(a.felt, x); }
-  return [...pr].map(([felt, x]) => `${FELTNAVNE[felt] || felt} (${x.n === 1 ? "én gang" : `${x.n} gange`}, ${x.n === 1 ? "" : "senest "}${kortDato(x.senest.slice(0, 10))})`).join("; ");
+  const alle = [...pr].map(([felt, x]) => `${FELTNAVNE[felt] || felt} (${x.n === 1 ? "én gang" : `${x.n} gange`}, ${x.n === 1 ? "" : "senest "}${kortDato(x.senest.slice(0, 10))})`);
+  return alle.length > 3 ? `${alle.slice(0, 3).join("; ")} og ${alle.length - 3} ${alle.length - 3 === 1 ? "felt" : "felter"} mere` : alle.join("; ");
 }
 const kortDato = (s) => new Date(`${s}T00:00:00Z`).toLocaleDateString("da-DK", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
@@ -64,6 +87,7 @@ export function forbehold(r) {
 const PRISGRUND = {
   ingen_maanedlig_kapacitet: "Der er ingen beregnet kapacitet pr. måned.",
   ingen_positiv_gevinst: "Kapacitetsgevinsten er nul eller negativ.",
+  tid_staar_ikke_alene: "Tidsforskellen står ikke alene som en gevinst, fordi fejlene steg eller kvaliteten ikke er målt.",
   ingen_prisperiode: "Prisens periode er ikke angivet.",
   ingen_kendte_beloeb: "Ingen prisdel har et kendt beløb.",
   uens_perioder: "Prisdelene gælder ikke samme periode som prisens afgrænsning.",
@@ -86,7 +110,9 @@ export function resultatside(proeve, r, sum) {
   const g = r.tid;
   return h("article", { class: "rside", id: "resultatside", "aria-labelledby": "rs-titel" },
     h("header", { class: "rs-top" },
-      h("p", { class: "eyebrow" }, "Gevinstprøven · resultat"),
+      // Metodeversion og kontrolsum står øverst, så de aldrig ender alene på en side 2 (Harukis fund 4).
+      h("p", { class: "rs-id" }, h("span", { class: "eyebrow" }, "Gevinstprøven · resultat"),
+        h("span", {}, `Metodeversion ${r.metode} · kontrolsum ${sum ? sum.slice(0, 16) : "…"} · prøve ${proeve.trialId.slice(0, 8)} · udskrevet ${tidspunkt(new Date().toISOString())}`)),
       h("h2", { id: "rs-titel" }, p.anvendelse.loesning || "Anvendelsen"),
       h("p", { class: "rs-meta" }, [p.myndighed, p.anvendelse.arbejdsgang, p.anvendelse.brugere].filter(Boolean).join(" · ")),
       h("p", { class: "rs-meta" }, `Uden AI ${kortPeriode(p.perioder.uden.fra, p.perioder.uden.til)} · med AI ${kortPeriode(p.perioder.med.fra, p.perioder.med.til)}, indkøring til og med ${p.perioder.indkoeringTil ? kortDato(p.perioder.indkoeringTil) : "ikke angivet"} · ansvarlig: ${p.ansvarlig.navn}${p.ansvarlig.rolle ? `, ${p.ansvarlig.rolle}` : ""}`)),
@@ -95,9 +121,7 @@ export function resultatside(proeve, r, sum) {
       h("section", {}, h("h3", {}, "Forventet"), h("p", {}, p.forventet.tekst, " ", maerke("forventet")),
         p.forventet.minutterPrOpgave !== null ? h("p", {}, `${tal(p.forventet.minutterPrOpgave)} minutter pr. opgave.`) : null,
         h("p", { class: "lille" }, `Kilde: ${[p.forventet.kilde.dokument, p.forventet.kilde.side ? `side ${p.forventet.kilde.side}` : null, dato(p.forventet.kilde.dato)].filter(Boolean).join(", ")}.`)),
-      h("section", {}, h("h3", {}, "Målt"), g ? h("p", {}, `${g.prOpgave >= 0 ? "Gevinst" : "Merforbrug"} pr. opgave: ${tal(abs(g.prOpgave))} minutter `, maerke("beregnet")) : h("p", {}, "Gevinst pr. opgave: ikke beregnet, fordi gulvet ikke er nået. ", maerke("ikke målt")),
-        r.maaned ? h("p", {}, `Pr. måned: ${tal(r.maaned.timer)} timer ${r.maaned.timer >= 0 ? "frigjort" : "brugt ekstra"} ved ${tal(r.maaned.antal, 0)} opgaver `, maerke("skønnet")) : null,
-        r.vaerdisat ? h("p", {}, `Værdisat tid: ${kr(r.vaerdisat.kroner)} pr. måned ved ${kr(r.vaerdisat.sats)} i timen, ikke en kontant besparelse `, maerke("skønnet")) : null,
+      h("section", {}, h("h3", {}, "Målt"), maaltTekster(r).map(([t, m]) => h("p", {}, `${t} `, maerke(m))),
         h("p", { class: "lille" }, sm ? sm.saetning : "Sammenligningsmåden er ikke valgt."))),
     h("section", {}, h("h3", {}, "Tid og fejl"),
       h("table", { class: "rs-tabel" },
@@ -110,14 +134,16 @@ export function resultatside(proeve, r, sum) {
           raekke("Variation (25.–75. percentil)", U.q1 === null ? "ikke målt" : `${tal(U.q1)}–${tal(U.q3)} min.`, M.q1 === null ? "ikke målt" : `${tal(M.q1)}–${tal(M.q3)} min.`, maerkTal(U.q1 ?? M.q1, "beregnet")),
           raekke("Gennemsnitlig samlet tid", minutter(U.gennemsnit), minutter(M.gennemsnit), maerkTal(U.gennemsnit ?? M.gennemsnit, "beregnet")),
           raekke("Fejl blandt kontrollerede", `${U.fejl} af ${U.kontrolleret} (${pct(U.fejlAndel)})`, `${M.fejl} af ${M.kontrolleret} (${pct(M.fejlAndel)})`, maerke(U.kontrolleret && M.kontrolleret ? "beregnet" : "ikke målt")))),
-      h("p", { class: "lille" }, `Med AI efter indkøringen: ${TILSTANDE.map((t) => `${smaat(t.navn)} ${r.tilstande[t.kode]}`).join(" · ")}${r.tilstandMangler ? ` · uden tilstand ${r.tilstandMangler}` : ""}. Indkøringen: ${r.indkoering.registreret} registreringer, ikke med i målingen. `, maerke("målt"))),
+      h("p", { class: "lille" }, `Med AI efter indkøringen: ${TILSTANDE.map((t) => `${smaat(t.navn)} ${r.tilstande[t.kode]}`).join(" · ")}${r.tilstandMangler ? ` · uden tilstand ${r.tilstandMangler}` : ""}. Indkøringen: ${r.indkoering.registreret} registreringer, ikke med i målingen. `, maerke("målt")),
+      udenforTekst(r) ? h("p", { class: "lille advar-l" }, udenforTekst(r)) : null),
     h("section", {}, h("h3", {}, "Prisen i sine dele"),
       h("ul", { class: "rs-pris" }, r.pris.dele.map((d) => h("li", {}, h("span", {}, PRISDELE.find((x) => x.kode === d.kode).navn), " ", h("span", { class: "tal" }, prisdelTekst(d)), " ", prisMaerke(d)))),
       h("p", { class: "lille" }, `Prisens dækning: ${navnPaa(DAEKNING, r.pris.daekning).toLowerCase() || "ikke angivet"}. Periode: ${periode(r.pris.afgraensning.fra, r.pris.afgraensning.til)}${r.pris.afgraensning.organisation ? `, ${r.pris.afgraensning.organisation}` : ""}. Prisen er ikke trukket fra gevinsten.`),
       r.pris.prTime.beregnet
         ? h("p", {}, `Pris pr. frigjort time (${r.pris.prTime.med.map((k) => DELNAVN[k]).join("; ")}): ${kr(r.pris.prTime.kroner)} ${r.pris.prTime.moms === "med" ? "med" : "uden"} moms `, maerke("skønnet"))
         : h("p", { class: "lille" }, `Ingen pris pr. frigjort time. ${PRISGRUND[r.pris.prTime.grund] || ""}`)),
-    h("div", { class: "rs-to" },
+    // Korte tekster står i to spalter; lange i fuld bredde, så siden kan holde (Harukis fund 4).
+    h("div", { class: (p.andreAendringer.length + p.frigjortTid.beskrivelse.length > 240 || p.aendringer.length) ? "rs-en" : "rs-to" },
       h("section", {}, h("h3", {}, "Det, der ellers ændrede sig"), h("p", {}, p.andreAendringer || "Intet registreret."),
         p.aendringer.length ? h("p", { class: "lille" }, `Ændret i afgrænsningen efter den første registrering: ${aendringerKort(p.aendringer)}. Hver ændring står i beregningsgrundlaget.`) : h("p", { class: "lille" }, "Afgrænsningen er ikke ændret efter den første registrering.")),
       h("section", {}, h("h3", {}, "Den frigjorte tid"), h("p", {}, p.frigjortTid.status ? `${navnPaa(FRIGJORT, p.frigjortTid.status)}. ${p.frigjortTid.beskrivelse}` : "Ikke angivet."))),
@@ -125,8 +151,7 @@ export function resultatside(proeve, r, sum) {
     p.udgave === "stor" ? h("section", { class: "rs-gennemgang" }, h("h3", {}, "Gennemgang af måle- og beregningsgrundlaget"),
       h("p", {}, UNDERSKRIFT),
       p.gennemgang.afvigelser ? h("p", {}, `Afvigelser: ${p.gennemgang.afvigelser}`) : null,
-      h("p", { class: "rs-underskrift" }, h("span", {}, `Dato: ${dato(p.gennemgang.dato) || "                    "}`), h("span", {}, "Steven Wensley"))) : null,
-    h("footer", { class: "rs-fod" }, `Metodeversion ${r.metode} · prøve ${proeve.trialId.slice(0, 8)} · kontrolsum ${sum ? sum.slice(0, 16) : "…"} · udskrevet ${tidspunkt(new Date().toISOString())}. Tallene er regnet i browseren fra prøvens registreringer.`));
+      h("p", { class: "rs-underskrift" }, h("span", {}, `Dato: ${dato(p.gennemgang.dato) || "                    "}`), h("span", {}, "Steven Wensley"))) : null);
 }
 
 // Beregningsgrundlaget: alt det, resultatsiden sammenfatter.
@@ -137,6 +162,7 @@ export function grundlag(proeve, r) {
   return h("section", { class: "afsnit", "aria-labelledby": "g-titel" },
     h("h2", { id: "g-titel" }, "Beregningsgrundlaget"),
     h("p", { class: "intro" }, "Det hele står også i prøvefilen. Resultaterne genberegnes altid fra registreringerne; et resultat gemmes ikke i filen."),
+    udenforTekst(r) ? h("p", { class: "note advar" }, udenforTekst(r), " De er markeret i listen over registrerede opgaver.") : null,
     h("h3", {}, "Siderne"),
     h("div", { class: "rul", tabindex: "0", role: "region", "aria-label": "Siderne" }, h("table", { class: "tabel" },
       h("thead", {}, h("tr", {}, h("th", {}, h("span", { class: "vh" }, "Mål")), h("th", { scope: "col" }, "Uden AI"), h("th", { scope: "col" }, "Med AI"))),

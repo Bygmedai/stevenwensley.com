@@ -129,7 +129,7 @@ test("hele forløbet fra opstart: afgrænsning, registrering, rettelse, delfil u
   await page.goto(`${server.url}/#resultat`);
   await page.evaluate(() => document.fonts.ready);
   await expect(page.locator(".rs-konklusion p").first()).toHaveText(konklusionstekst(beregn(slut.proeve.payload)));
-  await expect(page.locator(".rs-fod")).toContainText(`kontrolsum ${(await kontrolsum({ ...slut.proeve, schemaVersion: 1 })).slice(0, 16)}`);
+  await expect(page.locator(".rs-id")).toContainText(`Metodeversion 1.0 · kontrolsum ${(await kontrolsum({ ...slut.proeve, schemaVersion: 1 })).slice(0, 16)}`);
   expect(sider(await page.pdf({ format: "A4", preferCSSPageSize: true }))).toBe(1);
 });
 
@@ -207,7 +207,22 @@ test("H · importeret HTML og scripttekst vises som tekst og køres aldrig", asy
 });
 
 test("H · print: resultatsiden er én læselig A4-side, også i den store udgave og under gulvet", async ({ page }) => {
-  for (const tilpas of [(p) => p, (p) => { p.udgave = "stor"; p.gennemgang = { dato: "2026-03-10", afvigelser: "Kontroltiden uden AI blev registreret fra uge 2. To medarbejdere registrerede genarbejde samlet for flere opgaver; de er rettet efter aftale." }; p.aendringer = [1, 2, 3].map((i) => ({ felt: "andreAendringer", fra: "", til: `Ændring ${i}`, tidspunkt: `2026-02-1${i}T09:00:00.000Z` })); p.andreAendringer = "En ny kollega begyndte i uge 2 med AI, og jobcentret flyttede to dage i februar."; }, (p) => { p.opgaver = p.opgaver.slice(0, 20); }]) {
+  // Tekst i en realistisk længde (Harukis gennemgang af #146) og alle felter på resultatsiden fyldt til deres grænse.
+  const tekst = (n) => "Sagsbehandlerne i jobcentret skrev notater efter hver samtale, og budgettet regnede med kortere tid. ".repeat(20).slice(0, n).trimEnd();
+  const lang = (graenser) => (p) => {
+    p.udgave = "stor";
+    Object.assign(p.forventet, { tekst: tekst(graenser ? 300 : 260) });
+    p.andreAendringer = tekst(graenser ? 500 : 480);
+    p.frigjortTid.beskrivelse = tekst(300);
+    p.gennemgang = { dato: "2026-03-10", afvigelser: tekst(graenser ? 300 : 200) };
+    if (graenser) {
+      p.anvendelse = { loesning: tekst(60), arbejdsgang: tekst(100), brugere: tekst(80) };
+      p.myndighed = tekst(80); p.ansvarlig = { navn: tekst(80), rolle: tekst(80) };
+      p.forventet.kilde.dokument = tekst(100); p.pris.afgraensning.organisation = tekst(100);
+      p.aendringer = ["myndighed", "opgaveenhed", "andreAendringer", "holdeOpMed", "udvaelgelse"].map((felt, i) => ({ felt, fra: "", til: "x", tidspunkt: `2026-02-1${i}T09:00:00.000Z` }));
+    }
+  };
+  for (const tilpas of [lang(false), lang(true), (p) => p, (p) => { p.udgave = "stor"; p.gennemgang = { dato: "2026-03-10", afvigelser: "Kontroltiden uden AI blev registreret fra uge 2. To medarbejdere registrerede genarbejde samlet for flere opgaver; de er rettet efter aftale." }; p.aendringer = [1, 2, 3].map((i) => ({ felt: "andreAendringer", fra: "", til: `Ændring ${i}`, tidspunkt: `2026-02-1${i}T09:00:00.000Z` })); p.andreAendringer = "En ny kollega begyndte i uge 2 med AI, og jobcentret flyttede to dage i februar."; }, (p) => { p.opgaver = p.opgaver.slice(0, 20); }]) {
     const pr = gennemfoert();
     tilpas(pr.payload);
     await aabn(page, pr);
@@ -223,6 +238,38 @@ test("H · print: resultatsiden er én læselig A4-side, også i den store udgav
     expect(mindst).toBeGreaterThanOrEqual(8.6); // 6,5 pt = 8,67 px
     await page.emulateMedia({ media: "screen" });
   }
+});
+
+test("en slettet opgave kommer ikke igen med en delfil, og en tæller viser tegnene i et felt med grænse", async ({ page }) => {
+  const pr = gennemfoert();
+  await aabn(page, pr);
+  await page.goto(`${server.url}/#registrering`);
+  page.once("dialog", (d) => d.accept());
+  await page.locator(".opgaver tbody tr").first().getByRole("button", { name: /^Slet opgaven/ }).click();
+  await expect(page.locator("#besked")).toContainText("Opgaven er slettet");
+  await page.goto(`${server.url}/#proeven`);
+  await page.locator("#laeg-til-input").setInputFiles(await fil(pr));
+  await expect(page.locator("#besked")).toContainText("0 opgaver er lagt til");
+  await expect(page.locator("#besked")).toContainText("1 er ikke lagt til, fordi de er slettet i den åbne prøve");
+  await expect(page.locator(".fakta")).toContainText(`${pr.payload.opgaver.length - 1} registrerede opgaver`);
+  await page.goto(`${server.url}/#afgraensning`);
+  await expect(page.locator("#f-anvendelse-loesning-t")).toHaveText(`${pr.payload.anvendelse.loesning.length} af 60 tegn`);
+  await page.locator("#f-anvendelse-loesning").fill("Tale til tekst");
+  await expect(page.locator("#f-anvendelse-loesning-t")).toHaveText("14 af 60 tegn");
+  await expect(page.locator("#f-anvendelse-loesning")).toHaveAttribute("maxlength", "60");
+});
+
+test("en opgave uden for sin måleperiode siges ved importen, ved den åbne prøve og på resultatsiden", async ({ page }) => {
+  const pr = gennemfoert();
+  pr.payload.opgaver[0].dato = "2026-02-10"; // en opgave uden AI dateret i perioden med AI
+  await page.goto(`${server.url}/#proeven`);
+  await page.locator("#aabn-fil-input").setInputFiles(await fil(pr));
+  await expect(page.locator("#besked")).toContainText("1 registrering ligger uden for sin måleperiode. De tæller med, og resultatsiden siger det.");
+  await expect(page.locator(".fakta")).toContainText("1 uden for deres måleperiode");
+  await page.goto(`${server.url}/#resultat`);
+  await expect(page.locator("#resultatside")).toContainText("Bemærk: 1 registrering ligger uden for sin måleperiode (uden AI 1, med AI 0) og tæller med.");
+  await page.goto(`${server.url}/#registrering`);
+  await expect(page.locator(".opgaver tbody tr").filter({ hasText: "uden for perioden" })).toHaveCount(1);
 });
 
 test("tastatur, navne og telefon: alle felter har et navn, og ingen side ruller vandret ved 390 px", async ({ page }) => {
