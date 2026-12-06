@@ -29,7 +29,9 @@ const sha = (fil) => createHash("sha256").update(readFileSync(join(SITE, fil))).
 
 test("hver side i sitemap har sit eget delebillede, og ingen deler billede", () => {
   assert.ok(sider.length >= 9);
-  assert.deepEqual(Object.keys(og.sider).sort(), [...sider].sort(), "og.json og sitemap har de samme sider");
+  // BYG-1506: en produktside, der endnu ikke er til salg, har sit billede klar, men står ikke i sitemap.
+  const venter = JSON.parse(readFileSync("src/_data/ydelser.json", "utf8")).kort.filter((k) => !k.tilSalg && (k.anker || "").startsWith("/")).map((k) => k.anker);
+  assert.deepEqual(Object.keys(og.sider).sort(), [...sider, ...venter].sort(), "og.json har sitemaps sider og de produktsider, der venter på salg");
   const set = new Set();
   for (const url of sider) {
     const fil = ogBillede(html(url));
@@ -41,10 +43,14 @@ test("hver side i sitemap har sit eget delebillede, og ingen deler billede", () 
 });
 
 test("billederne findes, er 1200 × 630 og er dem, scriptet lavede", () => {
-  for (const e of [...Object.values(og.sider), og.reserve]) {
-    assert.ok(existsSync(join(SITE, e.fil)), e.fil);
-    assert.deepEqual(jpegMål(readFileSync(join(SITE, e.fil))), [1200, 630], e.fil);
-    assert.equal(sha(e.fil), e.sha256, `${e.fil} er ændret uden npm run og`);
+  // BYG-1506 (Haruki 6/12): en produktside, der venter på salg, har sit billede i src/produkter/, og billedet kommer ikke med i bygget.
+  const venter = new Set(JSON.parse(readFileSync("src/_data/ydelser.json", "utf8")).kort.filter((k) => !k.tilSalg && (k.anker || "").startsWith("/")).map((k) => k.anker));
+  for (const [url, e] of [...Object.entries(og.sider), ["reserve", og.reserve]]) {
+    const kilde = venter.has(url) ? join("src/produkter", e.fil.split("/").pop()) : join(SITE, e.fil);
+    if (venter.has(url)) assert.ok(!existsSync(join(SITE, e.fil)), `${e.fil} er med i bygget, men ${url} er ikke til salg`);
+    assert.ok(existsSync(kilde), kilde);
+    assert.deepEqual(jpegMål(readFileSync(kilde)), [1200, 630], kilde);
+    assert.equal(createHash("sha256").update(readFileSync(kilde)).digest("hex"), e.sha256, `${kilde} er ændret uden npm run og`);
   }
   for (const url of [...sider, "/404.html"]) {
     const h = url === "/404.html" ? read("404.html") : html(url);

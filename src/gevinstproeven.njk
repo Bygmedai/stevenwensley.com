@@ -1,0 +1,36 @@
+---
+title: "Gevinstprøven · Steven Wensley"
+description: "Mål selv, hvad én AI-anvendelse giver: arbejdet uden AI og med AI, med al tiden talt med, og resultatet på én side."
+---
+{#- BYG-1506: Gevinstprøvens produktside. Teksten er udkast v1 i docs/gevinstproeven/PRODUKTSIDE-UDKAST.md (PR #140, df21b58, efter Sirius' afgørelse G 6/12) og kræver Stevens ja.
+    Sætningen om økonomiske gevinster står ikke fast: den læses af maaltOekonomi i overblikket.json.
+    Tallene kommer fra src/_data/overblikket.json og står altid med datoen. Priser og handling kommer fra kortet i src/_data/ydelser.json. -#}
+{%- set o = overblikket -%}
+{%- if erUdkast %}
+<div class="udkast-m" role="note"><div class="w"><strong>Udkast</strong> til Stevens ja. Siden står ikke på stevenwensley.com, før Gevinstprøven kan leveres og er sat til salg.</div></div>
+{%- endif %}
+<div class="hero"><div class="w"><span class="eyebrow">{{ produkt.titel }}</span><h1>Mål, hvad jeres AI faktisk giver.</h1>
+<p class="lead">Af {{ o.myndigheder }} myndigheder i AI-overblikket har {{ o.forventet }} skrevet en forventet gevinst fra AI ind i egne dokumenter, {{ o.forventetOekonomi }} af dem økonomisk. {{ o.maalt }} {% if o.maalt == 1 %}myndighed har{% else %}har{% endif %} opgjort effekten med tal. {% if o.maaltOekonomi == 0 %}Ingen offentlig opgørelse af en økonomisk gevinst er fundet i de gennemgåede kilder.{% else %}{{ o.maaltOekonomi }} har opgjort en økonomisk gevinst.{% endif %}</p>
+<p class="micro">Kilde: <a href="{{ o.kildeUrl }}">AI-overblikket på bygmedai.dk</a>, aflæst {{ o.aflaest }}. At en kilde mangler, betyder ikke, at myndigheden ikke måler.</p></div></div>
+
+<section class="alt" id="forloeb"><div class="w"><h2>Sådan foregår det</h2>
+<p class="intro">Gevinstprøven er en måde at måle selv. I vælger én AI-anvendelse, fx tale til tekst i jobcentret eller Copilot i en afdeling. I måler arbejdet uden AI og med AI, med al tiden talt med. Til sidst står det på én side: hvad der er målt, hvordan, hvad det kostede, og hvad I ikke ved.</p>
+<ol class="trin4" role="list">
+<li><strong>Opstart, en time.</strong><p>Vi afgrænser anvendelsen sammen, før der måles: opgaven, hvilke opgaver der kommer med, perioden, hvad en fagligt færdig opgave er, og den gevinst, budgettet regner med.</p></li>
+<li><strong>Målingen uden AI.</strong><p>Medarbejderne registrerer tid og fejl på mindst 30 opgaver, fordelt på mindst fem medarbejdere og fem arbejdsdage. Uden borgeroplysninger. Faglig kontrol og genarbejde registreres både uden og med AI.</p></li>
+<li><strong>Fire uger med AI.</strong><p>Alle opgaver tæller, også dem, hvor AI blev fravalgt eller ikke lykkedes.</p></li>
+<li><strong>Målingen med AI.</strong><p>Samme opgaver, samme måde, samme gulv.</p></li>
+<li><strong>Resultatsiden.</strong><p>Hvert tal står som målt, beregnet, skønnet eller ikke målt. Prisen står i sine dele, og det, der ikke kendes, står som ikke kendt. Til sidst: hvad I gjorde med den tid, der blev frigjort, hvis der blev det.</p></li>
+</ol></div></section>
+
+<section><div class="w g2">
+<div><h2>Jeres data bliver hos jer</h2><p>Redskabet kører i browseren og sender ingen måledata til mig. Jeg gemmer intet. I gemmer prøven som en fil, som jeres ansvarlige ejer.</p>
+<p>Medarbejderne står med bogstaver, ikke navne. I et lille team kan et bogstav stadig pege på en person, og det skal medarbejderne vide. Jeres ansvarlige står med navn.</p>
+<p>Resultatet er jeres. Vælger I at offentliggøre det, kan AI-overblikket læse det som enhver anden kilde. Et køb ændrer intet i det, overblikket viser om jer.</p></div>
+<div><h2>Hvad det ikke er</h2><p>Ikke en business case, ikke en revision og ikke juridisk rådgivning. Prøven lover ikke en gevinst. Viser målingen nul eller mindre, står det.</p></div>
+</div></section>
+
+<section class="alt" id="pris"><div class="w"><h2>Pris</h2>
+<div class="g2 hylde gp-pris">{% for p in produkt.priser %}<div class="card"><p class="price">{{ p.tekst }}</p><p>{{ p.indhold }}</p></div>{% endfor %}</div>
+<div class="acts mt"><a class="btn" href="{{ produkt.handling.url }}">{{ produkt.handling.tekst }}</a><a class="btn ghost" href="{{ site.cta.url }}">Tal om en prøve</a></div>
+</div></section>
