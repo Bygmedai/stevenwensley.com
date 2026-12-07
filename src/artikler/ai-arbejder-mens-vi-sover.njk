@@ -8,13 +8,17 @@ date: 2026-10-28
 datoTekst: "28. oktober 2026"
 linkedin: "https://www.linkedin.com/pulse/ai-arbejder-allerede-mens-vi-sover-men-hvad-f%C3%A5r-egentlig-wensley-nkure"
 nyhedsbrev: false
+billede:
+  navn: "ai-arbejder-mens-vi-sover"
+  alt: "Et mørkt kontorlandskab om natten. Kun én skærm lyser ved et tomt skrivebord, og byens lys ses gennem vinduerne."
 artikel:
   overskrift: "AI arbejder allerede, mens vi sover. Men hvad får vi egentlig ud af det?"
   dato: "2026-10-28"
 ---
 {#- Høstet fra LinkedIn 6/12 2026. Steven 6/12: originalen bor her, LinkedIn er kopien. Teksten er ordret; links er pakket ud af LinkedIns omdirigering, bylinjen er taget ud, og punkttegn er gjort til lister. Ret teksten her, ikke på LinkedIn. -#}
-<div class="hero"><div class="w"><span class="eyebrow">Artikel · {{ datoTekst }}</span><h1>{{ artikel.overskrift }}</h1></div></div>
+<div class="hero"><div class="w"><span class="eyebrow">Artikel · {{ datoTekst }}</span><h1>{{ artikel.overskrift }}</h1>{% include "byline.njk" %}</div></div>
 <section><div class="w"><div class="txt artikel">
+{% include "artikel-billede.njk" %}
 {% raw %}
 <p><em>Min AI-fabrik leverede, men den selvkørende del gjorde ikke. Om forskellen, og om hvad det danske AI-firma <a href="http://syv.ai">syv.ai</a> har gjort anderledes.</em></p>
 <p>En nat stod en af mine automatiske kørsler grøn i loggen. Gennemført, ingen fejl. Den havde ikke lavet noget som helst.</p>

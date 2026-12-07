@@ -8,13 +8,17 @@ date: 2026-10-27
 datoTekst: "27. oktober 2026"
 linkedin: "https://www.linkedin.com/pulse/hvem-ejer-den-tid-ai-frig%C3%B8r-steven-seidenfaden-wensley-kghge"
 nyhedsbrev: false
+billede:
+  navn: "hvem-ejer-den-tid-ai-frigoer"
+  alt: "Et vægur uden tal hænger over et tomt skrivebord. En jakke hænger på stolen, og eftermiddagssolen kaster vinduets skygge på væggen."
 artikel:
   overskrift: "Hvem ejer den tid, AI frigør?"
   dato: "2026-10-27"
 ---
 {#- Høstet fra LinkedIn 6/12 2026. Steven 6/12: originalen bor her, LinkedIn er kopien. Teksten er ordret; links er pakket ud af LinkedIns omdirigering, bylinjen er taget ud, og punkttegn er gjort til lister. Ret teksten her, ikke på LinkedIn. -#}
-<div class="hero"><div class="w"><span class="eyebrow">Artikel · {{ datoTekst }}</span><h1>{{ artikel.overskrift }}</h1></div></div>
+<div class="hero"><div class="w"><span class="eyebrow">Artikel · {{ datoTekst }}</span><h1>{{ artikel.overskrift }}</h1>{% include "byline.njk" %}</div></div>
 <section><div class="w"><div class="txt artikel">
+{% include "artikel-billede.njk" %}
 {% raw %}
 <p>Din dygtigste medarbejder har måske allerede opdaget, at AI kan spare hende en hel arbejdsdag om måneden. Hun har bare ikke tænkt sig at fortælle dig det.</p>
 <p>Hun hedder Hanne i dette tænkte eksempel. Hun sidder i økonomi i en mellemstor dansk virksomhed og laver den månedlige rapport til ledelsen. Den har altid taget to dage. Tal skal hentes fra tre systemer, rettes til og sættes op, og så skal der skrives kommentarer, som ingen rigtig læser, men som alle ville savne.</p>

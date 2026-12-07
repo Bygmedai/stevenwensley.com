@@ -13,7 +13,7 @@ artikel:
     13, seks og tre plus tre gælder udgave 005. Et udgaveskift kræver en ny læsning af analysen, ikke kun nye tal. -#}
 {%- set g = gevinstgab -%}
 {%- set udgave = g.udgivelse | replace("rel-ai-overblikket-", "") -%}
-<div class="hero"><div class="w"><span class="eyebrow">Analyse · 19. november 2026</span><h1>{{ artikel.overskrift }}</h1>
+<div class="hero"><div class="w"><span class="eyebrow">Analyse · 19. november 2026</span><h1>{{ artikel.overskrift }}</h1>{% include "byline.njk" %}
 <p class="lead">{{ ogLinje }} Albertslund, Frederiksberg og Høje-Taastrup beskriver forventninger til besparelser. Her undersøger jeg, hvad de kræver af arbejdet, og hvad materialet siger om opfølgningen.</p></div></div>
 
 <section class="alt"><div class="w"><h2>Det forventer de at få ud af AI</h2>

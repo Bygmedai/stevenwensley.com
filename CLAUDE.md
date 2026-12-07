@@ -61,7 +61,8 @@ scripts:    ingen scripts og ingen serverfunktioner i siderne; menuen virker ude
 redskab:    apps/gevinstproeven/ er Gevinstprøvens redskab på proeven.stevenwensley.com (BYG-1507): eget Pages-projekt, egen
             _headers med connect-src 'none', JavaScript uden afhængigheder og uden netværk. Reglen om ingen scripts gælder
             stadig sitet i src/. Regnereglerne følger docs/gevinstproeven/MAALESAET.md; se apps/gevinstproeven/README.md
-billeder:   AI-illustrationer mærkes «Illustration lavet med AI». Steven vises kun på rigtige fotos.
+billeder:   AI-billeder mærkes med én linje i foden på alle sider: «Nogle billeder på sitet er lavet med AI.» Ingen mærketekst ved
+            det enkelte billede (Steven 7/12 2026). Steven vises kun på rigtige fotos.
 adresser:   alle gamle adresser viderestilles i src/_redirects; slet ingen uden Stevens ja
 kontakt:    én mailadresse på hele sitet, den samme som på bygmedai.dk
 links:      et link til bygmedai.dk går til AI-overblikket eller fabrikken og siger, hvad læseren finder dér

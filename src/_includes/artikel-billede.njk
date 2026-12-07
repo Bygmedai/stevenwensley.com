@@ -1,0 +1,4 @@
+{#- AI-billedet øverst i en artikel (Steven 7/12 2026: fotorealistiske AI-billeder, mærket ved billedet). Navn og alt-tekst står i artiklens front matter som billede.navn og billede.alt; filerne ligger i src/assets/img/ai/, og prompten i docs/billeder/ai-billeder.md. -#}
+{%- if billede %}
+<figure class="ill artikel-ill"><img src="/assets/img/ai/{{ billede.navn }}-1600.webp" srcset="/assets/img/ai/{{ billede.navn }}-800.webp 800w, /assets/img/ai/{{ billede.navn }}-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 720px" width="1600" height="900" decoding="async" alt="{{ billede.alt }}"></figure>
+{%- endif %}
