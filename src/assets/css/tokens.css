@@ -212,6 +212,8 @@ figure.pt-v{margin:var(--s4) 0 0}figure.pt-v img{max-width:260px;margin:0}
 .kontakt-h{display:grid;gap:var(--s4);justify-items:start}figure.pt-lille img{max-width:220px;margin:0}
 .foto-band{align-items:center}figure.foto{margin:0;max-width:440px}figure.foto img{display:block;width:100%;height:auto;border-radius:var(--r);box-shadow:14px 14px 0 0 var(--sand)}
 .forfatter{display:flex;gap:var(--s3);align-items:center;margin-bottom:var(--s3)}.forfatter img{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none}.forfatter p{margin:0;color:var(--mut);font-size:15px}.forfatter strong{display:block;font-family:var(--serif);font-weight:600;color:var(--fg);font-size:18px}
+.byline{display:flex;align-items:center;gap:12px;margin:var(--s3) 0 0;color:var(--mut);font-size:15px}.byline img{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none}
+.hero-foto{align-items:center}.hero-foto figure.pt-lille{justify-self:end}
 footer .ai-note{flex-basis:100%;margin:0;font-size:13px;color:var(--mut)}
 
 /* 17. Bevægelse: kun overgange på hover og fokus (150–220 ms). Intet bevæger sig, når brugeren har bedt om reduced motion. */
@@ -320,3 +322,4 @@ ol.karriere li:first-child::before{left:124.75px;top:18px;width:16px;height:16px
 /* 22. Udkastmærket (BYG-1506): står kun på sider, der endnu ikke er til salg, og som derfor kun bygges på previews. */
 .udkast-m{background:var(--sand);border-bottom:2px solid var(--bronze);font-size:15px;padding:10px 0}.udkast-m strong{color:var(--acc);text-transform:uppercase;letter-spacing:.1em;font-size:12.5px;margin-right:8px}
 .gp-pris p.price{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.3;margin:0 0 var(--s1)}
+@media(max-width:960px){.hero-foto figure.pt-lille{justify-self:start}.hero-foto figure.pt-lille img{max-width:160px;box-shadow:8px 8px 0 0 var(--sand)}}

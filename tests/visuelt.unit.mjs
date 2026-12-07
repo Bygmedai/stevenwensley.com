@@ -105,10 +105,17 @@ test("fodens position er den fælles, ikke AI-sloganet alene", () => {
 });
 
 // Steven 7/12 2026: «du må gerne indsætte rigtige billeder af mig». Fotos af Steven bor uden for /ai/, og alt-teksten navngiver ham.
-test("rigtige fotos af Steven på om mig, kontakt, oplæg og under hver artikel", () => {
-  const forventet = { "om-mig/index.html": ["steven-roede-briller.jpg", "steven-armene-over-kors.jpg"], "kontakt/index.html": ["steven-griner.jpg"], "oplaeg/index.html": ["steven-interview-1228.webp"] };
-  for (const f of html) if (f.startsWith("artikler/") && f !== "artikler/index.html") forventet[f] = ["steven-hoved-192.webp"];
-  assert.ok(Object.keys(forventet).length >= 13, "færre artikler end ventet");
+test("rigtige fotos af Steven: om mig, kontakt, oplæg, analyser, artikler, spørgsmål, programledelse, rådgivning og hver artikel", () => {
+  const forventet = { "om-mig/index.html": ["steven-roede-briller.jpg", "steven-armene-over-kors.jpg"], "kontakt/index.html": ["steven-griner.jpg"], "oplaeg/index.html": ["steven-interview-1228.webp"],
+    "analyser/index.html": ["steven-eftertaenksom.jpg"], "artikler/index.html": ["steven-hat-og-jakke.jpg"], "spoergsmaal/index.html": ["steven-ler.jpg"],
+    "programledelse/index.html": ["steven-haand-i-siden.jpg"], "saadan-kan-jeg-hjaelpe/index.html": ["steven-haenderne-i-siden.jpg"],
+    "analyser/gevinsten-staar-i-budgettet/index.html": ["steven-hoved-192.webp"] };
+  // Hver artikel har bylinen med foto øverst og forfatterboksen nederst (Steven 7/12 kl. 13.03: den menneskelige vinkel skal stå tydeligt).
+  for (const f of html) if (f.startsWith("artikler/") && f !== "artikler/index.html") {
+    forventet[f] = ["steven-hoved-192.webp"];
+    assert.equal((read(f).match(/<img src="\/assets\/img\/steven-hoved-192\.webp"/g) || []).length, 2, `${f}: byline og forfatterboks`);
+  }
+  assert.ok(Object.keys(forventet).length >= 19, "færre sider end ventet");
   for (const [side, filer] of Object.entries(forventet)) {
     const h = read(side);
     for (const fil of filer) {
