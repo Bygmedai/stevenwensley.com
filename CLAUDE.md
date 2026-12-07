@@ -58,7 +58,8 @@ design:     «Blæk, papir og bronze» (BYG-1408): blæk #19212B, papir #F5F1E8,
             Farver og kontraster står i src/assets/css/tokens.css og prøves i tests/visuelt.unit.mjs
 skrift:     Inter til brødtekst og Source Serif 4 til overskrifter og store tal, begge selvhostet (src/assets/fonts/)
 scripts:    ingen scripts og ingen serverfunktioner i siderne; menuen virker uden JavaScript
-billeder:   AI-illustrationer mærkes «Illustration lavet med AI». Steven vises kun på rigtige fotos.
+billeder:   AI-billeder mærkes med én linje i foden på alle sider: «Nogle billeder på sitet er lavet med AI.» Ingen mærketekst ved
+            det enkelte billede (Steven 7/12 2026). Steven vises kun på rigtige fotos.
 adresser:   alle gamle adresser viderestilles i src/_redirects; slet ingen uden Stevens ja
 kontakt:    én mailadresse på hele sitet, den samme som på bygmedai.dk
 links:      et link til bygmedai.dk går til AI-overblikket eller fabrikken og siger, hvad læseren finder dér

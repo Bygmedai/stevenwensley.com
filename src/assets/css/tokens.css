@@ -208,6 +208,7 @@ ul.maal li{padding:20px 0;border-bottom:1px solid var(--line)}
 /* 16. Foden */
 footer{border-top:1px solid var(--line);padding:var(--s4) 0;color:var(--mut);font-size:14px}footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 footer nav{gap:18px;flex-wrap:wrap}footer nav a{font-size:14px}
+footer .ai-note{flex-basis:100%;margin:0;font-size:13px;color:var(--mut)}
 
 /* 17. Bevægelse: kun overgange på hover og fokus (150–220 ms). Intet bevæger sig, når brugeren har bedt om reduced motion. */
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.btn:hover,.dor:hover{transform:none}}

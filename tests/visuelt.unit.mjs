@@ -59,27 +59,34 @@ test("ingen nye klientscripts og uændret CSP", () => {
   assert.match(read("_headers"), /Content-Security-Policy: default-src 'self'; script-src 'self' https:\/\/static\.cloudflareinsights\.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self';/);
 });
 
-test("LEGO-billederne er væk fra siderne, og illustrationerne er mærket som lavet med AI", () => {
+test("LEGO-billederne er væk fra siderne, og forsiden og /oplaeg/ har hvert sit AI-billede", () => {
   for (const f of html) assert.doesNotMatch(read(f), /robotten-paa-talerstolen|hvem-holder-pennen(-800)?\.jpg|Legetøjsfigurer|legetøjsfigurer/, f);
   // Steven 7/12 2026: fotorealistiske AI-billeder. Forsiden og /oplaeg/ har hvert sit, i to bredder.
   for (const [side, navn] of [["index.html", "pennen"], ["oplaeg/index.html", "salen"]]) {
     const h = read(side);
     assert.match(h, new RegExp(`<img src="/assets/img/ai/${navn}-1600\\.webp" srcset="/assets/img/ai/${navn}-800\\.webp 800w, /assets/img/ai/${navn}-1600\\.webp 1600w"[^>]*width="1600" height="900"`), side);
-    assert.match(h, /Illustration lavet med AI/, side);
   }
 });
 
-test("hvert AI-billede står i en figur med «Illustration lavet med AI.», har alt-tekst og findes i begge bredder", () => {
+// Steven 7/12 2026: AI-billeder mærkes som hos skiftr, med én linje i foden, ikke ved hvert billede.
+test("AI-billeder mærkes kun i foden, på hver side med en fod, og aldrig ved billedet", () => {
+  for (const f of html) {
+    const h = read(f);
+    if (h.includes("<footer>")) assert.match(h, /<p class="ai-note">Nogle billeder på sitet er lavet med AI\.<\/p><\/div><\/footer>/, f);
+    assert.doesNotMatch(h, /Illustration lavet med AI/, f);
+  }
+});
+
+test("hvert AI-billede står i en figur, har alt-tekst og findes i begge bredder", () => {
   let antal = 0;
   for (const f of html) {
     const h = read(f);
     for (const m of h.matchAll(/<figure[^>]*>(?:(?!<\/figure>)[\s\S])*?<img src="\/assets\/img\/ai\/([a-z0-9-]+)-1600\.webp"([^>]*)>(?:(?!<\/figure>)[\s\S])*?<\/figure>/g)) {
       antal++;
-      assert.match(m[0], /<figcaption>[^<]*Illustration lavet med AI\.<\/figcaption>/, `${f}: ${m[1]}`);
       assert.match(m[2], /alt="[^"]{20,}"/, `${f}: ${m[1]} mangler alt-tekst`);
       for (const w of [800, 1600]) assert.ok(existsSync(`_site/assets/img/ai/${m[1]}-${w}.webp`), `${m[1]}-${w}.webp`);
     }
-    // Intet AI-billede uden for en mærket figur.
+    // Intet AI-billede uden for en figur.
     const alle = (h.match(/<img src="\/assets\/img\/ai\//g) || []).length;
     const iFigur = [...h.matchAll(/<figure[^>]*>(?:(?!<\/figure>)[\s\S])*?<img src="\/assets\/img\/ai\//g)].length;
     assert.equal(alle, iFigur, `${f}: AI-billede uden figur`);

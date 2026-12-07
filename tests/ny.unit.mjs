@@ -135,7 +135,7 @@ test("priserne er uændrede, ekskl. moms", () => {
 
 test("portrætter, illustration, referencer og sprog efter beslutningerne", () => {
   assert.match(read("index.html"), /src="\/assets\/img\/steven-skjorte\.jpg"/);
-  assert.match(read("index.html"), /Illustration lavet med AI/);
+  assert.match(read("index.html"), /Nogle billeder på sitet er lavet med AI\./);
   // Situationerne på forsiden er Stevens egne beskrivelser: ingen citater, ingen kundeattribution, intet referenceløfte.
   assert.doesNotMatch(read("index.html"), /Referencer gives på forespørgsel|class="quote"|ikke kundecases/);
   // Salgsplanen 19/11 2026: de offentlige anbefalinger på LinkedIn vises som link; personlige referencer stadig på forespørgsel.
@@ -191,7 +191,7 @@ test("oplæg: de tre oplæg, «Hvem ejer den tid» først, og prisen", () => {
   // Revision 2: knapperne åbner mail med emnet Oplæg. De bestiller ingen dato.
   const knapper = [...read("oplaeg/index.html").matchAll(/<a class="btn" href="([^"]+)">Forespørg på et oplæg<\/a>/g)].map((m) => m[1]);
   assert.deepEqual(knapper, ["mailto:steven@bygmedai.dk?subject=Opl%C3%A6g", "mailto:steven@bygmedai.dk?subject=Opl%C3%A6g"]);
-  assert.match(read("oplaeg/index.html"), /Illustration lavet med AI/);
+  assert.match(read("oplaeg/index.html"), /Nogle billeder på sitet er lavet med AI\./);
   assert.match(read("saadan-kan-jeg-hjaelpe/index.html"), /href="\/oplaeg\/"/);
 });
 

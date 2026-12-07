@@ -1,6 +1,6 @@
 # AI-billeder på stevenwensley.com
 
-Steven valgte 7/12 2026 fotorealistiske AI-billeder til sitet (forbillede: skiftr.com), med mærket «Illustration lavet med AI.» ved hvert billede, som CLAUDE.md §5 kræver. Steven vises aldrig i et AI-billede, kun på rigtige fotos.
+Steven valgte 7/12 2026 fotorealistiske AI-billeder til sitet (forbillede: skiftr.com), Samme dag besluttede Steven, at billederne mærkes som hos skiftr: én linje i foden på alle sider («Nogle billeder på sitet er lavet med AI.»), ingen mærketekst ved det enkelte billede (CLAUDE.md §5). Steven vises aldrig i et AI-billede, kun på rigtige fotos.
 
 ## Sådan laves et nyt
 
@@ -8,7 +8,7 @@ Steven valgte 7/12 2026 fotorealistiske AI-billeder til sitet (forbillede: skift
 2. Lav billedet i 16:9 i 2K (Cloudinary generate-image, FLUX 2 Pro, `target: temporary`).
 3. Se det i fuld størrelse. Kassér det, hvis det har læsbar tekst eller volapyk, logoer, ekstra fingre, eller et ansigt, der kan ligne en rigtig person.
 4. Gem det som `src/assets/img/ai/<navn>-1600.webp` og `-800.webp` (WebP, kvalitet 76).
-5. En artikel får det med `billede.navn` og `billede.alt` i front matter. Andre sider bruger en `figure.ill` med `figcaption` «Illustration lavet med AI.».
+5. En artikel får det med `billede.navn` og `billede.alt` i front matter. Andre sider bruger en `figure.ill`. En `figcaption` må gerne sige noget om billedet, men ikke at det er lavet med AI; det siger foden.
 6. Skriv prompten i tabellen herunder.
 
 ## Stilen
