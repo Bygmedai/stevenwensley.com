@@ -26,7 +26,8 @@ const oekonomi = (m) => m === 0 ? "Ingen offentlig opgørelse af en økonomisk g
 // Byg en kopi af sitet med et ændret kort, evt. ændrede tal fra overblikket, og et givet miljø. Kopien deler node_modules med repoet.
 function byg(navn, { tilSalg, env, overblik }) {
   const rod = mkdtempSync(join(tmpdir(), `gevinstproeven-${navn}-`));
-  for (const f of ["src", "scripts", "tests", "eleventy.config.js", "package.json", "CNAME", "BingSiteAuth.xml", "favicon.ico", "apple-touch-icon.png"]) if (existsSync(f)) cpSync(f, join(rod, f), { recursive: true });
+  // apps/ er med, så redskabets prøver (BYG-1507) også kører i kopien.
+  for (const f of ["src", "scripts", "tests", "apps", "eleventy.config.js", "package.json", "CNAME", "BingSiteAuth.xml", "favicon.ico", "apple-touch-icon.png"]) if (existsSync(f)) cpSync(f, join(rod, f), { recursive: true });
   symlinkSync(resolve("node_modules"), join(rod, "node_modules"));
   const p = join(rod, "src/_data/ydelser.json");
   const d = JSON.parse(readFileSync(p, "utf8"));
