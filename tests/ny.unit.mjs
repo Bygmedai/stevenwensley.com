@@ -289,19 +289,20 @@ test("månedsbriefet: maillink med emne og tekst på forsiden og analyserne, og 
     assert.equal(u.protocol, "mailto:", side);
     assert.equal(u.pathname, site.email, side);
     assert.equal(u.searchParams.get("subject"), "Tilmeld månedsbriefet", side);
-    assert.equal(u.searchParams.get("body"), "Skriv mig på månedsbriefet.", side);
+    // Haruki 7/12: navnet er «månedsbrevet», men emnet bliver «Tilmeld månedsbriefet», til sorteringen i Gmail fanger begge.
+    assert.equal(u.searchParams.get("body"), "Skriv mig på månedsbrevet.", side);
     // Steven 30/11: linket åbner intet uden et mailprogram. Adressen og emnet står derfor også som tekst lige efter linket.
     assert.ok(h.includes(`${m[0][0]}: skriv «${u.searchParams.get("subject")}» til ${site.email}.`), `${side}: adressen og emnet står ikke som tekst`);
   }
   for (const side of [...NY, "analyser/index.html", "analyser/gevinsten-staar-i-budgettet/index.html", "privatliv/index.html"]) assert.doesNotMatch(read(side), /<form[\s>]/i, side);
   const p = read("privatliv/index.html").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
-  assert.match(p, /Månedsbriefet/);
+  assert.match(p, /Månedsbrevet/);
   // Haruki 7/12 (BYG-1516): listen hos Resend findes ikke. Teksten siger det, der sker: tilmelding er en mail til sitets adresse.
   assert.ok(p.includes(`Du skriver dig op med en mail til ${site.email}, og jeg gemmer din mailadresse.`), "privatliv: tilmeldingen står ikke, som den sker");
   assert.doesNotMatch(p, /Resend/);
   assert.match(p, /Svar «afmeld» på et brev, så sletter jeg dig\./);
   // Formålet og grundlaget: brevet er redaktionelt og ikke en salgskanal (Steven 21/11), og grundlaget er samtykke (GDPR art. 13).
-  const afsnit = p.slice(p.indexOf("Månedsbriefet"), p.indexOf("Besøgsstatistik"));
+  const afsnit = p.slice(p.indexOf("Månedsbrevet"), p.indexOf("Besøgsstatistik"));
   assert.match(afsnit, /Jeg bruger den kun til brevet\./);
   assert.doesNotMatch(afsnit, /tilbud/i);
   assert.match(afsnit, /Grundlaget er dit samtykke/);
@@ -322,4 +323,14 @@ test("gevinsthullet: tallene står med dato, kilde og forbehold, og kommer fra o
   assert.ok(hul.includes(`href="${o.kildeUrl}"`), "kilden er linket");
   assert.ok(hul.includes("betyder ikke, at myndigheden ikke måler"), "forbeholdet står");
   assert.ok(hul.includes('href="/saadan-kan-jeg-hjaelpe/#gevinstgennemgang"'));
+});
+
+// Haruki 7/12: brevet hedder «månedsbrevet» i al synlig tekst, i titler og i beskrivelser. Kun mail-emnet «Tilmeld månedsbriefet»
+// står, indtil sorteringen i Gmail fanger begge former; det citeres der, hvor man bliver bedt om at skrive det.
+test("brevet hedder månedsbrevet; kun mail-emnet siger stadig månedsbriefet", () => {
+  for (const side of [...NY, "analyser/index.html", "analyser/gevinsten-staar-i-budgettet/index.html", "privatliv/index.html", "brev/index.html", "brev/2026-12/index.html"]) {
+    const h = read(side).replace(/«Tilmeld månedsbriefet»/g, "").replace(/subject=Tilmeld%20m%C3%A5nedsbriefet/g, "");
+    assert.doesNotMatch(h.replace(/<!--[^]*?-->/g, ""), /månedsbrief/i, side);
+  }
+  assert.match(read("brev/index.html"), /<h1>Månedsbrevet fra AI-overblikket<\/h1>/);
 });

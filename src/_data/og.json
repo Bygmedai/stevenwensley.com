@@ -179,19 +179,19 @@
     },
     "/brev/": {
       "fil": "/assets/img/og-brev.jpg",
-      "overskrift": "Månedsbriefet fra AI-overblikket",
-      "eyebrow": "Månedsbriefet",
+      "overskrift": "Månedsbrevet fra AI-overblikket",
+      "eyebrow": "Månedsbrevet",
       "linje": null,
       "foto": "steven-armene-over-kors.jpg",
-      "sha256": "09b54d2b1953fef7e973e7c378c8c173426ee6339405b7dcada9939d3a1ebabe"
+      "sha256": "e455f1fc2293d4d8c7f3592de7e0067441af6992df8b1edfed164bc1b2d38072"
     },
     "/brev/2026-12/": {
       "fil": "/assets/img/og-brev-2026-12.jpg",
       "overskrift": "178 myndigheder og én opgjort effekt",
-      "eyebrow": "Månedsbriefet · december 2026",
+      "eyebrow": "Månedsbrevet · december 2026",
       "linje": null,
       "foto": "steven-hat-staaende.jpg",
-      "sha256": "39b340de89bc3d483fd882f09a2d6cd0fac40b407068acde4683ebdc3f4871ae"
+      "sha256": "f2ba03fbbba846f8c2939b6db35db06e5f76022ff77f8fe259b041ee26e1519e"
     },
     "/gevinstproeven/": {
       "fil": "/assets/img/og-gevinstproeven.jpg",
