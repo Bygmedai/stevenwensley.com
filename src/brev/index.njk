@@ -12,7 +12,7 @@ description: "Månedsbriefet fra AI-overblikket: hvad der ændrede sig i månede
 <section class="alt"><div class="w">
 <div class="g3 art-k">
 {%- for b in collections.brev | reverse %}
-<div class="card"><span class="eyebrow">{{ b.data.datoTekst }}</span><h3><a href="{{ b.url }}">{{ b.data.brev.maaned | capitalize }}: {{ b.data.brev.overskrift }}</a></h3><p>{{ b.data.description }}</p></div>
+<div class="card"><span class="eyebrow">{{ b.data.datoTekst }}</span><h2><a href="{{ b.url }}">{{ b.data.brev.maaned | capitalize }}: {{ b.data.brev.overskrift }}</a></h2><p>{{ b.data.description }}</p></div>
 {%- endfor %}
 </div>
 </div></section>

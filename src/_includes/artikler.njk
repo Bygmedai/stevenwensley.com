@@ -1,8 +1,9 @@
-{#- Kortene for artiklerne i src/artikler/ (tags: artikel). Bruges på /artikler/, /analyser/ og forsiden. -#}
-{% macro kort(liste) -%}
+{#- Kortene for artiklerne i src/artikler/ (tags: artikel). Bruges på /artikler/, /analyser/ og forsiden.
+    «h» er kortenes overskriftsniveau: 3 under en h2 (forsiden, /analyser/), 2 direkte under sidens h1 (/artikler/). -#}
+{% macro kort(liste, h = 3) -%}
 <div class="g3 art-k">
 {%- for a in liste %}
-<div class="card"><span class="eyebrow">{{ a.data.datoTekst }}</span><h3><a href="{{ a.url }}">{{ a.data.artikel.overskrift }}</a></h3><p>{{ a.data.description }}</p></div>
+<div class="card"><span class="eyebrow">{{ a.data.datoTekst }}</span><h{{ h }}><a href="{{ a.url }}">{{ a.data.artikel.overskrift }}</a></h{{ h }}><p>{{ a.data.description }}</p></div>
 {%- endfor %}
 </div>
 {%- endmacro %}

@@ -205,6 +205,20 @@ test('arbejdsformen på telefon: én kolonne, ingen vandret scroll, fire nummere
   await ctx.close();
 });
 
+// QA 6/12 2026: på telefon er beslutningskortet skjult, og toppen stod i to kolonner, så teksten fik 181 af 342 px og den højre kolonne var tom.
+test('Rådgivningens top på telefon: overskrift og tekst bruger hele bredden', async ({ browser }) => {
+  for (const w of [320, 390, 640]) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: 844 } });
+    const page = await ctx.newPage();
+    await page.goto(BASE + '/saadan-kan-jeg-hjaelpe/');
+    await page.evaluate(() => document.fonts.ready);
+    await expect(page.locator('.hero figure.bk')).toBeHidden();
+    const [tekst, ramme] = await page.locator('.hero .top-r').evaluate((g) => [g.firstElementChild.getBoundingClientRect().width, g.clientWidth - parseFloat(getComputedStyle(g).paddingLeft) - parseFloat(getComputedStyle(g).paddingRight)]);
+    expect(tekst, `${w}px`).toBeGreaterThanOrEqual(ramme - 1);
+    await ctx.close();
+  }
+});
+
 // BYG-1408, Sirius' gennemgang 30/11: ankre under den faste top, synligt fokus på mørk bund, trinnene på tværs og rækkernes læsbarhed.
 test('ankrene til casene og arbejdsformen lander under den faste top, på telefon og skærm', async ({ browser }) => {
   for (const [w, h] of [[390, 844], [1440, 900]]) {
