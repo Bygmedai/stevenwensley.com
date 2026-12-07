@@ -208,6 +208,10 @@ ul.maal li{padding:20px 0;border-bottom:1px solid var(--line)}
 /* 16. Foden */
 footer{border-top:1px solid var(--line);padding:var(--s4) 0;color:var(--mut);font-size:14px}footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 footer nav{gap:18px;flex-wrap:wrap}footer nav a{font-size:14px}
+figure.pt-v{margin:var(--s4) 0 0}figure.pt-v img{max-width:260px;margin:0}
+.kontakt-h{display:grid;gap:var(--s4);justify-items:start}figure.pt-lille img{max-width:220px;margin:0}
+.foto-band{align-items:center}figure.foto{margin:0;max-width:440px}figure.foto img{display:block;width:100%;height:auto;border-radius:var(--r);box-shadow:14px 14px 0 0 var(--sand)}
+.forfatter{display:flex;gap:var(--s3);align-items:center;margin-bottom:var(--s3)}.forfatter img{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none}.forfatter p{margin:0;color:var(--mut);font-size:15px}.forfatter strong{display:block;font-family:var(--serif);font-weight:600;color:var(--fg);font-size:18px}
 footer .ai-note{flex-basis:100%;margin:0;font-size:13px;color:var(--mut)}
 
 /* 17. Bevægelse: kun overgange på hover og fokus (150–220 ms). Intet bevæger sig, når brugeren har bedt om reduced motion. */

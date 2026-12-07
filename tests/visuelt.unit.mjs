@@ -103,3 +103,19 @@ test("fodens position er den fælles, ikke AI-sloganet alene", () => {
   for (const f of html) if (read(f).includes("<footer>")) assert.match(read(f), /Programledelse, PMO og AI-rådgivning\./, f);
   assert.doesNotMatch(readFileSync("scripts/og.mjs", "utf8"), /const FOD = "AI flytter magt\. Tag ledelsen\.";/);
 });
+
+// Steven 7/12 2026: «du må gerne indsætte rigtige billeder af mig». Fotos af Steven bor uden for /ai/, og alt-teksten navngiver ham.
+test("rigtige fotos af Steven på om mig, kontakt, oplæg og under hver artikel", () => {
+  const forventet = { "om-mig/index.html": ["steven-roede-briller.jpg", "steven-armene-over-kors.jpg"], "kontakt/index.html": ["steven-griner.jpg"], "oplaeg/index.html": ["steven-interview-1228.webp"] };
+  for (const f of html) if (f.startsWith("artikler/") && f !== "artikler/index.html") forventet[f] = ["steven-hoved-192.webp"];
+  assert.ok(Object.keys(forventet).length >= 13, "færre artikler end ventet");
+  for (const [side, filer] of Object.entries(forventet)) {
+    const h = read(side);
+    for (const fil of filer) {
+      const m = h.match(new RegExp(`<img src="/assets/img/${fil.replace(".", "\\.")}"[^>]*alt="([^"]*)"`));
+      assert.ok(m, `${side}: ${fil}`);
+      assert.match(m[1], /^Steven Wensley/, `${side}: ${fil}`);
+      assert.ok(existsSync(`_site/assets/img/${fil}`), fil);
+    }
+  }
+});
