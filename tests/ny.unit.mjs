@@ -56,7 +56,7 @@ test("forsiden, revision 2 og BYG-1405: position, uafhængighed, analysen og bem
   assert.ok(t.includes("Første samtale: 30 minutter. Gratis."));
   assert.ok(t.includes("Ingen licenssalg og ingen provision fra leverandører."));
   // Analyselinks har beskrivende titler: linket bærer analysens overskrift, ikke «Læs analysen».
-  assert.match(h, /<a href="\/analyser\/gevinsten-staar-i-budgettet\/">Budgettet regner med AI\. Hvem leverer gevinsten\?<\/a>/);
+  assert.match(h, /Kommunen er en af tre i min <a href="\/analyser\/gevinsten-staar-i-budgettet\/">analyse af kommunernes AI-budgetter<\/a>\./);
   assert.doesNotMatch(h, />Læs analysen</);
   // Rammebesparelsen står direkte under figuren ved kilden, ikke i det lukkede felt og ikke i småt.
   const fig = h.slice(h.indexOf('<figure class="fig">'), h.indexOf("</figure>", h.indexOf('<figure class="fig">')));
@@ -89,7 +89,7 @@ test("QA #109: afsnitsoverskrifter er h2, FAQ er lukket, ét mål for samtalekna
 });
 
 test("kalenderen: et link ud til Calendly, kun på Kontakt, og privatlivsteksten nævner den", () => {
-  // Steven 20/11 2026, valg A: «Book 30 minutter» står kun på Kontakt; alle «Lad os tale» går dertil.
+  // Steven 20/11 2026, valg A: «Book 30 minutter» står kun på Kontakt; alle «Tal med mig» går dertil (QA 6/12: «Lad os tale» er afløst).
   const site = JSON.parse(readFileSync("src/_data/site.json", "utf8"));
   assert.equal(site.booking, "https://calendly.com/steven-bygmedai/new-meeting");
   const k = read("kontakt/index.html");
@@ -144,7 +144,7 @@ test("portrætter, illustration, referencer og sprog efter beslutningerne", () =
   assert.match(om, /Personlige referencer gives på forespørgsel\./);
   assert.match(om, /På <a href="https:\/\/www\.linkedin\.com\/in\/stevenwensley\/">LinkedIn<\/a> finder du skriftlige anbefalinger fra kolleger og kunder hos blandt andre NNIT, TCS og Nordea\./);
   assert.equal(om.split("NNIT, TCS og Nordea").length - 1, 1);
-  assert.ok(om.indexOf("NNIT, TCS og Nordea") < om.indexOf("Tre fag. Samme utålmodighed."));
+  assert.ok(om.indexOf("NNIT, TCS og Nordea") < om.indexOf("Det, de tre fag har lært mig"));
   assert.doesNotMatch(om, /<dt>Referencer<\/dt>/);
   assert.match(read("om-mig/index.html"), /src="\/assets\/img\/steven-roede-briller\.jpg"/);
   const faq = read("spoergsmaal/index.html");
@@ -186,10 +186,10 @@ test("menuen er de to døre, Analyser, Artikler og Om Steven, og oplæg står i 
 
 test("oplæg: de tre oplæg, «Hvem ejer den tid» først, og prisen", () => {
   const o = tekst(read("oplaeg/index.html"));
-  for (const t of ["Lad os tale om det, AI gør ved jer.", "Hvem ejer den tid, AI frigør?", "AI flytter magt. Hvem får den?", "Du har fået agenter. Har du også lært at lede dem?", "Fra 12.000 kr. ekskl. moms."]) assert.ok(o.includes(t), t);
+  for (const t of ["Lad os tale om det, AI gør ved jer.", "Hvem ejer den tid, AI frigør?", "AI flytter magt. Hvem får den?", "I har fået agenter. Har I også lært at lede dem?", "Fra 12.000 kr. ekskl. moms."]) assert.ok(o.includes(t), t);
   assert.ok(o.indexOf("Hvem ejer den tid, AI frigør?") < o.indexOf("AI flytter magt. Hvem får den?"));
   // Revision 2: knapperne åbner mail med emnet Oplæg. De bestiller ingen dato.
-  const knapper = [...read("oplaeg/index.html").matchAll(/<a class="btn" href="([^"]+)">Forespørg på et oplæg<\/a>/g)].map((m) => m[1]);
+  const knapper = [...read("oplaeg/index.html").matchAll(/<a class="btn" href="([^"]+)">Skriv om et oplæg<\/a>/g)].map((m) => m[1]);
   assert.deepEqual(knapper, ["mailto:steven@bygmedai.dk?subject=Opl%C3%A6g", "mailto:steven@bygmedai.dk?subject=Opl%C3%A6g"]);
   assert.match(read("oplaeg/index.html"), /Illustration lavet med AI/);
   assert.match(read("saadan-kan-jeg-hjaelpe/index.html"), /href="\/oplaeg\/"/);
@@ -197,8 +197,8 @@ test("oplæg: de tre oplæg, «Hvem ejer den tid» først, og prisen", () => {
 
 test("den offentlige leder er med i de tre situationer", () => {
   const t = tekst(read("index.html"));
-  assert.ok(t.includes("Besparelsen står i budgettet. Nogen skal levere den."));
-  for (const s of ["Licensen er købt. Forandringen mangler.", "Hvem bestemmer, hvad der er godt nok?"]) assert.ok(t.includes(s), s);
+  assert.ok(t.includes("Besparelsen kræver en ny arbejdsgang"));
+  for (const s of ["Efter licensen kommer arbejdet", "Nogen skal kunne sige nej"]) assert.ok(t.includes(s), s);
 });
 
 test("eksemplet: figurens etiketter og netto svarer til tallene, og kilden står ved figuren", () => {
@@ -273,7 +273,7 @@ test("forsiden har én linje om AI-overblikket ved eksemplet, med link og uden t
   const linjer = [...eks.matchAll(/<p class="micro">([^]*?)<\/p>/g)].map((m) => m[1]).filter((x) => x.includes("AI-overblikket"));
   assert.equal(linjer.length, 1);
   // Steven 21/11: linjen om AI-overblikket og linket til månedsbriefet står som én linje med to links.
-  assert.match(linjer[0], /^Bygger på <a href="https:\/\/bygmedai\.dk\/indsigt\/offentlig-ai\/">AI-overblikket<\/a> om AI i det offentlige i Danmark, med kilden ved hvert tal\. <a href="mailto:[^"]+">Få månedens ændringer på mail<\/a>: skriv «Tilmeld månedsbriefet» til steven@bygmedai\.dk\.$/);
+  assert.match(linjer[0], /^Bygger på <a href="https:\/\/bygmedai\.dk\/indsigt\/offentlig-ai\/">AI-overblikket<\/a> over det offentlige Danmark, med kilden ved hvert tal\. <a href="mailto:[^"]+">Få månedens ændringer på mail<\/a>: skriv «Tilmeld månedsbriefet» til steven@bygmedai\.dk\.$/);
   assert.doesNotMatch(linjer[0].replace(/<[^>]+>/g, ""), /\d/);
 });
 
@@ -296,10 +296,9 @@ test("månedsbriefet: maillink med emne og tekst på forsiden og analyserne, og 
   for (const side of [...NY, "analyser/index.html", "analyser/gevinsten-staar-i-budgettet/index.html", "privatliv/index.html"]) assert.doesNotMatch(read(side), /<form[\s>]/i, side);
   const p = read("privatliv/index.html").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
   assert.match(p, /Månedsbriefet/);
-  assert.match(p, /liste hos Resend/);
-  // Resends sendeområde i EU flytter ikke data: Resend opbevarer data i USA.
-  assert.match(p, /Resend opbevarer data i USA/);
-  assert.doesNotMatch(p, /Resend \(i EU\)/);
+  // Haruki 7/12 (BYG-1516): listen hos Resend findes ikke. Teksten siger det, der sker: tilmelding er en mail til sitets adresse.
+  assert.ok(p.includes(`Du skriver dig op med en mail til ${site.email}, og jeg gemmer din mailadresse.`), "privatliv: tilmeldingen står ikke, som den sker");
+  assert.doesNotMatch(p, /Resend/);
   assert.match(p, /Svar «afmeld» på et brev, så sletter jeg dig\./);
   // Formålet og grundlaget: brevet er redaktionelt og ikke en salgskanal (Steven 21/11), og grundlaget er samtykke (GDPR art. 13).
   const afsnit = p.slice(p.indexOf("Månedsbriefet"), p.indexOf("Besøgsstatistik"));

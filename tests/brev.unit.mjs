@@ -37,5 +37,5 @@ test("brevet sælger ikke: ingen priser, ingen ydelser nævnt i brevets tekst", 
 });
 
 test("/analyser/ linker til brevene", () => {
-  assert.match(read("analyser/index.html"), /<a href="\/brev\/">Læs brevene her<\/a>/);
+  assert.match(read("analyser/index.html"), /<a href="\/brev\/">Læs brevene<\/a>/);
 });
