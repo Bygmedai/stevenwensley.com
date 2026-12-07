@@ -14,7 +14,7 @@ const HOVED = ["index.html", "programledelse/index.html", "saadan-kan-jeg-hjaelp
 const PRODUKTER = JSON.parse(readFileSync("src/_data/ydelser.json", "utf8")).kort.filter((k) => k.tilSalg && (k.anker || "").startsWith("/")).map((k) => `${k.anker.slice(1)}index.html`);
 const SIDER = [...HOVED, "privatliv/index.html", "analyser/index.html", "analyser/gevinsten-staar-i-budgettet/index.html", "artikler/index.html", ...PRODUKTER];
 // Artiklerne (6/12 2026): Stevens egne tekster, høstet fra LinkedIn. De følger sidens faste regler (én h1, dansk, kontakt, canonical, sitemap, ingen scripts, ingen døde links).
-// Ordreglerne for det gamle site prøves ikke på dem: de er hans tekster, og ordvalget er hans afgørelse. Tallet for erfaringen (20 år) prøves også her.
+// Ordreglerne for det gamle site prøves ikke på dem: de er hans tekster, og ordvalget er hans afgørelse. Erfaringen («siden 2006») prøves også her.
 const ARTIKLER = existsSync(join(SITE, "artikler")) ? readdirSync(join(SITE, "artikler"), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `artikler/${d.name}/index.html`) : [];
 // Månedsbrevene (BYG-1216, 6/12 2026): Stevens godkendte breve. Samme faste regler som artiklerne.
 const BREVE = existsSync(join(SITE, "brev")) ? ["brev/index.html", ...readdirSync(join(SITE, "brev"), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `brev/${d.name}/index.html`)] : [];
@@ -130,12 +130,15 @@ test("oplæg har prisen ekskl. moms, og de gamle priser er væk", () => {
   }
 });
 
-test("erfaringen er 20 år, samme tal overalt", () => {
-  // Steven 19/11 2026: «20 år er tallet.» Forsiden og Om mig sagde 18.
-  // Steven 6/12: «Jeg startede i 2006.» Artiklerne er rettet til 20 og prøves med.
-  for (const side of ALLE) assert.doesNotMatch(read(side).replace(/<[^>]+>/g, " "), /\b18 års?\b/, side);
-  assert.match(read("index.html"), /har 20 års erfaring med IT-programmer\./);
-  assert.match(read("om-mig/index.html"), /har 20 års erfaring med projekter og programmer/);
+test("erfaringen står som «siden 2006», ikke som et antal år", () => {
+  // Steven 7/12 2026 kl. 11.39 (kortet under BYG-1516): «siden 2006». Formuleringen er Sirius': «Jeg har arbejdet med
+  // IT-projekter og programmer siden 2006.» Før stod der 18 og siden 20 år. Et antal år forældes; et årstal gør ikke.
+  // Artiklerne prøves i artikler.unit.mjs.
+  for (const side of ALLE) assert.doesNotMatch(read(side).replace(/<[^>]+>/g, " "), /\b18 års?\b|\b20 års erfaring\b/, side);
+  for (const side of SIDER) assert.doesNotMatch(read(side).replace(/<[^>]+>/g, " "), /\b(18|20) års?\b/, side);
+  assert.match(read("index.html"), /har arbejdet med IT-projekter og programmer siden 2006\./);
+  assert.match(read("index.html"), /<li>IT-projekter og programmer siden 2006<\/li>/);
+  assert.match(read("om-mig/index.html"), /har siden 2006 arbejdet med IT-projekter og programmer/);
 });
 
 test("historikeren og digteren er foldet ud: hvorfor, ikke kun hvem", () => {
