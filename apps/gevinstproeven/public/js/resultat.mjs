@@ -2,7 +2,7 @@
 // beregningsgrundlaget under den viser metoden, observationerne og prisens detaljer i redskabet.
 // Alle tal kommer fra regn.mjs og regnes fra registreringerne hver gang. Hvert tal er mærket målt, beregnet, skønnet
 // eller ikke målt (§9 regel 11), og hver prisdel faktisk, budget, skøn eller ikke kendt.
-import { h, tal, kr, pct, dato, periode, kortPeriode, tidspunkt, maerke } from "./dom.mjs";
+import { h, tal, kr, pct, dato, periode, kortPeriode, kortDato, tidspunkt, maerke } from "./dom.mjs";
 import { beregn } from "./regn.mjs";
 import { SAMMENLIGNING, TILSTANDE, PRISDELE, BELOEBSTYPER, DAEKNING, FRIGJORT, GULV, UNDERSKRIFT, IKKE_UNDERSKREVET, navnPaa } from "./model.mjs";
 import { FELTNAVNE } from "./registrering.mjs";
@@ -23,6 +23,10 @@ export function konklusionstekst(r) {
     return `Utilstrækkeligt målegrundlag. Gulvet på ${GULV.opgaver} målte opgaver, ${GULV.medarbejdere} medarbejdere og ${GULV.dage} arbejdsdage er ikke nået på ${liste(sider)}. De registrerede værdier står nedenfor, men der er ingen samlet gevinst og ingen omregning til en måned.`;
   }
   const g = r.tid.prOpgave;
+  if (r.konklusion === "tid_ikke_samtidig") {
+    const forskel = Math.abs(g) < 0.05 ? "Med AI tog en opgave i gennemsnit lige så lang tid som uden, når al tiden er talt med" : `Med AI tog en opgave i gennemsnit ${tal(abs(g))} minutter ${g > 0 ? "kortere" : "længere"} tid end uden, når al tiden er talt med`;
+    return `${forskel}, men sammenligningsgruppen er ikke målt i samme periode som gruppen med AI. Tidsforskellen kan derfor ikke stå alene, og der regnes ingen afledte tal.`;
+  }
   if (r.konklusion === "ingen_gevinst") {
     return Math.abs(g) < 0.05
       ? "Ingen kapacitetsgevinst. Med AI tog en opgave i gennemsnit lige så lang tid som uden, når al tiden er talt med."
@@ -31,7 +35,6 @@ export function konklusionstekst(r) {
   const kortere = `Med AI tog en opgave i gennemsnit ${tal(g)} minutter kortere tid end uden, når al tiden er talt med`;
   if (r.konklusion === "gevinst") return `${kortere}, og andelen af fejl steg ikke.`;
   if (r.konklusion === "tid_fejl_steget") return `${kortere}, men andelen af fejl steg fra ${pct(U.fejlAndel)} til ${pct(M.fejlAndel)}. Tidsforskellen står derfor ikke alene som en gevinst.`;
-  if (r.konklusion === "tid_ikke_samtidig") return `${kortere}, men sammenligningsgruppen er ikke målt i samme periode som gruppen med AI. Tidsforskellen står derfor ikke alene som en gevinst, og der regnes ingen afledte tal.`;
   if (r.kvalitet === "delvis_uden_regel") return `${kortere}, men kun en del af opgaverne er kontrolleret, og det er ikke beskrevet, hvordan de blev valgt. Tidsforskellen står derfor ikke alene som en gevinst.`;
   return `${kortere}, men kvaliteten er ikke målt på begge sider. Tidsforskellen står derfor ikke alene som en gevinst.`;
 }
@@ -49,7 +52,7 @@ export function maaltTekster(r) {
   const ud = [];
   if (r.konklusion === "gevinst") ud.push([`Gevinst pr. opgave: ${tal(g.prOpgave)} minutter`, "beregnet"]);
   else if (r.konklusion === "ingen_gevinst") ud.push([Math.abs(g.prOpgave) < 0.05 ? "Ingen forskel pr. opgave" : `Merforbrug pr. opgave: ${tal(abs(g.prOpgave))} minutter`, "beregnet"]);
-  else ud.push([`Tidsforskel pr. opgave: ${tal(g.prOpgave)} minutter kortere med AI`, "beregnet"]);
+  else ud.push([Math.abs(g.prOpgave) < 0.05 ? "Tidsforskel pr. opgave: ingen" : `Tidsforskel pr. opgave: ${tal(abs(g.prOpgave))} minutter ${g.prOpgave > 0 ? "kortere" : "længere"} med AI`, "beregnet"]);
   if (r.maaned) ud.push([`Pr. måned: ${tal(r.maaned.timer)} timer frigjort ved ${tal(r.maaned.antal, 0)} opgaver`, "skønnet"]);
   else if (r.konklusion === "gevinst" && MAANEDGRUND[r.maanedGrund]) ud.push([`Ingen omregning til en måned: ${MAANEDGRUND[r.maanedGrund]}.`, "ikke målt"]);
   if (r.vaerdisat) ud.push([`Værdisat tid: ${kr(r.vaerdisat.kroner)} pr. måned ved ${kr(r.vaerdisat.sats)} i timen, ikke en kontant besparelse`, "skønnet"]);
@@ -89,7 +92,6 @@ function aendringerKort(aendringer) {
   const alle = [...pr].map(([felt, x]) => `${FELTNAVNE[felt] || felt} (${x.n === 1 ? "én gang" : `${x.n} gange`}, ${x.n === 1 ? "" : "senest "}${kortDato(x.senest.slice(0, 10))})`);
   return alle.length > 3 ? `${alle.slice(0, 3).join("; ")} og ${alle.length - 3} ${alle.length - 3 === 1 ? "felt" : "felter"} mere` : alle.join("; ");
 }
-const kortDato = (s) => new Date(`${s}T00:00:00Z`).toLocaleDateString("da-DK", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
 // Det, prøven ikke kan sige (§10).
 export function forbehold(r) {
@@ -110,7 +112,7 @@ const PRISGRUND = {
   fejl_steget: "Fejlene steg, så tidsforskellen står ikke alene som en gevinst.",
   kvalitet_ikke_maalt: "Kvaliteten er ikke målt på begge sider, så tidsforskellen står ikke alene som en gevinst.",
   kvalitet_delvis: "Kun en del af opgaverne er kontrolleret uden en beskrevet udvælgelse, så tidsforskellen står ikke alene som en gevinst.",
-  ikke_samtidig: "Sammenligningsgruppen er ikke målt i samme periode, så tidsforskellen står ikke alene som en gevinst.",
+  ikke_samtidig: "Sammenligningsgruppen er ikke målt i samme periode, så tidsforskellen kan ikke stå alene.",
   anden_afgraensning: "Det er ikke angivet, at prisen gælder den samme organisatoriske enhed og arbejdsgang, som er målt.",
   periode_daekker_ikke_maalingen: "Prisens periode dækker ikke perioden med AI.",
   kun_engangsudgifter: "De kendte beløb er engangsudgifter, og de står for sig.",

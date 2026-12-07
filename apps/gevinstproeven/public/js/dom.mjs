@@ -34,6 +34,8 @@ export function tal(x, dec = 1) {
 export const kr = (x) => (x === null || x === undefined ? "ikke kendt" : `${x.toLocaleString("da-DK", { maximumFractionDigits: 0 })} kr.`);
 export const pct = (x) => (x === null || x === undefined ? "ikke målt" : `${(x * 100).toLocaleString("da-DK", { maximumFractionDigits: 1 })} %`);
 export const dato = (s) => (s ? new Date(`${s}T00:00:00Z`).toLocaleDateString("da-DK", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) : "");
+// «27. feb. 2026»: den korte dato, redskabet skriver overalt.
+export const kortDato = (s) => (s ? new Date(`${s}T00:00:00Z`).toLocaleDateString("da-DK", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }) : "");
 export const tidspunkt = (s) => (s ? new Date(s).toLocaleString("da-DK", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "");
 export const periode = (fra, til) => (fra && til ? `${dato(fra)} til ${dato(til)}` : "ikke angivet");
 // Kort form til tabeller: «5. jan.–30. jan. 2026».

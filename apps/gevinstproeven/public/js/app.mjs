@@ -1,6 +1,6 @@
 // Gevinstprøven · redskabet i browseren (BYG-1507). Binder de fem lag sammen: registrering, validering, regnemodul,
 // lagring og resultat. Redskabet laver ingen netværkskald; CSP'en i _headers forbyder dem (connect-src 'none').
-import { h, dato, tidspunkt } from "./dom.mjs";
+import { h, dato, kortDato, tal, tidspunkt } from "./dom.mjs";
 import { tomPayload, METODE, SKEMA, AFGRAENSNING, hent, saet, udenforPeriode } from "./model.mjs";
 import { lavFil, filTekst, filnavn, laesFil, flet, vaelgIndkommende, kontrolsum, kanonisk, MAKS_BYTES } from "./fil.mjs";
 import { lagerVirker, gemLokalt, lokaleProever, hentLokalt, sletLokalt, sletAlle, hentNed } from "./lagring.mjs";
@@ -160,7 +160,7 @@ async function laegTil(fil) {
   const f = flet(S.proeve, r.proeve, nu(), { feltnavn });
   if (!f.ok) { S.fejl = f.fejl; vis("proeven"); return; }
   // Sirius' tillæg til §11: den ansvarlige ser, hvilke registreringer importen fjerner, før den gennemføres.
-  if (f.fjernede.length && !globalThis.confirm(`Den indkommende fil har slettet ${f.fjernede.length} ${flertal(f.fjernede.length, "registrering", "registreringer")}, som findes i den åbne prøve:\n${f.fjernede.slice(0, 10).map((o) => `· ${o.dato}, ${o.side === "med" ? "med" : "uden"} AI, medarbejder ${o.medarbejder}`).join("\n")}${f.fjernede.length > 10 ? `\n· og ${f.fjernede.length - 10} til` : ""}\n\nImporten fjerner ${flertal(f.fjernede.length, "den", "dem")}. Vil du fortsætte?`)) {
+  if (f.fjernede.length && !globalThis.confirm(`Den indkommende fil har slettet ${f.fjernede.length} ${flertal(f.fjernede.length, "registrering", "registreringer")}, som findes i den åbne prøve:\n${f.fjernede.slice(0, 10).map((o) => `· ${kortDato(o.dato)}, ${o.side === "med" ? "med" : "uden"} AI, medarbejder ${o.medarbejder}${o.minutter === null ? "" : `, ${tal(o.minutter)} min.`}`).join("\n")}${f.fjernede.length > 10 ? `\n· og ${f.fjernede.length - 10} til` : ""}\n\nImporten fjerner ${flertal(f.fjernede.length, "den", "dem")}. Vil du fortsætte?`)) {
     vis("proeven");
     besked("Intet er lagt til. Den åbne prøve er uændret.");
     return;

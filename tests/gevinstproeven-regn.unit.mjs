@@ -267,6 +267,21 @@ test("valg 3 og 8 · en sammenligningsgruppe i forskellige perioder og en tid ov
   assert.equal(u3.pris.prTime.grund, "ikke_samtidig");
   assert.ok(konklusionstekst(u3).includes("ikke målt i samme periode"));
   assert.ok(maaltTekster(u3).some(([x]) => x.startsWith("Tidsforskel pr. opgave")));
+  // Haruki 7/12 (genskabt som hans fund): uden AI 26/1–6/2, med AI 2/2–27/2 med indkøring til 6/2, 15 min. uden og 25 med.
+  // Perioderne overlapper kun i indkøringen. R3 prøves før fortegnet: ikke «ingen gevinst», men en tidsforskel, der ikke
+  // kan stå alene, og som siger «længere».
+  const langsom = proeve([...serie("uden", 40, () => [13, 2, 0], { dage: hverdage("2026-01-26", "2026-02-06") }), ...serie("med", 40, () => [23, 2, 0])], (q) => {
+    medPris(q); q.sammenligning = "comparison_group"; q.timesats = { kroner: 450, kilde: "Syntetisk" };
+    q.perioder.uden = { fra: "2026-01-26", til: "2026-02-06" };
+  }).payload;
+  const u4 = beregn(langsom);
+  assert.equal(u4.konklusion, "tid_ikke_samtidig");
+  assert.equal(u4.tid.prOpgave, -10);
+  assert.equal(u4.maaned, null);
+  assert.equal(u4.pris.prTime.grund, "ikke_samtidig");
+  assert.equal(konklusionstekst(u4), "Med AI tog en opgave i gennemsnit 10 minutter længere tid end uden, når al tiden er talt med, men sammenligningsgruppen er ikke målt i samme periode som gruppen med AI. Tidsforskellen kan derfor ikke stå alene, og der regnes ingen afledte tal.");
+  assert.ok(!konklusionstekst(u4).includes("kapacitetsgevinst"));
+  assert.deepEqual(maaltTekster(u4).map(([x]) => x), ["Tidsforskel pr. opgave: 10 minutter længere med AI"]);
   p.perioder.uden = { fra: "2026-02-09", til: "2026-02-27" };
   assert.deepEqual(beregn(p).advarsler, [], "samme periode efter indkøringen");
   p.sammenligning = "before_after";

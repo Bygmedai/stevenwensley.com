@@ -3,6 +3,7 @@
 // ændret, uden at summen er regnet om. Den er ikke en manipulationssikring og kaldes ikke sådan.
 import { SKEMA, METODE, VAERKTOEJ } from "./model.mjs";
 import { payloadFejl, ID } from "./validering.mjs";
+import { samletTid } from "./regn.mjs";
 
 const TIDSPUNKT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,3})?Z$/;
 export const MAKS_BYTES = 20 * 1024 * 1024;
@@ -121,7 +122,7 @@ export function flet(aaben, anden, nu, { feltnavn } = {}) {
   const slettet = new Set([...payload.slettet, ...anden.payload.slettet]);
   const foer = payload.opgaver.length;
   // De registreringer, importen fjerner, fordi den indkommende fil har slettet dem. De vises, før importen gennemføres.
-  const fjernede = payload.opgaver.filter((o) => slettet.has(o.id)).map(({ id, side, dato, medarbejder }) => ({ id, side, dato, medarbejder }));
+  const fjernede = payload.opgaver.filter((o) => slettet.has(o.id)).map((o) => ({ id: o.id, side: o.side, dato: o.dato, medarbejder: o.medarbejder, minutter: samletTid(o) }));
   payload.opgaver = payload.opgaver.filter((o) => !slettet.has(o.id));
   payload.slettet = [...slettet];
   const tal = { tilfoejet: 0, uaendret: 0, slettede: 0, fjernet: foer - payload.opgaver.length };

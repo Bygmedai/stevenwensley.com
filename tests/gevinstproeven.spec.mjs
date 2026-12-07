@@ -277,7 +277,10 @@ test("tillæg til §11 · den ansvarlige ser de registreringer, en import fjerne
   await page.locator("#laeg-til-input").setInputFiles(await fil(del));
   await expect(page.locator("#besked")).toContainText("Intet er lagt til. Den åbne prøve er uændret.");
   expect(tekst).toContain("Den indkommende fil har slettet 1 registrering, som findes i den åbne prøve:");
-  expect(tekst).toContain(`· ${vaek.dato}, ${vaek.side === "med" ? "med" : "uden"} AI, medarbejder ${vaek.medarbejder}`);
+  // Haruki 7/12, forslag 1: datoen som resten af redskabet («27. feb. 2026») og minuttallet med.
+  const min = vaek.udfoerelse + vaek.kontrol + vaek.genarbejde;
+  expect(tekst).toMatch(new RegExp(`· \\d{1,2}\\. [a-zæøå]+\\.? ${vaek.dato.slice(0, 4)}, ${vaek.side === "med" ? "med" : "uden"} AI, medarbejder ${vaek.medarbejder}, ${min.toLocaleString("da-DK")} min\\.`));
+  expect(tekst).not.toContain(vaek.dato);
   await expect(page.locator(".fakta")).toContainText(antal);
   expect((await laesFil(await hentFil(page))).proeve.payload.opgaver.some((o) => o.id === vaek.id)).toBe(true);
   // Ja: registreringen fjernes.

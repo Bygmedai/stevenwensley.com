@@ -143,6 +143,9 @@ test("delfiler: nye opgaver lægges til uden dobbelttælling; ved konflikt behol
   assert.equal(u.fjernet, 1);
   // Sirius' tillæg til §11: fletningen siger, hvilke registreringer den fjerner, så de kan vises før importen.
   assert.deepEqual(u.fjernede.map((o) => o.id), [slettetId]);
+  // Haruki 7/12, forslag 1: minuttallet følger med, så to registreringer samme dag hos samme medarbejder kan skelnes.
+  assert.ok(u.fjernede.every((o) => o.minutter === null || typeof o.minutter === "number"));
+  assert.equal(typeof u.fjernede[0].minutter, "number");
   assert.ok(!u.proeve.payload.opgaver.some((o) => o.id === slettetId), "den slettede er væk");
   assert.ok(u.proeve.payload.slettet.includes(slettetId), "og sletningen huskes");
   // En anden prøve kan ikke lægges til.

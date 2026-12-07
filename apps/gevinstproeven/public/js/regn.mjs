@@ -181,7 +181,8 @@ export function beregn(p) {
   // R3 (Sirius 7/12): en sammenligningsgruppe uden overlap mellem de effektive måleperioder efter indkøringen er ikke en
   // samtidig sammenligning. Tidsforskellen vises, men den står ikke som en gevinst, og der kommer ingen afledte tal.
   const ikkeSamtidig = metodeAdvarsler(p).includes("sammenligningsgruppe_uden_samme_periode");
-  const konklusion = !tid ? "utilstraekkeligt" : tid.prOpgave <= 0 ? "ingen_gevinst" : kvalitet === "steget" ? "tid_fejl_steget" : kvalitet !== "ikke_steget" ? "tid_kvalitet_ikke_maalt" : ikkeSamtidig ? "tid_ikke_samtidig" : "gevinst";
+  // Haruki 7/12: R3 prøves før fortegnet. Et merforbrug målt i hver sin periode kan heller ikke stå alene som «ingen gevinst».
+  const konklusion = !tid ? "utilstraekkeligt" : ikkeSamtidig ? "tid_ikke_samtidig" : tid.prOpgave <= 0 ? "ingen_gevinst" : kvalitet === "steget" ? "tid_fejl_steget" : kvalitet !== "ikke_steget" ? "tid_kvalitet_ikke_maalt" : "gevinst";
 
   // Regel 5, Sirius A1 og S2: kapacitet pr. måned = gevinst pr. opgave × den sammenlignelige månedlige mængde i den målte
   // arbejdsgang. Kun ved en gevinst, der står alene, og kun når mængden har en kilde og gælder den målte arbejdsgang. Skønnet.
