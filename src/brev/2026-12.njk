@@ -23,7 +23,7 @@ brev:
     De er aflæst i AI-overblikkets kildesamling på bygmedai.dk 6/12 2026 (bygmedai-11ty main 573807c) og udgave 005; samme tal som i artiklen fra samme dag.
     Undtagelse fra CLAUDE.md § 2 (dateret kildesamling, ikke frossen udgave): Stevens valg 6/12 (BYG-1410 B). Den ene ændring fra mailen: afmeldingslinjen er erstattet af tilmeldingen. -#}
 {%- from "maanedsbrief.njk" import tilmeld with context %}
-<div class="hero"><div class="w"><span class="eyebrow">Månedsbriefet · {{ brev.maaned }}</span><h1>{{ brev.overskrift }}</h1></div></div>
+<div class="hero"><div class="w"><span class="eyebrow">Månedsbriefet · {{ brev.maaned }}</span><h1>{{ brev.overskrift }}</h1>{% include "byline.njk" %}</div></div>
 <section><div class="w"><div class="txt artikel">
 <p>Kære læser</p>
 <p>Det her er det første månedsbrief fra AI-overblikket. Hver måned fortæller jeg, hvad der har ændret sig i overblikket, viser én graf og giver tre spørgsmål, en direktion kan stille sin egen organisation. Brevet sælger ikke noget, og det bliver ved med at være gratis.</p>

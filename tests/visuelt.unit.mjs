@@ -109,12 +109,24 @@ test("rigtige fotos af Steven: om mig, kontakt, oplæg, analyser, artikler, spø
   const forventet = { "om-mig/index.html": ["steven-roede-briller.jpg", "steven-armene-over-kors.jpg"], "kontakt/index.html": ["steven-griner.jpg"], "oplaeg/index.html": ["steven-interview-1228.webp"],
     "analyser/index.html": ["steven-eftertaenksom.jpg"], "artikler/index.html": ["steven-hat-og-jakke.jpg"], "spoergsmaal/index.html": ["steven-ler.jpg"],
     "programledelse/index.html": ["steven-haand-i-siden.jpg"], "saadan-kan-jeg-hjaelpe/index.html": ["steven-haenderne-i-siden.jpg"],
-    "analyser/gevinsten-staar-i-budgettet/index.html": ["steven-hoved-192.webp"] };
+    "analyser/gevinsten-staar-i-budgettet/index.html": [] };
   // Hver artikel har bylinen med foto øverst og forfatterboksen nederst (Steven 7/12 kl. 13.03: den menneskelige vinkel skal stå tydeligt).
+  // Hovederne skifter (Steven 7/12 kl. 16.44: «ikke kun det ene der bruges hele tiden»): to forskellige i samme artikel, og alle bruges.
+  const hoveder = (f) => [...read(f).matchAll(/<img src="\/assets\/img\/(steven-hoved[a-z-]*-192\.webp)"/g)].map((m) => m[1]);
+  const brugte = new Set();
   for (const f of html) if (f.startsWith("artikler/") && f !== "artikler/index.html") {
-    forventet[f] = ["steven-hoved-192.webp"];
-    assert.equal((read(f).match(/<img src="\/assets\/img\/steven-hoved-192\.webp"/g) || []).length, 2, `${f}: byline og forfatterboks`);
+    const h = hoveder(f);
+    assert.equal(h.length, 2, `${f}: byline og forfatterboks`);
+    assert.notEqual(h[0], h[1], `${f}: byline og forfatterboks viser samme foto`);
+    forventet[f] = h;
+    h.forEach((x) => brugte.add(x));
   }
+  for (const f of ["analyser/gevinsten-staar-i-budgettet/index.html", "brev/2026-12/index.html"]) {
+    const h = hoveder(f);
+    assert.equal(h.length, 1, `${f}: byline`);
+    forventet[f] = h;
+  }
+  assert.ok(brugte.size >= 4, `artiklerne bruger kun ${brugte.size} forskellige hoveder`);
   assert.ok(Object.keys(forventet).length >= 19, "færre sider end ventet");
   for (const [side, filer] of Object.entries(forventet)) {
     const h = read(side);

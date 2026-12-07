@@ -1,2 +1,3 @@
-{#- Byline øverst i artikler og analyser (Steven 7/12 2026: «flettet mere tydeligt ind, så vi sikrer den menneskelige vinkel»). Rigtigt foto, aldrig AI. -#}
-<p class="byline"><img src="/assets/img/steven-hoved-192.webp" width="48" height="48" decoding="async" alt="Steven Wensley"><span>Af <a href="/om-mig/">Steven Wensley</a></span></p>
+{#- Byline øverst i artikler og analyser (Steven 7/12 2026: «flettet mere tydeligt ind, så vi sikrer den menneskelige vinkel»). Rigtigt foto, aldrig AI. Hovedet skifter fra artikel til artikel (src/_data/fotos.js). -#}
+{%- set hoved = fotos.hoved(page.url) %}
+<p class="byline"><img src="/assets/img/{{ hoved.fil }}" width="48" height="48" decoding="async" alt="{{ hoved.alt }}"><span>Af <a href="/om-mig/">Steven Wensley</a></span></p>
