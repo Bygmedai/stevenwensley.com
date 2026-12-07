@@ -97,7 +97,7 @@ export function forbehold(r) {
     "Prøven måler fejl efter jeres egne kriterier, ikke kvaliteten for borgeren.",
     "Kvartilerne beskriver, hvor forskellige opgaverne er. De er ikke usikkerheden på gevinsten.",
     `Gulvet (${GULV.opgaver} opgaver, ${GULV.medarbejdere} medarbejdere og ${GULV.dage} dage pr. side) er et praktisk minimum, ikke en statistisk garanti.`,
-    r.maaned ? "Kapaciteten pr. måned er en omregning af fire ugers måling, ikke en måling over en måned eller et år." : null,
+    r.maaned ? `Kapaciteten pr. måned er en omregning af målingen med AI${r.sider.med.fra ? ` (${kortPeriode(r.sider.med.fra, r.sider.med.til)})` : ""}, ikke en måling over en måned eller et år.` : null,
     "Tiden er ikke omregnet til en kontant besparelse. Der er ingen lønbesparelse, ROI eller tilbagebetalingstid.",
   ].filter(Boolean);
 }
@@ -158,7 +158,7 @@ export function resultatside(proeve, r, sum) {
           raekke("Typisk opgave (median)", minutter(U.median), minutter(M.median), maerkTal(U.median ?? M.median, "beregnet")),
           raekke("Variation (25.–75. percentil)", U.q1 === null ? "ikke målt" : `${tal(U.q1)}–${tal(U.q3)} min.`, M.q1 === null ? "ikke målt" : `${tal(M.q1)}–${tal(M.q3)} min.`, maerkTal(U.q1 ?? M.q1, "beregnet")),
           raekke("Gennemsnitlig samlet tid", minutter(U.gennemsnit), minutter(M.gennemsnit), maerkTal(U.gennemsnit ?? M.gennemsnit, "beregnet")),
-          raekke("Kontrolleret", `${U.kontrolleret} af ${U.registreret} (${pct(U.kontroldaekning)})`, `${M.kontrolleret} af ${M.registreret} (${pct(M.kontroldaekning)})`, maerke("målt")),
+          raekke("Kontrolleret af de målte", `${U.kontrolleretMaalt} af ${U.maalt} (${pct(U.kontroldaekning)})`, `${M.kontrolleretMaalt} af ${M.maalt} (${pct(M.kontroldaekning)})`, maerke("målt")),
           raekke("Fejl blandt kontrollerede", `${U.fejl} af ${U.kontrolleret} (${pct(U.fejlAndel)})`, `${M.fejl} af ${M.kontrolleret} (${pct(M.fejlAndel)})`, maerke(U.kontrolleret && M.kontrolleret ? "beregnet" : "ikke målt")))),
       h("p", { class: "lille" }, `Med AI efter indkøringen: ${TILSTANDE.map((t) => `${smaat(t.navn)} ${r.tilstande[t.kode]}`).join(" · ")}${r.tilstandMangler ? ` · uden tilstand ${r.tilstandMangler}` : ""}. Indkøringen: ${r.indkoering.registreret} registreringer, ikke med i målingen. `, maerke("målt")),
       advarsler(r).map((t) => h("p", { class: "lille advar-l" }, t))),
@@ -229,7 +229,8 @@ export function grundlag(proeve, r) {
       h("li", {}, "Kapacitetsgevinst pr. opgave = gennemsnitlig samlet tid uden AI minus med AI. Alle opgaver med AI efter indkøringen tæller, også fravalg og genstarter."),
       h("li", {}, `Under gulvet (${GULV.opgaver} målte opgaver, ${GULV.medarbejdere} medarbejdere og ${GULV.dage} arbejdsdage pr. side) beregnes gevinst, omregning, følsomhed og pris pr. time ikke.`),
       h("li", {}, "Fejl er antal og andel blandt de opgaver, der faktisk blev kontrolleret. Stiger fejlene, eller mangler kvaliteten, står tiden ikke alene som en gevinst."),
-      h("li", {}, "Pris pr. frigjort time kun ved en positiv gevinst, når prisdelene med kendt beløb gælder prisens periode og samme momsgrundlag.")));
+      h("li", {}, "Kvalitetskontrollens dækning er andelen af de målte opgaver, der blev kontrolleret. Er kun en del kontrolleret, skal udvælgelsen være beskrevet."),
+      h("li", {}, "Pris pr. frigjort time regnes kun, når konklusionen er en gevinst, og kapaciteten pr. måned kendes. Prisen skal gælde samme organisatoriske enhed og arbejdsgang som målingen, og prisperioden skal dække perioden med AI. Kun løbende prisdele med kendt beløb tæller, og de skal gælde prisperioden og have samme beløbstype og momsgrundlag. Projekttid, der er talt med andetsteds, tæller ikke. Engangsudgifter står for sig.")));
 }
 
 export async function visResultat(app) {

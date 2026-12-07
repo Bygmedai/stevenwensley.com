@@ -92,6 +92,26 @@ test("S3 · delvis kvalitetskontrol uden en beskrevet udvælgelse er et utilstr�
   assert.equal(med.konklusion, "gevinst");
 });
 
+// Harukis fund 2 (7/12): dækningen er andelen af de MÅLTE opgaver, der blev kontrolleret (målesættets regel 6).
+// En registrering uden tid er ikke målt og må ikke gøre en fuldt kontrolleret måling til «delvis uden regel».
+test("S3 · en registrering uden tid og uden kontrolsvar ændrer ikke kvalitetskontrollens dækning", () => {
+  const u = over("uden", () => [10, 2, 0]);
+  const m = over("med", () => [8, 2, 0]);
+  const tom = opgave("med", "2026-02-20", "A", [null, null, null], { kontrolleret: null, fejl: null });
+  const r = beregn(proeve([...u, ...m, tom], medPris).payload);
+  assert.equal(r.sider.med.registreret, 31);
+  assert.equal(r.sider.med.maalt, 30);
+  assert.equal(r.sider.med.kontrolleretMaalt, 30);
+  assert.equal(r.sider.med.kontroldaekning, 1);
+  assert.equal(r.kvalitet, "ikke_steget");
+  assert.equal(r.konklusion, "gevinst");
+  // En målt opgave uden kontrol er stadig en delvis kontrol.
+  const m2 = over("med", () => [8, 2, 0], (i) => (i === 0 ? { kontrolleret: false, fejl: null } : {}));
+  const r2 = beregn(proeve([...u, ...m2], medPris).payload);
+  assert.equal(r2.sider.med.kontroldaekning, 29 / 30);
+  assert.equal(r2.kvalitet, "delvis_uden_regel");
+});
+
 test("A3 · en opgave uden for sin måleperiode bevares, men indgår ikke i gulv, tid, fejl og følsomhed", () => {
   const u = over("uden", (i) => (i === 0 ? [99, 2, 0] : [10, 2, 0]), (i) => ({ fejl: i === 0 }));
   u[0] = { ...u[0], dato: "2026-02-10" }; // en opgave uden AI dateret i perioden med AI

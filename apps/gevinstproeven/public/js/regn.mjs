@@ -59,8 +59,10 @@ export function side(opgaver) {
     q3: percentil(tider, 0.75),
     gennemsnit: gennemsnit(tider),
     kontrolleret: kontrolleret.length,
-    // Kvalitetskontrollens dækning (Sirius S3): hvor stor en del af sidens opgaver, der faktisk blev kontrolleret.
-    kontroldaekning: opgaver.length ? kontrolleret.length / opgaver.length : null,
+    // Kvalitetskontrollens dækning (Sirius S3, målesættets regel 6): andelen af de målte opgaver, der blev kontrolleret.
+    // En registrering uden tid er ikke målt; om den er kontrolleret, siger intet om målingen (Harukis fund 2, 7/12).
+    kontrolleretMaalt: maalt.filter((o) => o.kontrolleret === true).length,
+    kontroldaekning: maalt.length ? maalt.filter((o) => o.kontrolleret === true).length / maalt.length : null,
     fejl,
     fejlAndel: kontrolleret.length ? fejl / kontrolleret.length : null,
     gulv: { ...gulv, naaet: gulv.opgaver && gulv.medarbejdere && gulv.dage },
@@ -88,7 +90,7 @@ export function gulvTal(p) {
 // beskrevet, hvordan de kontrollerede opgaver blev valgt; ellers er kvalitetsgrundlaget utilstrækkeligt.
 export function kvalitetAf(U, M, p) {
   if (!U.kontrolleret || !M.kontrolleret) return "ikke_maalt";
-  if ((U.kontrolleret < U.registreret || M.kontrolleret < M.registreret) && !p.kvalitet.udvaelgelse.trim()) return "delvis_uden_regel";
+  if ((U.kontrolleretMaalt < U.maalt || M.kontrolleretMaalt < M.maalt) && !p.kvalitet.udvaelgelse.trim()) return "delvis_uden_regel";
   return M.fejlAndel > U.fejlAndel ? "steget" : "ikke_steget";
 }
 

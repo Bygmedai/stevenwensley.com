@@ -44,7 +44,7 @@ export const AFSNIT = [
   ] },
   { titel: "Kompleksiteten", tekst: "Kun hvis kompleksiteten betyder meget for tiden: højst tre kategorier, defineret nu, fx enkel, almindelig og kompleks. Lad felterne stå tomme, hvis I ikke bruger kategorier.", kompleksitet: true, felter: [] },
   { titel: "Den forventede gevinst", tekst: "Det er påstanden, prøven holder op mod data, som den står i budgettet eller beslutningen.", felter: [
-    { sti: "forventet.tekst", label: "Hvad budgettet eller beslutningen regner med", type: "tekstfelt", kraevet: true, max: 300 },
+    { sti: "forventet.tekst", label: "Hvad budgettet eller beslutningen regner med", type: "tekstfelt", kraevet: true, max: 250 },
     { sti: "forventet.minutterPrOpgave", label: "Den forventede gevinst i minutter pr. opgave, hvis den kan siges sådan", type: "tal", negativ: true },
     { sti: "forventet.kilde.dokument", label: "Kilden: dokumentet", kraevet: true, max: 100 },
     { sti: "forventet.kilde.side", label: "Kilden: side", max: 60 },
@@ -52,7 +52,7 @@ export const AFSNIT = [
   ] },
   { titel: "Før I måler", felter: [
     { sti: "holdeOpMed", label: "Det arbejde, I vil holde op med, hvis gevinsten kommer", type: "tekstfelt", kraevet: true, hjaelp: "Uden det kan frigjort tid ikke følges." },
-    { sti: "andreAendringer", label: "Hvad ellers ændrer sig i perioden", type: "tekstfelt", max: 500, hjaelp: "Fx ny lov, nye kolleger, ferie eller en omlægning. Det står på resultatsiden, fordi det kan forklare forskellen." },
+    { sti: "andreAendringer", label: "Hvad ellers ændrer sig i perioden", type: "tekstfelt", max: 350, hjaelp: "Fx ny lov, nye kolleger, ferie eller en omlægning. Det står på resultatsiden, fordi det kan forklare forskellen." },
   ] },
 ];
 
@@ -88,7 +88,7 @@ export const PRISAFSNIT = [
   ] },
   { titel: "Den frigjorte tid", tekst: "Hvad er der sket med den eventuelt frigjorte tid? Prøven kræver ikke, at gevinsten er hentet hjem efter fire uger. Den viser forskellen på målt og realiseret.", felter: [
     { sti: "frigjortTid.status", label: "Hvor langt er I?", type: "valg", valg: FRIGJORT },
-    { sti: "frigjortTid.beskrivelse", label: "Kort beskrivelse", type: "tekstfelt", max: 300, hjaelp: "Fx mere tid til borgerne, kortere ventetid eller lavere udgifter." },
+    { sti: "frigjortTid.beskrivelse", label: "Kort beskrivelse", type: "tekstfelt", max: 200, hjaelp: "Fx mere tid til borgerne, kortere ventetid eller lavere udgifter." },
   ] },
   { titel: "Udgaven", felter: [
     { sti: "udgave", label: "Udgaven", type: "valg", valg: [{ kode: "lille", navn: "Gevinstprøven" }, { kode: "stor", navn: "Gevinstprøven med gennemgang" }], udenTom: true },

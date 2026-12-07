@@ -208,12 +208,13 @@ test("H · importeret HTML og scripttekst vises som tekst og køres aldrig", asy
 
 test("H · print: resultatsiden er én læselig A4-side, også i den store udgave og under gulvet", async ({ page }) => {
   // Tekst i en realistisk længde (Harukis gennemgang af #146) og alle felter på resultatsiden fyldt til deres grænse.
+  // Grænserne og 9 pt er Stevens valg 6/12 kl. 22.59 (Harukis kommentar på #146): 250, 350, 200 og 200 tegn.
   const tekst = (n) => "Sagsbehandlerne i jobcentret skrev notater efter hver samtale, og budgettet regnede med kortere tid. ".repeat(20).slice(0, n).trimEnd();
   const lang = (graenser) => (p) => {
     p.udgave = "stor";
-    Object.assign(p.forventet, { tekst: tekst(graenser ? 300 : 260) });
-    p.andreAendringer = tekst(graenser ? 500 : 480);
-    p.frigjortTid.beskrivelse = tekst(300);
+    Object.assign(p.forventet, { tekst: tekst(graenser ? 250 : 230) });
+    p.andreAendringer = tekst(graenser ? 350 : 330);
+    p.frigjortTid.beskrivelse = tekst(200);
     p.gennemgang = { dato: "2026-03-10", afvigelser: tekst(200) };
     if (graenser) {
       p.anvendelse = { loesning: tekst(60), arbejdsgang: tekst(100), brugere: tekst(80) };
@@ -233,6 +234,10 @@ test("H · print: resultatsiden er én læselig A4-side, også i den store udgav
     expect(await page.locator("#resultatside").isVisible()).toBe(true);
     expect(await page.locator(".top").isVisible()).toBe(false);
     expect(sider(await page.pdf({ format: "A4", preferCSSPageSize: true }))).toBe(1);
+    // Brødteksten står i 9 pt (12 px) og går ikke længere ned (Sirius, A4; Stevens valg 6/12).
+    expect(await page.locator("#resultatside").evaluate((e) => parseFloat(getComputedStyle(e).fontSize))).toBe(12);
+    // Regnereglen for prisen siger, hvad koden kræver (Harukis fund 3, 7/12).
+    await expect(page.locator(".regler")).toContainText("samme beløbstype og momsgrundlag");
     // Læselig: ingen tekst under 6,5 punkt (mærkerne er de mindste).
     const mindst = await page.evaluate(() => Math.min(...[...document.querySelectorAll("#resultatside *")].filter((e) => e.childNodes.length && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())).map((e) => parseFloat(getComputedStyle(e).fontSize))));
     expect(mindst).toBeGreaterThanOrEqual(8.6); // 6,5 pt = 8,67 px
