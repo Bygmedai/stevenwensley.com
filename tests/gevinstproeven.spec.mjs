@@ -287,6 +287,20 @@ test("tillæg til §11 · den ansvarlige ser de registreringer, en import fjerne
   expect((await laesFil(await hentFil(page))).proeve.payload.opgaver.some((o) => o.id === vaek.id)).toBe(false);
 });
 
+test("R3 · en sammenligningsgruppe i hver sin periode giver en tidsforskel uden afledte tal, og siden modsiger ikke sig selv", async ({ page }) => {
+  const pr = gennemfoert();
+  pr.payload.sammenligning = "comparison_group"; // januar og februar overlapper ikke
+  await aabn(page, pr);
+  await page.goto(`${server.url}/#resultat`);
+  const rs = page.locator("#resultatside");
+  await expect(rs.locator(".rs-konklusion")).toContainText("men sammenligningsgruppen er ikke målt i samme periode som gruppen med AI");
+  await expect(rs).toContainText("Tidsforskel pr. opgave");
+  await expect(rs).not.toContainText("Kapacitetsgevinst");
+  await expect(rs).toContainText("Grupperne er målt i hver sin periode.");
+  await expect(rs).not.toContainText("observeret mellem to grupper i samme periode");
+  await expect(rs).toContainText("Ingen pris pr. frigjort time. Sammenligningsgruppen er ikke målt i samme periode");
+});
+
 test("A3 · en opgave uden for sin måleperiode bevares, udelades af beregningen og siges ved importen, ved prøven og på resultatsiden", async ({ page }) => {
   const pr = gennemfoert();
   pr.payload.opgaver[0].dato = "2026-02-10"; // en opgave uden AI dateret i perioden med AI

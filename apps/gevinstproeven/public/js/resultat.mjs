@@ -150,7 +150,8 @@ export function resultatside(proeve, r, sum) {
         p.forventet.minutterPrOpgave !== null ? h("p", {}, `${tal(p.forventet.minutterPrOpgave)} minutter pr. opgave.`) : null,
         h("p", { class: "lille" }, `Kilde: ${[p.forventet.kilde.dokument, p.forventet.kilde.side ? `side ${p.forventet.kilde.side}` : null, dato(p.forventet.kilde.dato)].filter(Boolean).join(", ")}.`)),
       h("section", {}, h("h3", {}, "Målt"), maaltTekster(r).map(([t, m]) => h("p", {}, `${t} `, maerke(m))),
-        h("p", { class: "lille" }, sm ? sm.saetning : "Sammenligningsmåden er ikke valgt."))),
+        // R3: sætningen om metoden siger ikke «i samme periode», når perioderne ikke overlapper.
+        h("p", { class: "lille" }, !sm ? "Sammenligningsmåden er ikke valgt." : r.advarsler.includes("sammenligningsgruppe_uden_samme_periode") ? "Sammenligningsgruppe. Grupperne er målt i hver sin periode. Forskellen kan derfor også skyldes forskelle mellem perioderne og mellem grupperne." : sm.saetning))),
     h("section", {}, h("h3", {}, "Tid og fejl"),
       h("table", { class: "rs-tabel" },
         h("thead", {}, h("tr", {}, h("th", {}, h("span", { class: "vh" }, "Mål")), h("th", { scope: "col" }, "Uden AI"), h("th", { scope: "col" }, "Med AI"), h("th", { scope: "col" }, h("span", { class: "vh" }, "Mærke")))),
