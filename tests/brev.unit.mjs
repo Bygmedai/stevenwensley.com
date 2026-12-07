@@ -14,7 +14,7 @@ test("hvert brev har sin adresse efter måneden og står på /brev/, nyeste før
     assert.match(p, /^\/brev\/\d{4}-\d{2}\/$/);
     assert.ok(liste.includes(`href="${p}"`), p);
   }
-  const vist = [...liste.matchAll(/<h3><a href="(\/brev\/[^"]+)"/g)].map((m) => m[1]);
+  const vist = [...liste.matchAll(/<h2><a href="(\/brev\/[^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(vist, [...permalinks].sort().reverse());
 });
 
