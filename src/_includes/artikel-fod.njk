@@ -1,5 +1,7 @@
 {#- Foden under hver artikel i src/artikler/. Originalen er siden her; LinkedIn er en kopi, der linker hjem (Steven 6/12 2026). -#}
 <section class="alt"><div class="w"><div class="txt">
+{%- set fodhoved = fotos.hoved(page.url, 1) %}
+<div class="forfatter"><img src="/assets/img/{{ fodhoved.fil }}" width="96" height="96" loading="lazy" decoding="async" alt="{{ fodhoved.alt }}"><p><strong>Steven Wensley</strong>Historiker. Digter. Programleder.</p></div>
 <p class="micro">Artiklen står også på <a href="{{ linkedin }}">LinkedIn</a>{% if nyhedsbrev %} i nyhedsbrevet Dømmekraft i drift{% endif %}.</p>
 <div class="acts mt"><a class="btn" href="/kontakt/">Skriv til mig</a><a href="/artikler/">Alle artikler →</a></div>
 </div></div></section>

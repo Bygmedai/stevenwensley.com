@@ -1,11 +1,12 @@
 {
-  "_kommentar": "Lavet af scripts/og.mjs (npm run og). Hver side har sit eget delebillede; «overskrift», «eyebrow» og «linje» er de tekster, billedet er lavet ud fra, og «sha256» er billedfilens fingeraftryk. tests/og.unit.mjs holder dem op mod siderne. Ret ikke i hånden.",
+  "_kommentar": "Lavet af scripts/og.mjs (npm run og). Hver side har sit eget delebillede; «overskrift», «eyebrow» og «linje» er de tekster, billedet er lavet ud fra, «foto» er fotoet af Steven (src/_data/fotos.js), og «sha256» er billedfilens fingeraftryk. tests/og.unit.mjs holder dem op mod siderne. Ret ikke i hånden.",
   "reserve": {
     "fil": "/assets/img/og.jpg",
     "overskrift": "Gevinsten står i budgettet. Nogen skal levere den.",
     "eyebrow": "AI i det offentlige · rådgivning og programledelse",
     "linje": null,
-    "sha256": "ddc8b8f529b935afb1f24548ed9db19c67db029cd70cb41707c2a83bdc8badf7"
+    "foto": "steven-skjorte.jpg",
+    "sha256": "9c470958f16ed88bd91270a268320c27793ad0734f8532778c5269ed118bbcd5"
   },
   "sider": {
     "/": {
@@ -13,168 +14,192 @@
       "overskrift": "Gevinsten står i budgettet. Nogen skal levere den.",
       "eyebrow": "AI i det offentlige · rådgivning og programledelse",
       "linje": null,
-      "sha256": "ddc8b8f529b935afb1f24548ed9db19c67db029cd70cb41707c2a83bdc8badf7"
+      "foto": "steven-skjorte.jpg",
+      "sha256": "9c470958f16ed88bd91270a268320c27793ad0734f8532778c5269ed118bbcd5"
     },
     "/programledelse/": {
       "fil": "/assets/img/og-programledelse.jpg",
       "overskrift": "Komplekse programmer i finans, pharma og den offentlige sektor.",
       "eyebrow": "Programledelse og PMO",
       "linje": null,
-      "sha256": "fd128e1030801be982bea23b6932bd5d72ce021d1c06d73988c8d7af000c0bdf"
+      "foto": "steven-haand-i-siden.jpg",
+      "sha256": "5d8ed1b4d64447cebeae86bb447017273812fe84ba9b66c2ce3138c07fcc52e5"
     },
     "/saadan-kan-jeg-hjaelpe/": {
       "fil": "/assets/img/og-saadan-kan-jeg-hjaelpe.jpg",
       "overskrift": "Det skal virke, når mødet er slut.",
       "eyebrow": "Rådgivning og lederforløb",
       "linje": null,
-      "sha256": "877c08b93b980ee5d049c1df33a23ba5eb25c80f292341b50904d11219d4dcdf"
+      "foto": "steven-haenderne-i-siden.jpg",
+      "sha256": "7c7468fc83608b6d900fca74f1182dd28598009e86c427eff5a4ba7dcc8173cb"
     },
     "/oplaeg/": {
       "fil": "/assets/img/og-oplaeg.jpg",
       "overskrift": "Lad os tale om det, AI gør ved jer.",
       "eyebrow": "Oplæg",
       "linje": null,
-      "sha256": "fe61455c3cdde8a941e164a07ed384f2264578c8f7ffac8d05b76637e877ab95"
+      "foto": "steven-interview-1228.webp",
+      "sha256": "7fd703559c33c6330b52a4eef6eaaa8559297010785f46d87d46f954da60f48c"
     },
     "/spoergsmaal/": {
       "fil": "/assets/img/og-spoergsmaal.jpg",
       "overskrift": "Det praktiske, før vi tager fat",
       "eyebrow": "Spørgsmål",
       "linje": null,
-      "sha256": "0d7f86107639c1a3caf8d5a87a9825710259f25d4ce1469f33debeb150073ecc"
+      "foto": "steven-ler.jpg",
+      "sha256": "a7d503dfce4747d57aa200b162e8db8c01e2e591324084d9db1a7fbc871df3c5"
     },
     "/om-mig/": {
       "fil": "/assets/img/og-om-mig.jpg",
       "overskrift": "Historiker. Digter. Programleder.",
       "eyebrow": "Om mig",
       "linje": null,
-      "sha256": "d5530bb60be8105e00e321894cf089c3efc9a6682ce9d9c5daed22862950fbae"
+      "foto": "steven-roede-briller.jpg",
+      "sha256": "1113f7cd223a73c72e09370170ab641c380af81ee8cccdc01f3524b7bd55562b"
     },
     "/kontakt/": {
       "fil": "/assets/img/og-kontakt.jpg",
       "overskrift": "Lad os tage fat.",
       "eyebrow": "Kontakt",
       "linje": null,
-      "sha256": "9617d1c76bb53d7ca64c596774170b99bac980f9494ce1da8edbc825bafa71aa"
+      "foto": "steven-griner.jpg",
+      "sha256": "2ba8f0838d37b6d31b787260a9e4e401f7740c56e8efdb8e6fab97eb24b072c2"
     },
     "/privatliv/": {
       "fil": "/assets/img/og-privatliv.jpg",
       "overskrift": "Privatliv",
       "eyebrow": "AI, magt og ledelse",
       "linje": null,
-      "sha256": "ccdf0a748834a4face2df0ec4cf46957268e46f9fb11d46adce767e94184f03d"
+      "foto": "steven-rolig.jpg",
+      "sha256": "ad0b63eccf73827f75a07db5d1af22fc890a8414548dc25254f6a3cdc1304bb6"
     },
     "/analyser/": {
       "fil": "/assets/img/og-analyser.jpg",
       "overskrift": "Hvad AI-planerne kræver af ledelsen",
       "eyebrow": "Analyser",
       "linje": null,
-      "sha256": "1d931f9939f51cf9966b41cf5d08635b5de65075ae9490d972fb8c9ee10709bf"
+      "foto": "steven-eftertaenksom.jpg",
+      "sha256": "8b9afaf86a3a8f78eac5987ea2a5e0ec7bed648bb511db77dbd38109ddb88268"
     },
     "/analyser/gevinsten-staar-i-budgettet/": {
       "fil": "/assets/img/og-analyser-gevinsten-staar-i-budgettet.jpg",
       "overskrift": "Budgettet regner med AI. Hvem leverer gevinsten?",
       "eyebrow": "Analyse · 19. november 2026",
       "linje": "Tre kommuners budgetmateriale regner med gevinster fra AI.",
-      "sha256": "642a9143c6c0efa4078b6d61938e7b6f6ffc815bc570a36dcc8dd923ab98de5d"
+      "foto": "steven-staaende.jpg",
+      "sha256": "073071db4152b11549637c6f2e10d9437fa4c24884ad606907c881ef3075ddb5"
     },
     "/artikler/": {
       "fil": "/assets/img/og-artikler.jpg",
       "overskrift": "Artikler om AI, ledelse og ansvar",
       "eyebrow": "Artikler",
       "linje": null,
-      "sha256": "97c52847f057fbc48c9e7912ef517eb23b3d9fe8fafc754f4c298ca4ec6bbecc"
+      "foto": "steven-hat-og-jakke.jpg",
+      "sha256": "c42a4ce4d19be59fcdb8b82a1633d9a70c3ace59f79cd4aea059e57411d59c5a"
     },
     "/artikler/ai-arbejder-mens-vi-sover/": {
       "fil": "/assets/img/og-artikler-ai-arbejder-mens-vi-sover.jpg",
       "overskrift": "AI arbejder allerede, mens vi sover. Men hvad får vi egentlig ud af det?",
       "eyebrow": "Artikel · 28. oktober 2026",
       "linje": null,
-      "sha256": "669e89198f2b047cdef85a3b55d8a7280b1cb3a2709fd9ebad4d0ecd70b47228"
+      "foto": "steven-rolig.jpg",
+      "sha256": "c4198886ee58f031d42906ef234d147433c7952faab4a99257d571d94373c970"
     },
     "/artikler/ai-skal-have-et-mandat/": {
       "fil": "/assets/img/og-artikler-ai-skal-have-et-mandat.jpg",
       "overskrift": "AI skal ikke have en jobtitel. Den skal have et mandat.",
       "eyebrow": "Artikel · 29. oktober 2026",
       "linje": null,
-      "sha256": "433f2aa4be0992db4fd46ad221aaab6ad24608c3349991c1bed29fb09a9c0288"
+      "foto": "steven-hat-staaende.jpg",
+      "sha256": "8570b1b7b1b4ad2ae465eeeef6850dc30fe1b52bae1e742b826cafc0266a9f43"
     },
     "/artikler/boblen-kan-briste/": {
       "fil": "/assets/img/og-artikler-boblen-kan-briste.jpg",
       "overskrift": "Boblen kan briste. Datacentrene bliver bygget alligevel.",
       "eyebrow": "Artikel · 4. november 2026",
       "linje": null,
-      "sha256": "12adbf3977bf08f142255fa3f84a77dcfee84b5fda97cceb5e0f28214b47d099"
+      "foto": "steven-armene-over-kors.jpg",
+      "sha256": "1a252984e47929b828ff7ce24ba2764fbb529c34237f7bbc1fb763fb0b8a975e"
     },
     "/artikler/gevinsten-der-blev-hentet-hjem/": {
       "fil": "/assets/img/og-artikler-gevinsten-der-blev-hentet-hjem.jpg",
       "overskrift": "Gevinsten, der blev hentet hjem, før den blev målt",
       "eyebrow": "Artikel · 6. december 2026",
       "linje": null,
-      "sha256": "20ca94d604bbb01f5c1591d45b4887de05e9a21196ab164fa217d7b322ea3f21"
+      "foto": "steven-roede-briller.jpg",
+      "sha256": "63d4f08b8019532219e8812b43ad34cbd797e0c33d2b946e83281e48930a8e8f"
     },
     "/artikler/groen-paa-ingenting/": {
       "fil": "/assets/img/og-artikler-groen-paa-ingenting.jpg",
       "overskrift": "Grøn på ingenting: Otte måneder med en AI-softwarefabrik",
       "eyebrow": "Artikel · 25. august 2026",
       "linje": null,
-      "sha256": "e739873736ba8f84b8807f8f4a62e972569a59cd1cf3989be41afc14c67a517c"
+      "foto": "steven-ler.jpg",
+      "sha256": "e708bfd27b65f3c713fdc70b34ca743d6f691cc97e06e8c577e06fe6194b8601"
     },
     "/artikler/hvad-skete-der-med-de-offentlige-ai-projekter/": {
       "fil": "/assets/img/og-artikler-hvad-skete-der-med-de-offentlige-ai-projekter.jpg",
       "overskrift": "Hvad skete der egentlig med alle de offentlige AI-projekter?",
       "eyebrow": "Artikel · 21. november 2026",
       "linje": null,
-      "sha256": "390f4870b34218b2868356ca92abe4698e413b9f33a2d4b73c33b299067f8f87"
+      "foto": "steven-eftertaenksom.jpg",
+      "sha256": "c2e7e5a9fbc70540c4df353a5bd82679845e229af769b6207b89f8b69e6a682e"
     },
     "/artikler/hvem-ejer-den-tid-ai-frigoer/": {
       "fil": "/assets/img/og-artikler-hvem-ejer-den-tid-ai-frigoer.jpg",
       "overskrift": "Hvem ejer den tid, AI frigør?",
       "eyebrow": "Artikel · 27. oktober 2026",
       "linje": null,
-      "sha256": "a717c8f3b21d14960453b60435dc72160bea03c0ab9d799e5bb55a14c6416fcc"
+      "foto": "steven-griner.jpg",
+      "sha256": "bec6a77eb37bc91d3fe3c81a02bc35c220ceb3af6ff74f622de30cb67746d1c9"
     },
     "/artikler/hvem-har-givet-maskinen-lov/": {
       "fil": "/assets/img/og-artikler-hvem-har-givet-maskinen-lov.jpg",
       "overskrift": "Kære offentlige leder: Hvem har givet maskinen lov?",
       "eyebrow": "Artikel · 31. oktober 2026",
       "linje": null,
-      "sha256": "0b92e23f79d6a00073b93c81bf26bacca85047c9002f68cad235aea66aa5e9ae"
+      "foto": "steven-hat-og-jakke.jpg",
+      "sha256": "eac4cb0caa749e485ccab44be4876c036cec4f84201b0b2aff61fb0c843a90a7"
     },
     "/artikler/jeg-byggede-en-softwarefabrik-alene/": {
       "fil": "/assets/img/og-artikler-jeg-byggede-en-softwarefabrik-alene.jpg",
       "overskrift": "Jeg byggede en softwarefabrik alene. Hvem står på hændelsesrapporten?",
       "eyebrow": "Artikel · 18. august 2026",
       "linje": null,
-      "sha256": "a4349c724b634e57c11ef02a21e0b82c23dd0a2c49e64062bc1614b5d500d02a"
+      "foto": "steven-haand-i-siden.jpg",
+      "sha256": "161a910a49edf5ede7b2bf213c2034151bdfcca25137ad28a264e6bb95656840"
     },
     "/artikler/verdens-dyreste-intelligens/": {
       "fil": "/assets/img/og-artikler-verdens-dyreste-intelligens.jpg",
       "overskrift": "Vi bygger verdens dyreste intelligens. Men til hvem?",
       "eyebrow": "Artikel · 8. november 2026",
       "linje": null,
-      "sha256": "8635b0707a5f0d48fda5076b2b8b4452499765288d6a6b627e3875b97b012652"
+      "foto": "steven-haenderne-i-siden.jpg",
+      "sha256": "74a00477a60c148c0d0c64865f40bf9973030eedeac1e9f1a92efc2451a12170"
     },
     "/brev/": {
       "fil": "/assets/img/og-brev.jpg",
       "overskrift": "Månedsbrevet fra AI-overblikket",
       "eyebrow": "Månedsbrevet",
       "linje": null,
-      "sha256": "2c2883e939c6154ac61690e84607ab2346079001f1dd034408c6915d3c9949b4"
+      "foto": "steven-armene-over-kors.jpg",
+      "sha256": "e455f1fc2293d4d8c7f3592de7e0067441af6992df8b1edfed164bc1b2d38072"
     },
     "/brev/2026-12/": {
       "fil": "/assets/img/og-brev-2026-12.jpg",
       "overskrift": "178 myndigheder og én opgjort effekt",
       "eyebrow": "Månedsbrevet · december 2026",
       "linje": null,
-      "sha256": "50d449123255819f8d9cf7a3642a283ecbe5e67c383388a379bed7dd4adff5f9"
+      "foto": "steven-hat-staaende.jpg",
+      "sha256": "f2ba03fbbba846f8c2939b6db35db06e5f76022ff77f8fe259b041ee26e1519e"
     },
     "/gevinstproeven/": {
       "fil": "/assets/img/og-gevinstproeven.jpg",
       "overskrift": "Mål, hvad jeres AI faktisk giver.",
       "eyebrow": "Gevinstprøven",
       "linje": null,
-      "sha256": "3016c3137f31fe74e18518ab015c6797f9d9174f0fc1baff90193965f11c1452"
+      "foto": "steven-haenderne-i-siden.jpg",
+      "sha256": "bb4f7595527a7fcfc7a5fdaa6adbad314778e050151dccd8bed1feecbd6051e2"
     }
   }
 }

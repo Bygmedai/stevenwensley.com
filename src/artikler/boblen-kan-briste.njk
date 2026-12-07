@@ -8,13 +8,17 @@ date: 2026-11-04
 datoTekst: "4. november 2026"
 linkedin: "https://www.linkedin.com/pulse/boblen-kan-briste-datacentrene-bliver-bygget-wensley-62kqe"
 nyhedsbrev: true
+billede:
+  navn: "boblen-kan-briste"
+  alt: "Et stort, vinduesløst datacenter under opførelse med byggekraner, set over en mudret mark i skumringen."
 artikel:
   overskrift: "Boblen kan briste. Datacentrene bliver bygget alligevel."
   dato: "2026-11-04"
 ---
 {#- Høstet fra LinkedIn 6/12 2026. Steven 6/12: originalen bor her, LinkedIn er kopien. Teksten er ordret; links er pakket ud af LinkedIns omdirigering, bylinjen er taget ud, og punkttegn er gjort til lister. Ret teksten her, ikke på LinkedIn. -#}
-<div class="hero"><div class="w"><span class="eyebrow">Artikel · {{ datoTekst }}</span><h1>{{ artikel.overskrift }}</h1></div></div>
+<div class="hero"><div class="w"><span class="eyebrow">Artikel · {{ datoTekst }}</span><h1>{{ artikel.overskrift }}</h1>{% include "byline.njk" %}</div></div>
 <section><div class="w"><div class="txt artikel">
+{% include "artikel-billede.njk" %}
 {% raw %}
 <p><em>Som andel af økonomien kan AI-udbygningen blive tre gange så stor som fiberboblen. Målet er at eje det produktionsapparat, som alle andre skal leje sig ind på. Regnestykket hænger sammen for ejerne og ikke for resten af økonomien.</em></p>
 <p>Den 29. oktober faldt Alphabet-aktien 12,6 procent, det største dagsfald siden børsnoteringen i 2004. Investeringsplanen blev stående. Den 3. november tabte Elon Musks kandidat, Ken Paxton, senatsvalget i Texas. Musk havde brugt mere end 200 millioner dollar i delstaten, og dagen efter skrev han, at datacentre i rummet så tillokkende ud. Wall Street spørger, om AI-investeringerne nogensinde tjener sig hjem.</p>

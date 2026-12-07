@@ -8,13 +8,17 @@ date: 2026-10-31
 datoTekst: "31. oktober 2026"
 linkedin: "https://www.linkedin.com/pulse/k%C3%A6re-offentlige-leder-hvem-har-givet-maskinen-lov-wensley-evcqe"
 nyhedsbrev: true
+billede:
+  navn: "hvem-har-givet-maskinen-lov"
+  alt: "En gammel nøgle af messing ligger på en bunke sagsmapper bundet med snor ved siden af en åben bærbar computer."
 artikel:
   overskrift: "Kære offentlige leder: Hvem har givet maskinen lov?"
   dato: "2026-10-31"
 ---
 {#- Høstet fra LinkedIn 6/12 2026. Steven 6/12: originalen bor her, LinkedIn er kopien. Teksten er ordret; links er pakket ud af LinkedIns omdirigering, bylinjen er taget ud, og punkttegn er gjort til lister. Ret teksten her, ikke på LinkedIn. -#}
-<div class="hero"><div class="w"><span class="eyebrow">Artikel · {{ datoTekst }}</span><h1>{{ artikel.overskrift }}</h1></div></div>
+<div class="hero"><div class="w"><span class="eyebrow">Artikel · {{ datoTekst }}</span><h1>{{ artikel.overskrift }}</h1>{% include "byline.njk" %}</div></div>
 <section><div class="w"><div class="txt artikel">
+{% include "artikel-billede.njk" %}
 {% raw %}
 <p>Den 17. januar 1772 blev Christian 7. vækket og forelagt en række arrestordrer. Han underskrev dem. Blandt dem, der skulle arresteres, var Johann Friedrich Struensee, manden der gennem de foregående måneder havde regeret Danmark i kongens navn.</p>
 <p>Struensee havde gennemført sine reformer gennem kabinetsordrer. Først med kongens underskrift, senere med sin egen under henvisning til kongens bemyndigelse. Det var en bemærkelsesværdig konstruktion, hvor den formelle autoritet og den faktiske udøvelse af magten gradvist blev adskilt.</p>

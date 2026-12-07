@@ -111,6 +111,8 @@ blockquote.cit{margin:var(--s3) 0;padding:4px 0 4px var(--s3);border-left:2px so
 /* 10. Billeder og figurer */
 figure.pt{margin:0}figure.pt img{display:block;width:100%;max-width:341px;height:auto;border-radius:var(--r);margin:0 auto;box-shadow:14px 14px 0 0 var(--sand)}
 figure.ill{margin:var(--s3) 0 0}figure.ill img{display:block;width:100%;height:auto;border-radius:var(--r)}figure.ill figcaption{font-size:13px;color:var(--mut);margin-top:8px}
+/* AI-billedet øverst i en artikel (artikel-billede.njk): samme bredde som teksten, luft før brødteksten. */
+figure.artikel-ill{margin:0 0 var(--s4)}
 .eks{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--s5);align-items:start;background:var(--flade);border:1px solid var(--line);border-radius:var(--r);padding:var(--s4);margin-top:var(--s4)}.eks>*{min-width:0}
 .eks h3{font-family:var(--serif);font-weight:600;font-size:clamp(22px,2.4vw,30px);line-height:1.2;letter-spacing:-.01em;margin:0 0 var(--s2)}.eks p{color:var(--mut);margin:0 0 var(--s2)}.eks p.mt{margin:var(--s3) 0 0;font-weight:600}
 .eks-w{margin-top:var(--s5)}.eks-w .intro{margin-bottom:0}.eks-w .micro{margin-top:var(--s1)}.eks-w .eks{margin-top:var(--s3)}
@@ -208,6 +210,13 @@ ul.maal li{padding:20px 0;border-bottom:1px solid var(--line)}
 /* 16. Foden */
 footer{border-top:1px solid var(--line);padding:var(--s4) 0;color:var(--mut);font-size:14px}footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 footer nav{gap:18px;flex-wrap:wrap}footer nav a{font-size:14px}
+figure.pt-v{margin:var(--s4) 0 0}figure.pt-v img{max-width:260px;margin:0}
+.kontakt-h{display:grid;gap:var(--s4);justify-items:start}figure.pt-lille img{max-width:220px;margin:0}
+.foto-band{align-items:center}figure.foto{margin:0;max-width:440px}figure.foto img{display:block;width:100%;height:auto;border-radius:var(--r);box-shadow:14px 14px 0 0 var(--sand)}
+.forfatter{display:flex;gap:var(--s3);align-items:center;margin-bottom:var(--s3)}.forfatter img{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none}.forfatter p{margin:0;color:var(--mut);font-size:15px}.forfatter strong{display:block;font-family:var(--serif);font-weight:600;color:var(--fg);font-size:18px}
+.byline{display:flex;align-items:center;gap:12px;margin:var(--s3) 0 0;color:var(--mut);font-size:15px}.byline img{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none}
+.hero-foto{align-items:center}.hero-foto figure.pt-lille{justify-self:end}
+footer .ai-note{flex-basis:100%;margin:0;font-size:13px;color:var(--mut)}
 
 /* 17. Bevægelse: kun overgange på hover og fokus (150–220 ms). Intet bevæger sig, når brugeren har bedt om reduced motion. */
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.btn:hover,.dor:hover{transform:none}}
@@ -315,3 +324,4 @@ ol.karriere li:first-child::before{left:124.75px;top:18px;width:16px;height:16px
 /* 22. Udkastmærket (BYG-1506): står kun på sider, der endnu ikke er til salg, og som derfor kun bygges på previews. */
 .udkast-m{background:var(--sand);border-bottom:2px solid var(--bronze);font-size:15px;padding:10px 0}.udkast-m strong{color:var(--acc);text-transform:uppercase;letter-spacing:.1em;font-size:12.5px;margin-right:8px}
 .gp-pris p.price{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.3;margin:0 0 var(--s1)}
+@media(max-width:960px){.hero-foto figure.pt-lille{justify-self:start}.hero-foto figure.pt-lille img{max-width:160px;box-shadow:8px 8px 0 0 var(--sand)}}

@@ -8,13 +8,17 @@ date: 2026-11-08
 datoTekst: "8. november 2026"
 linkedin: "https://www.linkedin.com/pulse/vi-bygger-verdens-dyreste-intelligens-men-til-hvem-wensley-9iele"
 nyhedsbrev: true
+billede:
+  navn: "verdens-dyreste-intelligens"
+  alt: "En lang gang i et datacenter mellem uendelige rækker af sorte serverskabe. Langt væk står en enkelt person."
 artikel:
   overskrift: "Vi bygger verdens dyreste intelligens. Men til hvem?"
   dato: "2026-11-08"
 ---
 {#- Høstet fra LinkedIn 6/12 2026. Steven 6/12: originalen bor her, LinkedIn er kopien. Teksten er ordret; links er pakket ud af LinkedIns omdirigering, bylinjen er taget ud, og punkttegn er gjort til lister. Ret teksten her, ikke på LinkedIn. -#}
-<div class="hero"><div class="w"><span class="eyebrow">Artikel · {{ datoTekst }}</span><h1>{{ artikel.overskrift }}</h1></div></div>
+<div class="hero"><div class="w"><span class="eyebrow">Artikel · {{ datoTekst }}</span><h1>{{ artikel.overskrift }}</h1>{% include "byline.njk" %}</div></div>
 <section><div class="w"><div class="txt artikel">
+{% include "artikel-billede.njk" %}
 {% raw %}
 <p><em>Om en ny produktionskraft, om ejerskab og om den gamle erfaring, at teknologiske gennembrud ikke af sig selv kommer alle til gode.</em></p>
 <p>Da den toogtyveårige Friedrich Engels i slutningen af 1842 kom til Manchester for at arbejde på kontoret i sin fars bomuldsfirma, kom han til det sted på jorden, hvor mennesker for første gang havde fået maskiner til at producere i et omfang, som ingen tidligere generation havde kunnet forestille sig. Han havde hørt om dampmaskinerne og om rigdommen, de skabte. Men det, han tre år senere beskrev i sin bog om arbejderklassens kår i England, var noget andet: familier i fugtige kældre under gaderne, børn ved spindemaskinerne og en by, der på én gang var verdens mest produktive og et af de værste steder i verden at være fattig. Meget af det fik han efter alt at dømme at se, fordi en irsk fabriksarbejder ved navn Mary Burns viste ham ind i de kvarterer, hvor en ung mand af hans stand ellers aldrig satte sine ben.</p>

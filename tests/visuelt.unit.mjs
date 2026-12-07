@@ -59,19 +59,82 @@ test("ingen nye klientscripts og uændret CSP", () => {
   assert.match(read("_headers"), /Content-Security-Policy: default-src 'self'; script-src 'self' https:\/\/static\.cloudflareinsights\.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self';/);
 });
 
-test("LEGO-billederne er væk fra siderne, og illustrationerne er mærket som lavet med AI", () => {
+test("LEGO-billederne er væk fra siderne, og forsiden og /oplaeg/ har hvert sit AI-billede", () => {
   for (const f of html) assert.doesNotMatch(read(f), /robotten-paa-talerstolen|hvem-holder-pennen(-800)?\.jpg|Legetøjsfigurer|legetøjsfigurer/, f);
-  for (const [side, fil] of [["index.html", "hvem-holder-pennen.svg"], ["oplaeg/index.html", "oplaeg-talerstol.svg"]]) {
+  // Steven 7/12 2026: fotorealistiske AI-billeder. Forsiden og /oplaeg/ har hvert sit, i to bredder.
+  for (const [side, navn] of [["index.html", "pennen"], ["oplaeg/index.html", "salen"]]) {
     const h = read(side);
-    assert.match(h, new RegExp(`<img src="/assets/img/${fil.replace(".", "\\.")}"[^>]*width="1600" height="900"`), side);
-    assert.match(h, /Illustration lavet med AI/, side);
-    // Illustrationen er en SVG uden scripts eller eksterne referencer.
-    const svg = read(`assets/img/${fil}`);
-    assert.doesNotMatch(svg, /<script|href="http|xlink:href="http|<foreignObject/i, fil);
+    assert.match(h, new RegExp(`<img src="/assets/img/ai/${navn}-1600\\.webp" srcset="/assets/img/ai/${navn}-800\\.webp 800w, /assets/img/ai/${navn}-1600\\.webp 1600w"[^>]*width="1600" height="900"`), side);
   }
+});
+
+// Steven 7/12 2026: AI-billeder mærkes som hos skiftr, med én linje i foden, ikke ved hvert billede.
+test("AI-billeder mærkes kun i foden, på hver side med en fod, og aldrig ved billedet", () => {
+  for (const f of html) {
+    const h = read(f);
+    if (h.includes("<footer>")) assert.match(h, /<p class="ai-note">Nogle billeder på sitet er lavet med AI\.<\/p><\/div><\/footer>/, f);
+    assert.doesNotMatch(h, /Illustration lavet med AI/, f);
+  }
+});
+
+test("hvert AI-billede står i en figur, har alt-tekst og findes i begge bredder", () => {
+  let antal = 0;
+  for (const f of html) {
+    const h = read(f);
+    for (const m of h.matchAll(/<figure[^>]*>(?:(?!<\/figure>)[\s\S])*?<img src="\/assets\/img\/ai\/([a-z0-9-]+)-1600\.webp"([^>]*)>(?:(?!<\/figure>)[\s\S])*?<\/figure>/g)) {
+      antal++;
+      assert.match(m[2], /alt="[^"]{20,}"/, `${f}: ${m[1]} mangler alt-tekst`);
+      for (const w of [800, 1600]) assert.ok(existsSync(`_site/assets/img/ai/${m[1]}-${w}.webp`), `${m[1]}-${w}.webp`);
+    }
+    // Intet AI-billede uden for en figur.
+    const alle = (h.match(/<img src="\/assets\/img\/ai\//g) || []).length;
+    const iFigur = [...h.matchAll(/<figure[^>]*>(?:(?!<\/figure>)[\s\S])*?<img src="\/assets\/img\/ai\//g)].length;
+    assert.equal(alle, iFigur, `${f}: AI-billede uden figur`);
+  }
+  // Forsiden, /oplaeg/ og de ti artikler.
+  assert.ok(antal >= 12, `kun ${antal} AI-billeder fundet`);
+});
+
+test("Steven vises kun på rigtige fotos: ingen AI-billede bærer hans navn i alt-teksten", () => {
+  for (const f of html) for (const m of read(f).matchAll(/<img src="\/assets\/img\/ai\/[^"]+"[^>]*alt="([^"]*)"/g)) assert.doesNotMatch(m[1], /Steven|Wensley/, f);
 });
 
 test("fodens position er den fælles, ikke AI-sloganet alene", () => {
   for (const f of html) if (read(f).includes("<footer>")) assert.match(read(f), /Programledelse, PMO og AI-rådgivning\./, f);
   assert.doesNotMatch(readFileSync("scripts/og.mjs", "utf8"), /const FOD = "AI flytter magt\. Tag ledelsen\.";/);
+});
+
+// Steven 7/12 2026: «du må gerne indsætte rigtige billeder af mig». Fotos af Steven bor uden for /ai/, og alt-teksten navngiver ham.
+test("rigtige fotos af Steven: om mig, kontakt, oplæg, analyser, artikler, spørgsmål, programledelse, rådgivning og hver artikel", () => {
+  const forventet = { "om-mig/index.html": ["steven-roede-briller.jpg", "steven-armene-over-kors.jpg"], "kontakt/index.html": ["steven-griner.jpg"], "oplaeg/index.html": ["steven-interview-1228.webp"],
+    "analyser/index.html": ["steven-eftertaenksom.jpg"], "artikler/index.html": ["steven-hat-og-jakke.jpg"], "spoergsmaal/index.html": ["steven-ler.jpg"],
+    "programledelse/index.html": ["steven-haand-i-siden.jpg"], "saadan-kan-jeg-hjaelpe/index.html": ["steven-haenderne-i-siden.jpg"],
+    "analyser/gevinsten-staar-i-budgettet/index.html": [] };
+  // Hver artikel har bylinen med foto øverst og forfatterboksen nederst (Steven 7/12 kl. 13.03: den menneskelige vinkel skal stå tydeligt).
+  // Hovederne skifter (Steven 7/12 kl. 16.44: «ikke kun det ene der bruges hele tiden»): to forskellige i samme artikel, og alle bruges.
+  const hoveder = (f) => [...read(f).matchAll(/<img src="\/assets\/img\/(steven-hoved[a-z-]*-192\.webp)"/g)].map((m) => m[1]);
+  const brugte = new Set();
+  for (const f of html) if (f.startsWith("artikler/") && f !== "artikler/index.html") {
+    const h = hoveder(f);
+    assert.equal(h.length, 2, `${f}: byline og forfatterboks`);
+    assert.notEqual(h[0], h[1], `${f}: byline og forfatterboks viser samme foto`);
+    forventet[f] = h;
+    h.forEach((x) => brugte.add(x));
+  }
+  for (const f of ["analyser/gevinsten-staar-i-budgettet/index.html", "brev/2026-12/index.html"]) {
+    const h = hoveder(f);
+    assert.equal(h.length, 1, `${f}: byline`);
+    forventet[f] = h;
+  }
+  assert.ok(brugte.size >= 4, `artiklerne bruger kun ${brugte.size} forskellige hoveder`);
+  assert.ok(Object.keys(forventet).length >= 19, "færre sider end ventet");
+  for (const [side, filer] of Object.entries(forventet)) {
+    const h = read(side);
+    for (const fil of filer) {
+      const m = h.match(new RegExp(`<img src="/assets/img/${fil.replace(".", "\\.")}"[^>]*alt="([^"]*)"`));
+      assert.ok(m, `${side}: ${fil}`);
+      assert.match(m[1], /^Steven Wensley/, `${side}: ${fil}`);
+      assert.ok(existsSync(`_site/assets/img/${fil}`), fil);
+    }
+  }
 });

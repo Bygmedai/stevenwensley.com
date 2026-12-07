@@ -106,3 +106,13 @@ test("telefonnummeret knækker ikke: hårde mellemrum", () => {
   assert.match(k, /<dt>Mail<\/dt><dd><a href="mailto:steven@bygmedai\.dk">steven@bygmedai\.dk<\/a><\/dd>/);
   assert.match(k, /<dt>Telefon<\/dt><dd><a href="tel:\+4553886061">\+45&nbsp;53&nbsp;88&nbsp;60&nbsp;61<\/a><\/dd>/);
 });
+
+// Steven 7/12 2026: «flere af disse billeder … og ikke kun det ene der bruges hele tiden». Hvert delebillede viser et rigtigt foto af ham.
+test("delebillederne viser et rigtigt foto af Steven, og fotoene skifter", () => {
+  const alle = [...Object.values(og.sider), og.reserve];
+  for (const e of alle) {
+    assert.match(e.foto || "", /^steven-[a-z0-9-]+\.(jpg|webp)$/, `${e.fil}: intet foto`);
+    assert.ok(existsSync(join("src/assets/img", e.foto)), e.foto);
+  }
+  assert.ok(new Set(alle.map((e) => e.foto)).size >= 10, "for få forskellige fotos på delebillederne");
+});

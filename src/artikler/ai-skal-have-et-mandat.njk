@@ -8,13 +8,17 @@ date: 2026-10-29
 datoTekst: "29. oktober 2026"
 linkedin: "https://www.linkedin.com/pulse/ai-skal-ikke-have-en-jobtitel-den-et-mandat-wensley-kfaae"
 nyhedsbrev: false
+billede:
+  navn: "ai-skal-have-et-mandat"
+  alt: "Et gammelt stempel af messing står på et blankt ark papir ved siden af en stempelpude på et skrivebord af mørk eg."
 artikel:
   overskrift: "AI skal ikke have en jobtitel. Den skal have et mandat."
   dato: "2026-10-29"
 ---
 {#- Høstet fra LinkedIn 6/12 2026. Steven 6/12: originalen bor her, LinkedIn er kopien. Teksten er ordret; links er pakket ud af LinkedIns omdirigering, bylinjen er taget ud, og punkttegn er gjort til lister. Ret teksten her, ikke på LinkedIn. -#}
-<div class="hero"><div class="w"><span class="eyebrow">Artikel · {{ datoTekst }}</span><h1>{{ artikel.overskrift }}</h1></div></div>
+<div class="hero"><div class="w"><span class="eyebrow">Artikel · {{ datoTekst }}</span><h1>{{ artikel.overskrift }}</h1>{% include "byline.njk" %}</div></div>
 <section><div class="w"><div class="txt artikel">
+{% include "artikel-billede.njk" %}
 {% raw %}
 <p><em>Hvad ledelsen skal beslutte, før en AI-agent får lov til at handle på egen hånd.</em></p>
 <p>Da englænderne i 1807 havde bombet København og sejlet af med flåden, gjorde Danmark-Norge noget, der lyder overraskende moderne. Kronen udstedte kaperbreve til private skibe. Med et kaperbrev i lommen måtte en skipper angribe fjendens handelsskibe på statens vegne. Uden det var han pirat.</p>

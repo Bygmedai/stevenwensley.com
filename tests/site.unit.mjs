@@ -73,10 +73,10 @@ test("det gamle er væk: ingen compliance, ingen vibekodning, intet engelsk, int
   }
 });
 
-test("AI-illustrationerne er mærket, og portrætterne er fotos", () => {
-  assert.match(read("index.html"), /Illustration lavet med AI/);
+test("AI-billederne er mærket i foden, og portrætterne er fotos", () => {
+  assert.match(read("index.html"), /Nogle billeder på sitet er lavet med AI\./);
   assert.match(read("index.html"), /steven-skjorte\.jpg/);
-  assert.match(read("oplaeg/index.html"), /Illustration lavet med AI/);
+  assert.match(read("oplaeg/index.html"), /Nogle billeder på sitet er lavet med AI\./);
   assert.match(read("om-mig/index.html"), /steven-roede-briller\.jpg/);
 });
 
