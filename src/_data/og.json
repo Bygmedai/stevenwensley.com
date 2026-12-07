@@ -157,15 +157,15 @@
     },
     "/brev/": {
       "fil": "/assets/img/og-brev.jpg",
-      "overskrift": "Månedsbrevet fra AI-overblikket",
-      "eyebrow": "Månedsbrevet",
+      "overskrift": "Månedsbriefet fra AI-overblikket",
+      "eyebrow": "Månedsbriefet",
       "linje": null,
       "sha256": "2c2883e939c6154ac61690e84607ab2346079001f1dd034408c6915d3c9949b4"
     },
     "/brev/2026-12/": {
       "fil": "/assets/img/og-brev-2026-12.jpg",
       "overskrift": "178 myndigheder og én opgjort effekt",
-      "eyebrow": "Månedsbrevet · december 2026",
+      "eyebrow": "Månedsbriefet · december 2026",
       "linje": null,
       "sha256": "50d449123255819f8d9cf7a3642a283ecbe5e67c383388a379bed7dd4adff5f9"
     },

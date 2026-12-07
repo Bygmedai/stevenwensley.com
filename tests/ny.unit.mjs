@@ -272,13 +272,13 @@ test("forsiden har én linje om AI-overblikket ved eksemplet, med link og uden t
   assert.equal(alle.length, 1);
   const linjer = [...eks.matchAll(/<p class="micro">([^]*?)<\/p>/g)].map((m) => m[1]).filter((x) => x.includes("AI-overblikket"));
   assert.equal(linjer.length, 1);
-  // Steven 21/11: linjen om AI-overblikket og linket til månedsbrevet står som én linje med to links.
-  assert.match(linjer[0], /^Bygger på <a href="https:\/\/bygmedai\.dk\/indsigt\/offentlig-ai\/">AI-overblikket<\/a> over det offentlige Danmark, med kilden ved hvert tal\. <a href="mailto:[^"]+">Få månedens ændringer på mail<\/a>: skriv «Tilmeld månedsbrevet» til steven@bygmedai\.dk\.$/);
+  // Steven 21/11: linjen om AI-overblikket og linket til månedsbriefet står som én linje med to links.
+  assert.match(linjer[0], /^Bygger på <a href="https:\/\/bygmedai\.dk\/indsigt\/offentlig-ai\/">AI-overblikket<\/a> over det offentlige Danmark, med kilden ved hvert tal\. <a href="mailto:[^"]+">Få månedens ændringer på mail<\/a>: skriv «Tilmeld månedsbriefet» til steven@bygmedai\.dk\.$/);
   assert.doesNotMatch(linjer[0].replace(/<[^>]+>/g, ""), /\d/);
 });
 
-// BYG-1217: månedsbrevet som et lille første skridt. Tilmelding med en mail til sitets ene adresse; ingen formular.
-test("månedsbrevet: maillink med emne og tekst på forsiden og analyserne, og et afsnit i privatlivsteksten", () => {
+// BYG-1217: månedsbriefet som et lille første skridt. Tilmelding med en mail til sitets ene adresse; ingen formular.
+test("månedsbriefet: maillink med emne og tekst på forsiden og analyserne, og et afsnit i privatlivsteksten", () => {
   const site = JSON.parse(readFileSync(new URL("../src/_data/site.json", import.meta.url), "utf8"));
   // Steven 21/11: forsiden har den korte linktekst; analysesiderne siger, hvad brevet handler om.
   for (const [side, linktekst] of [["index.html", "Få månedens ændringer på mail"], ["analyser/index.html", "Få månedens nyt om AI i det offentlige i Danmark på mail"], ["analyser/gevinsten-staar-i-budgettet/index.html", "Få månedens nyt om AI i det offentlige i Danmark på mail"]]) {
@@ -288,21 +288,20 @@ test("månedsbrevet: maillink med emne og tekst på forsiden og analyserne, og e
     const u = new URL(m[0][1].replace(/&amp;/g, "&"));
     assert.equal(u.protocol, "mailto:", side);
     assert.equal(u.pathname, site.email, side);
-    assert.equal(u.searchParams.get("subject"), "Tilmeld månedsbrevet", side);
-    assert.equal(u.searchParams.get("body"), "Skriv mig på månedsbrevet.", side);
+    assert.equal(u.searchParams.get("subject"), "Tilmeld månedsbriefet", side);
+    assert.equal(u.searchParams.get("body"), "Skriv mig på månedsbriefet.", side);
     // Steven 30/11: linket åbner intet uden et mailprogram. Adressen og emnet står derfor også som tekst lige efter linket.
     assert.ok(h.includes(`${m[0][0]}: skriv «${u.searchParams.get("subject")}» til ${site.email}.`), `${side}: adressen og emnet står ikke som tekst`);
   }
   for (const side of [...NY, "analyser/index.html", "analyser/gevinsten-staar-i-budgettet/index.html", "privatliv/index.html"]) assert.doesNotMatch(read(side), /<form[\s>]/i, side);
   const p = read("privatliv/index.html").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
-  assert.match(p, /Månedsbrevet/);
-  assert.match(p, /liste hos Resend/);
-  // Resends sendeområde i EU flytter ikke data: Resend opbevarer data i USA.
-  assert.match(p, /Resend opbevarer data i USA/);
-  assert.doesNotMatch(p, /Resend \(i EU\)/);
+  assert.match(p, /Månedsbriefet/);
+  // Haruki 7/12 (BYG-1516): listen hos Resend findes ikke. Teksten siger det, der sker: tilmelding er en mail til sitets adresse.
+  assert.ok(p.includes(`Du skriver dig op med en mail til ${site.email}, og jeg gemmer din mailadresse.`), "privatliv: tilmeldingen står ikke, som den sker");
+  assert.doesNotMatch(p, /Resend/);
   assert.match(p, /Svar «afmeld» på et brev, så sletter jeg dig\./);
   // Formålet og grundlaget: brevet er redaktionelt og ikke en salgskanal (Steven 21/11), og grundlaget er samtykke (GDPR art. 13).
-  const afsnit = p.slice(p.indexOf("Månedsbrevet"), p.indexOf("Besøgsstatistik"));
+  const afsnit = p.slice(p.indexOf("Månedsbriefet"), p.indexOf("Besøgsstatistik"));
   assert.match(afsnit, /Jeg bruger den kun til brevet\./);
   assert.doesNotMatch(afsnit, /tilbud/i);
   assert.match(afsnit, /Grundlaget er dit samtykke/);
