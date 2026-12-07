@@ -1,7 +1,8 @@
 # Gevinstprøven · målesættet (metodeversion 1.1)
 
 Status: **metodeversion 1.1** efter Sirius' review af redskabet 6/12 2026
-(ordret på BYG-1507, afgørelse RET). v1 bygger på hans første afgørelse samme dag
+(ordret på BYG-1507, afgørelse RET) og hans review af dette dokument 7/12 2026
+(ordret på BYG-1504, ACCEPTERET_MED_MINDRE_RETTELSER, R1–R4 indarbejdet). v1 bygger på hans første afgørelse samme dag
 (`SIRIUS-AFGOERELSE-2026-12-06.md`). Skrevet af Haruki. Steven sagde ja til at
 bygge efter v1 6/12 kl. 21.19. Intet her er til salg, og intet her står på sitet,
 før Steven har sagt ja.
@@ -29,7 +30,11 @@ mængde skal have en kilde (§9 regel 5); kvalitetskontrollens dækning vises, o
 delvis kontrol kræver en udvælgelsesregel (§3, §9 regel 6); pris pr. frigjort
 time kræver samme organisatoriske afgrænsning og et sammenhængende
 omkostningsgrundlag (§9 regel 10); ved konflikt mellem filer vinder hovedprøven
-(§11); og redskabet leveres som statiske filer gennem Workers (§14).
+(§11); og redskabet leveres som statiske filer gennem Workers (§14). Efter
+Sirius' review af dokumentet 7/12: tre populationer holdes adskilt (§5, §9 regel
+6 og 13); beløbstyperne behandles hver for sig (§9 regel 10); en
+sammenligningsgruppe uden overlap får ingen afledte tal (§7, §9 regel 12); og
+resultatsiden siger «tidsforskel», når der ikke er en gevinst (§10).
 
 ## 1 Hvad Gevinstprøven er
 
@@ -131,7 +136,17 @@ målt. Den bliver aldrig til nul.** En samlet tid over et døgn er mulig, når
 flere bidrager, og giver en advarsel, ikke en afvisning.
 
 En opgave indgår i målingen, når den ligger inden for sin sides måleperiode, på
-AI-siden efter indkøringen, og alle tre tider er kendt (§9 regel 13). En ny
+AI-siden efter indkøringen (§9 regel 13). Hvilke beregninger den indgår i,
+afhænger derefter af, hvad der er registreret:
+
+| Opgaverne | Bruges til |
+| - | - |
+| Alle registrerede opgaver i perioden | dækningsgrad, fravalg, AI-anvendelse og kvalitetskontrollens dækning |
+| Opgaver med alle tre tider | gulv, median, kvartiler, gennemsnit og følsomhed |
+| Kvalitetskontrollerede opgaver i perioden | fejl og fejlandel |
+
+En registreret fejl eller et mislykket AI-forsøg tæller altså med, selvom en af
+tiderne mangler. En ny
 registrering uden for perioden afvises. En importeret registrering uden for
 perioden bevares med en synlig advarsel, men tæller ikke med i gulv, tid, fejl
 eller følsomhed. Ændres perioden bagefter, regnes det om, hvilke opgaver der
@@ -154,7 +169,9 @@ ved opgaverne.
 Hver opgave i den AI-understøttede arbejdsgang, der falder under
 udvælgelsesreglen, registreres med en af fire tilstande:
 
-- **ikke egnet** til AI: opgaven selv egner sig ikke (fast liste over grunde);
+- **ikke egnet** til AI: opgaven selv egner sig ikke (fast liste: opgaven ligger
+  uden for det, løsningen kan; oplysningerne må ikke behandles i løsningen;
+  andet);
 - **AI fravalgt eller opgivet**, med tilbagefald til manuel behandling (fast
   liste: virkede ikke, for langsom, forkert resultat, passede ikke til opgaven,
   løsningen var ikke tilgængelig, andet). At løsningen var nede eller ikke var
@@ -168,8 +185,12 @@ arbejdsgang, men de timer, indkøringen kostede, står i prisen (§8).
 ## 7 Trin 4 · Målingen med AI
 
 Er sammenligningsmåden en sammenligningsgruppe, skal de to sider være målt
-samtidig. Ligger perioderne i hver sin måned uden overlap, advarer redskabet.
-Om grupperne fagligt er sammenlignelige, afgør kommunen.
+samtidig. Redskabet kontrollerer, om de effektive måleperioder overlapper, det
+vil sige gruppens periode og perioden med AI efter indkøringen. To grupper målt
+1.–10. februar og 15.–28. februar ligger i samme måned, men er ikke målt
+samtidig. Uden overlap siger resultatet ikke, at grupperne er sammenlignet
+samtidig: tidsforskellen vises, men ingen afledte tal (§9 regel 12), før
+afgrænsningen er rettet. Om grupperne fagligt er sammenlignelige, afgør kommunen.
 
 Som §5, samme opgaveenhed, samme udvælgelsesregel, samme kvalitetskriterier og
 samme gulv. Målingen omfatter **alle** udvalgte opgaver i den AI-understøttede
@@ -210,8 +231,9 @@ på resultatsiden kan genberegnes fra registreringerne.
 3. **Variationen** vises som 25. og 75. percentil, beregnet efter én fast,
    dokumenteret regel i regnemodulet. Kvartilerne beskriver, hvor forskellige
    opgaverne er. De er ikke usikkerheden på gevinsten, og det står på siden.
-4. **Kapacitetsgevinst pr. opgave** = gennemsnitlig samlet tid uden AI −
-   gennemsnitlig samlet tid med AI. Kontroltiden trækkes ikke fra igen; den er
+4. **Tidsforskel pr. opgave** = gennemsnitlig samlet tid uden AI −
+   gennemsnitlig samlet tid med AI. Den hedder **kapacitetsgevinst** kun, når
+   konklusionen er en gevinst (regel 12). Kontroltiden trækkes ikke fra igen; den er
    allerede med i begge sider. Er gevinsten nul eller negativ, står det. Er
    medianen bedre, mens gennemsnittet er dårligere, vises begge, for det er
    præcis den slags resultat, prøven skal kunne afsløre.
@@ -223,8 +245,9 @@ på resultatsiden kan genberegnes fra registreringerne.
    arbejdsgang. Er gevinsten nul eller negativ, omregnes den ikke; resultatet
    står pr. opgave som «ingen forskel» eller «merforbrug».
 6. **Fejl** vises som antal og andel blandt de opgaver, der faktisk blev
-   kontrolleret, uden og med AI, og **dækningen**: hvor mange af de målte opgaver
-   der blev kontrolleret. Er kontrollen delvis, og er der ingen udvælgelsesregel
+   kontrolleret, uden og med AI, og **dækningen**: hvor mange af de registrerede
+   opgaver i perioden der blev kontrolleret. Nævneren er den samme population,
+   som kontrollen udvælges fra (§5), ikke kun de tidsmålte opgaver. Er kontrollen delvis, og er der ingen udvælgelsesregel
    for den (§3), er kvalitetsgrundlaget utilstrækkeligt. Mangler
    kvalitetsmålingen, er den utilstrækkelig, eller stiger fejlene, står en
    positiv tidsforskel aldrig alene som en samlet gevinst. Tid og kvalitet står
@@ -233,7 +256,7 @@ på resultatsiden kan genberegnes fra registreringerne.
    spredning, dækningsgrad og metodeforbehold. Ingen konfidensintervaller og
    ingen p-værdier i første version: opgaverne klumper sig om medarbejdere og
    dage, og udvælgelsen er ikke tilfældig.
-8. **Følsomhed:** redskabet viser, om kapacitetsgevinsten skifter fortegn, når én
+8. **Følsomhed:** redskabet viser, om tidsforskellen skifter fortegn, når én
    medarbejders registreringer ad gangen lades ude. Intet slettes fra
    hovedresultatet.
 9. **Kroner.** Redskabet omregner ikke tid til kroner af sig selv. Giver kommunen
@@ -244,9 +267,11 @@ på resultatsiden kan genberegnes fra registreringerne.
     (regel 5), og når pris og tid gælder samme anvendelse: samme organisatoriske
     afgrænsning som den målte arbejdsgang, en dokumenteret sammenlignelig periode
     og et sammenhængende omkostningsgrundlag. Faktiske udgifter, budget og skøn
-    lægges ikke sammen i ét tal uden at det står, hvilke der er med, og
-    engangsudgifter behandles for sig. Titlen navngiver de prisdele, der er med
-    (BYG-1172 §7). Er der tvivl, vises prisdelene hver for sig uden forholdstallet.
+    behandles hver for sig og lægges aldrig sammen. Forholdstallet regnes kun af
+    løbende prisdele med samme beløbstype og samme momsgrundlag, og
+    engangsudgifter vises særskilt. Titlen navngiver de prisdele, der er med
+    (BYG-1172 §7). Kan et meningsfuldt forholdstal ikke regnes, vises prisdelene
+    hver for sig uden forholdstallet.
 11. **Målt og beregnet** holdes adskilt: et tal regnet af målinger er beregnet,
     og en omregning til måned eller år er skønnet.
 12. **Konklusionen styrer de afledte tal.** Er gulvet ikke nået på begge sider
@@ -260,10 +285,15 @@ på resultatsiden kan genberegnes fra registreringerne.
     | Nul | «ingen forskel» | nej | nej | nej |
     | Negativ tid | «merforbrug» | nej | nej | nej |
 
-    «Ja» betyder, at reglens øvrige betingelser også skal være opfyldt.
-13. **Hvilke opgaver indgår.** Én regel i regnemodulet afgør, om en opgave indgår
-    i målingen (§5), og både registreringen og resultatet bruger den, så de aldrig
-    tæller forskelligt.
+    «Ja» betyder, at reglens øvrige betingelser også skal være opfyldt. Er
+    sammenligningsmåden en sammenligningsgruppe, og overlapper de effektive
+    måleperioder ikke (§7), er svaret «nej» i alle tre kolonner, og tiden står
+    som tidsforskel. Står tiden ikke som en gevinst, bruger resultatsiden,
+    følsomheden og beregningsgrundlaget ordet «tidsforskel» (§10).
+13. **Hvilke opgaver indgår.** Én regel i regnemodulet afgør, om en opgave ligger
+    i sin måleperiode (§5), og både registreringen og resultatet bruger den, så de
+    aldrig tæller forskelligt. Derefter afgør tabellen i §5, hvilke beregninger
+    opgaven indgår i.
 
 ## 10 Resultatsiden
 
@@ -275,9 +305,12 @@ prøvefilen. Siden har:
 - anvendelsen, perioden og den ansvarlige;
 - den forventede gevinst med kilde, ved siden af det målte;
 - måden at sammenligne på og den sætning, der hører til;
-- tid (typisk opgave, variation og kapacitetsgevinst), fejl og opgavernes fire
-  tilstande fra §6, hvert tal mærket målt, beregnet, skønnet eller ikke målt,
-  med antal opgaver, medarbejdere og datoer;
+- tid (typisk opgave, variation og tidsforskel, der kun hedder
+  kapacitetsgevinst, når konklusionen er en gevinst), fejl med
+  kvalitetskontrollens dækning og opgavernes fire tilstande fra §6, hvert tal
+  mærket målt, beregnet, skønnet eller ikke målt, med antal opgaver,
+  medarbejdere og datoer, og antallet af registreringer uden for perioden, som
+  er udeladt;
 - prisen i sine dele, hver mærket faktisk, budget, skøn eller ikke kendt, og
   prisens dækning;
 - det, der ellers ændrede sig i perioden, og ændringer i afgrænsningen undervejs;
@@ -295,8 +328,11 @@ prøvefilen. Siden har:
   har fundet sted.
 
 Tekstfelterne, der står på resultatsiden, har synlige længdegrænser, så siden
-kan holde sig til én A4-side uden at noget skæres af i stilhed. Den fulde tekst
-står i beregningsgrundlaget.
+kan holde sig til én A4-side uden at noget skæres af i stilhed. Steven valgte
+6/12: resultatsiden i 9 pt, og grænserne er 350 tegn for det, der ellers
+ændrede sig, 250 for den forventede gevinst, 200 for den frigjorte tid og 200
+for gennemgangens afvigelser. Den fulde tekst står i beregningsgrundlaget, og
+beregningsgrundlaget kan rumme en længere forklaring end sammenfatningen.
 
 ## 11 Data, lagring og uafhængighed
 
@@ -311,7 +347,11 @@ står i beregningsgrundlaget.
   hovedprøvens udgave; den ansvarlige ser forskellen og kan vælge den
   indkommende. Ens registreringer springes over, og nye lægges til. En opgave,
   der er slettet i en af filerne, kommer ikke igen, uanset hvilken fil der
-  lægges til hvilken. Ingen synkronisering, ingen brugerstyring, ingen server.
+  lægges til hvilken: listen over slettede opgaver er foreningsmængden af begge
+  filers lister. Den ansvarlige ser, hvilke eksisterende registreringer en
+  import vil fjerne, før importen gennemføres. At en opgave mangler i en
+  delfil, er ikke en sletning. Ingen synkronisering, ingen brugerstyring, ingen
+  server.
 - Resultatet er kommunens. Offentliggør kommunen det, kan AI-overblikket høste det
   som enhver anden kilde, med de samme regler og en anden læser. Der er ingen
   direkte forbindelse mellem redskabet og overblikket.
@@ -369,17 +409,23 @@ er prøvet hele vejen igennem (se Linear-sagerne).
 - Metodeversionen følger prøven, så en senere ændring af reglerne ikke stille
   omskriver en afsluttet prøve. Redskabet regner kun efter sin egen
   metodeversion; en fil med en anden afvises med en forklaring og regnes ikke
-  om i stilhed.
-- Skemaversion 1 gøres færdig, før den første fil udleveres til en kommune.
-  Derefter giver enhver strammere regel for filens indhold en ny skemaversion.
+  om i stilhed. Version 1.0 blev aldrig udleveret. Afløses en udleveret
+  metodeversion senere af en ny, skal tidligere prøver stadig kunne åbnes og
+  regnes efter deres egen metode, fx med en bevaret udgave af redskabet. Det
+  kræver ikke flere regnemotorer nu.
+- Skemaversion 1 gøres færdig før første udlevering. Første udlevering er den
+  første fil hos en kommune, også i en ekstern pilot, ikke først den første
+  betalende kunde. Derefter giver enhver ændring, der gør tidligere gyldige
+  prøvefiler ugyldige, en ny skemaversion.
 
 ## 14 Hvor redskabet bor (Sirius' afgørelse A og B)
 
 - `proeven.stevenwensley.com`. Redskabet leveres som statiske filer gennem
   Cloudflare Workers Static Assets fra dette repo, kilden i
   `apps/gevinstproeven/` uden for Eleventys `src/`, med eget byggeoutput, egen
-  `_headers` og egen udrulning (Sirius 6/12, erstatter Pages, fordi Cloudflare
-  ikke vil koble et nyt Pages-projekt til et repo, der allerede er i brug).
+  `_headers` og egen udrulning (Sirius 6/12, erstatter Pages, fordi Cloudflares
+  oprettelsesguide for Pages afviste at koble et nyt projekt til dette repo,
+  som allerede er i brug).
   Byggets overvågede stier er `apps/gevinstproeven/**`, `src/assets/fonts/**`
   og `favicon.ico`, fordi bygget henter skrift og ikon derfra.
 - Almindelig JavaScript, ingen afhængigheder. Fem lag: registrering, validering,
