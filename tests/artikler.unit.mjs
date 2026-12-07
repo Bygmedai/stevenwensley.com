@@ -45,7 +45,7 @@ test("hver artikel er original her: canonical til sig selv, artikel med udgivels
 
 test("/artikler/ viser alle artikler, nyeste først; /analyser/ og forsiden viser de tre nyeste", () => {
   const forventet = [...artikler].sort((x, y) => y.dato.localeCompare(x.dato)).map((a) => a.permalink);
-  const vist = (h) => [...h.slice(h.indexOf('<div class="g3 art-k">')).matchAll(/<h3><a href="([^"]+)">/g)].map((m) => m[1]);
+  const vist = (h) => [...h.slice(h.indexOf('<div class="g3 art-k">')).matchAll(/<h[23]><a href="([^"]+)">/g)].map((m) => m[1]);
   assert.deepEqual(vist(read("artikler/index.html")), forventet);
   for (const side of ["analyser/index.html", "index.html"]) {
     const h = read(side);
