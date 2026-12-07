@@ -17,6 +17,9 @@ import { createHash } from "node:crypto";
 import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
 import { chromium } from "@playwright/test";
+import { createRequire } from "node:module";
+// Hvilket foto af Steven hvert billede viser (Steven 7/12 2026: flere af studiefotoene, ikke det samme overalt).
+const { delefoto } = createRequire(import.meta.url)("../src/_data/fotos.js");
 
 const BRED = 1200, HØJ = 630;
 const STANDARD_EYEBROW = "AI, magt og ledelse";
@@ -54,24 +57,31 @@ function læs(url) {
 }
 
 const font = (f) => pathToFileURL(resolve("src/assets/fonts", f)).href;
-const side = ({ overskrift, eyebrow, linje }) => `<!doctype html><html lang="da"><head><meta charset="utf-8"><style>
+// Som data-adresse: siden sættes med setContent, og Chromium henter ikke en fil:-adresse til et billede derfra.
+const billede = (f) => `data:image/${f.endsWith(".webp") ? "webp" : "jpeg"};base64,${readFileSync(resolve("src/assets/img", f)).toString("base64")}`;
+const side = ({ overskrift, eyebrow, linje, foto }) => `<!doctype html><html lang="da"><head><meta charset="utf-8"><style>
 @font-face{font-family:Inter;src:url(${font("inter-latin-wght-normal.woff2")}) format("woff2");font-weight:100 900}
 @font-face{font-family:Inter;src:url(${font("inter-latin-ext-wght-normal.woff2")}) format("woff2");font-weight:100 900;unicode-range:U+0100-024F}
 @font-face{font-family:"Source Serif 4";src:url(${font("source-serif-4-latin-600-normal.woff2")}) format("woff2");font-weight:600}
 @font-face{font-family:"Source Serif 4";src:url(${font("source-serif-4-latin-ext-600-normal.woff2")}) format("woff2");font-weight:600;unicode-range:U+0100-02AF}
 *{box-sizing:border-box;margin:0}
-body{width:${BRED}px;height:${HØJ}px;background:#F5F1E8;color:#19212B;font-family:Inter,sans-serif;font-feature-settings:"cv11","ss01";padding:64px 80px 56px;display:flex;flex-direction:column;border-left:14px solid #19212B}
+body{width:${BRED}px;height:${HØJ}px;background:#F5F1E8;color:#19212B;font-family:Inter,sans-serif;font-feature-settings:"cv11","ss01";display:flex;border-left:14px solid #19212B}
+.tekst{flex:1;min-width:0;padding:64px 64px 56px 80px;display:flex;flex-direction:column}
+.foto{width:380px;height:${HØJ}px;flex:none;object-fit:cover;object-position:50% 20%;display:block}
 .top{display:flex;justify-content:space-between;align-items:center;gap:40px}
 .brand{font-family:"Source Serif 4",serif;font-weight:600;font-size:32px;letter-spacing:-.01em}.brand b{font-weight:600;color:#76592D}
-.eb{font-size:18px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#76592D;text-align:right}
+.eb{font-size:17px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#76592D;line-height:1.35}
 .midt{flex:1;display:flex;flex-direction:column;justify-content:center;gap:22px}
-h1{font-family:"Source Serif 4",serif;font-weight:600;letter-spacing:-.018em;line-height:1.06;max-width:960px}
-.linje{font-size:30px;line-height:1.3;color:#4A5260;font-weight:500;max-width:960px}
-.fod{display:flex;justify-content:space-between;border-top:3px solid #AD8955;padding-top:22px;font-size:22px;color:#4A5260}
+h1{font-family:"Source Serif 4",serif;font-weight:600;letter-spacing:-.018em;line-height:1.06}
+.linje{font-size:26px;line-height:1.3;color:#4A5260;font-weight:500}
+.fod{display:flex;justify-content:space-between;gap:24px;border-top:3px solid #AD8955;padding-top:22px;font-size:20px;color:#4A5260}
 </style></head><body>
-<div class="top"><div class="brand">Steven <b>Wensley</b></div><div class="eb">${html(eyebrow)}</div></div>
-<div class="midt"><h1 id="h">${html(overskrift)}</h1>${linje ? `<p class="linje">${html(linje)}</p>` : ""}</div>
+<div class="tekst">
+<div class="top"><div class="brand">Steven <b>Wensley</b></div></div>
+<div class="midt"><div class="eb">${html(eyebrow)}</div><h1 id="h">${html(overskrift)}</h1>${linje ? `<p class="linje">${html(linje)}</p>` : ""}</div>
 <div class="fod"><span>${FOD}</span><span>stevenwensley.com</span></div>
+</div>
+<img class="foto" src="${billede(foto)}" alt="">
 </body></html>`;
 
 // Første byg uden nøglefilskontrollen: nye sider har endnu ikke deres billede.
@@ -79,17 +89,18 @@ h1{font-family:"Source Serif 4",serif;font-weight:600;letter-spacing:-.018em;lin
 execSync("node -e \"require('fs').rmSync('_site',{recursive:true,force:true})\" && npx @11ty/eleventy --quiet", { stdio: "inherit", env: { ...process.env, VIS_UDKAST: "1" } });
 const browser = await chromium.launch();
 const p = await browser.newPage({ viewport: { width: BRED, height: HØJ }, deviceScaleFactor: 1 });
-const manifest = { _kommentar: "Lavet af scripts/og.mjs (npm run og). Hver side har sit eget delebillede; «overskrift», «eyebrow» og «linje» er de tekster, billedet er lavet ud fra, og «sha256» er billedfilens fingeraftryk. tests/og.unit.mjs holder dem op mod siderne. Ret ikke i hånden.", reserve: null, sider: {} };
+const manifest = { _kommentar: "Lavet af scripts/og.mjs (npm run og). Hver side har sit eget delebillede; «overskrift», «eyebrow» og «linje» er de tekster, billedet er lavet ud fra, «foto» er fotoet af Steven (src/_data/fotos.js), og «sha256» er billedfilens fingeraftryk. tests/og.unit.mjs holder dem op mod siderne. Ret ikke i hånden.", reserve: null, sider: {} };
 
 async function tegn(data, fil) {
   await p.setContent(side(data), { waitUntil: "load" });
   await p.evaluate(() => document.fonts.ready);
+  await p.evaluate(() => Promise.all([...document.images].map((i) => i.decode())));
   // Største skriftstørrelse, hvor overskriften kan stå på højst tre linjer.
   await p.evaluate((harLinje) => {
     const h = document.getElementById("h");
-    for (let s = harLinje ? 76 : 92; s >= 44; s -= 2) {
+    for (let s = harLinje ? 64 : 80; s >= 40; s -= 2) {
       h.style.fontSize = s + "px";
-      if (h.getBoundingClientRect().height <= s * 1.06 * (harLinje ? 2 : 3) + 2 && document.body.scrollHeight <= innerHeight) break;
+      if (h.getBoundingClientRect().height <= s * 1.06 * (harLinje ? 2 : 3) + 2 && document.querySelector(".tekst").scrollHeight <= innerHeight) break;
     }
   }, !!data.linje);
   const buf = await p.screenshot({ type: "jpeg", quality: 88 });
@@ -99,11 +110,11 @@ async function tegn(data, fil) {
 }
 
 for (const url of SIDER) {
-  manifest.sider[url] = await tegn(læs(url), ogFil(url));
+  manifest.sider[url] = await tegn({ ...læs(url), foto: delefoto(url) }, ogFil(url));
   console.log("OG:", url, "→", manifest.sider[url].fil);
 }
 // Reservebilledet (404 og den gamle adresse /og-image.png): forsidens tekst.
-manifest.reserve = await tegn(læs("/"), "/assets/img/og.jpg");
+manifest.reserve = await tegn({ ...læs("/"), foto: delefoto("/") }, "/assets/img/og.jpg");
 await browser.close();
 writeFileSync("src/_data/og.json", JSON.stringify(manifest, null, 2) + "\n");
 execSync("node scripts/build-publish.mjs", { stdio: "inherit" });
