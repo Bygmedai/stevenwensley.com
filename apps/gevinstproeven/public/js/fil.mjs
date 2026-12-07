@@ -120,6 +120,8 @@ export function flet(aaben, anden, nu, { feltnavn } = {}) {
   const payload = structuredClone(aaben.payload);
   const slettet = new Set([...payload.slettet, ...anden.payload.slettet]);
   const foer = payload.opgaver.length;
+  // De registreringer, importen fjerner, fordi den indkommende fil har slettet dem. De vises, før importen gennemføres.
+  const fjernede = payload.opgaver.filter((o) => slettet.has(o.id)).map(({ id, side, dato, medarbejder }) => ({ id, side, dato, medarbejder }));
   payload.opgaver = payload.opgaver.filter((o) => !slettet.has(o.id));
   payload.slettet = [...slettet];
   const tal = { tilfoejet: 0, uaendret: 0, slettede: 0, fjernet: foer - payload.opgaver.length };
@@ -138,7 +140,7 @@ export function flet(aaben, anden, nu, { feltnavn } = {}) {
   const pf = payloadFejl(payload);
   if (pf.length) return { ok: false, fejl: ["Registreringerne i filen passer ikke til den åbne prøve og er ikke lagt til.", ...beskrivAlle(pf, payload, feltnavn)] };
   const felter = (p) => { const { opgaver, medarbejdere, laast, aendringer, slettet: s, ...rest } = p; return kanonisk(rest); };
-  return { ok: true, proeve: { ...aaben, payload }, ...tal, konflikter, afgraensningAfviger: felter(aaben.payload) !== felter(anden.payload) };
+  return { ok: true, proeve: { ...aaben, payload }, ...tal, fjernede, konflikter, afgraensningAfviger: felter(aaben.payload) !== felter(anden.payload) };
 }
 
 // Den ansvarlige vælger den indkommende udgave af en opgave i en konflikt. Den valideres mod den åbne prøve, før den bruges.

@@ -59,10 +59,9 @@ export function side(opgaver) {
     q3: percentil(tider, 0.75),
     gennemsnit: gennemsnit(tider),
     kontrolleret: kontrolleret.length,
-    // Kvalitetskontrollens dækning (Sirius S3, målesættets regel 6): andelen af de målte opgaver, der blev kontrolleret.
-    // En registrering uden tid er ikke målt; om den er kontrolleret, siger intet om målingen (Harukis fund 2, 7/12).
-    kontrolleretMaalt: maalt.filter((o) => o.kontrolleret === true).length,
-    kontroldaekning: maalt.length ? maalt.filter((o) => o.kontrolleret === true).length / maalt.length : null,
+    // Kvalitetskontrollens dækning (Sirius S3 og R1): kontrollerede delt med alle registrerede opgaver i perioden efter
+    // indkøringen. Nævneren er fra samme population som kontrollen, ikke kun de tidsmålte opgaver.
+    kontroldaekning: opgaver.length ? kontrolleret.length / opgaver.length : null,
     fejl,
     fejlAndel: kontrolleret.length ? fejl / kontrolleret.length : null,
     gulv: { ...gulv, naaet: gulv.opgaver && gulv.medarbejdere && gulv.dage },
@@ -90,7 +89,7 @@ export function gulvTal(p) {
 // beskrevet, hvordan de kontrollerede opgaver blev valgt; ellers er kvalitetsgrundlaget utilstrækkeligt.
 export function kvalitetAf(U, M, p) {
   if (!U.kontrolleret || !M.kontrolleret) return "ikke_maalt";
-  if ((U.kontrolleretMaalt < U.maalt || M.kontrolleretMaalt < M.maalt) && !p.kvalitet.udvaelgelse.trim()) return "delvis_uden_regel";
+  if ((U.kontrolleret < U.registreret || M.kontrolleret < M.registreret) && !p.kvalitet.udvaelgelse.trim()) return "delvis_uden_regel";
   return M.fejlAndel > U.fejlAndel ? "steget" : "ikke_steget";
 }
 
@@ -126,6 +125,7 @@ export function pris(p, maaned, konklusion = "gevinst", kvalitet = "ikke_steget"
   else if (konklusion === "ingen_gevinst") prTime.grund = "ingen_positiv_gevinst";
   else if (konklusion === "tid_fejl_steget") prTime.grund = "fejl_steget";
   else if (konklusion === "tid_kvalitet_ikke_maalt") prTime.grund = kvalitet === "delvis_uden_regel" ? "kvalitet_delvis" : "kvalitet_ikke_maalt";
+  else if (konklusion === "tid_ikke_samtidig") prTime.grund = "ikke_samtidig";
   else if (!maaned) prTime.grund = "ingen_maanedlig_kapacitet";
   else if (af.sammeSomMaalingen !== true) prTime.grund = "anden_afgraensning";
   else if (!af.fra || !af.til || af.til < af.fra) prTime.grund = "ingen_prisperiode";
@@ -178,7 +178,10 @@ export function beregn(p) {
   }
 
   // Overskriften: under gulvet, ingen gevinst (nul eller negativ), en tidsforskel, der ikke kan stå alene, eller en gevinst.
-  const konklusion = !tid ? "utilstraekkeligt" : tid.prOpgave <= 0 ? "ingen_gevinst" : kvalitet === "ikke_steget" ? "gevinst" : kvalitet === "steget" ? "tid_fejl_steget" : "tid_kvalitet_ikke_maalt";
+  // R3 (Sirius 7/12): en sammenligningsgruppe uden overlap mellem de effektive måleperioder efter indkøringen er ikke en
+  // samtidig sammenligning. Tidsforskellen vises, men den står ikke som en gevinst, og der kommer ingen afledte tal.
+  const ikkeSamtidig = metodeAdvarsler(p).includes("sammenligningsgruppe_uden_samme_periode");
+  const konklusion = !tid ? "utilstraekkeligt" : tid.prOpgave <= 0 ? "ingen_gevinst" : kvalitet === "steget" ? "tid_fejl_steget" : kvalitet !== "ikke_steget" ? "tid_kvalitet_ikke_maalt" : ikkeSamtidig ? "tid_ikke_samtidig" : "gevinst";
 
   // Regel 5, Sirius A1 og S2: kapacitet pr. måned = gevinst pr. opgave × den sammenlignelige månedlige mængde i den målte
   // arbejdsgang. Kun ved en gevinst, der står alene, og kun når mængden har en kilde og gælder den målte arbejdsgang. Skønnet.

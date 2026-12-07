@@ -141,6 +141,8 @@ test("delfiler: nye opgaver lægges til uden dobbelttælling; ved konflikt behol
   // Harukis fund 7: en sletning i den indkommende fil følger med. Den ældre fil har opgaven; den nyere har slettet den.
   const u = flet(r.proeve, efterSletning, NU);
   assert.equal(u.fjernet, 1);
+  // Sirius' tillæg til §11: fletningen siger, hvilke registreringer den fjerner, så de kan vises før importen.
+  assert.deepEqual(u.fjernede.map((o) => o.id), [slettetId]);
   assert.ok(!u.proeve.payload.opgaver.some((o) => o.id === slettetId), "den slettede er væk");
   assert.ok(u.proeve.payload.slettet.includes(slettetId), "og sletningen huskes");
   // En anden prøve kan ikke lægges til.

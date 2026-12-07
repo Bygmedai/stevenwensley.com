@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { beregn, percentil, samletTid, gulvTal } from "../apps/gevinstproeven/public/js/regn.mjs";
 import { opgaveFejl, afgraensningFejl } from "../apps/gevinstproeven/public/js/validering.mjs";
 import { tomPayload, tomOpgave } from "../apps/gevinstproeven/public/js/model.mjs";
-import { maaltTekster, udenforTekst } from "../apps/gevinstproeven/public/js/resultat.mjs";
+import { maaltTekster, udenforTekst, konklusionstekst } from "../apps/gevinstproeven/public/js/resultat.mjs";
 import { serie, proeve, medPris, opgave, hverdage, gennemfoert, PERIODER } from "./gevinstproeven-data.mjs";
 
 const naer = (a, b, besked) => assert.ok(Math.abs(a - b) < 1e-9, `${besked}: ${a} ≠ ${b}`);
@@ -92,19 +92,22 @@ test("S3 · delvis kvalitetskontrol uden en beskrevet udvælgelse er et utilstr�
   assert.equal(med.konklusion, "gevinst");
 });
 
-// Harukis fund 2 (7/12): dækningen er andelen af de MÅLTE opgaver, der blev kontrolleret (målesættets regel 6).
-// En registrering uden tid er ikke målt og må ikke gøre en fuldt kontrolleret måling til «delvis uden regel».
-test("S3 · en registrering uden tid og uden kontrolsvar ændrer ikke kvalitetskontrollens dækning", () => {
+// R1 (Sirius 7/12): dækningens nævner er alle registrerede opgaver i perioden efter indkøringen, samme population som
+// kontrollen. En registrering uden tid og uden kontrolsvar er en ikke-kontrolleret opgave.
+test("R1 · en registrering uden tid og uden kontrolsvar tæller som ikke kontrolleret i dækningen", () => {
   const u = over("uden", () => [10, 2, 0]);
   const m = over("med", () => [8, 2, 0]);
   const tom = opgave("med", "2026-02-20", "A", [null, null, null], { kontrolleret: null, fejl: null });
   const r = beregn(proeve([...u, ...m, tom], medPris).payload);
   assert.equal(r.sider.med.registreret, 31);
   assert.equal(r.sider.med.maalt, 30);
-  assert.equal(r.sider.med.kontrolleretMaalt, 30);
-  assert.equal(r.sider.med.kontroldaekning, 1);
-  assert.equal(r.kvalitet, "ikke_steget");
-  assert.equal(r.konklusion, "gevinst");
+  assert.equal(r.sider.med.kontrolleret, 30);
+  assert.equal(r.sider.med.kontroldaekning, 30 / 31);
+  assert.equal(r.kvalitet, "delvis_uden_regel");
+  assert.equal(r.konklusion, "tid_kvalitet_ikke_maalt");
+  // Med en beskrevet udvælgelse står gevinsten igen.
+  const r1 = beregn(proeve([...u, ...m, tom], (p) => { medPris(p); p.kvalitet.udvaelgelse = "Alle opgaver med kendt tid"; }).payload);
+  assert.equal(r1.konklusion, "gevinst");
   // En målt opgave uden kontrol er stadig en delvis kontrol.
   const m2 = over("med", () => [8, 2, 0], (i) => (i === 0 ? { kontrolleret: false, fejl: null } : {}));
   const r2 = beregn(proeve([...u, ...m2], medPris).payload);
@@ -254,6 +257,16 @@ test("valg 3 og 8 · en sammenligningsgruppe i forskellige perioder og en tid ov
   const r = beregn(p);
   assert.deepEqual(r.advarsler, ["sammenligningsgruppe_uden_samme_periode"], "januar og februar overlapper ikke");
   assert.equal(r.overEtDoegn, 1);
+  // R3 (Sirius 7/12): uden overlap er tidsforskellen ikke en gevinst, og der kommer ingen afledte tal.
+  const u3 = beregn(proeve([...over("uden", () => [10, 2, 0]), ...over("med", () => [8, 2, 0])], (q) => { medPris(q); q.sammenligning = "comparison_group"; q.timesats = { kroner: 450, kilde: "Syntetisk" }; }).payload);
+  assert.equal(u3.konklusion, "tid_ikke_samtidig");
+  assert.equal(u3.tid.prOpgave, 2);
+  assert.equal(u3.maaned, null);
+  assert.equal(u3.vaerdisat, null);
+  assert.equal(u3.pris.prTime.beregnet, false);
+  assert.equal(u3.pris.prTime.grund, "ikke_samtidig");
+  assert.ok(konklusionstekst(u3).includes("ikke målt i samme periode"));
+  assert.ok(maaltTekster(u3).some(([x]) => x.startsWith("Tidsforskel pr. opgave")));
   p.perioder.uden = { fra: "2026-02-09", til: "2026-02-27" };
   assert.deepEqual(beregn(p).advarsler, [], "samme periode efter indkøringen");
   p.sammenligning = "before_after";

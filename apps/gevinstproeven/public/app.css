@@ -114,7 +114,7 @@ td.ok{color:var(--ok);font-weight:600}
 .eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:0 0 6px}
 .rs-meta{color:var(--mut);font-size:14px}
 .rs-konklusion{border-left:4px solid var(--bronze);background:var(--flade);padding:10px 14px;margin:12px 0;font-weight:500}
-.rs-konklusion.k-utilstraekkeligt,.rs-konklusion.k-ingen_gevinst,.rs-konklusion.k-tid_fejl_steget,.rs-konklusion.k-tid_kvalitet_ikke_maalt{border-left-color:var(--adv)}
+.rs-konklusion.k-utilstraekkeligt,.rs-konklusion.k-ingen_gevinst,.rs-konklusion.k-tid_fejl_steget,.rs-konklusion.k-tid_kvalitet_ikke_maalt,.rs-konklusion.k-tid_ikke_samtidig{border-left-color:var(--adv)}
 .rs-to{display:grid;grid-template-columns:1fr;gap:0 24px}
 .rs-tabel{border-collapse:collapse;width:100%;font-size:14px}
 .rs-tabel th,.rs-tabel td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}

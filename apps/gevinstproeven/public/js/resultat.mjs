@@ -31,6 +31,7 @@ export function konklusionstekst(r) {
   const kortere = `Med AI tog en opgave i gennemsnit ${tal(g)} minutter kortere tid end uden, når al tiden er talt med`;
   if (r.konklusion === "gevinst") return `${kortere}, og andelen af fejl steg ikke.`;
   if (r.konklusion === "tid_fejl_steget") return `${kortere}, men andelen af fejl steg fra ${pct(U.fejlAndel)} til ${pct(M.fejlAndel)}. Tidsforskellen står derfor ikke alene som en gevinst.`;
+  if (r.konklusion === "tid_ikke_samtidig") return `${kortere}, men sammenligningsgruppen er ikke målt i samme periode som gruppen med AI. Tidsforskellen står derfor ikke alene som en gevinst, og der regnes ingen afledte tal.`;
   if (r.kvalitet === "delvis_uden_regel") return `${kortere}, men kun en del af opgaverne er kontrolleret, og det er ikke beskrevet, hvordan de blev valgt. Tidsforskellen står derfor ikke alene som en gevinst.`;
   return `${kortere}, men kvaliteten er ikke målt på begge sider. Tidsforskellen står derfor ikke alene som en gevinst.`;
 }
@@ -95,7 +96,7 @@ export function forbehold(r) {
   return [
     "Prøven viser ikke en årsagseffekt.",
     "Prøven måler fejl efter jeres egne kriterier, ikke kvaliteten for borgeren.",
-    "Kvartilerne beskriver, hvor forskellige opgaverne er. De er ikke usikkerheden på gevinsten.",
+    "Kvartilerne beskriver, hvor forskellige opgaverne er. De er ikke usikkerheden på resultatet.",
     `Gulvet (${GULV.opgaver} opgaver, ${GULV.medarbejdere} medarbejdere og ${GULV.dage} dage pr. side) er et praktisk minimum, ikke en statistisk garanti.`,
     r.maaned ? `Kapaciteten pr. måned er en omregning af målingen med AI${r.sider.med.fra ? ` (${kortPeriode(r.sider.med.fra, r.sider.med.til)})` : ""}, ikke en måling over en måned eller et år.` : null,
     "Tiden er ikke omregnet til en kontant besparelse. Der er ingen lønbesparelse, ROI eller tilbagebetalingstid.",
@@ -109,6 +110,7 @@ const PRISGRUND = {
   fejl_steget: "Fejlene steg, så tidsforskellen står ikke alene som en gevinst.",
   kvalitet_ikke_maalt: "Kvaliteten er ikke målt på begge sider, så tidsforskellen står ikke alene som en gevinst.",
   kvalitet_delvis: "Kun en del af opgaverne er kontrolleret uden en beskrevet udvælgelse, så tidsforskellen står ikke alene som en gevinst.",
+  ikke_samtidig: "Sammenligningsgruppen er ikke målt i samme periode, så tidsforskellen står ikke alene som en gevinst.",
   anden_afgraensning: "Det er ikke angivet, at prisen gælder den samme organisatoriske enhed og arbejdsgang, som er målt.",
   periode_daekker_ikke_maalingen: "Prisens periode dækker ikke perioden med AI.",
   kun_engangsudgifter: "De kendte beløb er engangsudgifter, og de står for sig.",
@@ -158,7 +160,7 @@ export function resultatside(proeve, r, sum) {
           raekke("Typisk opgave (median)", minutter(U.median), minutter(M.median), maerkTal(U.median ?? M.median, "beregnet")),
           raekke("Variation (25.–75. percentil)", U.q1 === null ? "ikke målt" : `${tal(U.q1)}–${tal(U.q3)} min.`, M.q1 === null ? "ikke målt" : `${tal(M.q1)}–${tal(M.q3)} min.`, maerkTal(U.q1 ?? M.q1, "beregnet")),
           raekke("Gennemsnitlig samlet tid", minutter(U.gennemsnit), minutter(M.gennemsnit), maerkTal(U.gennemsnit ?? M.gennemsnit, "beregnet")),
-          raekke("Kontrolleret af de målte", `${U.kontrolleretMaalt} af ${U.maalt} (${pct(U.kontroldaekning)})`, `${M.kontrolleretMaalt} af ${M.maalt} (${pct(M.kontroldaekning)})`, maerke("målt")),
+          raekke("Kontrolleret", `${U.kontrolleret} af ${U.registreret} (${pct(U.kontroldaekning)})`, `${M.kontrolleret} af ${M.registreret} (${pct(M.kontroldaekning)})`, maerke("målt")),
           raekke("Fejl blandt kontrollerede", `${U.fejl} af ${U.kontrolleret} (${pct(U.fejlAndel)})`, `${M.fejl} af ${M.kontrolleret} (${pct(M.fejlAndel)})`, maerke(U.kontrolleret && M.kontrolleret ? "beregnet" : "ikke målt")))),
       h("p", { class: "lille" }, `Med AI efter indkøringen: ${TILSTANDE.map((t) => `${smaat(t.navn)} ${r.tilstande[t.kode]}`).join(" · ")}${r.tilstandMangler ? ` · uden tilstand ${r.tilstandMangler}` : ""}. Indkøringen: ${r.indkoering.registreret} registreringer, ikke med i målingen. `, maerke("målt")),
       advarsler(r).map((t) => h("p", { class: "lille advar-l" }, t))),
@@ -210,9 +212,9 @@ export function grundlag(proeve, r) {
         tr("Gennemsnit", minutter(U.gennemsnit), minutter(M.gennemsnit)),
         tr("Kontrollerede opgaver og fejl", `${U.kontrolleret} og ${U.fejl}`, `${M.kontrolleret} og ${M.fejl}`)))),
     h("h3", {}, "Følsomhed"),
-    r.foelsomhed ? h("div", {}, h("p", { class: "intro" }, "Gevinsten pr. opgave, når én medarbejders registreringer ad gangen lades ude på begge sider. Intet slettes fra hovedresultatet."),
+    r.foelsomhed ? h("div", {}, h("p", { class: "intro" }, `${r.konklusion === "gevinst" ? "Gevinsten" : "Tidsforskellen"} pr. opgave, når én medarbejders registreringer ad gangen lades ude på begge sider. Intet slettes fra hovedresultatet.`),
       h("div", { class: "rul", tabindex: "0", role: "region", "aria-label": "Følsomhed" }, h("table", { class: "tabel smal" },
-        h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "Uden medarbejder"), h("th", { scope: "col" }, "Gevinst pr. opgave"), h("th", { scope: "col" }, "Fortegnet skifter"))),
+        h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "Uden medarbejder"), h("th", { scope: "col" }, r.konklusion === "gevinst" ? "Gevinst pr. opgave" : "Tidsforskel pr. opgave"), h("th", { scope: "col" }, "Fortegnet skifter"))),
         h("tbody", {}, r.foelsomhed.map((x) => h("tr", {}, h("th", { scope: "row" }, x.medarbejder), h("td", { class: "tal" }, x.prOpgave === null ? "kan ikke beregnes" : `${tal(x.prOpgave, 2)} min.`), h("td", {}, x.skifter === null ? "–" : x.skifter ? "ja" : "nej")))))),
       h("p", {}, r.foelsomhed.some((x) => x.skifter) ? `Fortegnet skifter, når ${liste(r.foelsomhed.filter((x) => x.skifter).map((x) => x.medarbejder))} lades ude. Resultatet hviler derfor på få medarbejdere.` : "Fortegnet skifter ikke, når én medarbejder ad gangen lades ude.")) : h("p", { class: "intro" }, "Ikke beregnet, fordi gulvet ikke er nået."),
     h("h3", {}, "Prisen"),
@@ -226,10 +228,11 @@ export function grundlag(proeve, r) {
     h("ul", { class: "regler" },
       h("li", {}, "Samlet tid pr. opgave = udførelse + kontrol + genarbejde, regnet på hver registrering. Mangler én af de tre, er opgaven ikke målt."),
       h("li", {}, "Median og kvartiler efter én fast regel: lineær interpolation mellem de to nærmeste rangpladser (som PERCENTIL.MEDTAG i et regneark)."),
-      h("li", {}, "Kapacitetsgevinst pr. opgave = gennemsnitlig samlet tid uden AI minus med AI. Alle opgaver med AI efter indkøringen tæller, også fravalg og genstarter."),
+      h("li", {}, `${r.konklusion === "gevinst" ? "Kapacitetsgevinst" : "Tidsforskel"} pr. opgave = gennemsnitlig samlet tid uden AI minus med AI. Alle opgaver med AI efter indkøringen tæller, også fravalg og genstarter.`),
       h("li", {}, `Under gulvet (${GULV.opgaver} målte opgaver, ${GULV.medarbejdere} medarbejdere og ${GULV.dage} arbejdsdage pr. side) beregnes gevinst, omregning, følsomhed og pris pr. time ikke.`),
       h("li", {}, "Fejl er antal og andel blandt de opgaver, der faktisk blev kontrolleret. Stiger fejlene, eller mangler kvaliteten, står tiden ikke alene som en gevinst."),
-      h("li", {}, "Kvalitetskontrollens dækning er andelen af de målte opgaver, der blev kontrolleret. Er kun en del kontrolleret, skal udvælgelsen være beskrevet."),
+      h("li", {}, "Kvalitetskontrollens dækning er andelen af de registrerede opgaver i perioden efter indkøringen, der blev kontrolleret. Er kun en del kontrolleret, skal udvælgelsen være beskrevet."),
+      h("li", {}, "Ved en sammenligningsgruppe skal perioden uden AI og perioden med AI efter indkøringen overlappe. Gør de ikke, vises tidsforskellen, men ingen afledte tal."),
       h("li", {}, "Pris pr. frigjort time regnes kun, når konklusionen er en gevinst, og kapaciteten pr. måned kendes. Prisen skal gælde samme organisatoriske enhed og arbejdsgang som målingen, og prisperioden skal dække perioden med AI. Kun løbende prisdele med kendt beløb tæller, og de skal gælde prisperioden og have samme beløbstype og momsgrundlag. Projekttid, der er talt med andetsteds, tæller ikke. Engangsudgifter står for sig.")));
 }
 

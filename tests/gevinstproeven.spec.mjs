@@ -264,6 +264,29 @@ test("en slettet opgave kommer ikke igen med en delfil, og en tæller viser tegn
   await expect(page.locator("#f-anvendelse-loesning")).toHaveAttribute("maxlength", "60");
 });
 
+test("tillæg til §11 · den ansvarlige ser de registreringer, en import fjerner, og kan sige nej", async ({ page }) => {
+  const pr = gennemfoert();
+  await aabn(page, pr);
+  const del = structuredClone(pr);
+  const [vaek] = del.payload.opgaver.splice(0, 1);
+  del.payload.slettet = [...del.payload.slettet, vaek.id];
+  const antal = `${pr.payload.opgaver.length} registrerede opgaver`;
+  // Nej: intet ændres.
+  let tekst = "";
+  page.once("dialog", async (d) => { tekst = d.message(); await d.dismiss(); });
+  await page.locator("#laeg-til-input").setInputFiles(await fil(del));
+  await expect(page.locator("#besked")).toContainText("Intet er lagt til. Den åbne prøve er uændret.");
+  expect(tekst).toContain("Den indkommende fil har slettet 1 registrering, som findes i den åbne prøve:");
+  expect(tekst).toContain(`· ${vaek.dato}, ${vaek.side === "med" ? "med" : "uden"} AI, medarbejder ${vaek.medarbejder}`);
+  await expect(page.locator(".fakta")).toContainText(antal);
+  expect((await laesFil(await hentFil(page))).proeve.payload.opgaver.some((o) => o.id === vaek.id)).toBe(true);
+  // Ja: registreringen fjernes.
+  page.once("dialog", (d) => d.accept());
+  await page.locator("#laeg-til-input").setInputFiles(await fil(del));
+  await expect(page.locator(".fakta")).toContainText(`${pr.payload.opgaver.length - 1} registrerede opgaver`);
+  expect((await laesFil(await hentFil(page))).proeve.payload.opgaver.some((o) => o.id === vaek.id)).toBe(false);
+});
+
 test("A3 · en opgave uden for sin måleperiode bevares, udelades af beregningen og siges ved importen, ved prøven og på resultatsiden", async ({ page }) => {
   const pr = gennemfoert();
   pr.payload.opgaver[0].dato = "2026-02-10"; // en opgave uden AI dateret i perioden med AI
