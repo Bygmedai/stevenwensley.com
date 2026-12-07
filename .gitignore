@@ -9,3 +9,4 @@ _site/
 # Playwright local run artifacts
 test-results/
 playwright-report/
+apps/gevinstproeven/dist/

@@ -8,7 +8,7 @@ description: "Seks programmer i finans, pharma, telekommunikation og offentlig i
     Teksten er et udkast til Stevens ja i PR'en. Casene, karrierelinjen og certificeringerne kommer fra Stevens CV'er (PDF-udgaverne 2026, Stevens valg 30/11). -#}
 {%- from "case.njk" import fremhaevet, raekke -%}
 <div class="hero"><div class="w top-p"><div><span class="eyebrow">Programledelse og PMO</span><h1>Komplekse programmer i finans, pharma og den offentlige sektor.</h1>
-<p class="lead">Jeg skaber overblik og styring, når mange teams, leverandører og lande skal levere i samme rækkefølge: i finans, pharma, telekommunikation og offentlig infrastruktur.</p>
+<p class="lead">Jeg skaber overblik og styring, når mange teams, leverandører og lande skal levere i den rigtige rækkefølge: i finans, pharma, telekommunikation og offentlig infrastruktur.</p>
 <div class="acts"><a class="btn" href="{{ site.cta.url }}">{{ site.cta.text }}</a></div></div>
 {#- BYG-1408 (Sirius' gennemgang af #132 og 30/11): tre dokumenterede størrelser af forskellig art som separate mål med hver sin sammenhæng, aldrig som søjler eller en sum. Hvert mål linker synligt til sin case. -#}
 <ul class="maal" aria-label="Tre resultater og størrelser fra casene">{% for t in cases.noegletal %}<li><a class="maal-a" href="#{{ t.case }}"><span class="maal-v">{{ t.vaerdi }}{% if t.efter %} <span class="maal-e">{{ t.efter }}</span>{% endif %}</span><span class="maal-t">{{ t.tekst }}</span><span class="maal-l">Se casen</span></a></li>{% endfor %}</ul></div></div>

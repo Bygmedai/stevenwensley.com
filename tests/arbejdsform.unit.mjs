@@ -51,8 +51,8 @@ test("forsiden viser begge spor i kort form: trinnavn og leverance i rækkefølg
   }
   assert.ok(h.indexOf('id="arbejdsform-programledelse"') < h.indexOf('id="arbejdsform-ai"'));
   const sektion = h.indexOf('<section id="arbejdsform" class="mork">');
-  assert.ok(sektion > 0 && sektion < h.indexOf("<h2>Mennesket bag</h2>"));
-  assert.match(h.slice(sektion, h.indexOf("</section>", sektion)), /<div class="acts mork-k"><a class="btn" href="\/kontakt\/">Lad os tale<\/a>/);
+  assert.ok(sektion > 0 && sektion < h.indexOf("<h2>Hvem jeg er</h2>"));
+  assert.match(h.slice(sektion, h.indexOf("</section>", sektion)), /<div class="acts mork-k"><a class="btn" href="\/kontakt\/">Tal med mig<\/a>/);
 });
 
 // Hver dør har sit eget spor fuldt ud, på tværs (Sirius 30/11), under ankeret #arbejdsform, som forsidens link peger på.

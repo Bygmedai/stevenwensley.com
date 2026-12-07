@@ -17,7 +17,7 @@
       "case": "banedanmark",
       "vaerdi": "16 teams",
       "efter": "i 4 lande",
-      "tekst": "Et kritisk program i krise for Banedanmark, hvor leveranceplanen blev genvundet."
+      "tekst": "Et kritisk program i krise for Banedanmark, hvor leveranceplanen kom på sporet igen."
     },
     {
       "case": "nne",
@@ -31,9 +31,9 @@
       "id": "nuuday",
       "sector": "Telekommunikation",
       "title": "Nuuday / TDC Group",
-      "context": "Transition af mainframe og datacenter fra KMD til Kyndryl, med mainframe, midrange og cloud hos flere leverandører.",
+      "context": "Fra KMD til Kyndryl, med mainframe, midrange og cloud hos flere leverandører.",
       "responsibility": "Ledede transitionen som senior transition manager: afhængigheder og deadlines i én plan, leverandørerne koordineret og status til styregruppen.",
-      "scale": "Budget på 33 mio. kr. og over 50 tekniske ressourcer hos flere leverandører med skrappe SLA-krav.",
+      "scale": "Budget på 33 mio. kr. og over 50 specialister hos flere leverandører med skrappe SLA-krav.",
       "duration": "12 måneder (2024)",
       "outcome": "Leveret 6 mio. kr. under budget.",
       "source": {
@@ -50,7 +50,7 @@
       "responsibility": "Hentet ind for at redde programmet: omstrukturerede teamene, genetablerede styring og rapportering og indførte krisestyring.",
       "scale": "16 teams i 4 lande.",
       "duration": "6 måneder (2020–2021)",
-      "outcome": "Leveranceplanen blev genvundet, og ledelsens tillid til programmet blev genopbygget.",
+      "outcome": "Leveranceplanen kom på sporet igen, og ledelsen fik tilliden til programmet tilbage.",
       "source": {
         "type": "cv",
         "reference": "CV (PDF-udgaverne 2026: «Projektleder Mainframe Migration», «Delivery Coordinator» og «PMO Lead Finans»): Tata Consultancy Services, Senior Program Manager — Turnaround, sep. 2020–feb. 2021: «rescue a failing critical programme for Banedanmark», «Restructured 16 teams across 4 countries», «recovered the delivery timeline», «rebuilt stakeholder confidence at executive level». Steven 30/11 2026: Banedanmark, ikke DSB.",
@@ -62,7 +62,7 @@
       "sector": "Pharma · GxP",
       "title": "NNE (Novo Nordisk Engineering)",
       "context": "Infrastrukturtransition i et fuldt GxP-reguleret pharmamiljø med SCADA-, MES- og PAS-X-systemer.",
-      "responsibility": "Ledede transitionen fra ende til anden, også leverandørskiftet, med EU GMP Annex 11 og GAMP 5 overholdt og runbooks valideret efter CSV.",
+      "responsibility": "Ledede hele transitionen, også leverandørskiftet, med EU GMP Annex 11 og GAMP 5 overholdt og runbooks valideret efter CSV.",
       "scale": "Alle produktionskritiske systemer i et GxP-reguleret miljø.",
       "duration": "7 måneder (2023)",
       "outcome": "Nul uplanlagt nedetid på de produktionskritiske systemer under transitionen.",
@@ -121,8 +121,8 @@
   "karriere": [
     {
       "periode": "2026–",
-      "kunde": "Bygmedai",
-      "rolle": "Stifter og leder af AI-understøttet levering i egen virksomhed.",
+      "kunde": "BygMedAI",
+      "rolle": "Stifter. Leder AI-agenter, der blandt andet bygger AI-overblikket.",
       "case": null,
       "source": {
         "type": "cv",

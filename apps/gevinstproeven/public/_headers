@@ -1,0 +1,11 @@
+# Gevinstprøven på proeven.stevenwensley.com (BYG-1507). Sitets src/_headers gælder ikke her og kopieres ikke:
+# den tillader Cloudflare Web Analytics. Redskabet må ingen netværkskald lave (Sirius' afgørelse A, 6/12 2026).
+# CSP'en er Sirius' ordret. tests/gevinstproeven-app.unit.mjs holder den fast, og browserprøven læser den som rigtig header.
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none';
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  X-Robots-Tag: noindex
+  Cache-Control: no-cache

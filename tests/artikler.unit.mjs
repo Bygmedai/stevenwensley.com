@@ -84,3 +84,10 @@ test("ingen artikel viser en liste to gange: som afsnit og som liste", () => {
     }
   }
 });
+
+// Steven 7/12 2026 kl. 11.39 (BYG-1516): erfaringen står som «siden 2006», ikke som et antal år. «Tyve år» i «Boblen» handler
+// om techselskaberne og står med bogstaver; den rammes ikke.
+test("artiklerne siger «siden 2006» om Stevens erfaring, ikke et antal år", () => {
+  for (const a of artikler) assert.doesNotMatch(read(a.permalink.slice(1) + "index.html").replace(/<[^>]+>/g, " "), /\b(18|20) år(s erfaring| med)?\b/, a.permalink);
+  for (const s of ["ai-arbejder-mens-vi-sover", "hvad-skete-der-med-de-offentlige-ai-projekter", "hvem-ejer-den-tid-ai-frigoer"]) assert.match(read(`artikler/${s}/index.html`), /siden 2006/, s);
+});

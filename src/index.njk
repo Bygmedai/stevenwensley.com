@@ -19,21 +19,21 @@ description: "Jeg følger, hvad 178 myndigheder skriver om AI, og hjælper leder
 {#- Bevisbjælken: punkterne og deres kilder står i src/_data/beviser.json. Kilderne vises ikke. -#}
 <section class="bevis" aria-label="Erfaring i korte træk"><div class="w"><ul>{% for p in beviser.punkter %}<li>{{ p.tekst }}</li>{% endfor %}</ul></div></section>
 {#- KLADDE 6/12: gevinsthullet fra AI-overblikkets kildesamling (src/_data/overblikket.json). Kræver Stevens ja til BYG-1410. Tallene står altid med dato og forbehold. -#}
-<section class="hul" aria-labelledby="hul-t"><div class="w"><span class="eyebrow">Fra AI-overblikket</span><h2 id="hul-t">Mange forventer en gevinst. Få har opgjort den.</h2>
+<section class="hul" aria-labelledby="hul-t"><div class="w"><span class="eyebrow">Fra AI-overblikket</span><h2 id="hul-t">Få har opgjort den gevinst, de forventer</h2>
 <div class="hul-g"><div><p class="tal-v">{{ o.forventet }}</p><p>myndigheder har en forventet gevinst fra AI i deres egne dokumenter.</p></div><div><p class="tal-v">{{ o.maalt }}</p><p>{% if o.maalt == 1 %}myndighed har{% else %}myndigheder har{% endif %} opgjort effekten med tal. {% if o.maaltOekonomi == 0 %}Ingen{% else %}{{ o.maaltOekonomi }}{% endif %} har opgjort en økonomisk gevinst.</p></div></div>
-<p class="micro">Blandt {{ o.myndigheder }} myndigheder i <a href="{{ o.kildeUrl }}">AI-overblikkets kildesamling</a> pr. {{ o.aflaest }}, efter en anden læsers godkendelse. At en kilde mangler, betyder ikke, at myndigheden ikke måler.</p>
+<p class="micro">Blandt {{ o.myndigheder }} myndigheder i <a href="{{ o.kildeUrl }}">AI-overblikkets kildesamling</a> pr. {{ o.aflaest }}. Kun fund, som en anden læser har godkendt, tæller med. At en kilde mangler, betyder ikke, at myndigheden ikke måler.</p>
 <p class="mt"><a href="/saadan-kan-jeg-hjaelpe/#gevinstgennemgang">Har I en gevinst i budgettet? Se Gevinstgennemgangen →</a></p></div></section>
 {#- BYG-1406 og BYG-1408: tre af casene fra src/_data/cases.json (listen «forside»). Den første står stort med sit nøgletal; de to andre som rækker. Alle seks står på /programledelse/. -#}
 {%- from "case.njk" import fremhaevet, raekke %}
-<section class="erfaring"><div class="w"><span class="eyebrow">01 · Erfaring</span><h2>Programmer, jeg har haft ansvar i</h2>
+<section class="erfaring"><div class="w"><span class="eyebrow">01 · Erfaring</span><h2>Programmer, jeg har haft ansvar for</h2>
 <div class="cases">{% for id in cases.forside %}{% for c in cases.cases %}{% if c.id == id %}{% set tal = null %}{% for t in cases.noegletal %}{% if t.case == id %}{% set tal = t %}{% endif %}{% endfor %}{% if id == cases.fremhaevet %}{{ fremhaevet(c, tal, "h3", false) }}{% else %}{{ raekke(c, false, "h3") }}{% endif %}{% endif %}{% endfor %}{% endfor %}</div>
 {#- Sirius 30/11: en kontaktvej lige efter casene, så en rekrutterer ikke skal helt til bunden. -#}
 <div class="acts mt efter-cases"><a href="/programledelse/">Se alle seks programmer, karrieren og certificeringerne →</a><a class="btn" href="{{ site.cta.url }}">{{ site.cta.text }}</a></div></div></section>
 
 <section class="alt"><div class="w"><span class="eyebrow">02 · AI som ledelsesopgave</span><h2>Her bliver AI en ledelsesopgave</h2><div class="g3">
-<div class="card"><h3>Licensen er købt. Forandringen mangler.</h3><p>At give medarbejderne adgang er begyndelsen. Hvad skal de gøre anderledes, og hvilke opgaver kan I nu løse, som I før måtte lade ligge?</p></div>
-<div class="card"><h3>Besparelsen står i budgettet. Nogen skal levere den.</h3><p>En forventet besparelse skal omsættes til en ændret arbejdsgang. Hvem har ansvaret for, at den hænger sammen — også efter licenser, oplæring og drift er betalt?</p><p class="mt"><a href="/saadan-kan-jeg-hjaelpe/#gevinstgennemgang">Se Gevinstgennemgangen →</a></p></div>
-<div class="card"><h3>Hvem bestemmer, hvad der er godt nok?</h3><p>Når AI leverer et udkast, skal nogen kunne bedømme det. Hvis fagpersonen mangler tid, indsigt eller mandat til at sige nej, er kontrollen mest en underskrift.</p></div></div>{% if hylde.proevSelv %}
+<div class="card"><h3>Efter licensen kommer arbejdet</h3><p>Når medarbejderne har fået adgang, skal I beslutte, hvad de skal gøre anderledes, og hvilke opgaver I nu kan løse, som I før måtte lade ligge.</p></div>
+<div class="card"><h3>Besparelsen kræver en ny arbejdsgang</h3><p>Et beløb i budgettet bliver først en besparelse, når nogen ændrer arbejdet. Nogen skal have ansvaret for, at regnestykket holder, også når licenser, oplæring og drift er betalt.</p><p class="mt"><a href="/saadan-kan-jeg-hjaelpe/#gevinstgennemgang">Se Gevinstgennemgangen →</a></p></div>
+<div class="card"><h3>Nogen skal kunne sige nej</h3><p>Når AI leverer et udkast, skal nogen kunne bedømme det. Hvis fagpersonen mangler tid, indsigt eller mandat til at sige nej, er kontrollen mest en underskrift.</p></div></div>{% if hylde.proevSelv %}
 <p class="mt"><a class="btn ghost" href="/saadan-kan-jeg-hjaelpe/#proev-selv">Prøv selv</a></p>{% endif %}</div></section>
 
 
@@ -42,16 +42,16 @@ description: "Jeg følger, hvad 178 myndigheder skriver om AI, og hjælper leder
 <ul class="qs">
 <li>Hvem ejer den tid, AI frigør?<span class="qd">Bedre service, nye opgaver eller en besparelse? Beslut det, før den sparede tid bliver opslugt af den næste opgave i indbakken.</span></li>
 <li>Hvem skriver under, når maskinen har lavet arbejdet?<span class="qd">En underskrift er kun en kontrol, hvis den ansvarlige kan gennemskue arbejdet og afvise resultatet. Ellers har I placeret et navn under maskinens vurdering.</span></li>
-<li>Hvem lærer de nye at dømme?<span class="qd">Hvis AI overtager de opgaver, man før lærte faget på, skal I skabe andre veje til erfaring. Ellers kan I spare på arbejdet og miste evnen til at bedømme det.</span></li>
+<li>Hvem lærer de nye at dømme?<span class="qd">Hvis AI overtager de opgaver, man før lærte faget på, skal I skabe andre veje til erfaring. Uden dem mister I evnen til at bedømme arbejdet.</span></li>
 </ul></div>
 {#- Eksemplet med tal (S647): tallene står i src/_data/eksempel.json og er afskrevet fra AI-overblikket. Ingen scripts; svævetekst via <title>, og tallene står også som tabel. -#}
 {%- set e = eksempel -%}{%- set px = 190 / e.skalaMax -%}{%- set y0 = 220 -%}
 {#- BYG-1405: figuren får sin egen overskrift. BYG-1219 og BYG-1217: linjen om AI-overblikket og månedsbriefet (Steven 21/11: to links, én linje) står nu her ved eksemplet, som bygger på overblikket; toppen har kun én lille linje. Intet tal fra høsten her; et tal kommer først med fra en frossen udgave (CLAUDE.md § 2). -#}
 <div class="w eks-w"><h2>Et eksempel fra en rigtig kommune</h2>
-<p class="intro">Høje-Taastrup har skrevet en forventet besparelse fra AI ind i sit budgetforslag. Kommunen er en af tre i analysen <a href="/analyser/gevinsten-staar-i-budgettet/">Budgettet regner med AI. Hvem leverer gevinsten?</a></p>
+<p class="intro">Høje-Taastrup har skrevet en forventet besparelse fra AI ind i sit budgetforslag. Kommunen er en af tre i min <a href="/analyser/gevinsten-staar-i-budgettet/">analyse af kommunernes AI-budgetter</a>.</p>
 {%- from "maanedsbrief.njk" import tilmeld with context %}
-<p class="micro">Bygger på <a href="{{ site.overblik }}">AI-overblikket</a> om AI i det offentlige i Danmark, med kilden ved hvert tal. {{ tilmeld("Få månedens ændringer på mail") }}</p>
-<div class="eks"><div><h3>Besparelsen er tegnet ind. Arbejdet skal følge efter.</h3>
+<p class="micro">Bygger på <a href="{{ site.overblik }}">AI-overblikket</a> over det offentlige Danmark, med kilden ved hvert tal. {{ tilmeld("Få månedens ændringer på mail") }}</p>
+<div class="eks"><div><h3>Høje-Taastrup regner med færre stillinger</h3>
 <p>Høje-Taastrups ØU10-forslag regner med en årlig investering på {{ e.investeringLabel }} mio. kr. i AI. Samtidig regner det med at nedlægge {{ e.aar[0].stillinger }} stillinger i {{ e.aar[0].aar }}, stigende til {{ e.aar[3].stillinger }} i {{ e.aar[3].aar }}.</p>
 <p>Figuren viser en forventning til økonomien. At få den til at holde kræver beslutninger om opgaver, bemanding og opfølgning.</p>
 <p class="mt"><a href="{{ e.overblikUrl }}">Se budgetforslaget og kilderne →</a></p></div>
@@ -70,18 +70,18 @@ description: "Jeg følger, hvad 178 myndigheder skriver om AI, og hjælper leder
 {#- BYG-1407: arbejdsformen, fire trin pr. dør (src/_data/arbejdsform.json). Sirius' designnote, afsnit 2: «03 arbejdsform» før «04 mennesket bag». -#}
 {%- from "arbejdsform.njk" import spor %}
 <section id="arbejdsform" class="mork"><div class="w"><span class="eyebrow">03 · Arbejdsform</span><h2>Hvad der sker, når I tager kontakt</h2>
-<p class="intro">Fire trin for hver dør, og hvad I står med efter hvert trin. Hele forløbet står på dørens egen side.</p>
+<p class="intro">Fire trin i hver ydelse, og hvad I står med efter hvert trin. Hele forløbet står på ydelsens egen side.</p>
 {#- Sirius 30/11: forsiden viser kun trinnavn og leverance; den fulde arbejdsform står på /programledelse/ og /saadan-kan-jeg-hjaelpe/. Kontakten følger lige efter. -#}
 <div class="spor2">{% for s in arbejdsform.spor %}{{ spor(s, "h3", true, "kort") }}{% endfor %}</div>
 <div class="acts mork-k"><a class="btn" href="{{ site.cta.url }}">{{ site.cta.text }}</a><p class="micro">Første samtale: 30 minutter. Gratis.</p></div></div></section>
 
 {#- BYG-1405: «Historiker. Digter. Programleder.» står nu under navnet i toppen; om-afsnittet får det stående portræt. -#}
-<section class="alt"><div class="w g2"><figure class="pt"><img src="/assets/img/steven-staaende.jpg" width="341" height="512" alt="Steven Wensley stående i lyseblå skjorte og jeans" loading="lazy"></figure><div><span class="eyebrow">04 · Om Steven</span><h2>Mennesket bag</h2><p>Jeg er historiker fra Københavns Universitet, digter som T.K. Bars og har 20 års erfaring med IT-programmer. Jeg leder selv arbejde med AI-agenter i BygMedAI og bygger AI-overblikket over det offentlige Danmark.</p>
+<section class="alt"><div class="w g2"><figure class="pt"><img src="/assets/img/steven-staaende.jpg" width="341" height="512" alt="Steven Wensley stående i lyseblå skjorte og jeans" loading="lazy"></figure><div><span class="eyebrow">04 · Om Steven</span><h2>Hvem jeg er</h2><p>Jeg er historiker fra Københavns Universitet, digter som T.K. Bars og har arbejdet med IT-projekter og programmer siden 2006. Jeg leder selv AI-agenter i BygMedAI og bygger AI-overblikket over det offentlige Danmark.</p>
 <p><a href="{{ site.linkedin }}">Se anbefalingerne fra blandt andre NNIT, TCS og Nordea på LinkedIn.</a></p>
 <dl class="kv">
 <div><dt>Hvad bygger det på?</dt><dd>Jeg undersøger belægget, før et velformuleret svar bliver til en beslutning.</dd></div>
 <div><dt>Hvad mener I egentlig?</dt><dd>Jeg går efter de ord, som alle kan nikke til, fordi ingen har sagt præcist, hvad de betyder.</dd></div>
-<div><dt>Hvem får det til at ske?</dt><dd>Jeg har arbejdet med ansvar, leverandører og afhængigheder i 20 år. En beslutning skal kunne overleve mødet, hvor den blev truffet.</dd></div>
+<div><dt>Hvem får det til at ske?</dt><dd>Jeg har arbejdet med ansvar, leverandører og afhængigheder siden 2006. En beslutning skal kunne overleve mødet, hvor den blev truffet.</dd></div>
 </dl>
 <p class="mt"><a href="/om-mig/">Mød mig →</a></p></div></div></section>
 

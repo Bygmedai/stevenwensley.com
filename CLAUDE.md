@@ -7,7 +7,7 @@ meta:
   repo: Bygmedai/stevenwensley.com
   sprog: dansk
   ændring_kræver: [Stevens godkendelse]
-  version: v1.1 (2026-11-30): designbeskrivelsen i §5 efter BYG-1408; v1 (2026-11-15)
+  version: v1.2 (2026-12-06): Gevinstprøvens redskab i §5 (BYG-1507); v1.1 (2026-11-30): designbeskrivelsen i §5 efter BYG-1408; v1 (2026-11-15)
 ```
 
 ## 1. Hvad sitet er
@@ -58,6 +58,9 @@ design:     «Blæk, papir og bronze» (BYG-1408): blæk #19212B, papir #F5F1E8,
             Farver og kontraster står i src/assets/css/tokens.css og prøves i tests/visuelt.unit.mjs
 skrift:     Inter til brødtekst og Source Serif 4 til overskrifter og store tal, begge selvhostet (src/assets/fonts/)
 scripts:    ingen scripts og ingen serverfunktioner i siderne; menuen virker uden JavaScript
+redskab:    apps/gevinstproeven/ er Gevinstprøvens redskab på proeven.stevenwensley.com (BYG-1507): eget Pages-projekt, egen
+            _headers med connect-src 'none', JavaScript uden afhængigheder og uden netværk. Reglen om ingen scripts gælder
+            stadig sitet i src/. Regnereglerne følger docs/gevinstproeven/MAALESAET.md; se apps/gevinstproeven/README.md
 billeder:   AI-billeder mærkes med én linje i foden på alle sider: «Nogle billeder på sitet er lavet med AI.» Ingen mærketekst ved
             det enkelte billede (Steven 7/12 2026). Steven vises kun på rigtige fotos.
 adresser:   alle gamle adresser viderestilles i src/_redirects; slet ingen uden Stevens ja
