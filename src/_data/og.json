@@ -115,10 +115,10 @@
     },
     "/artikler/groen-paa-ingenting/": {
       "fil": "/assets/img/og-artikler-groen-paa-ingenting.jpg",
-      "overskrift": "Grøn på ingenting: Den brutale sandhed om at bygge en autonom AI-softwarefabrik",
+      "overskrift": "Grøn på ingenting: Otte måneder med en AI-softwarefabrik",
       "eyebrow": "Artikel · 25. august 2026",
       "linje": null,
-      "sha256": "bbfcfd8d0325a6253a45c2e7d7a5b265149dc207a601e87a402e4ed80a1f9d29"
+      "sha256": "e739873736ba8f84b8807f8f4a62e972569a59cd1cf3989be41afc14c67a517c"
     },
     "/artikler/hvad-skete-der-med-de-offentlige-ai-projekter/": {
       "fil": "/assets/img/og-artikler-hvad-skete-der-med-de-offentlige-ai-projekter.jpg",
@@ -143,10 +143,10 @@
     },
     "/artikler/jeg-byggede-en-softwarefabrik-alene/": {
       "fil": "/assets/img/og-artikler-jeg-byggede-en-softwarefabrik-alene.jpg",
-      "overskrift": "Jeg byggede en softwarefabrik alene. Det svære var ikke koden.",
+      "overskrift": "Jeg byggede en softwarefabrik alene. Hvem står på hændelsesrapporten?",
       "eyebrow": "Artikel · 18. august 2026",
       "linje": null,
-      "sha256": "dc334233220c064e91dad3580561f48c3b0ca72d7aacad3a3c49c02f3d042e3c"
+      "sha256": "a4349c724b634e57c11ef02a21e0b82c23dd0a2c49e64062bc1614b5d500d02a"
     },
     "/artikler/verdens-dyreste-intelligens/": {
       "fil": "/assets/img/og-artikler-verdens-dyreste-intelligens.jpg",

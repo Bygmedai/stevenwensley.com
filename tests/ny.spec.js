@@ -3,7 +3,9 @@
 const { test, expect } = require('@playwright/test');
 const BASE = process.env.BASE_URL || 'http://localhost:8080';
 // Analyserne kom med 20/11 2026: «ledelsesbeslutninger» i overskriften på /analyser/ gav vandret scroll på telefonen.
-const PAGES = ['/', '/programledelse/', '/saadan-kan-jeg-hjaelpe/', '/oplaeg/', '/spoergsmaal/', '/om-mig/', '/kontakt/', '/analyser/', '/analyser/gevinsten-staar-i-budgettet/'];
+// Artiklerne kom med 7/12 2026: «hændelsesrapporten?» i en overskrift gjorde siden 399 px bred ved 375 px (Haruki).
+const ARTIKLER = require('fs').readdirSync('src/artikler').filter((f) => f.endsWith('.njk') && f !== 'index.njk').map((f) => `/artikler/${f.replace(/\.njk$/, '')}/`);
+const PAGES = ['/', '/programledelse/', '/saadan-kan-jeg-hjaelpe/', '/oplaeg/', '/spoergsmaal/', '/om-mig/', '/kontakt/', '/analyser/', '/analyser/gevinsten-staar-i-budgettet/', '/artikler/', ...ARTIKLER];
 // 320 px kom med 20/11 2026: «Gevinstgennemgangen» var 2 px for bred ved den bredde.
 const WIDTHS = [320, 390, 768, 1440];
 
