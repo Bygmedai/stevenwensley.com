@@ -109,6 +109,8 @@ blockquote.cit{margin:var(--s3) 0;padding:4px 0 4px var(--s3);border-left:2px so
 /* 10. Billeder og figurer */
 figure.pt{margin:0}figure.pt img{display:block;width:100%;max-width:341px;height:auto;border-radius:var(--r);margin:0 auto;box-shadow:14px 14px 0 0 var(--sand)}
 figure.ill{margin:var(--s3) 0 0}figure.ill img{display:block;width:100%;height:auto;border-radius:var(--r)}figure.ill figcaption{font-size:13px;color:var(--mut);margin-top:8px}
+/* AI-billedet øverst i en artikel (artikel-billede.njk): samme bredde som teksten, luft før brødteksten. */
+figure.artikel-ill{margin:0 0 var(--s4)}
 .eks{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--s5);align-items:start;background:var(--flade);border:1px solid var(--line);border-radius:var(--r);padding:var(--s4);margin-top:var(--s4)}.eks>*{min-width:0}
 .eks h3{font-family:var(--serif);font-weight:600;font-size:clamp(22px,2.4vw,30px);line-height:1.2;letter-spacing:-.01em;margin:0 0 var(--s2)}.eks p{color:var(--mut);margin:0 0 var(--s2)}.eks p.mt{margin:var(--s3) 0 0;font-weight:600}
 .eks-w{margin-top:var(--s5)}.eks-w .intro{margin-bottom:0}.eks-w .micro{margin-top:var(--s1)}.eks-w .eks{margin-top:var(--s3)}

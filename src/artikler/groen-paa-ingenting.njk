@@ -8,6 +8,9 @@ date: 2026-08-25
 datoTekst: "25. august 2026"
 linkedin: "https://www.linkedin.com/pulse/gr%C3%B8n-p%C3%A5-ingenting-den-brutale-sandhed-om-bygge-en-autonom-wensley-ihc1e"
 nyhedsbrev: false
+billede:
+  navn: "groen-paa-ingenting"
+  alt: "Et mørkt serverrum, hvor hver eneste lille statuslampe i en lang række serverskabe lyser grønt."
 artikel:
   overskrift: "Grøn på ingenting: Den brutale sandhed om at bygge en autonom AI-softwarefabrik"
   dato: "2026-08-25"
@@ -15,6 +18,7 @@ artikel:
 {#- Høstet fra LinkedIn 6/12 2026. Steven 6/12: originalen bor her, LinkedIn er kopien. Teksten er ordret; links er pakket ud af LinkedIns omdirigering, bylinjen er taget ud, og punkttegn er gjort til lister. Ret teksten her, ikke på LinkedIn. -#}
 <div class="hero"><div class="w"><span class="eyebrow">Artikel · {{ datoTekst }}</span><h1>{{ artikel.overskrift }}</h1></div></div>
 <section><div class="w"><div class="txt artikel">
+{% include "artikel-billede.njk" %}
 {% raw %}
 <p>Vi står midt i en teknologisk guldfeber. Hver dag fyldes mit LinkedIn-feed med grafer, der viser, hvordan AI-modeller slår nye rekorder i kodegenerering, og historier om, hvordan "autonome agenter" snart vil erstatte hele udviklingsafdelinger. Vi får at vide, at AI er uger fra at knække kræftgåden og løse vores mest komplekse videnskabelige problemer.</p>
 <p>Men når man, som jeg, har brugt de sidste 8 måneder på at bygge en faktisk, operationel "AI-fabrik" drevet af verdens stærkeste sprogmodeller (Claude 3.5/3.7, OpenAI's o-serie, Grok og Gemini), så er virkeligheden i maskinrummet en helt, helt anden.</p>

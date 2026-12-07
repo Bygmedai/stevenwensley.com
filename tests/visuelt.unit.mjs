@@ -61,14 +61,35 @@ test("ingen nye klientscripts og uændret CSP", () => {
 
 test("LEGO-billederne er væk fra siderne, og illustrationerne er mærket som lavet med AI", () => {
   for (const f of html) assert.doesNotMatch(read(f), /robotten-paa-talerstolen|hvem-holder-pennen(-800)?\.jpg|Legetøjsfigurer|legetøjsfigurer/, f);
-  for (const [side, fil] of [["index.html", "hvem-holder-pennen.svg"], ["oplaeg/index.html", "oplaeg-talerstol.svg"]]) {
+  // Steven 7/12 2026: fotorealistiske AI-billeder. Forsiden og /oplaeg/ har hvert sit, i to bredder.
+  for (const [side, navn] of [["index.html", "pennen"], ["oplaeg/index.html", "salen"]]) {
     const h = read(side);
-    assert.match(h, new RegExp(`<img src="/assets/img/${fil.replace(".", "\\.")}"[^>]*width="1600" height="900"`), side);
+    assert.match(h, new RegExp(`<img src="/assets/img/ai/${navn}-1600\\.webp" srcset="/assets/img/ai/${navn}-800\\.webp 800w, /assets/img/ai/${navn}-1600\\.webp 1600w"[^>]*width="1600" height="900"`), side);
     assert.match(h, /Illustration lavet med AI/, side);
-    // Illustrationen er en SVG uden scripts eller eksterne referencer.
-    const svg = read(`assets/img/${fil}`);
-    assert.doesNotMatch(svg, /<script|href="http|xlink:href="http|<foreignObject/i, fil);
   }
+});
+
+test("hvert AI-billede står i en figur med «Illustration lavet med AI.», har alt-tekst og findes i begge bredder", () => {
+  let antal = 0;
+  for (const f of html) {
+    const h = read(f);
+    for (const m of h.matchAll(/<figure[^>]*>(?:(?!<\/figure>)[\s\S])*?<img src="\/assets\/img\/ai\/([a-z0-9-]+)-1600\.webp"([^>]*)>(?:(?!<\/figure>)[\s\S])*?<\/figure>/g)) {
+      antal++;
+      assert.match(m[0], /<figcaption>[^<]*Illustration lavet med AI\.<\/figcaption>/, `${f}: ${m[1]}`);
+      assert.match(m[2], /alt="[^"]{20,}"/, `${f}: ${m[1]} mangler alt-tekst`);
+      for (const w of [800, 1600]) assert.ok(existsSync(`_site/assets/img/ai/${m[1]}-${w}.webp`), `${m[1]}-${w}.webp`);
+    }
+    // Intet AI-billede uden for en mærket figur.
+    const alle = (h.match(/<img src="\/assets\/img\/ai\//g) || []).length;
+    const iFigur = [...h.matchAll(/<figure[^>]*>(?:(?!<\/figure>)[\s\S])*?<img src="\/assets\/img\/ai\//g)].length;
+    assert.equal(alle, iFigur, `${f}: AI-billede uden figur`);
+  }
+  // Forsiden, /oplaeg/ og de ti artikler.
+  assert.ok(antal >= 12, `kun ${antal} AI-billeder fundet`);
+});
+
+test("Steven vises kun på rigtige fotos: ingen AI-billede bærer hans navn i alt-teksten", () => {
+  for (const f of html) for (const m of read(f).matchAll(/<img src="\/assets\/img\/ai\/[^"]+"[^>]*alt="([^"]*)"/g)) assert.doesNotMatch(m[1], /Steven|Wensley/, f);
 });
 
 test("fodens position er den fælles, ikke AI-sloganet alene", () => {
