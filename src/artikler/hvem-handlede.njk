@@ -1,0 +1,36 @@
+---
+permalink: /artikler/hvem-handlede/
+layout: layout.njk
+title: "Hvem handlede? AI-agenter i et menneskes navn"
+description: "Jeg har flettet eller godkendt 85 procent af ændringerne i min kode. Alligevel står der 920 steder, at jeg har godkendt mit eget arbejde."
+tags: artikel
+date: 2026-12-08
+datoTekst: "8. december 2026"
+linkedin: "https://www.linkedin.com/pulse/hvem-handlede-steven-seidenfaden-wensley-mym2e"
+billede:
+  navn: "hvem-handlede"
+  alt: "Et kort af cremefarvet papir på et slidt egetræsbord med to felter til underskrift, begge underskrevet med den samme underskrift, og en fyldepen ved siden af i varmt lampelys."
+artikel:
+  overskrift: "Hvem handlede?"
+  dato: "2026-12-08"
+---
+{#- Skrevet på siden her 8/12 2026 (Steven godkendte teksten samme dag). LinkedIn er kopien. Tallene er talt i GitHub 8/12 over alle 5.608 pull requests i organisationen; rådata i OneDrive, Emner\12-Fabrikkens-aar\_arbejde\gh-2026-12-08. -#}
+<div class="hero"><div class="w"><span class="eyebrow">Artikel · {{ datoTekst }}</span><h1>{{ artikel.overskrift }}</h1>{% include "byline.njk" %}</div></div>
+<section><div class="w"><div class="txt artikel">
+{% include "artikel-billede.njk" %}
+{% raw %}
+<p>I år har jeg flettet eller godkendt 4.199 af de 4.964 ændringer, der er gået ind i koden i mine repoer. Det er 85 procent. Resten er især automatiske opdateringer af afhængigheder og ændringer, som en agent flettede. Det lyder som kontrol, og det var det.</p>
+<p>Alligevel står der 920 steder i loggen, at jeg har godkendt mit eget arbejde.</p>
+<p>I bogholderiet hedder princippet funktionsadskillelse: den, der bogfører, godkender ikke betalingen. I software hedder det fire øjne: den, der skriver en ændring, fletter den ikke selv. GitHub håndhæver det. Man kan ikke godkende sin egen pull request.</p>
+<p>Men 1.295 pull requests står med mig som forfatter, og jeg har ikke skrevet dem. Mine AI-agenter skrev dem gennem forbindelser, der var oprettet på min konto, og systemet satte mit navn under. Så læste jeg dem og flettede dem. To aktører, ét navn. 920 af dem har ingen anden godkendelse end min fletning. På papiret er det én mand, der har skrevet og godkendt det samme bilag.</p>
+<p>Det var ikke snyd, og det var ikke sjusk. Det var en blind plet i maskinen. De fleste kom i foråret, 947 alene i april og maj. Vi vidste godt, at noget var galt. Jeg har ført regnskab med fejlene i fabrikken, og 53 af dem handler om identitet og adgang. Forfatteren var den forkerte 12 til 14 gange. Én gang troede vi, at en agent havde fået sin egen identitet. Det havde den ikke. Forbindelsen byttede stille dens nøgle ud med min, og ingen opdagede det, før nogen målte det.</p>
+<p>Vi skrev regler om det. Det hjalp ikke. Det stoppede den 4. december, da forbindelsen blev koblet om til agenternes egen konto. Siden er der ikke oprettet en eneste pull request i mit navn.</p>
+<p>En regel stoppede det ikke. En ændring i maskinen gjorde.</p>
+<p>Overfør det til en kommune. En sagsbehandler giver en AI-løsning adgang til et fagsystem gennem sit eget login, fordi det er det hurtigste. Løsningen forbereder afgørelser, og sagsbehandleren godkender dem. Det er god praksis med et menneske i løkken. Men i loggen står det samme navn to gange: på udkastet og på godkendelsen. Når revisoren eller en borger spørger, om der var fire øjne på sagen, kan systemet ikke svare. Det ved det ikke.</p>
+<p>Det er altid et menneskes ansvar. Det er lederen, der godkendte agenten, der bærer det, uanset om lederen forstod konsekvensen eller ej.</p>
+<p>Reglen skal være hård. Afhænger ansvaret af, om lederen forstod, hvad agenten kunne, så har ingen ansvaret, for ingen forstår det helt. Men et ansvar kræver, at man kan se, hvad der skete. Derfor er det praktiske svar kort: giv aldrig en agent din underskrift. Giv den sin egen, så loggen kan se, at I var to.</p>
+<p>Giver det mening?</p>
+<p><em>Tallene er talt i GitHub den 8. december 2026 over alle pull requests i de repoer, jeg ejer, fra februar til i dag.</em></p>
+{% endraw %}
+</div></div></section>
+{%- include "artikel-fod.njk" %}

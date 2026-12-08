@@ -57,7 +57,7 @@ test("produktion: ingen noindex, canonical og eget delebillede, og alle sider i 
   }
   assert.equal(billeder.size, HOVED.length, "hver hovedside har sit eget delebillede");
   assert.equal((sm.match(/<loc>/g) || []).length, ALLE.length);
-  assert.equal(ARTIKLER.length, 10, "de ti artikler fra LinkedIn");
+  assert.equal(ARTIKLER.length, 11, "de ti artikler fra LinkedIn og «Hvem handlede?», skrevet her 8/12 2026");
   assert.match(read("404.html"), /<meta name="robots" content="noindex, nofollow">/);
 });
 
