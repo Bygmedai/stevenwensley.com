@@ -23,6 +23,8 @@ description: "Seks programmer i finans, pharma, telekommunikation og offentlig i
 {% for s in arbejdsform.spor %}{% if s.id == "programledelse" %}{{ spor(s, "h3", false, "tvaers") }}{% endif %}{% endfor %}</div></section>
 
 {#- Karrierelinjen med årstal fra CV'erne på en lodret akse, nyeste først (Sirius 30/11: tydelig nutid, klikbare cases markeret). En post med en case har en udfyldt prik og et synligt link til casen. -#}
+<section><div class="w"><figure class="ill ill-alene"><img src="/assets/img/ai/projektvaeggen-1600.webp" srcset="/assets/img/ai/projektvaeggen-800.webp 800w, /assets/img/ai/projektvaeggen-1600.webp 1600w" sizes="(max-width: 960px) 100vw, 1100px" width="1600" height="900" loading="lazy" decoding="async" alt="En væg fuld af blanke kartotekskort i lige kolonner. Nogle af dem er forbundet med tynde tråde. En frakke hænger på en stol foran vinduet."></figure></div></section>
+
 <section id="karriere" class="alt"><div class="w"><h2>Karriere</h2>
 <ol class="karriere">{% for k in cases.karriere %}<li{% if k.case %} class="k-c"{% endif %}><span class="k-p">{{ k.periode }}{% if k.periode.endsWith("–") %}<span class="k-nu">i dag</span>{% endif %}</span><span class="k-r"><strong>{{ k.kunde }}</strong> {{ k.rolle }}{% if k.case %} <a class="k-l" href="#{{ k.case }}">Se casen</a>{% endif %}</span></li>{% endfor %}</ol></div></section>
 

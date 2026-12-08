@@ -7,6 +7,9 @@ ogLinje: "Tre kommuners budgetmateriale regner med gevinster fra AI."
 artikel:
   overskrift: "Budgettet regner med AI. Hvem leverer gevinsten?"
   dato: "2026-11-19"
+billede:
+  navn: "budgettet"
+  alt: "Et lukket budgetbind med en blyant og et par læsebriller ligger på et langt egetræsbord i en mødesal. En messinglampe er tændt."
 ---
 {#- Salgsplanen trin 2 (19/11 2026). Tal og citater står i src/_data/gevinstgab.json og er afskrevet fra udgave 005 af AI-overblikket. Ingen tal fra høsten, før de er i en udgave.
     Tekst: tekstgrundlaget, revision 2 (Sirius 20/11 2026), felterne AN. Adressen er uændret, selv om overskriften er ny.
@@ -15,6 +18,7 @@ artikel:
 {%- set udgave = g.udgivelse | replace("rel-ai-overblikket-", "") -%}
 <div class="hero"><div class="w"><span class="eyebrow">Analyse · 19. november 2026</span><h1>{{ artikel.overskrift }}</h1>{% include "byline.njk" %}
 <p class="lead">{{ ogLinje }} Albertslund, Frederiksberg og Høje-Taastrup beskriver forventninger til besparelser. Her undersøger jeg, hvad de kræver af arbejdet, og hvad materialet siger om opfølgningen.</p></div></div>
+<section style="padding-bottom:0"><div class="w"><div class="txt artikel">{% include "artikel-billede.njk" %}</div></div></section>
 
 <section class="alt"><div class="w"><h2>Det forventer de at få ud af AI</h2>
 <p class="intro">De tre kommuners budgetmateriale rummer forventninger til besparelser fra AI. Beløbene står her med den status og periode, de er opgjort for.</p>
