@@ -325,3 +325,5 @@ ol.karriere li:first-child::before{left:124.75px;top:18px;width:16px;height:16px
 .udkast-m{background:var(--sand);border-bottom:2px solid var(--bronze);font-size:15px;padding:10px 0}.udkast-m strong{color:var(--acc);text-transform:uppercase;letter-spacing:.1em;font-size:12.5px;margin-right:8px}
 .gp-pris p.price{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.3;margin:0 0 var(--s1)}
 @media(max-width:960px){.hero-foto figure.pt-lille{justify-self:start}.hero-foto figure.pt-lille img{max-width:160px;box-shadow:8px 8px 0 0 var(--sand)}}
+/* Et AI-billede i fuld bredde mellem to afsnit (/programledelse/, /saadan-kan-jeg-hjaelpe/, /spoergsmaal/). */
+section.ill-band{padding-top:0}section.ill-band figure.ill,figure.ill-alene{margin:0}

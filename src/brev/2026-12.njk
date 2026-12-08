@@ -17,6 +17,9 @@ brev:
     - { navn: "Har AI i drift", antal: 44 }
     - { navn: "Har opgjort effekten med tal", antal: 1, fremhaev: true }
     - { navn: "Har opgjort en økonomisk gevinst", antal: 0, fremhaev: true }
+billede:
+  navn: "brevet"
+  alt: "En lukket kuvert med et laksegl i bronze ligger på et mørkt skrivebord ved siden af en kop sort kaffe. Ruden bag er dækket af rim."
 ---
 {#- Månedsbriefet (BYG-1216). Teksten er godkendt af Steven 6/12 2026 kl. 22.01; originalen bor her (Steven 6/12 kl. 22.13), mailen er kopien.
     Tallene står i front matter og fryses med brevet: et brev er et øjebliksbillede og følger ikke overblikket.json.
@@ -25,6 +28,7 @@ brev:
 {%- from "maanedsbrief.njk" import tilmeld with context %}
 <div class="hero"><div class="w"><span class="eyebrow">Månedsbrevet · {{ brev.maaned }}</span><h1>{{ brev.overskrift }}</h1>{% include "byline.njk" %}</div></div>
 <section><div class="w"><div class="txt artikel">
+{% include "artikel-billede.njk" %}
 <p>Kære læser</p>
 <p>Det her er det første månedsbrev fra AI-overblikket. Hver måned fortæller jeg, hvad der har ændret sig i overblikket, viser én graf og giver tre spørgsmål, en direktion kan stille sin egen organisation. Brevet sælger ikke noget, og det bliver ved med at være gratis.</p>
 <h2>Det ændrede sig i november</h2>

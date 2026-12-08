@@ -31,3 +31,10 @@ Steven valgte 7/12 2026 fotorealistiske AI-billeder til sitet (forbillede: skift
 | hvem-har-givet-maskinen-lov | artikel | An old brass key on a stack of case folders tied with string, next to a laptop with an unreadable screen. |
 | jeg-byggede-en-softwarefabrik-alene | artikel | A lone desk in a small Danish home office at dawn, three monitors with blurred colour blocks, an empty chair. |
 | verdens-dyreste-intelligens | artikel | A very long data center aisle between black server racks, one small person far away seen from behind. |
+| budgettet | analysen /analyser/gevinsten-staar-i-budgettet/ | A thick closed dark-blue municipal budget binder with a blank spine lying on a long oak council table, a sharpened pencil and a pair of reading glasses resting on top, a brass desk lamp switched on; empty chairs around the table. (+ «no printed pages visible») |
+| brevet | /brev/2026-12/ | A plain cream envelope sealed with a bronze wax seal lying on a dark oak desk beside a cup of black coffee, early December morning light through a frosted window, nothing else on the desk. (+ «no newspaper, no emblem on the seal») |
+| projektvaeggen | /programledelse/ | A project room wall covered in neat columns of blank cream index cards pinned with bronze pins, a few cards connected by thin dark threads, a wool coat hanging on a chair in front, a large window with a grey Copenhagen winter sky. |
+| to-kopper | /saadan-kan-jeg-hjaelpe/ | Two cups of coffee and two closed notebooks with pens on a small round oak table in a quiet Nordic meeting room, two empty chairs facing each other, a window with soft winter light, a coat over one chair. |
+| spoergsmaalene | /spoergsmaal/ | A small stack of blank cream question cards on a dark oak table, the top card turned over, a fountain pen with a bronze nib beside it, a dimly lit board room behind with a long table and empty chairs out of focus. |
+
+8/12 2026 kasserede jeg to første udgaver: budgetbindet stod åbent med volapyk på siderne, og brevet havde en avis med volapyk-overskrift.
