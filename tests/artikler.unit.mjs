@@ -15,8 +15,8 @@ const fm = (f) => {
 };
 const artikler = readdirSync("src/artikler").filter((f) => f.endsWith(".njk") && f !== "index.njk").map(fm);
 
-test("ti artikler, hver med dato, overskrift og adressen på LinkedIn-kopien", () => {
-  assert.equal(artikler.length, 10);
+test("elleve artikler, hver med dato, overskrift og adressen på LinkedIn-kopien", () => {
+  assert.equal(artikler.length, 11);
   for (const a of artikler) {
     assert.match(a.permalink, /^\/artikler\/[a-z0-9-]+\/$/, a.permalink);
     assert.match(a.dato, /^\d{4}-\d\d-\d\d$/, a.permalink);
