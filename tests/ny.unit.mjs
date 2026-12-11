@@ -318,6 +318,10 @@ test("gevinsthullet: tallene står med dato, kilde og forbehold, og kommer fra o
   assert.ok(o.maalt <= o.forventet && o.forventet <= o.myndigheder && o.kommuner + o.regioner + o.statslige === o.myndigheder);
   assert.ok(hul.includes(`<p class="tal-v">${o.forventet}</p>`) && hul.includes(`<p class="tal-v">${o.maalt}</p>`));
   assert.ok(hul.includes(`pr. ${o.aflaest}`), "datoen står ved tallene");
+  // 11/12: antallet i forsidens beskrivelse (front matter kan ikke læse data) må ikke drive fra overblikket.json.
+  assert.ok(h.includes(`Jeg følger, hvad ${o.myndigheder} myndigheder skriver om AI`), "beskrivelsen og sætningen under overskriften nævner samme antal myndigheder som tallene");
+  assert.ok(new RegExp(`<meta name="description" content="[^"]*hvad ${o.myndigheder} myndigheder`).test(h), "meta-beskrivelsen nævner samme antal myndigheder");
+  if (o.maaltOekonomi > 0) assert.ok(hul.includes(`${o.maaltOekonomi} har opgjort en økonomisk gevinst.`) && !hul.includes("Ingen har opgjort"), "en økonomisk opgørelse må ikke benægtes");
   assert.ok(o.maaltOekonomi <= o.maalt);
   if (o.maaltOekonomi === 0) assert.ok(hul.includes("Ingen har opgjort en økonomisk gevinst."));
   assert.ok(hul.includes(`href="${o.kildeUrl}"`), "kilden er linket");
