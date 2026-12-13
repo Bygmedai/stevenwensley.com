@@ -105,6 +105,14 @@
       "foto": "steven-rolig.jpg",
       "sha256": "c4198886ee58f031d42906ef234d147433c7952faab4a99257d571d94373c970"
     },
+    "/artikler/ai-kom-ind-ad-bagdoeren/": {
+      "fil": "/assets/img/og-artikler-ai-kom-ind-ad-bagdoeren.jpg",
+      "overskrift": "AI kom ind ad bagdøren. Hvem ejer gevinsten?",
+      "eyebrow": "Artikel · 14. december 2026",
+      "linje": null,
+      "foto": "steven-hat-staaende.jpg",
+      "sha256": "e7fe2606c716cb4e5b09f1bc74ed61f62a3263743c5ebbb8e786fb1208642e22"
+    },
     "/artikler/ai-skal-have-et-mandat/": {
       "fil": "/assets/img/og-artikler-ai-skal-have-et-mandat.jpg",
       "overskrift": "AI skal ikke have en jobtitel. Den skal have et mandat.",
