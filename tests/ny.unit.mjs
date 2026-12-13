@@ -338,3 +338,16 @@ test("brevet hedder månedsbrevet; kun mail-emnet siger stadig månedsbriefet", 
   }
   assert.match(read("brev/index.html"), /<h1>Månedsbrevet fra AI-overblikket<\/h1>/);
 });
+
+// Forslag 13/12: trappen på forsiden. Tallene kommer fra overblikket.json (samme aflæsning, dato og kilde som gevinsthullet),
+// hver myndighed står én gang, og de myndigheder uden trin står ikke i figuren.
+test("trappen på forsiden: tal fra overblikket.json, én gang pr. myndighed, og «målt» som sidste række", () => {
+  const o = JSON.parse(readFileSync(new URL("../src/_data/overblikket.json", import.meta.url), "utf8"));
+  const h = read("index.html");
+  const f = h.slice(h.indexOf('<figure class="fig trappe">'), h.indexOf("</figure>", h.indexOf('<figure class="fig trappe">')));
+  assert.ok(f.length > 0, "trappen står på forsiden");
+  assert.equal(o.trappe.planlaegger + o.trappe.besluttet + o.trappe.afproever + o.drift + o.udenTrin, o.myndigheder, "hver myndighed står én gang");
+  const rk = [...f.matchAll(/<span class="brev-n">([^<]+)<\/span>.*?<span class="brev-v">(\d+)<\/span>/g)].map((m) => [m[1], Number(m[2])]);
+  assert.deepEqual(rk, [["Planlægger", o.trappe.planlaegger], ["Har besluttet", o.trappe.besluttet], ["Afprøver", o.trappe.afproever], ["I drift", o.drift], ["Har målt effekten med tal", o.maalt]]);
+  assert.ok(f.includes(`${o.udenTrin} har citater i kildesamlingen, men endnu intet trin`), "myndighederne uden trin er nævnt");
+});
