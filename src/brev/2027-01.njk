@@ -1,0 +1,66 @@
+---
+permalink: /brev/2027-01/
+layout: layout.njk
+title: "Månedsbrevet, januar 2027 · Steven Wensley"
+description: "AI kom ind i jobcentrene med fagsystemet, og seks myndigheder skrev ned, hvorfor de stoppede. 65 har AI i drift, 3 har målt effekten."
+tags: brev
+date: 2027-01-03
+datoTekst: "3. januar 2027"
+brev:
+  maaned: "januar 2027"
+  overskrift: "Bagdøren og stoppene"
+  aflaest: "13. december 2026"
+  i_alt: 191
+  raekker:
+    - { navn: "Har AI i drift", antal: 65 }
+    - { navn: "heraf i jobcentret gennem fagsystemet Fasit", antal: 9, under: true }
+    - { navn: "Har dokumenteret, at de stoppede en løsning", antal: 6 }
+    - { navn: "Har opgjort effekten med tal", antal: 3, fremhaev: true }
+    - { navn: "Har opgjort en økonomisk gevinst", antal: 1, fremhaev: true }
+billede:
+  navn: "brevet"
+  alt: "En lukket kuvert med et laksegl i bronze ligger på et mørkt skrivebord ved siden af en kop sort kaffe. Ruden bag er dækket af rim."
+---
+{#- Kladde 13/12 2026 til januar-brevet, bygget på artiklerne «AI kom ind ad bagdøren» (14/12) og «Et stop er også et resultat» (15/12). Teksten er Stevens afgørelse og godkendes i PR'en.
+    Tallene står i front matter og fryses med brevet, som i december. De er aflæst i AI-overblikkets kildesamling på bygmedai.dk 13/12 2026, samme dag og samme tal som forsidens og artiklernes.
+    Ni i jobcentret er de kommuner, der har en løsning fra Fasit (Dialogstøtte, Summa, LeXI) med fasen «i drift» godkendt af en anden læser; seks er de myndigheder, der står som stoppet.
+    Undtagelse fra CLAUDE.md § 2 (dateret kildesamling, ikke frossen udgave): Stevens valg 6/12 (BYG-1410 B). Før brevet sendes, kan tallene aflæses igen; så skal datoen følge med. -#}
+{%- from "maanedsbrief.njk" import tilmeld with context %}
+<div class="hero"><div class="w"><span class="eyebrow">Månedsbrevet · {{ brev.maaned }}</span><h1>{{ brev.overskrift }}</h1>{% include "byline.njk" %}</div></div>
+<section><div class="w"><div class="txt artikel">
+{% include "artikel-billede.njk" %}
+<p>Kære læser</p>
+<p>Godt nytår. I december lærte AI-overblikket mig to ting, jeg ikke havde ventet. Den første er, at AI i mange jobcentre ikke er kommet ind ved en beslutning, men med fagsystemet. Den anden er, at de myndigheder, der stopper en AI-løsning, kan sige præcist hvorfor, men sjældent skriver det et sted, hvor andre kan finde det.</p>
+<h2>Det ændrede sig i december</h2>
+<p><strong>Kildesamlingen voksede fra 178 til 191 myndigheder.</strong> Den 13. december var 97 af 98 kommuner med, alle 5 regioner og 89 statslige myndigheder.</p>
+<p><strong>Flere har AI i drift.</strong> 65 har noget med AI i drift. Den 6. december var tallet 44.</p>
+<p><strong>Tre har nu målt effekten med tal.</strong> Det er Region Sjælland, Region Syddanmark og Skattestyrelsen. Skattestyrelsen er den første i overblikket med en målt økonomisk gevinst: et kontrolværktøj, der ifølge styrelsen <a href="https://sktst.dk/nyheder-og-pressemeddelelser/digitalt-kontrolvaerktoej-har-paa-fire-aar-forhindret-forkerte-udbetalinger-af-skat-for-knap-120-mio-kr">har forhindret forkerte udbetalinger for knap 120 mio. kr. på fire år</a>. 55 har en forventet gevinst skrevet ned, og for 18 af dem handler den om penge.</p>
+<p>At en kilde mangler, betyder ikke, at myndigheden ikke måler. Det betyder, at målingen ikke står i det, myndigheden selv har lagt frem.</p>
+<h2>AI kom ind ad bagdøren</h2>
+<p>Ni kommuner har AI i drift i jobcentret gennem moduler i fagsystemet Schultz Fasit. Dialogstøtte skriver udkast til referater, Summa laver resuméer af sager, og LeXI slår regler op. Jammerbugt kalder det i sit budget et «tilkøbssystem»: man køber ikke en ny løsning, man slår en funktion til i den, man har.</p>
+<p>Brugen bliver talt omhyggeligt. Skanderborg bruger Dialogstøtte ved omkring 75 procent af borgersamtalerne, og Kerteminde ved 70 procent efter 12 dage. Den tid, løsningerne skulle frigøre, har ingen af de ni opgjort med tal i de kilder, overblikket har fundet. Brugen kan systemet selv tælle. Gevinsten kan det ikke. Jeg har skrevet mere om det i <a href="/artikler/ai-kom-ind-ad-bagdoeren/">AI kom ind ad bagdøren. Hvem ejer gevinsten?</a></p>
+<h2>Et stop er også et resultat</h2>
+<p>Seks myndigheder har dokumenteret, at de stoppede en AI-løsning eller et projekt. Hver af dem kan sige i én sætning hvorfor. Kvaliteten holdt ikke, data var for tynde, lovhjemlen manglede, eller der kom noget bedre. Det er viden, den næste kan bruge. Men flere af stoppene kender vi kun, fordi overblikket spurgte. Et stop kommer sjældent på dagsordenen af sig selv. Læs mere i <a href="/artikler/et-stop-er-ogsaa-et-resultat/">Et stop er også et resultat</a>.</p>
+<h2>Månedens graf</h2>
+<figure class="fig brev-fig"><figcaption class="fig-t">65 har AI i drift. 3 har målt effekten.<span>Antal af de {{ brev.i_alt }} myndigheder i kildesamlingen, {{ brev.aflaest }}</span></figcaption>
+<ul class="brev-r">
+{%- for r in brev.raekker %}
+<li class="{{ 'brev-u' if r.under }}{{ ' brev-f' if r.fremhaev }}"><span class="brev-n">{{ r.navn }}</span><span class="brev-s">{% if r.antal %}<span class="brev-b" style="width:max(2px,{{ (r.antal / brev.i_alt * 100) | round(1) }}%)"></span>{% endif %}</span><span class="brev-v">{{ r.antal }}</span></li>
+{%- endfor %}
+</ul>
+<p class="fig-k">Den lyse bjælke er alle {{ brev.i_alt }} myndigheder. En myndighed kan stå i flere rækker. Kilde: <a href="https://bygmedai.dk/indsigt/offentlig-ai/">AI-overblikket på bygmedai.dk</a>, kildesamlingen. Aflæst {{ brev.aflaest }}.</p></figure>
+<p>Mange har AI i drift. Få har skrevet ned, hvad den har givet, og endnu færre, hvorfor de holdt op.</p>
+<h2>Tre spørgsmål til direktionen</h2>
+<p>Spørgsmålene handler om det, der kommer ind uden en beslutning, og det, der går ud uden et notat.</p>
+<ol>
+<li><strong>Hvad har vi slået til, som er AI?</strong> Bed om en liste over AI-funktioner, I bruger i dag, også dem, der kom med et system, I havde i forvejen. Det, der ikke står på listen, er der heller ingen, der følger op på.</li>
+<li><strong>Hvem ejer den tid, det frigør?</strong> Spørg ikke kun, hvor meget løsningen bliver brugt. Spørg, hvem der skal vise, at tiden faktisk blev frigjort, og hvad den blev brugt til.</li>
+<li><strong>Hvad har vi stoppet, og hvorfor?</strong> Spørg, om stoppet er skrevet ned, så andre kan lære af det. Og om I, før I gik i gang, besluttede, hvad der skulle til for at stoppe.</li>
+</ol>
+<p>Svar gerne på brevet, hvis I har stoppet noget eller målt noget, der burde stå i overblikket.</p>
+<p>Venlig hilsen<br>Steven Wensley</p>
+</div></div></section>
+<section class="alt"><div class="w"><div class="txt">
+<p class="micro">{{ tilmeld("Få brevet på mail") }}</p>
+<div class="acts mt"><a class="btn" href="/kontakt/">Skriv til mig</a><a href="/brev/">Alle breve →</a></div>
+</div></div></section>
