@@ -57,7 +57,7 @@ test("produktion: ingen noindex, canonical og eget delebillede, og alle sider i 
   }
   assert.equal(billeder.size, HOVED.length, "hver hovedside har sit eget delebillede");
   assert.equal((sm.match(/<loc>/g) || []).length, ALLE.length);
-  assert.equal(ARTIKLER.length, 13, "de ti artikler fra LinkedIn, «Hvem handlede?» (8/12 2026), «AI kom ind ad bagdøren» (14/12 2026) og «Et stop er også et resultat» (15/12 2026)");
+  assert.equal(ARTIKLER.length, 13, "de ti artikler fra LinkedIn, «Hvem handlede?» (8/12 2026), «AI kom ind ad bagdøren» (14/12 2026) og «Et stop er også et resultat» (14/12 2026)");
   assert.match(read("404.html"), /<meta name="robots" content="noindex, nofollow">/);
 });
 
