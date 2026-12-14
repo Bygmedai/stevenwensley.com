@@ -16,8 +16,8 @@ const fm = (f) => {
 const artikler = readdirSync("src/artikler").filter((f) => f.endsWith(".njk") && f !== "index.njk").map(fm);
 
 // En ny artikel udgives her først; linkedin kommer i front matter, når kopien er lagt op (13/12 2026).
-test("tolv artikler, hver med dato og overskrift, og adressen på LinkedIn-kopien, når den findes", () => {
-  assert.equal(artikler.length, 12);
+test("tretten artikler, hver med dato og overskrift, og adressen på LinkedIn-kopien, når den findes", () => {
+  assert.equal(artikler.length, 13);
   for (const a of artikler) {
     assert.match(a.permalink, /^\/artikler\/[a-z0-9-]+\/$/, a.permalink);
     assert.match(a.dato, /^\d{4}-\d\d-\d\d$/, a.permalink);
@@ -47,7 +47,8 @@ test("hver artikel er original her: canonical til sig selv, artikel med udgivels
 });
 
 test("/artikler/ viser alle artikler, nyeste først; /analyser/ og forsiden viser de tre nyeste", () => {
-  const forventet = [...artikler].sort((x, y) => y.dato.localeCompare(x.dato)).map((a) => a.permalink);
+  // Samme dato: Eleventy sorterer efter fil, og listen vendes; derfor bagerste fil først (13/12 2026, to artikler 14/12).
+  const forventet = [...artikler].sort((x, y) => y.dato.localeCompare(x.dato) || y.permalink.localeCompare(x.permalink)).map((a) => a.permalink);
   const vist = (h) => [...h.slice(h.indexOf('<div class="g3 art-k">')).matchAll(/<h[23]><a href="([^"]+)">/g)].map((m) => m[1]);
   assert.deepEqual(vist(read("artikler/index.html")), forventet);
   for (const side of ["analyser/index.html", "index.html"]) {
