@@ -217,14 +217,6 @@
       "foto": "steven-armene-over-kors.jpg",
       "sha256": "670c0546b51e2c96a0f536048b10a51ec4457868a75d26b308dec4f67edae548"
     },
-    "/brev/2027-01/": {
-      "fil": "/assets/img/og-brev-2027-01.jpg",
-      "overskrift": "Bagdøren og stoppene",
-      "eyebrow": "Månedsbrevet · januar 2027",
-      "linje": null,
-      "foto": "steven-eftertaenksom.jpg",
-      "sha256": "fafd0e6b05616f396211f66cc02ed22032eb35ec06f8017e3da34160054a28e4"
-    },
     "/gevinstproeven/": {
       "fil": "/assets/img/og-gevinstproeven.jpg",
       "overskrift": "Mål, hvad jeres AI faktisk giver.",

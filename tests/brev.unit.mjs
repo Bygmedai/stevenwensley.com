@@ -30,23 +30,10 @@ test("december-brevet: grafens tal og ordlyd står på siden, med dato og forbeh
   assert.match(h, /href="\/artikler\/gevinsten-der-blev-hentet-hjem\/"/);
 });
 
-test("januar-brevet: grafens tal står på siden, med dato, forbehold og links til de to artikler", () => {
-  const h = read("brev/2027-01/index.html");
-  const r = [...h.matchAll(/<span class="brev-n">([^<]+)<\/span>.*?<span class="brev-v">(\d+)<\/span>/g)].map((m) => [m[1], Number(m[2])]);
-  assert.deepEqual(r, [["Har AI i drift", 65], ["heraf i jobcentret gennem fagsystemet Fasit", 9], ["Har dokumenteret, at de stoppede en løsning", 6], ["Har opgjort effekten med tal", 3], ["Har opgjort en økonomisk gevinst", 1]]);
-  assert.match(h, /Aflæst 13\. december 2026/);
-  assert.match(h, /At en kilde mangler, betyder ikke, at myndigheden ikke måler\./);
-  for (const a of ["/artikler/ai-kom-ind-ad-bagdoeren/", "/artikler/et-stop-er-ogsaa-et-resultat/"]) assert.match(h, new RegExp(`href="${a}"`), a);
-});
-
-test("brevene sælger ikke: ingen priser, ingen ydelser nævnt i brevets tekst", () => {
-  for (const f of breve) {
-    const side = `brev/${f.replace(".njk", "")}/index.html`;
-    const h = read(side);
-    // «mio. kr.» er et beløb fra en kilde (Skattestyrelsens gevinst i januar), ikke en pris.
-    const tekst = h.slice(h.indexOf('<div class="txt artikel">'), h.indexOf("</section>", h.indexOf('<div class="txt artikel">'))).replace(/\d+ mio\. kr\./g, "");
-    assert.doesNotMatch(tekst, /kr\.|kroner|pris|Gevinstgennemgang|Gevinstprøve|oplæg|kursus/i, side);
-  }
+test("brevet sælger ikke: ingen priser, ingen ydelser nævnt i brevets tekst", () => {
+  const h = read("brev/2026-12/index.html");
+  const tekst = h.slice(h.indexOf('<div class="txt artikel">'), h.indexOf("</section>", h.indexOf('<div class="txt artikel">')));
+  assert.doesNotMatch(tekst, /kr\.|kroner|pris|Gevinstgennemgang|Gevinstprøve|oplæg|kursus/i);
 });
 
 test("/analyser/ linker til brevene", () => {
