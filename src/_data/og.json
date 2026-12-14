@@ -105,6 +105,14 @@
       "foto": "steven-rolig.jpg",
       "sha256": "c4198886ee58f031d42906ef234d147433c7952faab4a99257d571d94373c970"
     },
+    "/artikler/ai-kom-ind-ad-bagdoeren/": {
+      "fil": "/assets/img/og-artikler-ai-kom-ind-ad-bagdoeren.jpg",
+      "overskrift": "AI kom ind ad bagdøren. Hvem ejer gevinsten?",
+      "eyebrow": "Artikel · 14. december 2026",
+      "linje": null,
+      "foto": "steven-hat-staaende.jpg",
+      "sha256": "e7fe2606c716cb4e5b09f1bc74ed61f62a3263743c5ebbb8e786fb1208642e22"
+    },
     "/artikler/ai-skal-have-et-mandat/": {
       "fil": "/assets/img/og-artikler-ai-skal-have-et-mandat.jpg",
       "overskrift": "AI skal ikke have en jobtitel. Den skal have et mandat.",
@@ -120,6 +128,14 @@
       "linje": null,
       "foto": "steven-armene-over-kors.jpg",
       "sha256": "1a252984e47929b828ff7ce24ba2764fbb529c34237f7bbc1fb763fb0b8a975e"
+    },
+    "/artikler/et-stop-er-ogsaa-et-resultat/": {
+      "fil": "/assets/img/og-artikler-et-stop-er-ogsaa-et-resultat.jpg",
+      "overskrift": "Et stop er også et resultat",
+      "eyebrow": "Artikel · 14. december 2026",
+      "linje": null,
+      "foto": "steven-ler.jpg",
+      "sha256": "9b6b0e085536350d325c712da7d66095656059debb62c6bdc7f28f970de4bbf1"
     },
     "/artikler/gevinsten-der-blev-hentet-hjem/": {
       "fil": "/assets/img/og-artikler-gevinsten-der-blev-hentet-hjem.jpg",
@@ -200,6 +216,14 @@
       "linje": null,
       "foto": "steven-armene-over-kors.jpg",
       "sha256": "670c0546b51e2c96a0f536048b10a51ec4457868a75d26b308dec4f67edae548"
+    },
+    "/brev/2027-01/": {
+      "fil": "/assets/img/og-brev-2027-01.jpg",
+      "overskrift": "Bagdøren og stoppene",
+      "eyebrow": "Månedsbrevet · januar 2027",
+      "linje": null,
+      "foto": "steven-eftertaenksom.jpg",
+      "sha256": "fafd0e6b05616f396211f66cc02ed22032eb35ec06f8017e3da34160054a28e4"
     },
     "/gevinstproeven/": {
       "fil": "/assets/img/og-gevinstproeven.jpg",

@@ -351,3 +351,20 @@ test("trappen på forsiden: tal fra overblikket.json, én gang pr. myndighed, og
   assert.deepEqual(rk, [["Planlægger", o.trappe.planlaegger], ["Har besluttet", o.trappe.besluttet], ["Afprøver", o.trappe.afproever], ["I drift", o.drift], ["Har målt effekten med tal", o.maalt]]);
   assert.ok(f.includes(`${o.udenTrin} har citater i kildesamlingen, men endnu intet trin`), "myndighederne uden trin er nævnt");
 });
+
+// BYG-1587 (Steven 13/12 2026: «go på 4 og 6»): brandmuren mellem rådgivningen og AI-overblikket, og det, Steven siger nej til.
+test("brandmuren: samme regler som på bygmedai.dk/om/, fravalget linker til den, og Spørgsmål svarer på fortroligheden", () => {
+  const om = tekst(read("om-mig/index.html"));
+  assert.match(read("om-mig/index.html"), /<section id="adskilt"/);
+  // Ordret som under «Det, der ikke er til salg» på bygmedai.dk/om/ (læst 13/12 2026). Ændres den ene, skal den anden følge med.
+  assert.ok(om.includes("Ingen kunde, myndighed eller teknologileverandør kan købe sig til en placering, en fortolkning eller en konklusion."));
+  assert.ok(om.includes("vurderer en anden læser end mig teksten, før den udgives. Hvem mine kunder er, offentliggøres ikke."));
+  assert.ok(om.includes("Det, jeg får at vide i et rådgivningsforløb, bruges ikke i overblikket."));
+  assert.match(read("om-mig/index.html"), /href="https:\/\/bygmedai\.dk\/indsigt\/offentlig-ai\/metode\/"/);
+  const h = read("saadan-kan-jeg-hjaelpe/index.html");
+  const fravalg = h.slice(h.indexOf('<section id="fravalg">'), h.indexOf("</section>", h.indexOf('<section id="fravalg">')));
+  assert.equal((fravalg.match(/<li>/g) || []).length, 4);
+  assert.match(fravalg, /href="\/om-mig\/#adskilt"/);
+  assert.ok(tekst(fravalg).includes("Jeg sælger ingen licenser og får ingen provision fra leverandører."));
+  assert.match(tekst(read("spoergsmaal/index.html")), /Ender det, vi fortæller dig, i AI-overblikket\? Nej\./);
+});

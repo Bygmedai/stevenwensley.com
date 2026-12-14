@@ -15,14 +15,16 @@ const fm = (f) => {
 };
 const artikler = readdirSync("src/artikler").filter((f) => f.endsWith(".njk") && f !== "index.njk").map(fm);
 
-test("elleve artikler, hver med dato, overskrift og adressen på LinkedIn-kopien", () => {
-  assert.equal(artikler.length, 11);
+// En ny artikel udgives her først; linkedin kommer i front matter, når kopien er lagt op (13/12 2026).
+test("tretten artikler, hver med dato og overskrift, og adressen på LinkedIn-kopien, når den findes", () => {
+  assert.equal(artikler.length, 13);
   for (const a of artikler) {
     assert.match(a.permalink, /^\/artikler\/[a-z0-9-]+\/$/, a.permalink);
     assert.match(a.dato, /^\d{4}-\d\d-\d\d$/, a.permalink);
     assert.ok(a.overskrift, a.permalink);
-    assert.match(a.linkedin, /^https:\/\/www\.linkedin\.com\/pulse\//, a.permalink);
+    if (a.linkedin !== undefined) assert.match(a.linkedin, /^https:\/\/www\.linkedin\.com\/pulse\//, a.permalink);
   }
+  assert.ok(artikler.filter((a) => a.linkedin).length >= 11, "de høstede artikler har alle deres LinkedIn-kopi");
 });
 
 test("hver artikel er original her: canonical til sig selv, artikel med udgivelsesdato, og LinkedIn står kun som kopi", () => {
@@ -35,8 +37,9 @@ test("hver artikel er original her: canonical til sig selv, artikel med udgivels
     assert.ok(art, `${a.permalink}: Article i JSON-LD`);
     assert.equal(art.datePublished, a.dato, a.permalink);
     // Kopien nævnes én gang, i foden. Ingen af LinkedIns omdirigeringer er blevet hængende i teksten.
-    assert.equal((h.match(/href="https:\/\/www\.linkedin\.com\/pulse\//g) || []).length, 1, a.permalink);
-    assert.ok(h.includes(`Artiklen står også på <a href="${a.linkedin}">LinkedIn</a>`), a.permalink);
+    assert.equal((h.match(/href="https:\/\/www\.linkedin\.com\/pulse\//g) || []).length, a.linkedin ? 1 : 0, a.permalink);
+    if (a.linkedin) assert.ok(h.includes(`Artiklen står også på <a href="${a.linkedin}">LinkedIn</a>`), a.permalink);
+    else assert.doesNotMatch(h, /Artiklen står også på/, a.permalink);
     assert.doesNotMatch(h, /linkedin\.com\/redir|trk=|utm_source/, a.permalink);
     // Bylinjen er taget ud: siden er hans.
     assert.doesNotMatch(h.replace(/<[^>]+>/g, " "), /af Steven Wensley, cand\.mag|· @Steven Wensley/i, a.permalink);
@@ -44,7 +47,8 @@ test("hver artikel er original her: canonical til sig selv, artikel med udgivels
 });
 
 test("/artikler/ viser alle artikler, nyeste først; /analyser/ og forsiden viser de tre nyeste", () => {
-  const forventet = [...artikler].sort((x, y) => y.dato.localeCompare(x.dato)).map((a) => a.permalink);
+  // Samme dato: Eleventy sorterer efter fil, og listen vendes; derfor bagerste fil først (13/12 2026, to artikler 14/12).
+  const forventet = [...artikler].sort((x, y) => y.dato.localeCompare(x.dato) || y.permalink.localeCompare(x.permalink)).map((a) => a.permalink);
   const vist = (h) => [...h.slice(h.indexOf('<div class="g3 art-k">')).matchAll(/<h[23]><a href="([^"]+)">/g)].map((m) => m[1]);
   assert.deepEqual(vist(read("artikler/index.html")), forventet);
   for (const side of ["analyser/index.html", "index.html"]) {
