@@ -348,7 +348,7 @@ test("trappen på forsiden: tal fra overblikket.json, én gang pr. myndighed, og
   assert.ok(f.length > 0, "trappen står på forsiden");
   assert.equal(o.trappe.planlaegger + o.trappe.besluttet + o.trappe.afproever + o.drift + o.udenTrin, o.myndigheder, "hver myndighed står én gang");
   const rk = [...f.matchAll(/<span class="brev-n">([^<]+)<\/span>.*?<span class="brev-v">(\d+)<\/span>/g)].map((m) => [m[1], Number(m[2])]);
-  assert.deepEqual(rk, [["Planlægger", o.trappe.planlaegger], ["Har besluttet", o.trappe.besluttet], ["Afprøver", o.trappe.afproever], ["I drift", o.drift], ["Har målt effekten med tal", o.maalt]]);
+  assert.deepEqual(rk, [["Planlægger", o.trappe.planlaegger], ["Har besluttet", o.trappe.besluttet], ["Afprøver", o.trappe.afproever], ["I drift", o.drift], ["Målt mod et før-tal eller et mål", o.maalt]]);
   assert.ok(f.includes(`${o.udenTrin} har citater i kildesamlingen, men endnu intet trin`), "myndighederne uden trin er nævnt");
 });
 
