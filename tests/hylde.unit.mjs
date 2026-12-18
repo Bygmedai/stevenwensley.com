@@ -135,7 +135,8 @@ test("hvert «Bestil på faktura»-link på sitet går til sitets adresse med em
   for (const fil of alleSider()) {
     const h = readFileSync(fil, "utf8");
     for (const [, href] of h.matchAll(/<a[^>]*href="([^"]+)"[^>]*>Bestil på faktura<\/a>/g)) tjekBestilling(href);
-    assert.doesNotMatch(h, /<form[\s>]/i, fil);
+    // Formularen til månedsbrevet (BYG-1609) står kun på /brev/ og i brevet; på alle andre sider er der ingen formular.
+    if (!/[\\/]brev[\\/]/.test(fil)) assert.doesNotMatch(h, /<form[\s>]/i, fil);
   }
 });
 
