@@ -294,11 +294,13 @@ test("månedsbriefet: maillink med emne og tekst på forsiden og analyserne, og 
     // Steven 30/11: linket åbner intet uden et mailprogram. Adressen og emnet står derfor også som tekst lige efter linket.
     assert.ok(h.includes(`${m[0][0]}: skriv «${u.searchParams.get("subject")}» til ${site.email}.`), `${side}: adressen og emnet står ikke som tekst`);
   }
+  // BYG-1609 (Steven 17/12 kl. 16.53): formularen står kun på /brev/ og i selve brevet; alle andre sider har stadig mailtilmeldingen.
   for (const side of [...NY, "analyser/index.html", "analyser/gevinsten-staar-i-budgettet/index.html", "privatliv/index.html"]) assert.doesNotMatch(read(side), /<form[\s>]/i, side);
   const p = read("privatliv/index.html").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
   assert.match(p, /Månedsbrevet/);
-  // Haruki 7/12 (BYG-1516): listen hos Resend findes ikke. Teksten siger det, der sker: tilmelding er en mail til sitets adresse.
-  assert.ok(p.includes(`Du skriver dig op med en mail til ${site.email}, og jeg gemmer din mailadresse.`), "privatliv: tilmeldingen står ikke, som den sker");
+  // Haruki 7/12 (BYG-1516): listen hos Resend findes ikke. Teksten siger det, der sker. Fra BYG-1609 (18/12): formularen på /brev/ og en mail til sitets adresse.
+  assert.ok(p.includes(`Du skriver dig op i formularen på /brev/ eller med en mail til ${site.email}, og jeg gemmer din mailadresse i min egen Cloudflare-konto.`), "privatliv: tilmeldingen står ikke, som den sker");
+  assert.match(p, /hash af din IP-adresse, ikke selve adressen/);
   assert.doesNotMatch(p, /Resend/);
   assert.match(p, /Svar «afmeld» på et brev, så sletter jeg dig\./);
   // Formålet og grundlaget: brevet er redaktionelt og ikke en salgskanal (Steven 21/11), og grundlaget er samtykke (GDPR art. 13).
