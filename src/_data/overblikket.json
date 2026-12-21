@@ -1,23 +1,23 @@
 {
-  "_kommentar": "Tal fra AI-overblikkets kildesamling («Fra kilderne») på bygmedai.dk, aflæst på en bestemt dato. De er IKKE fra en frossen udgave og kan derfor ikke bindes med genbrug.json; det er en undtagelse fra CLAUDE.md § 2, som Steven godkendte 6/12 2026 (BYG-1410). Tallene vises altid med datoen. Føres ajour i hånden med ny dato, ellers aldrig. Sidst ført ajour 15/12 2026 fra den levende side https://bygmedai.dk/indsigt/offentlig-ai/ (bygmedai-11ty fc8bc60; siden står selv med «Opgjort 14. december 2026»): «myndigheder»/«kommuner»/«regioner»/«statslige» er «Fra planer til praksis» (191 = 97 af 98 kommuner + 5 af 5 regioner + 89 statslige); «forventet» og «maalt» er rækkerne «Forventet gevinst» og «Opgjort effekt, målt med tal» i «Målinger i kilderne»; «forventetOekonomi» er tabellen «Hvad gevinsten handler om», rækken Økonomi, kolonnen Forventet; «maaltOekonomi» er samme tabel, rækken Økonomi, kolonnen Målt (siden skriver «1 myndighed med dokumenteret målt økonomisk gevinst»: Skattestyrelsen, et kontrolværktøj der på fire år har forhindret forkerte udbetalinger for knap 120 mio. kr.); «drift» er «I drift» i trappen «Hvor langt er myndighederne nået med AI?»; «trappe» er de tre trin under: «Planlægger», «Har besluttet» og «Afprøver». Hver myndighed står én gang i trappen, dér hvor den er nået længst; myndigheder med citater, men uden trin, står ikke i den («udenTrin»). «Har målt effekten med tal» er samme tal som «maalt» og kan stå på et hvilket som helst trin. Alle tal er talt efter en anden læsers godkendelse. En myndighed kan stå i flere rækker. Rå høst (hoest/) uden anden læsers godkendelse bruges ikke her. Aflæsningen 13/12 2026: 55 forventet (18 økonomisk), 3 målt (Region Sjælland, Region Syddanmark, Skattestyrelsen), 65 i drift, trappen 33/16/21, 56 uden trin (kl. 15: 57 i drift). Aflæsningen 10/12 2026: 187 myndigheder (93 kommuner) og 57 i drift. Aflæsningen 6/12 2026: 178 myndigheder, 53 forventet (16 økonomisk), 1 målt (Region Sjælland), 0 målt økonomisk, 44 i drift (bygmedai-11ty 9c44f21). Fravær i kilderne er ikke det samme som, at en myndighed ikke måler.",
-  "aflaest": "14. december 2026",
-  "aflaestIso": "2026-12-14",
+  "_kommentar": "Tal fra AI-overblikkets kildesamling («Fra kilderne») på bygmedai.dk, aflæst på en bestemt dato. De er IKKE fra en frossen udgave og kan derfor ikke bindes med genbrug.json; det er en undtagelse fra CLAUDE.md § 2, som Steven godkendte 6/12 2026 (BYG-1410). Tallene vises altid med datoen. Føres ajour i hånden med ny dato, ellers aldrig. Sidst ført ajour 21/12 2026 fra siden, der står med «Opgjort 20. december 2026» (197 = 97 kommuner + 5 regioner + 95 statslige; forventet 62, heraf 21 økonomisk; 0 målt mod et før-tal eller et mål; 72 i drift; trappen 29/21/20; 55 uden trin). Forrige aflæsning, 17/12 2026 fra den levende side https://bygmedai.dk/indsigt/offentlig-ai/ (bygmedai-11ty 9caac92; siden står selv med «Opgjort 17. december 2026»): «myndigheder»/«kommuner»/«regioner»/«statslige» er «Fra planer til praksis» (191 = 97 af 98 kommuner + 5 af 5 regioner + 89 statslige); «forventet» og «maalt» er rækkerne «Forventet gevinst» og «Målt mod et før-tal eller et mål» i «Målinger i kilderne» (rækken hed «Opgjort effekt, målt med tal» til 15/12; bygmedai.dk tæller fra 16/12 kun en effekt målt mod et før-tal eller et mål, BYG-1607 og #913–#915); «forventetOekonomi» er tabellen «Hvad gevinsten handler om», rækken Økonomi, kolonnen Forventet; «maaltOekonomi» er sætningen under samme tabel, «N myndigheder med dokumenteret målt økonomisk gevinst i overblikket» (17/12: 0; Skattestyrelsens kontrolværktøj, knap 120 mio. kr. på fire år, står stadig som citat, men tæller ikke, fordi det ikke er målt mod et før-tal eller et mål); «drift» er «I drift» i trappen «Hvor langt er myndighederne nået med AI?»; «trappe» er de tre trin under: «Planlægger», «Har besluttet» og «Afprøver». Hver myndighed står én gang i trappen, dér hvor den er nået længst; myndigheder med citater, men uden trin, står ikke i den («udenTrin»). «Målt mod et før-tal eller et mål» i trappen er samme tal som «maalt» og kan stå på et hvilket som helst trin. Alle tal er talt efter en anden læsers godkendelse. En myndighed kan stå i flere rækker. Rå høst (hoest/) uden anden læsers godkendelse bruges ikke her. Aflæsningen 14/12 2026: 191 myndigheder (97 kommuner, 5 regioner, 89 statslige), 61 forventet (20 økonomisk), 4 målt (Faxe Kommune, Region Sjælland, Region Syddanmark, Skattestyrelsen), 1 målt økonomisk (Skattestyrelsen), 69 i drift, trappen 30/20/21, 51 uden trin. Aflæsningen 13/12 2026: 55 forventet (18 økonomisk), 3 målt (Region Sjælland, Region Syddanmark, Skattestyrelsen), 65 i drift, trappen 33/16/21, 56 uden trin (kl. 15: 57 i drift). Aflæsningen 10/12 2026: 187 myndigheder (93 kommuner) og 57 i drift. Aflæsningen 6/12 2026: 178 myndigheder, 53 forventet (16 økonomisk), 1 målt (Region Sjælland), 0 målt økonomisk, 44 i drift (bygmedai-11ty 9c44f21). Fravær i kilderne er ikke det samme som, at en myndighed ikke måler.",
+  "aflaest": "20. december 2026",
+  "aflaestIso": "2026-12-20",
   "kildeUrl": "https://bygmedai.dk/indsigt/offentlig-ai/",
   "dataUrl": "https://bygmedai.dk/indsigt/offentlig-ai/fra-kilderne.json",
-  "myndigheder": 191,
+  "myndigheder": 197,
   "kommuner": 97,
   "regioner": 5,
-  "statslige": 89,
-  "forventet": 61,
-  "forventetOekonomi": 20,
-  "maalt": 4,
-  "drift": 69,
-  "maaltOekonomi": 1,
-  "maaltHvem": "Faxe Kommune, Region Sjælland, Region Syddanmark og Skattestyrelsen",
+  "statslige": 95,
+  "forventet": 62,
+  "forventetOekonomi": 21,
+  "maalt": 0,
+  "drift": 72,
+  "maaltOekonomi": 0,
+  "maaltHvem": "",
   "trappe": {
-    "planlaegger": 30,
-    "besluttet": 20,
-    "afproever": 21
+    "planlaegger": 29,
+    "besluttet": 21,
+    "afproever": 20
   },
-  "udenTrin": 51
+  "udenTrin": 55
 }

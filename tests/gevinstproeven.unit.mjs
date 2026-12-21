@@ -88,7 +88,7 @@ test("preview: siden kan ses, mærket som udkast, med noindex, uden for sitemap,
     // Tallene står med dato og kommer fra overblikket.json.
     const t = tekst(h);
     assert.ok(t.includes(`Af ${o.myndigheder} myndigheder i AI-overblikket har ${o.forventet} skrevet en forventet gevinst fra AI ind i egne dokumenter, ${o.forventetOekonomi} af dem økonomisk.`), "tallene");
-    assert.ok(t.includes(`${o.maalt} ${o.maalt === 1 ? "myndighed har" : "har"} opgjort effekten med tal. ${oekonomi(o.maaltOekonomi)}`), "de målte");
+    assert.ok(t.includes(`${o.maalt} ${o.maalt === 1 ? "myndighed har" : "har"} målt effekten mod et før-tal eller et mål. ${oekonomi(o.maaltOekonomi)}`), "de målte");
     assert.ok(t.includes(`aflæst ${o.aflaest}`), "datoen");
     for (const p of kort.priser) assert.ok(t.includes(p.tekst), p.tekst);
     assert.doesNotMatch(readFileSync(join(site, "sitemap.xml"), "utf8"), /gevinstproeven/);
