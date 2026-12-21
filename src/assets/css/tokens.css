@@ -336,8 +336,8 @@ section.ill-band{padding-top:0}section.ill-band figure.ill,figure.ill-alene{marg
 .top-tel span{font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
 .top-tel strong{font-family:var(--serif);font-weight:600;font-size:22px;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
 .top-tel:hover strong,.top-tel:focus-visible strong{color:var(--acc)}
-.top-k{align-items:center}.top-m{margin-top:var(--s2);max-width:52ch;line-height:1.5}
-.bevis{background:var(--papir);color:var(--fg);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:24px 0}
+.top-k{align-items:center;gap:var(--s2) var(--s3)}.top-k .micro{max-width:30ch;font-size:13.5px}
+.bevis{background:var(--papir);color:var(--fg);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0}
 .bevis li{font-weight:500;font-size:15px;color:var(--fg)}
 
 /* 24. Kurset (/kursus/, kun på preview): tre fakta i toppen, tre ting du kan bagefter, og dagen time for time. */
