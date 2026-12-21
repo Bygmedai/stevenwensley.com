@@ -17,7 +17,7 @@ const SIDER = [...HOVED, "privatliv/index.html", "analyser/index.html", "analyse
 // Ordreglerne for det gamle site prøves ikke på dem: de er hans tekster, og ordvalget er hans afgørelse. Erfaringen («siden 2006») prøves også her.
 const ARTIKLER = existsSync(join(SITE, "artikler")) ? readdirSync(join(SITE, "artikler"), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `artikler/${d.name}/index.html`) : [];
 // Månedsbrevene (BYG-1216, 6/12 2026): Stevens godkendte breve. Samme faste regler som artiklerne.
-const BREVE = existsSync(join(SITE, "brev")) ? ["brev/index.html", ...readdirSync(join(SITE, "brev"), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `brev/${d.name}/index.html`)] : [];
+const BREVE = existsSync(join(SITE, "brev")) ? ["brev/index.html", ...readdirSync(join(SITE, "brev"), { withFileTypes: true }).filter((d) => d.isDirectory() && !["tak", "fejl"].includes(d.name)).map((d) => `brev/${d.name}/index.html`)] : [];
 const ALLE = [...SIDER, ...ARTIKLER, ...BREVE];
 const sti = (side) => "/" + side.replace("index.html", "");
 
@@ -112,8 +112,9 @@ test("gamle adresser virker også med skråstreg til sidst, og ingen regel skygg
   assert.deepEqual(skygger, []);
 });
 
-test("ingen serverfunktioner og ingen scripts i siderne", () => {
-  assert.equal(existsSync("functions"), false);
+test("ingen serverfunktioner ud over tilmeldingen, og ingen scripts i siderne", () => {
+  // BYG-1609: den ene undtagelse er functions/tilmeld.js (månedsbrevet). Enhver anden fil i functions/ er en ny undtagelse og kræver Stevens ja.
+  assert.deepEqual(existsSync("functions") ? readdirSync("functions").sort() : [], ["tilmeld.js"]);
   // Kun datablokke til søgemaskiner (application/ld+json) er tilladt; de køres ikke.
   for (const side of [...ALLE, "404.html"]) assert.doesNotMatch(read(side).replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, ""), /<script/i, side);
 });

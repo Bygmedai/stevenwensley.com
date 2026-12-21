@@ -1,5 +1,6 @@
 # stevenwensley.com efter oprydningen 4/11 2026 (S639): ingen formularer,
 # ingen betalinger og ingen tredjeparts-scripts ud over Cloudflare Web Analytics.
+# Undtagelse fra 18/12 2026 (BYG-1609): tilmeldingen til månedsbrevet, en formular på /brev/ der poster til /tilmeld (functions/tilmeld.js).
 /*
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff

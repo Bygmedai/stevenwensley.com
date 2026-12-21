@@ -6,3 +6,14 @@
 {%- macro tilmeld(linktekst) -%}
 <a href="{{ site.maanedsbrief }}">{{ linktekst }}</a>: skriv «Tilmeld månedsbriefet» til {{ site.email }}.
 {%- endmacro -%}
+
+{#- Tilmeldingsformularen (BYG-1609, Stevens ja 17/12 2026 kl. 16.53): ét felt, én knap, intet JavaScript. Den står kun på /brev/ og i selve brevet;
+    resten af sitet har stadig mailtilmeldingen ovenfor. Honningkrukken «firma» er skjult med CSS og skal være tom (functions/tilmeld.js). -#}
+{%- macro tilmeldForm(knaptekst) -%}
+<form class="tilm" method="post" action="/tilmeld">
+<label for="tilm-mail">Din mailadresse</label>
+<div class="tilm-r"><input id="tilm-mail" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="254"><button class="btn" type="submit">{{ knaptekst or "Få brevet på mail" }}</button></div>
+<div class="tilm-hp" aria-hidden="true"><label>Firma<input name="firma" type="text" tabindex="-1" autocomplete="off"></label></div>
+<p class="micro">Jeg gemmer din adresse og bruger den kun til brevet. Du kan trække samtykket tilbage, når du vil. <a href="/privatliv/">Sådan behandler jeg den</a>.</p>
+</form>
+{%- endmacro -%}

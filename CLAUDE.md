@@ -57,7 +57,9 @@ generator:  Eleventy + Nunjucks, src/ → _site/
 design:     «Blæk, papir og bronze» (BYG-1408): blæk #19212B, papir #F5F1E8, bronze #AD8955 (streger og pynt), accent #76592D (links); kun dansk.
             Farver og kontraster står i src/assets/css/tokens.css og prøves i tests/visuelt.unit.mjs
 skrift:     Inter til brødtekst og Source Serif 4 til overskrifter og store tal, begge selvhostet (src/assets/fonts/)
-scripts:    ingen scripts og ingen serverfunktioner i siderne; menuen virker uden JavaScript
+scripts:    ingen scripts og ingen serverfunktioner i siderne; menuen virker uden JavaScript. Eneste undtagelse (BYG-1609, Steven 17/12 2026):
+            functions/tilmeld.js tager imod tilmeldingen til månedsbrevet fra en almindelig formular på /brev/, uden JavaScript, og gemmer adressen
+            i Stevens egen Cloudflare KV (binding TILMELDING, sættes i Pages-projektet). Uden bindingen gemmer den intet og viser fejlsiden. Flere filer i functions/ kræver Stevens ja
 redskab:    apps/gevinstproeven/ er Gevinstprøvens redskab på proeven.stevenwensley.com (BYG-1507): eget Pages-projekt, egen
             _headers med connect-src 'none', JavaScript uden afhængigheder og uden netværk. Reglen om ingen scripts gælder
             stadig sitet i src/. Regnereglerne følger docs/gevinstproeven/MAALESAET.md; se apps/gevinstproeven/README.md

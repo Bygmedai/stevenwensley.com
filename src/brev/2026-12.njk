@@ -25,7 +25,7 @@ billede:
     Tallene står i front matter og fryses med brevet: et brev er et øjebliksbillede og følger ikke overblikket.json.
     De er aflæst i AI-overblikkets kildesamling på bygmedai.dk 6/12 2026 (bygmedai-11ty main 573807c) og udgave 005; samme tal som i artiklen fra samme dag.
     Undtagelse fra CLAUDE.md § 2 (dateret kildesamling, ikke frossen udgave): Stevens valg 6/12 (BYG-1410 B). Den ene ændring fra mailen: afmeldingslinjen er erstattet af tilmeldingen. -#}
-{%- from "maanedsbrief.njk" import tilmeld with context %}
+{%- from "maanedsbrief.njk" import tilmeld, tilmeldForm with context %}
 <div class="hero"><div class="w"><span class="eyebrow">Månedsbrevet · {{ brev.maaned }}</span><h1>{{ brev.overskrift }}</h1>{% include "byline.njk" %}</div></div>
 <section><div class="w"><div class="txt artikel">
 {% include "artikel-billede.njk" %}
@@ -57,6 +57,6 @@ billede:
 <p>Venlig hilsen<br>Steven Wensley</p>
 </div></div></section>
 <section class="alt"><div class="w"><div class="txt">
-<p class="micro">{{ tilmeld("Få brevet på mail") }}</p>
+{{ tilmeldForm("Få brevet på mail") }}
 <div class="acts mt"><a class="btn" href="/kontakt/">Skriv til mig</a><a href="/brev/">Alle breve →</a></div>
 </div></div></section>
