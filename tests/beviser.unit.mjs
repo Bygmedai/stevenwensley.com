@@ -69,7 +69,7 @@ test("dørene lander et sted med en direkte kontaktvej", () => {
   assert.match(main("saadan-kan-jeg-hjaelpe/index.html"), new RegExp(`href="${site.cta.url}"`), "Rådgivning har en kontaktvej i selve siden");
 });
 
-test("portrættet står i toppen med navn og «Historiker. Digter. Programleder.», og det er ikke det store billede", () => {
+test("portrættet står i toppen med navn og «Historiker. Programleder.», og det er ikke det store billede", () => {
   const fig = top.match(/<figure class="top-pt">([\s\S]*?)<\/figure>/);
   assert.ok(fig, "portrættet står i toppen");
   const img = fig[1].match(/<img [^>]*>/)[0];
@@ -78,9 +78,9 @@ test("portrættet står i toppen med navn og «Historiker. Digter. Programleder.
   assert.match(img, /width="341" height="512"/);
   assert.match(img, /loading="lazy"/);
   assert.doesNotMatch(img, /fetchpriority="high"/);
-  assert.match(fig[1], /<figcaption><strong>Steven Wensley<\/strong>Historiker\. Digter\. Programleder\.<\/figcaption>/);
+  assert.match(fig[1], /<figcaption><strong>Steven Wensley<\/strong>Historiker\. Programleder\.<\/figcaption>/);
   // Linjen står én gang på forsiden; om-afsnittet gentager den ikke.
-  assert.equal(forside.split("Historiker. Digter. Programleder.").length - 1, 1);
+  assert.equal(forside.split("Historiker. Programleder.").length - 1, 1);
 });
 
 test("Høje-Taastrup-figuren har en overskrift, der siger, hvorfor den står der", () => {

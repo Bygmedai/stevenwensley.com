@@ -142,13 +142,17 @@ test("erfaringen står som «siden 2006», ikke som et antal år", () => {
   assert.match(read("om-mig/index.html"), /har siden 2006 arbejdet med IT-projekter og programmer/);
 });
 
-test("historikeren og digteren er foldet ud: hvorfor, ikke kun hvem", () => {
+test("«Digter» står ingen steder i sitets tekst (Steven 21/12 2026: ikke relevant for en køber)", () => {
+  for (const f of [...SIDER, ...ARTIKLER, ...BREVE]) assert.doesNotMatch(read(f).replace(/<(script|style)[\s\S]*?<\/\1>/g, ""), /\bdigter/i, f);
+});
+
+test("historikeren, sproget og programlederen er foldet ud: hvorfor, ikke kun hvem", () => {
   const forside = read("index.html").replace(/<[^>]+>/g, " ");
   // Revision 2: de tre fag står som de spørgsmål, Steven stiller, og hvad de giver køberen.
   for (const ord of ["Hvad bygger det på?", "Hvad mener I egentlig?", "Hvem får det til at ske?"]) assert.ok(forside.includes(ord), ord);
   const om = read("om-mig/index.html");
-  assert.match(om, /href="https:\/\/tkbars\.dk\/om\/"/);
-  for (const ord of ["Historikeren: Hvad bygger det på?", "Digteren: Hvad mener vi præcist?", "Programlederen: Hvem gør hvad?"]) assert.ok(om.includes(ord), ord);
+  assert.doesNotMatch(om, /digter|tkbars/i);
+  for (const ord of ["Historikeren: Hvad bygger det på?", "Sproget: Hvad mener vi præcist?", "Programlederen: Hvem gør hvad?"]) assert.ok(om.includes(ord), ord);
   // En agents rettigheder, værktøjer og godkendelser er også grænser: sproget er ikke det eneste sted.
   assert.doesNotMatch(om, /eneste sted, I kan sætte dens grænser|1880/);
   assert.doesNotMatch(om, /ser det, andre overser/);

@@ -22,8 +22,8 @@
       "overskrift": "Komplekse programmer i finans, pharma og den offentlige sektor.",
       "eyebrow": "Programledelse og PMO",
       "linje": null,
-      "foto": "steven-haand-i-siden.jpg",
-      "sha256": "5d8ed1b4d64447cebeae86bb447017273812fe84ba9b66c2ce3138c07fcc52e5"
+      "foto": "steven-staaende.jpg",
+      "sha256": "7cc539fe5f6c55417701c8554c8aa5cacf57c38f6b4e3fb938ce7d8e61e382b5"
     },
     "/saadan-kan-jeg-hjaelpe/": {
       "fil": "/assets/img/og-saadan-kan-jeg-hjaelpe.jpg",
@@ -51,11 +51,11 @@
     },
     "/om-mig/": {
       "fil": "/assets/img/og-om-mig.jpg",
-      "overskrift": "Historiker. Digter. Programleder.",
+      "overskrift": "Historiker. Programleder.",
       "eyebrow": "Om mig",
       "linje": null,
       "foto": "steven-roede-briller.jpg",
-      "sha256": "1113f7cd223a73c72e09370170ab641c380af81ee8cccdc01f3524b7bd55562b"
+      "sha256": "a311795e53c8461ccdae8be2ca4b79add13f407af38da9cb8e78f886f71ac648"
     },
     "/kontakt/": {
       "fil": "/assets/img/og-kontakt.jpg",
