@@ -105,9 +105,8 @@ details{border-bottom:1px solid var(--line);padding:22px 0}summary{font-weight:6
 .tbl thead th{color:var(--mut);font-weight:600;font-size:14px}.tbl tbody tr:last-child th,.tbl tbody tr:last-child td{border-bottom:0}
 blockquote.cit{margin:var(--s3) 0;padding:4px 0 4px var(--s3);border-left:2px solid var(--bronze)}blockquote.cit p{color:var(--fg);font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.45;margin:0}blockquote.cit footer{border:0;padding:8px 0 0;font-size:14px;color:var(--mut)}
 
-/* 9. Afslutningen: kontaktfeltet med pennens streg. */
+/* 9. Afslutningen: kontaktfeltet (uden pennens streg, Steven 21/12 2026: «ud med digter»). */
 .band{background:var(--blaek);color:var(--papir);border-radius:var(--r);padding:var(--s5) var(--s4);text-align:center}
-.band::before{content:"";display:block;width:132px;height:24px;margin:0 auto var(--s3);background:var(--pen-streg) no-repeat center/contain}
 .band h2{margin:0 auto var(--s2)}.band p{color:var(--mork-mut);margin:0 auto var(--s3);max-width:52ch}
 .band .btn{background:var(--papir);color:var(--blaek)}.band .btn:hover{background:var(--sand)}.band .btn:focus-visible{outline-color:var(--bronze)}
 

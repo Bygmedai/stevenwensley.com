@@ -108,7 +108,7 @@ test("fodens position er den fælles, ikke AI-sloganet alene", () => {
 test("rigtige fotos af Steven: om mig, kontakt, oplæg, analyser, artikler, spørgsmål, programledelse, rådgivning og hver artikel", () => {
   const forventet = { "om-mig/index.html": ["steven-roede-briller.jpg", "steven-armene-over-kors.jpg"], "kontakt/index.html": ["steven-griner.jpg"], "oplaeg/index.html": ["steven-interview-1228.webp"],
     "analyser/index.html": ["steven-eftertaenksom.jpg"], "artikler/index.html": ["steven-hat-og-jakke.jpg"], "spoergsmaal/index.html": ["steven-ler.jpg"],
-    "programledelse/index.html": ["steven-haand-i-siden.jpg"], "saadan-kan-jeg-hjaelpe/index.html": ["steven-haenderne-i-siden.jpg"],
+    "programledelse/index.html": ["steven-staaende.jpg"], "saadan-kan-jeg-hjaelpe/index.html": ["steven-haenderne-i-siden.jpg"],
     "analyser/gevinsten-staar-i-budgettet/index.html": [] };
   // Hver artikel har bylinen med foto øverst og forfatterboksen nederst (Steven 7/12 kl. 13.03: den menneskelige vinkel skal stå tydeligt).
   // Hovederne skifter (Steven 7/12 kl. 16.44: «ikke kun det ene der bruges hele tiden»): to forskellige i samme artikel, og alle bruges.

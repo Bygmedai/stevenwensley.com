@@ -27,7 +27,7 @@ const hoved = (url, forskyd = 0) => hoveder[(plads(url) + forskyd * 2) % hoveder
 // Delebillederne (scripts/og.mjs): en side med sit eget foto viser det; resten skiftes mellem studiefotoene.
 const sidefoto = {
   "/": "steven-skjorte.jpg",
-  "/programledelse/": "steven-haand-i-siden.jpg",
+  "/programledelse/": "steven-staaende.jpg",
   "/saadan-kan-jeg-hjaelpe/": "steven-haenderne-i-siden.jpg",
   "/oplaeg/": "steven-interview-1228.webp",
   "/spoergsmaal/": "steven-ler.jpg",
