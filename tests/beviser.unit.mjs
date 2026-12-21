@@ -60,7 +60,9 @@ test("toppen har begge døre med låste destinationer, AI og ledelse først (kla
   assert.deepEqual(doere, [["AI og ledelse", "/saadan-kan-jeg-hjaelpe/"], ["Programledelse og PMO", "/programledelse/"]]);
   assert.equal((top.match(/<a class="btn/g) || []).length, 1);
   assert.ok(kontakt(top), "kontaktknappen står i toppen");
-  assert.equal((top.match(/<p class="micro">/g) || []).length, 1);
+  assert.equal((top.match(/<p class="micro[^"]*">/g) || []).length, 1);
+  // Løftet 21/12 2026: telefonen står i toppen ved siden af knappen, som et link og ikke som en knap mere.
+  assert.match(top, new RegExp(`<a class="top-tel" href="tel:\\${site.telefonLink}"><span>Ring til mig</span><strong>`));
 });
 
 test("dørene lander et sted med en direkte kontaktvej", () => {

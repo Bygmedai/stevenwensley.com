@@ -62,7 +62,8 @@ test("forsiden, revision 2 og BYG-1405: position, uafhængighed, analysen og bem
   const fig = h.slice(h.indexOf('<figure class="fig">'), h.indexOf("</figure>", h.indexOf('<figure class="fig">')));
   const note = fig.indexOf('<p class="fig-r">Forslaget omtaler også en administrativ rammebesparelse');
   assert.ok(note > fig.indexOf("</details>") && note < fig.indexOf('<p class="fig-k">'));
-  assert.match(h, /<a href="https:\/\/www\.linkedin\.com\/in\/stevenwensley\/">Se anbefalingerne fra blandt andre NNIT, TCS og Nordea på LinkedIn\.<\/a>/);
+  // 21/12 2026: LinkedIn viste ingen modtagne anbefalinger, så forsiden lover dem ikke længere.
+  assert.doesNotMatch(h, /anbefalinger(ne)? fra blandt andre/);
 });
 
 test("siderne står i sitemap, og /ny/ og det gamle design er væk", () => {
@@ -138,13 +139,12 @@ test("portrætter, illustration, referencer og sprog efter beslutningerne", () =
   assert.match(read("index.html"), /Nogle billeder på sitet er lavet med AI\./);
   // Situationerne på forsiden er Stevens egne beskrivelser: ingen citater, ingen kundeattribution, intet referenceløfte.
   assert.doesNotMatch(read("index.html"), /Referencer gives på forespørgsel|class="quote"|ikke kundecases/);
-  // Salgsplanen 19/11 2026: de offentlige anbefalinger på LinkedIn vises som link; personlige referencer stadig på forespørgsel.
-  // Revision 2: linjen står i toppen af Om mig og gentages ikke i erfaringslisten.
+  // Salgsplanen 19/11 2026 linkede til anbefalingerne på LinkedIn. 21/12 2026 viste LinkedIn ingen modtagne anbefalinger,
+  // så løftet er taget ud; personlige referencer gives stadig på forespørgsel, øverst på Om mig.
   const om = read("om-mig/index.html");
   assert.match(om, /Personlige referencer gives på forespørgsel\./);
-  assert.match(om, /På <a href="https:\/\/www\.linkedin\.com\/in\/stevenwensley\/">LinkedIn<\/a> finder du skriftlige anbefalinger fra kolleger og kunder hos blandt andre NNIT, TCS og Nordea\./);
-  assert.equal(om.split("NNIT, TCS og Nordea").length - 1, 1);
-  assert.ok(om.indexOf("NNIT, TCS og Nordea") < om.indexOf("Det, de tre fag har lært mig"));
+  assert.doesNotMatch(om, /skriftlige anbefalinger/);
+  assert.ok(om.indexOf("Personlige referencer") < om.indexOf("Det, de tre fag har lært mig"));
   assert.doesNotMatch(om, /<dt>Referencer<\/dt>/);
   assert.match(read("om-mig/index.html"), /src="\/assets\/img\/steven-roede-briller\.jpg"/);
   const faq = read("spoergsmaal/index.html");

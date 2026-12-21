@@ -329,3 +329,13 @@ ol.karriere li:first-child::before{left:124.75px;top:18px;width:16px;height:16px
 @media(max-width:960px){.hero-foto figure.pt-lille{justify-self:start}.hero-foto figure.pt-lille img{max-width:160px;box-shadow:8px 8px 0 0 var(--sand)}}
 /* Et AI-billede i fuld bredde mellem to afsnit (/programledelse/, /saadan-kan-jeg-hjaelpe/, /spoergsmaal/). */
 section.ill-band{padding-top:0}section.ill-band figure.ill,figure.ill-alene{margin:0}
+
+/* 23. Løftet efter humandirection.dk (Steven 21/12 2026): telefonen i toppen, og erfaringen som en stille linje under toppen i stedet for et mørkt bånd.
+   Ét mørkt afsnit pr. side (arbejdsformen) er nok; resten er papir, sand og tynde linjer. */
+.top-tel{display:inline-flex;flex-direction:column;gap:2px;color:var(--fg);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:4px;min-height:44px;justify-content:center}
+.top-tel span{font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.top-tel strong{font-family:var(--serif);font-weight:600;font-size:22px;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
+.top-tel:hover strong,.top-tel:focus-visible strong{color:var(--acc)}
+.top-k{align-items:center}.top-m{margin-top:var(--s2);max-width:52ch;line-height:1.5}
+.bevis{background:var(--papir);color:var(--fg);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:24px 0}
+.bevis li{font-weight:500;font-size:15px;color:var(--fg)}
