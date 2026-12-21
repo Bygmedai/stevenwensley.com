@@ -371,12 +371,12 @@ test("brandmuren: samme regler som på bygmedai.dk/om/, fravalget linker til den
   assert.match(tekst(read("spoergsmaal/index.html")), /Ender det, vi fortæller dig, i AI-overblikket\? Nej\./);
 });
 
-test("forsiden: «Det kan I bruge i dag» peger på AI-overblikket og brevet, men ikke på redskabet, før Steven siger ja", () => {
+test("forsiden: «Det kan I bruge i dag» peger på AI-overblikket, brevet og måleredskabet (Stevens ja 21/12)", () => {
   const h = read("index.html");
   const m = h.match(/<section id="gratis"[\s\S]*?<\/section>/);
   assert.ok(m, "afsnittet mangler");
   assert.match(m[0], /<h2>Det kan I bruge i dag<\/h2>/);
   assert.match(m[0], /href="https:\/\/bygmedai\.dk\/indsigt\/offentlig-ai\/">Find jeres myndighed i AI-overblikket/);
   assert.match(m[0], /href="\/brev\/"/);
-  assert.doesNotMatch(h, /proeven\.stevenwensley\.com/);
+  assert.match(m[0], /href="https:\/\/proeven\.stevenwensley\.com\/">Åbn redskabet/);
 });
