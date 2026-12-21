@@ -95,6 +95,12 @@ description: "Jeg følger, hvad 197 myndigheder skriver om AI, og hjælper leder
 </dl>
 <p class="mt"><a href="/om-mig/">Mød mig →</a></p></div></div></section>
 
+{#- Løftet efter humandirection.dk, trin 5 (Steven 21/12 2026): det, en leder kan bruge i dag uden at købe noget. Gevinstprøvens redskab står kun på previews, til Steven har sagt ja til at linke det offentligt (kortet er ikke til salg, ydelser.json). -#}
+<section id="gratis"><div class="w"><span class="eyebrow">Gratis</span><h2>Det kan I bruge i dag</h2><div class="{{ 'g3' if udkast.vis else 'g2' }}">
+<div class="card"><h3>AI-overblikket</h3><p>Se, hvad jeres egen kommune, region eller styrelse har skrevet om AI, med kilden ved hvert fund. Det kræver ingen konto.</p><p class="mt"><a href="{{ site.overblik }}">Find jeres myndighed i AI-overblikket →</a></p></div>
+<div class="card"><h3>Månedsbrevet</h3><p>Én mail om måneden om, hvad der har ændret sig i det offentliges brug af AI, og hvad det betyder for en leder. Du kan framelde dig, når du vil.</p><p class="mt"><a href="/brev/">Læs brevene og tilmeld dig →</a></p></div>{% if udkast.vis %}
+<div class="card"><h3>Gevinstprøvens redskab</h3><p>Mål selv, hvad én AI-anvendelse giver: arbejdet uden AI og med AI, med al tiden talt med. Redskabet kører i jeres browser og sender ingen måledata.</p><p class="mt"><a href="https://proeven.stevenwensley.com/">Åbn redskabet →</a></p></div>{% endif %}</div></div></section>
+
 {#- Artiklerne (6/12 2026): de tre nyeste fra /artikler/, så forsiden viser, hvad Steven mener nu. -#}
 {%- from "artikler.njk" import kort %}
 <section id="artikler"><div class="w"><span class="eyebrow">Artikler</span><h2>Det skriver jeg om lige nu</h2>
