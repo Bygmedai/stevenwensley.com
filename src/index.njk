@@ -32,6 +32,8 @@ description: "Jeg følger, hvad 197 myndigheder skriver om AI, og hjælper leder
 <li class="brev-f"><span class="brev-n">Målt mod et før-tal eller et mål</span><span class="brev-s"><span class="brev-b" style="width:max(2px,{{ (o.maalt / o.myndigheder * 100) | round(1) }}%)"></span></span><span class="brev-v">{{ o.maalt }}</span></li>
 </ul>
 <p class="fig-k">Den lyse bjælke er alle {{ o.myndigheder }} myndigheder. {{ o.udenTrin }} har citater i kildesamlingen, men endnu intet trin, og står ikke i trappen. De, der har målt effekten, kan stå på et hvilket som helst trin.</p></figure>
+{#- Underskriftslinjen (løftet efter humandirection.dk, trin 6, forslag til Stevens valg på preview): sitets ene signatur. Den står kun, hvor nogen står inde for noget: ved et tal og i kontaktfeltet. Ansvar, ikke pen. -#}
+<p class="sign"><span class="sign-l" aria-hidden="true"></span><span class="sign-t">Optalt fra kilderne · {{ o.aflaest }}</span></p>
 <p class="micro">Blandt {{ o.myndigheder }} myndigheder i <a href="{{ o.kildeUrl }}">AI-overblikkets kildesamling</a> pr. {{ o.aflaest }}. Kun fund, som en anden læser har godkendt, tæller med. At en kilde mangler, betyder ikke, at myndigheden ikke måler.</p>
 <p class="mt"><a href="/saadan-kan-jeg-hjaelpe/#gevinstgennemgang">Har I en gevinst i budgettet? Se Gevinstgennemgangen →</a></p></div></section>
 {#- BYG-1406 og BYG-1408: tre af casene fra src/_data/cases.json (listen «forside»). Den første står stort med sit nøgletal; de to andre som rækker. Alle seks står på /programledelse/. -#}
@@ -107,4 +109,4 @@ description: "Jeg følger, hvad 197 myndigheder skriver om AI, og hjælper leder
 {{ kort((collections.artikel | reverse).slice(0, 3)) }}
 <p class="mt"><a href="/artikler/">Alle artikler →</a></p></div></section>
 
-<section id="kontakt"><div class="w"><div class="band"><h2>Hvilken beslutning skubber I foran jer?</h2><p>Tag en opgave, en plan eller en budgetlinje med. Så taler vi om, hvad der skal ændres, og om jeg er den rette til at hjælpe.</p><a class="btn" href="{{ site.cta.url }}">{{ site.cta.text }}</a></div></div></section>
+<section id="kontakt"><div class="w"><div class="band"><h2>Hvilken beslutning skubber I foran jer?</h2><p>Tag en opgave, en plan eller en budgetlinje med. Så taler vi om, hvad der skal ændres, og om jeg er den rette til at hjælpe.</p><a class="btn" href="{{ site.cta.url }}">{{ site.cta.text }}</a><p class="sign"><span class="sign-l" aria-hidden="true"></span><span class="sign-t">Steven Wensley · svarer selv</span></p></div></div></section>
