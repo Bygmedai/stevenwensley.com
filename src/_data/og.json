@@ -51,11 +51,11 @@
     },
     "/om-mig/": {
       "fil": "/assets/img/og-om-mig.jpg",
-      "overskrift": "Historiker. Digter. Programleder.",
+      "overskrift": "Historiker. Programleder.",
       "eyebrow": "Om mig",
       "linje": null,
       "foto": "steven-roede-briller.jpg",
-      "sha256": "1113f7cd223a73c72e09370170ab641c380af81ee8cccdc01f3524b7bd55562b"
+      "sha256": "a311795e53c8461ccdae8be2ca4b79add13f407af38da9cb8e78f886f71ac648"
     },
     "/kontakt/": {
       "fil": "/assets/img/og-kontakt.jpg",
