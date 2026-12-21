@@ -354,3 +354,8 @@ ol.kprog time{font-family:var(--serif);font-weight:600;font-size:19px;font-varia
 ol.kprog strong{font-size:17px}ol.kprog p{margin:2px 0 0;color:var(--mut)}ol.kprog li.pause strong{font-weight:500;color:var(--mut)}
 @media(max-width:960px){ol.kun{grid-template-columns:1fr;gap:var(--s3)}}
 @media(max-width:640px){ol.kprog li{grid-template-columns:60px 1fr;gap:var(--s2)}p.stor{font-size:21px}}
+
+/* 25. Underskriftslinjen (løftet efter humandirection.dk, trin 6; forslag til Stevens valg): en tynd bronzelinje med en lille tekst under, som linjen på et dokument, nogen skriver under på. Bruges sparsomt: ved et tal og i kontaktfeltet. */
+.sign{display:flex;flex-direction:column;gap:8px;margin:var(--s3) 0 var(--s2)}.sign-l{display:block;width:200px;max-width:60%;border-top:1px solid var(--bronze)}
+.sign-t{font-size:12px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+.band .sign{align-items:center;margin:var(--s4) auto 0}.band .sign-l{border-top-color:var(--mork-acc)}.band .sign-t{color:var(--mork-mut)}

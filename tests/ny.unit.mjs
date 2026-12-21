@@ -380,3 +380,12 @@ test("forsiden: «Det kan I bruge i dag» peger på AI-overblikket, brevet og m�
   assert.match(m[0], /href="\/brev\/"/);
   assert.match(m[0], /href="https:\/\/proeven\.stevenwensley\.com\/">Åbn redskabet/);
 });
+
+test("underskriftslinjen står kun ved tallet og i kontaktfeltet på forsiden", () => {
+  const h = read("index.html");
+  const s = [...h.matchAll(/<p class="sign"><span class="sign-l" aria-hidden="true"><\/span><span class="sign-t">([^<]+)<\/span><\/p>/g)].map((m) => m[1]);
+  assert.equal(s.length, 2);
+  assert.match(s[0], /^Optalt fra kilderne · /);
+  assert.equal(s[1], "Steven Wensley · svarer selv");
+  assert.match(h.match(/<section id="kontakt">[\s\S]*?<\/section>/)[0], /class="sign"/);
+});
