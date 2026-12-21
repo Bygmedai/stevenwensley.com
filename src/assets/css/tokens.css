@@ -329,3 +329,28 @@ ol.karriere li:first-child::before{left:124.75px;top:18px;width:16px;height:16px
 @media(max-width:960px){.hero-foto figure.pt-lille{justify-self:start}.hero-foto figure.pt-lille img{max-width:160px;box-shadow:8px 8px 0 0 var(--sand)}}
 /* Et AI-billede i fuld bredde mellem to afsnit (/programledelse/, /saadan-kan-jeg-hjaelpe/, /spoergsmaal/). */
 section.ill-band{padding-top:0}section.ill-band figure.ill,figure.ill-alene{margin:0}
+
+/* 23. Løftet efter humandirection.dk (Steven 21/12 2026): telefonen i toppen, og erfaringen som en stille linje under toppen i stedet for et mørkt bånd.
+   Ét mørkt afsnit pr. side (arbejdsformen) er nok; resten er papir, sand og tynde linjer. */
+.top-tel{display:inline-flex;flex-direction:column;gap:2px;color:var(--fg);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:4px;min-height:44px;justify-content:center}
+.top-tel span{font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.top-tel strong{font-family:var(--serif);font-weight:600;font-size:22px;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
+.top-tel:hover strong,.top-tel:focus-visible strong{color:var(--acc)}
+.top-k{align-items:center;gap:var(--s2) var(--s3)}.top-k .micro{max-width:30ch;font-size:13.5px}
+.bevis{background:var(--papir);color:var(--fg);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0}
+.bevis li{font-weight:500;font-size:15px;color:var(--fg)}
+
+/* 24. Kurset (/kursus/, kun på preview): tre fakta i toppen, tre ting du kan bagefter, og dagen time for time. */
+ul.kfakta{list-style:none;margin:var(--s3) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);border-top:1px solid var(--line);padding-top:var(--s2)}
+ul.kfakta li{font-family:var(--serif);font-weight:600;font-size:19px}ul.kfakta span{display:block;font-family:var(--font);font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:2px}
+p.stor{font-family:var(--serif);font-size:24px;line-height:1.35;margin:0 0 var(--s3)}
+ol.kun{list-style:none;margin:var(--s3) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4);counter-reset:kun}
+ol.kun li{counter-increment:kun;border-top:1px solid var(--line);padding-top:var(--s2)}
+ol.kun li::before{content:counter(kun);display:block;font-family:var(--serif);font-style:italic;font-size:30px;color:var(--acc);margin-bottom:6px}
+ol.kun strong{font-family:var(--serif);font-size:20px}ol.kun p{margin:4px 0 0;color:var(--mut)}
+ol.kprog{list-style:none;margin:var(--s3) 0 var(--s2);padding:0;max-width:760px}
+ol.kprog li{display:grid;grid-template-columns:72px 1fr;gap:var(--s3);padding:14px 0;border-top:1px solid var(--line)}
+ol.kprog time{font-family:var(--serif);font-weight:600;font-size:19px;font-variant-numeric:tabular-nums;color:var(--acc)}
+ol.kprog strong{font-size:17px}ol.kprog p{margin:2px 0 0;color:var(--mut)}ol.kprog li.pause strong{font-weight:500;color:var(--mut)}
+@media(max-width:960px){ol.kun{grid-template-columns:1fr;gap:var(--s3)}}
+@media(max-width:640px){ol.kprog li{grid-template-columns:60px 1fr;gap:var(--s2)}p.stor{font-size:21px}}

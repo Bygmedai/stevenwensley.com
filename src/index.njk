@@ -14,7 +14,8 @@ description: "Jeg følger, hvad 197 myndigheder skriver om AI, og hjælper leder
 <div class="hero"><div class="w top"><div class="top-t"><span class="eyebrow">AI i det offentlige · rådgivning og programledelse</span><h1>Gevinsten står i budgettet. Nogen skal levere den.</h1>
 <p class="lead">Jeg følger, hvad {{ o.myndigheder }} myndigheder skriver om deres brug af AI, og hjælper ledere i kommuner, regioner og staten med at få gevinsten ud i arbejdet.</p>
 <div class="doere"><a class="dor dor-p" href="/saadan-kan-jeg-hjaelpe/"><span class="dor-n" aria-hidden="true">01</span><strong>AI og ledelse</strong><span class="dor-t">Gevinstgennemgang, rådgivning og lederforløb i det offentlige.</span></a><a class="dor dor-a" href="/programledelse/"><span class="dor-n" aria-hidden="true">02</span><strong>Programledelse og PMO</strong><span class="dor-t">Store IT-programmer i finans, pharma og det offentlige.</span></a></div>
-<div class="acts top-k"><a class="btn" href="{{ site.cta.url }}">{{ site.cta.text }}</a><p class="micro">Første samtale: 30 minutter. Gratis. Ingen licenssalg og ingen provision fra leverandører.</p></div></div>
+{#- Løftet efter humandirection.dk (Steven 21/12 2026): telefonen står i toppen ved siden af knappen, så man kan ringe uden at lede. «Tal med mig» går stadig til /kontakt/ (Stevens valg A 20/11). -#}
+<div class="acts top-k"><a class="btn" href="{{ site.cta.url }}">{{ site.cta.text }}</a><a class="top-tel" href="tel:{{ site.telefonLink }}"><span>Ring til mig</span><strong>{{ site.telefon | replace(" ", "&nbsp;") | safe }}</strong></a><p class="micro">Første samtale: 30 minutter. Gratis. Ingen licenssalg og ingen provision fra leverandører.</p></div></div>
 <figure class="top-pt"><img src="/assets/img/steven-skjorte.jpg" width="341" height="512" alt="Steven Wensley i lyseblå skjorte" loading="lazy" decoding="async"><figcaption><strong>Steven Wensley</strong>Historiker. Programleder.</figcaption></figure></div></div>
 {#- Bevisbjælken: punkterne og deres kilder står i src/_data/beviser.json. Kilderne vises ikke. -#}
 <section class="bevis" aria-label="Erfaring i korte træk"><div class="w"><ul>{% for p in beviser.punkter %}<li>{{ p.tekst }}</li>{% endfor %}</ul></div></section>
@@ -87,7 +88,6 @@ description: "Jeg følger, hvad 197 myndigheder skriver om AI, og hjælper leder
 
 {#- BYG-1405: «Historiker. Programleder.» står nu under navnet i toppen; om-afsnittet får det stående portræt. -#}
 <section class="alt"><div class="w g2"><figure class="pt"><img src="/assets/img/steven-staaende.jpg" width="341" height="512" alt="Steven Wensley stående i lyseblå skjorte og jeans" loading="lazy"></figure><div><span class="eyebrow">04 · Om Steven</span><h2>Hvem jeg er</h2><p>Jeg er historiker fra Københavns Universitet og har arbejdet med IT-projekter og programmer siden 2006. Jeg leder selv AI-agenter i BygMedAI og bygger AI-overblikket over det offentlige Danmark.</p>
-<p><a href="{{ site.linkedin }}">Se anbefalingerne fra blandt andre NNIT, TCS og Nordea på LinkedIn.</a></p>
 <dl class="kv">
 <div><dt>Hvad bygger det på?</dt><dd>Jeg undersøger belægget, før et velformuleret svar bliver til en beslutning.</dd></div>
 <div><dt>Hvad mener I egentlig?</dt><dd>Jeg går efter de ord, som alle kan nikke til, fordi ingen har sagt præcist, hvad de betyder.</dd></div>

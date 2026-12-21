@@ -1,0 +1,50 @@
+---
+title: "Hvad tør du overlade til AI? Et kursus for ledere · Steven Wensley"
+description: "Én dag, hvor du selv overtager en borgerservice med AI, måler tid og fejl og beslutter, hvad teknologien må. For ledere uden teknisk baggrund."
+---
+{#- Kurset som et rum (løftet efter humandirection.dk, /hel-dag): hvem, hvor mange, hvor, dagen time for time og en kontaktvej.
+    Teksten er pakkesiden i kursusmaterialet (17/12 2026), skrevet om til første person. Kun på preview (src/kursus.11tydata.js).
+    Honoraret står ikke på siden: det nævnes først, når kursushuset svarer (kursusmaterialet). Kræver Stevens ja. -#}
+{%- set program = [
+  ["09.00", "Hvad kan du selv med AI?", "Du prøver selv fra første time. Hvad lykkes, og hvad skal du kunne bedømme bagefter?"],
+  ["10.25", "Borgerservice under tidspres", "I overtager en opdigtet kommunes borgerservice med 30 henvendelser. Vi prøver og måler."],
+  ["12.00", "Frokost", ""],
+  ["12.45", "Min egen produktion med AI", "Det, der virker, og det, der gik galt, og hvordan fejlene bliver fanget."],
+  ["13.15", "En arbejdsgang, andre kan overtage", "Hvad teknologien må, hvornår et menneske tager over, og hvem der har ansvaret."],
+  ["14.25", "Holder løsningen?", "Nye sager og ændrede regler. Ser løsningen stadig rigtig ud?"],
+  ["15.25", "Din egen organisation", "Din næste beslutning: indfør, ret eller drop."],
+  ["16.00", "Tak for i dag", ""]
+] -%}
+{%- if erUdkast %}
+<div class="udkast-m" role="note"><div class="w"><strong>Udkast</strong> til Stevens ja. Siden står ikke på stevenwensley.com, før kurset er afprøvet og sat til salg.</div></div>
+{%- endif %}
+<div class="hero"><div class="w g2 hero-foto"><div><span class="eyebrow">Kursus · én dag for ledere</span><h1>Hvad tør du overlade til AI?</h1>
+<p class="lead">Du har måske prøvet at få AI til at skrive et referat eller forberede et møde. Men hvad sker der, når teknologien skal overtage en opgave, som din organisation har ansvaret for, hver dag?</p>
+<ul class="kfakta" role="list"><li><span>Tid</span>09.00–16.00</li><li><span>Deltagere</span>8–16</li><li><span>Forudsætninger</span>Ingen teknisk baggrund</li></ul>
+<div class="acts top-k"><a class="btn" href="{{ site.cta.url }}">{{ site.cta.text }}</a><a class="top-tel" href="tel:{{ site.telefonLink }}"><span>Ring til mig</span><strong>{{ site.telefon | replace(" ", "&nbsp;") | safe }}</strong></a></div></div>
+<figure class="pt pt-lille"><img src="/assets/img/steven-staaende.jpg" width="341" height="512" alt="Steven Wensley stående i lyseblå skjorte og jeans"></figure></div></div>
+
+<section><div class="w g2"><div><span class="eyebrow">Øvelsen</span><h2>I overtager en borgerservice</h2></div>
+<div><p class="stor">Hvad du tør overlade til en maskine, finder du ikke ud af ved at læse om det. Du finder ud af det ved at prøve og måle.</p>
+<p>Sammen med de andre deltagere overtager du en opdigtet kommunal borgerservice. I behandler 30 henvendelser, håndterer undtagelserne og måler, om AI kan frigøre tid uden at forringe kvaliteten. Alle personoplysninger er opdigtede.</p>
+<p>Undervejs viser jeg min egen daglige produktion med AI: det overblik over det offentlige Danmarks brug af AI, som jeg har bygget sammen med et hold af AI-agenter. Også fejlene, og hvordan de bliver fanget.</p></div></div></section>
+
+<section class="alt"><div class="w"><span class="eyebrow">Efter kurset</span><h2>Det kan du, når du går hjem</h2>
+<ol class="kun" role="list">
+<li><strong>Løse og kontrollere</strong><p>en afgrænset opgave med AI selv.</p></li>
+<li><strong>Beskrive en arbejdsgang</strong><p>der fastsætter, hvad teknologien må, hvornår et menneske overtager, og hvem der har ansvaret.</p></li>
+<li><strong>Beslutte på tal</strong><p>om en løsning skal indføres, ændres eller droppes, ud fra tid, fejl og efterarbejde.</p></li>
+</ol></div></section>
+
+<section id="program"><div class="w"><span class="eyebrow">Sådan foregår dagen</span><h2>Fra 09.00 til 16.00</h2>
+<ol class="kprog" role="list">
+{%- for p in program %}
+<li{% if not p[2] %} class="pause"{% endif %}><time>{{ p[0] }}</time><div><strong>{{ p[1] }}</strong>{% if p[2] %}<p>{{ p[2] }}</p>{% endif %}</div></li>
+{%- endfor %}
+</ol>
+<p class="micro">Tiderne rettes efter prøvedagen, når vi har målt, hvor lang tid hver blok faktisk tager.</p></div></section>
+
+<section class="alt"><div class="w g2"><div><span class="eyebrow">Praktisk</span><h2>Hos jer eller i et kursushus</h2></div>
+<div><p>Kurset kan holdes som en intern dag for jeres ledergruppe eller som et åbent kursus hos et kursushus. Tag en bærbar med adgang til et AI-værktøj, som din arbejdsplads har godkendt. Der skal ikke installeres noget.</p>
+<p>Underviser: Steven Wensley, historiker fra Københavns Universitet. Jeg har arbejdet med IT-projekter og programmer siden 2006 i blandt andet pharma, finans og telecom og er ansvarshavende redaktør for <a href="{{ site.overblik }}">AI-overblikket på bygmedai.dk</a>, hvor du kan se, hvad det offentlige Danmark har taget i brug af AI.</p>
+<div class="acts mt"><a class="btn" href="{{ site.cta.url }}">{{ site.cta.text }}</a></div></div></div></section>
