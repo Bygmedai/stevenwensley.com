@@ -35,5 +35,10 @@
   },
   "overblik": "https://bygmedai.dk/indsigt/offentlig-ai/",
   "booking": "https://calendly.com/steven-bygmedai/new-meeting",
-  "maanedsbrief": "mailto:steven@bygmedai.dk?subject=Tilmeld%20m%C3%A5nedsbriefet&body=Skriv%20mig%20p%C3%A5%20m%C3%A5nedsbrevet."
+  "maanedsbrief": "mailto:steven@bygmedai.dk?subject=Tilmeld%20m%C3%A5nedsbriefet&body=Skriv%20mig%20p%C3%A5%20m%C3%A5nedsbrevet.",
+  "ski": {
+    "vis": false,
+    "_note": "Slukket til kontaktskema og brugertilslutningsaftale er sendt til SKI (velkomstmail 16/12 2026). Steven tænder ved at sætte vis til true.",
+    "tekst": "COYS v/ Wensley er optaget på SKI's dynamiske indkøbssystem 17.13 Managementkonsulentydelser. Når en kommune, en region eller en statslig myndighed sender en opgave i konkurrence dér, kan jeg byde."
+  }
 }

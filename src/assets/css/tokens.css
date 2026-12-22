@@ -411,3 +411,6 @@ ol.kprog strong{font-size:17px}ol.kprog p{margin:2px 0 0;color:var(--mut)}ol.kpr
 .us-bc .bc a{color:var(--mork-acc);text-decoration-color:currentColor}.us-bc .bc a:hover{color:var(--papir)}
 .us-bc .bc .btn.ghost{background:var(--bronze);color:var(--blaek);box-shadow:none;text-decoration:none}.us-bc .bc .btn.ghost:hover{background:var(--papir);color:var(--blaek)}
 @media (max-width:860px){.us-par2,.us-tg{grid-template-columns:1fr;gap:var(--s4)}.us-par2{gap:var(--s2);margin-top:var(--s2)}.us-pen{width:56px;height:19px}.us .top-pt{grid-row:auto;justify-self:start;margin:var(--s4) 0 0;flex-direction:row;align-items:center}.us .top-pt img{width:96px;border-radius:var(--r)}.us .top-pt figcaption{text-align:left;margin:0}.us .hero .eyebrow{margin-bottom:var(--s2)}.us .lead{font-size:17px;line-height:1.45}.us h1{font-size:26px;margin-bottom:var(--s1)}.us-par li{grid-template-columns:1fr;gap:var(--s1)}}
+/* Tre måder at begynde (forsiden, salgssporet 22/12 2026) og SKI-linjen på hjælpesiden */
+.begynd h2{margin:0 0 var(--s3)}.begynd .g3{align-items:stretch}.begynd .card{display:flex;flex-direction:column}.begynd .card h3{margin:0 0 var(--s2);font-size:21px;line-height:1.25}.begynd .card .eyebrow{margin-bottom:var(--s1)}.begynd .card .acts{margin-top:auto;padding-top:var(--s3)}
+p.ski{margin:var(--s4) 0 0;max-width:68ch;color:var(--fg);font-weight:600}

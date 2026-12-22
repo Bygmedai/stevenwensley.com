@@ -22,6 +22,20 @@ description: "Jeg følger, hvad 197 myndigheder skriver om AI, og hjælper leder
 </div>
 {#- Bevisbjælken: punkterne og deres kilder står i src/_data/beviser.json. Kilderne vises ikke. -#}
 <section class="bevis" aria-label="Erfaring i korte træk"><div class="w"><ul>{% for p in beviser.punkter %}<li>{{ p.tekst }}</li>{% endfor %}</ul></div></section>
+{#- Tre måder at begynde (salgssporet 22/12 2026): forsiden viste ingen pris og intet konkret køb. Titler, tekster og priser kommer fra ydelser.json
+    (hylde.efterId), og det gratis tilbud er det samme som i business-case.njk. Ingen ny påstand. -#}
+{%- set gg = hylde.efterId["gevinstgennemgang"] %}{% set tj = hylde.efterId["gevinsttjek-ti-dage"] %}
+<section id="begynd" class="begynd" aria-labelledby="begynd-t"><div class="w"><h2 id="begynd-t">Tre måder at begynde</h2>
+<div class="g3">
+<div class="card"><span class="eyebrow">Gratis · 48 timer</span><h3>Tre spørgsmål til jeres business case</h3><p>Send den, og få de tre kritiske spørgsmål, jeg ville stille, før I beslutter. Jeg læser den selv.</p><p class="price">Gratis</p><div class="acts mt"><a class="btn ghost" href="mailto:{{ site.email }}?subject=Business%20case">Send den til mig</a></div></div>
+{%- if gg %}
+<div class="card"><span class="eyebrow">En halv dag</span><h3>{{ gg.titel }}</h3><p>{{ gg.tekst }}</p><p class="price">{{ gg.priser[0].tekst }}</p><div class="acts mt"><a class="btn ghost" href="/saadan-kan-jeg-hjaelpe/#gevinstgennemgang">Se, hvad I får</a></div></div>
+{%- endif %}
+{%- if tj %}
+<div class="card"><span class="eyebrow">Ti arbejdsdage</span><h3>{{ tj.titel }}</h3><p>I har et AI-initiativ, der skal levere. På ti arbejdsdage finder jeg ud af, hvad der skal til, for at det gør det, og fremlægger det for jeres direktion.</p><p class="price">{{ tj.priser[0].tekst }}</p><div class="acts mt"><a class="btn ghost" href="/saadan-kan-jeg-hjaelpe/#gevinsttjek-ti-dage">Se, hvad I får</a></div></div>
+{%- endif %}
+</div>
+<p class="micro">Priserne er ekskl. moms. <a href="/saadan-kan-jeg-hjaelpe/#ydelser">Se alle ydelser og priser →</a></p></div></section>
 <div class="us us-2">
 <section class="us-par" aria-label="Tre spørgsmål, I skal tage stilling til"><div class="w"><h2 class="us-h">Tre spørgsmål, I skal tage stilling til</h2><ol>
 <li><span class="us-p" aria-hidden="true">§ 1</span><div><strong>Hvem ejer den tid, AI frigør?</strong><span class="us-t">Bedre service, nye opgaver eller en besparelse? Beslut det, før den sparede tid bliver opslugt af den næste opgave i indbakken.</span></div></li>

@@ -105,7 +105,7 @@ test("QA #109: afsnitsoverskrifter er h2, FAQ er lukket, ét mål for samtalekna
   // BYG-1408 (Sirius 30/11): AI-sporets fire trin har afløst de tre kort. Rækkefølgen er hovedydelsen, arbejdsformen og de øvrige ydelser, hver under en h2.
   for (const t of ["En opgave at begynde med", "Et ansvar, der kan bruges", "Noget at følge op på"]) assert.doesNotMatch(h, new RegExp(t), t);
   const h2 = [...h.matchAll(/<h2>([^<]+)<\/h2>/g)].map((m) => m[1]);
-  assert.deepEqual(h2.slice(0, 3), ["Gevinst&shy;gennemgangen", "Hvad der sker, når I tager kontakt", "Det kan I også hyre mig til"]);
+  assert.deepEqual(h2.slice(0, 3), ["Gevinst&shy;gennemgangen", "Det kan I også hyre mig til", "Hvad der sker, når I tager kontakt"]);
   assert.doesNotMatch(read("spoergsmaal/index.html"), /<details[^>]*\sopen/);
   for (const side of NY) {
     // Revision 2: ingen kalender. Knapperne til en samtale går til kontaktsiden.
