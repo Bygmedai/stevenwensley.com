@@ -359,3 +359,6 @@ ol.kprog strong{font-size:17px}ol.kprog p{margin:2px 0 0;color:var(--mut)}ol.kpr
 .sign{display:flex;flex-direction:column;gap:8px;margin:var(--s3) 0 var(--s2)}.sign-l{display:block;width:200px;max-width:60%;border-top:1px solid var(--bronze)}
 .sign-t{font-size:12px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
 .band .sign{align-items:center;margin:var(--s4) auto 0}.band .sign-l{border-top-color:var(--mork-acc)}.band .sign-t{color:var(--mork-mut)}
+
+/* 26. Navngivne udsagn på forsiden (trin 3): tre citater side om side, mindre end det enkelte citat. */
+.udsagn{align-items:start}.udsagn blockquote.cit{margin:0}.udsagn blockquote.cit p{font-size:18px;line-height:1.5}

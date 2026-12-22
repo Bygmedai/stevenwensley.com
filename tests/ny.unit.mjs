@@ -62,8 +62,16 @@ test("forsiden, revision 2 og BYG-1405: position, uafhængighed, analysen og bem
   const fig = h.slice(h.indexOf('<figure class="fig">'), h.indexOf("</figure>", h.indexOf('<figure class="fig">')));
   const note = fig.indexOf('<p class="fig-r">Forslaget omtaler også en administrativ rammebesparelse');
   assert.ok(note > fig.indexOf("</details>") && note < fig.indexOf('<p class="fig-k">'));
-  // 21/12 2026: LinkedIn viste ingen modtagne anbefalinger, så forsiden lover dem ikke længere.
-  assert.doesNotMatch(h, /anbefalinger(ne)? fra blandt andre/);
+  // 22/12 2026: navngivne udsagn fra Stevens modtagne anbefalinger på LinkedIn (målingen 21/12, der sagde nul, var forkert).
+  const a = JSON.parse(readFileSync("src/_data/anbefalinger.json", "utf8"));
+  const u = h.match(/<section id="udsagn"[\s\S]*?<\/section>/);
+  assert.ok(u, "udsagnene mangler");
+  assert.equal((u[0].match(/<blockquote class="cit"/g) || []).length, a.forside.length);
+  for (const id of a.forside) {
+    const c = a.citater.find((x) => x.id === id);
+    assert.ok(u[0].includes(`<strong>${c.navn}</strong>`), `${c.navn} mangler`);
+  }
+  assert.match(u[0], new RegExp(`Læs alle ${a.antal} anbefalinger på LinkedIn`));
 });
 
 test("siderne står i sitemap, og /ny/ og det gamle design er væk", () => {
@@ -139,11 +147,11 @@ test("portrætter, illustration, referencer og sprog efter beslutningerne", () =
   assert.match(read("index.html"), /Nogle billeder på sitet er lavet med AI\./);
   // Situationerne på forsiden er Stevens egne beskrivelser: ingen citater, ingen kundeattribution, intet referenceløfte.
   assert.doesNotMatch(read("index.html"), /Referencer gives på forespørgsel|class="quote"|ikke kundecases/);
-  // Salgsplanen 19/11 2026 linkede til anbefalingerne på LinkedIn. 21/12 2026 viste LinkedIn ingen modtagne anbefalinger,
-  // så løftet er taget ud; personlige referencer gives stadig på forespørgsel, øverst på Om mig.
+  // Salgsplanen 19/11 2026 linkede til anbefalingerne på LinkedIn. 22/12 2026: linket er tilbage med antallet fra
+  // src/_data/anbefalinger.json; personlige referencer gives stadig på forespørgsel, øverst på Om mig.
   const om = read("om-mig/index.html");
   assert.match(om, /Personlige referencer gives på forespørgsel\./);
-  assert.doesNotMatch(om, /skriftlige anbefalinger/);
+  assert.match(om, /står 15 skriftlige anbefalinger/);
   assert.ok(om.indexOf("Personlige referencer") < om.indexOf("Det, de tre fag har lært mig"));
   assert.doesNotMatch(om, /<dt>Referencer<\/dt>/);
   assert.match(read("om-mig/index.html"), /src="\/assets\/img\/steven-roede-briller\.jpg"/);
