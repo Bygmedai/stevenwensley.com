@@ -41,11 +41,13 @@ test("accent #76592D i .sw, Inter og Source Serif 4 selvhostet", () => {
   assert.match(css, /url\(\/assets\/fonts\/source-serif-4-latin-600-normal\.woff2\)/);
 });
 
-test("forsiden: konflikterne før de tre spørgsmål, og procesafsnittet er væk", () => {
+test("forsiden: de tre spørgsmål, og procesafsnittet er væk", () => {
   // Tekstgrundlaget, revision 2 (Sirius 20/11 2026): F-17 til F-19 udgår som hel sektion.
+  // Underskriften (22/12 2026): de tre konflikt-kort («Her bliver AI en ledelsesopgave») er taget af forsiden, og de tre spørgsmål står som § 1–3 lige under toppen.
   const t = read("index.html");
-  const konflikt = t.indexOf("Her bliver AI en ledelsesopgave"), spm = t.indexOf("Tre spørgsmål, I skal tage stilling til");
-  assert.ok(konflikt > 0 && spm > konflikt);
+  assert.ok(t.indexOf("Tre spørgsmål, I skal tage stilling til") > 0);
+  assert.doesNotMatch(t, /Her bliver AI en ledelsesopgave/);
+  assert.equal((t.match(/<span class="us-p" aria-hidden="true">§ \d<\/span>/g) || []).length, 3);
   assert.doesNotMatch(t, /Vi tager jeres arbejde med ind i rummet|Se former og priser/);
 });
 
@@ -56,12 +58,10 @@ test("forsiden, revision 2 og BYG-1405: position, uafhængighed, analysen og bem
   assert.ok(t.includes("Første samtale: 30 minutter. Gratis."));
   assert.ok(t.includes("Ingen licenssalg og ingen provision fra leverandører."));
   // Analyselinks har beskrivende titler: linket bærer analysens overskrift, ikke «Læs analysen».
-  assert.match(h, /Kommunen er en af tre i min <a href="\/analyser\/gevinsten-staar-i-budgettet\/">analyse af kommunernes AI-budgetter<\/a>\./);
+  // Underskriften (22/12 2026): Høje-Taastrup-eksemplet og dets note står ikke længere på forsiden; analysen linkes fra tallene.
+  assert.match(h, /<a href="\/analyser\/gevinsten-staar-i-budgettet\/">Læs analysen af kommunernes AI-budgetter →<\/a>/);
   assert.doesNotMatch(h, />Læs analysen</);
-  // Rammebesparelsen står direkte under figuren ved kilden, ikke i det lukkede felt og ikke i småt.
-  const fig = h.slice(h.indexOf('<figure class="fig">'), h.indexOf("</figure>", h.indexOf('<figure class="fig">')));
-  const note = fig.indexOf('<p class="fig-r">Forslaget omtaler også en administrativ rammebesparelse');
-  assert.ok(note > fig.indexOf("</details>") && note < fig.indexOf('<p class="fig-k">'));
+  assert.doesNotMatch(h, /<figure class="fig">|fig-r|Høje-Taastrup/);
   // 22/12 2026: navngivne udsagn fra Stevens modtagne anbefalinger på LinkedIn (målingen 21/12, der sagde nul, var forkert).
   const a = JSON.parse(readFileSync("src/_data/anbefalinger.json", "utf8"));
   const u = h.match(/<section id="udsagn"[\s\S]*?<\/section>/);
@@ -204,10 +204,11 @@ test("oplæg: de fire oplæg, «Hvem ejer den tid» først, og prisen", () => {
   assert.match(read("saadan-kan-jeg-hjaelpe/index.html"), /href="\/oplaeg\/"/);
 });
 
-test("den offentlige leder er med i de tre situationer", () => {
+test("den offentlige leder er med i de tre spørgsmål", () => {
+  // Underskriften (22/12 2026): situationerne er blevet til de tre spørgsmål på forsiden, med de samme ord.
   const t = tekst(read("index.html"));
-  assert.ok(t.includes("Besparelsen kræver en ny arbejdsgang"));
-  for (const s of ["Efter licensen kommer arbejdet", "Nogen skal kunne sige nej"]) assert.ok(t.includes(s), s);
+  for (const x of ["Hvem ejer den tid, AI frigør?", "Hvem skriver under, når maskinen har lavet arbejdet?", "Hvem lærer de nye at dømme?"]) assert.ok(t.includes(x), x);
+  assert.ok(t.includes("kontrol, hvis den ansvarlige kan gennemskue arbejdet og afvise resultatet"));
 });
 
 test("eksemplet: figurens etiketter og netto svarer til tallene, og kilden står ved figuren", () => {
@@ -220,30 +221,16 @@ test("eksemplet: figurens etiketter og netto svarer til tallene, og kilden står
     assert.equal(a.nettoLabel, (a.netto > 0 ? "+" : "−") + mio(a.netto), String(a.aar));
     assert.ok(a.effektivisering <= e.skalaMax);
   }
+  // Underskriften (22/12 2026): figuren er taget af forsiden. Tallene i dataene er stadig prøvet ovenfor.
   const h = read("index.html");
-  const svg = h.slice(h.indexOf("<svg"), h.indexOf("</svg>"));
-  for (const a of e.aar) {
-    assert.ok(svg.includes(`>${a.effektiviseringLabel}</text>`), a.effektiviseringLabel);
-    assert.ok(svg.includes(`>${a.aar}</text>`) && svg.includes(`>${a.stillinger} stillinger</text>`), String(a.aar));
-    assert.ok(svg.includes(`planlagt reduktion: ${a.stillinger} stillinger</title>`), String(a.aar));
-    assert.ok(h.includes(`<td>${a.nettoLabel}</td>`), a.nettoLabel);
-  }
-  assert.equal((svg.match(/class="fig-b"/g) || []).length, 4);
-  assert.match(svg, /role="img"/);
-  assert.ok(h.includes(`href="${e.kildeUrl}"`) && h.includes(`href="${e.overblikUrl}"`));
-  assert.ok(tekst(h).includes("Budgetforslag: investering og effektivisering, 2026–2029"));
-  assert.ok(tekst(h).includes("Forventet effektivisering") && tekst(h).includes("Planlagt reduktion af stillinger"));
-  // Bindingen til budgetforliget står ikke ved figuren, før den er læst og attesteret i AI-overblikket.
+  assert.doesNotMatch(h, /Budgetforslag: investering og effektivisering/);
   assert.doesNotMatch(tekst(h), /budgetforlig/i);
 });
 
 test("eksemplet siger ikke mere, end budgettet dokumenterer, og er bundet til en udgivelse", () => {
   const e = JSON.parse(readFileSync("src/_data/eksempel.json", "utf8"));
   const t = tekst(read("index.html"));
-  // Et forslag kaldes et forslag, og en forventet virkning kaldes forventet. Forslaget rummer også en rammebesparelse.
-  assert.ok(t.includes("ØU10-forslag regner med"));
-  assert.ok(t.includes("Den er ikke særskilt opgjort i tabellen."));
-  assert.ok(t.includes(`administrativ rammebesparelse på ${e.rammebesparelse2026Label} i 2026`));
+  // Underskriften (22/12 2026): teksten om Høje-Taastrup står ikke på forsiden. Dataene er stadig bundet til en udgivelse.
   assert.equal(e.rammebesparelse2026Label, `${e.rammebesparelse2026}.000 kr.`);
   // Påstande, de viste kilder ikke dokumenterer, og afsenderens forsvarsreplik står ikke på siden.
   assert.doesNotMatch(t, /før effekten er målt|før den er målt|Det er ikke en kritik|ikke længere, om AI frigør tid|Gevinsten er skrevet ind/);
@@ -258,7 +245,7 @@ test("eksemplet siger ikke mere, end budgettet dokumenterer, og er bundet til en
 test("AI-overblikket står på Om mig, i foden og ved figuren, og krydslinks siger, hvad læseren finder", () => {
   assert.match(read("om-mig/index.html"), /<dt>AI-overblikket<\/dt>/);
   for (const side of [...NY, "privatliv/index.html"]) assert.match(read(side), /href="https:\/\/bygmedai\.dk\/indsigt\/offentlig-ai\/"[^>]*>AI i det offentlige<\/a>/, side);
-  assert.match(read("index.html"), /href="https:\/\/bygmedai\.dk\/indsigt\/offentlig-ai\/kommuner\/hoeje-taastrup\/"/);
+  assert.match(read("index.html"), /href="https:\/\/bygmedai\.dk\/indsigt\/offentlig-ai\/"/);
   // Et link til bygmedai.dk siger, hvad læseren finder dér. Ingen side kalder længere Bygmedai en projektbutik.
   assert.match(read("kontakt/index.html"), /<dt>AI i det offentlige<\/dt><dd><a href="https:\/\/bygmedai\.dk\/indsigt\/offentlig-ai\/">Se AI-overblikket<\/a>/);
   assert.match(read("oplaeg/index.html"), /<a href="https:\/\/bygmedai\.dk\/indsigt\/offentlig-ai\/">Se kommunernes budgetter<\/a>/);
@@ -271,15 +258,12 @@ test("AI-overblikket står på Om mig, i foden og ved figuren, og krydslinks sig
 
 // BYG-1219: forsiden siger, at arbejdet bygger på AI-overblikket. Linjen har intet tal, før tallet står i en frossen udgave.
 // BYG-1405: toppen har kun én lille linje; linjen om AI-overblikket står ved eksemplet fra Høje-Taastrup, som bygger på overblikket.
-test("forsiden har én linje om AI-overblikket ved eksemplet, med link og uden tal", () => {
+test("forsiden har én linje om AI-overblikket ved tallene, med link og uden tal", () => {
+  // Underskriften (22/12 2026): linjen står i tal-blokken, hvor eksemplet stod. Gevinsthullets egen linje med tal og dato prøves for sig nedenfor.
   const h = read("index.html");
-  const eks = h.slice(h.indexOf('<div class="w eks-w">'), h.indexOf('<div class="eks">'));
-  assert.ok(eks.length > 0);
-  // Kladde 6/12: gevinsthullet har sin egen linje med tal og dato; den prøves for sig nedenfor og tælles ikke her.
-  const uden = h.slice(0, h.indexOf('<section class="hul"')) + h.slice(h.indexOf("</section>", h.indexOf('<section class="hul"')));
-  const alle = [...uden.matchAll(/<p class="micro">([^]*?)<\/p>/g)].map((m) => m[1]).filter((x) => x.includes("AI-overblikket"));
-  assert.equal(alle.length, 1);
-  const linjer = [...eks.matchAll(/<p class="micro">([^]*?)<\/p>/g)].map((m) => m[1]).filter((x) => x.includes("AI-overblikket"));
+  const tal = h.slice(h.indexOf('<section class="us-tal"'), h.indexOf("</section>", h.indexOf('<section class="us-tal"')));
+  assert.ok(tal.length > 0);
+  const linjer = [...tal.matchAll(/<p class="micro">([^]*?)<\/p>/g)].map((m) => m[1]).filter((x) => x.startsWith("Bygger på"));
   assert.equal(linjer.length, 1);
   // Steven 21/11: linjen om AI-overblikket og linket til månedsbriefet står som én linje med to links.
   assert.match(linjer[0], /^Bygger på <a href="https:\/\/bygmedai\.dk\/indsigt\/offentlig-ai\/">AI-overblikket<\/a> over det offentlige Danmark, med kilden ved hvert tal\. <a href="mailto:[^"]+">Få månedens ændringer på mail<\/a>: skriv «Tilmeld månedsbriefet» til steven@bygmedai\.dk\.$/);
@@ -324,10 +308,10 @@ test("månedsbriefet: maillink med emne og tekst på forsiden og analyserne, og 
 test("gevinsthullet: tallene står med dato, kilde og forbehold, og kommer fra overblikket.json", () => {
   const o = JSON.parse(readFileSync(new URL("../src/_data/overblikket.json", import.meta.url), "utf8"));
   const h = read("index.html");
-  const hul = h.slice(h.indexOf('<section class="hul"'), h.indexOf("</section>", h.indexOf('<section class="hul"')));
+  const hul = h.slice(h.indexOf('<section class="us-tal"'), h.indexOf("</section>", h.indexOf('<section class="us-tal"')));
   assert.ok(hul.length > 0);
   assert.ok(o.maalt <= o.forventet && o.forventet <= o.myndigheder && o.kommuner + o.regioner + o.statslige === o.myndigheder);
-  assert.ok(hul.includes(`<p class="tal-v">${o.forventet}</p>`) && hul.includes(`<p class="tal-v">${o.maalt}</p>`));
+  assert.ok(hul.includes(`<p class="us-mel">${o.forventet}</p>`) && hul.includes(`<p class="us-stor">${o.maalt}</p>`));
   assert.ok(hul.includes(`pr. ${o.aflaest}`), "datoen står ved tallene");
   // 11/12: antallet i forsidens beskrivelse (front matter kan ikke læse data) må ikke drive fra overblikket.json.
   assert.ok(h.includes(`Jeg følger, hvad ${o.myndigheder} myndigheder skriver om AI`), "beskrivelsen og sætningen under overskriften nævner samme antal myndigheder som tallene");

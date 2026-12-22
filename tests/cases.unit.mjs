@@ -94,9 +94,9 @@ test("forsiden viser de tre udvalgte cases og linker til alle seks", () => {
   for (const id of data.forside) assert.match(afsnit, new RegExp(`<p class="case-l"><a href="/programledelse/#${id}">Hele casen<span class="vh"> om [^<]+</span></a></p>`), id);
   assert.match(afsnit, /<div class="acts mt efter-cases"><a href="\/programledelse\/">[^<]+<\/a><a class="btn" href="\/kontakt\/">Tal med mig<\/a><\/div>/);
   // Afsnittet står lige efter bevisbjælken og gevinsthullet (kladde 6/12; før: lige efter bevisbjælken, Sirius' designnote, afsnit 2).
-  assert.ok(h.indexOf('<section class="bevis"') < h.indexOf('<section class="erfaring">'));
-  assert.equal(h.indexOf("<section", h.indexOf('<section class="bevis"') + 1), h.indexOf('<section class="hul"'));
-  assert.equal(h.indexOf("<section", h.indexOf('<section class="hul"') + 1), h.indexOf('<section class="erfaring">'));
+  // Underskriften (22/12 2026): bevisbjælken, de tre spørgsmål, tallene og business case-kortet kommer før casene.
+  const raekke = ["bevis", "us-par", "us-tal", "us-bc", "erfaring"].map((k) => h.indexOf(`<section class="${k}"`));
+  assert.ok(raekke.every((i) => i > 0) && raekke.every((i, n) => n === 0 || i > raekke[n - 1]), "rækkefølgen er bevis, spørgsmål, tal, business case, erfaring");
 });
 
 test("kildehenvisningerne kommer ikke ud i den offentlige HTML", () => {

@@ -85,8 +85,7 @@ test("portrættet står i toppen med navn og «Historiker. Programleder.», og d
   assert.equal(forside.split("Historiker. Programleder.").length - 1, 1);
 });
 
-test("Høje-Taastrup-figuren har en overskrift, der siger, hvorfor den står der", () => {
-  const i = forside.indexOf('<div class="w eks-w">');
-  assert.ok(i > 0);
-  assert.match(forside.slice(i, forside.indexOf('<div class="eks">', i)), /<h2>Et eksempel fra en rigtig kommune<\/h2>/);
+// Underskriften (22/12 2026): Høje-Taastrup-eksemplet er taget af forsiden og bliver i analysen. Figuren må ikke stå her igen uden Stevens ja.
+test("Høje-Taastrup-eksemplet står ikke på forsiden", () => {
+  assert.doesNotMatch(forside, /eks-w|Et eksempel fra en rigtig kommune|<div class="eks">/);
 });
