@@ -369,17 +369,23 @@ ol.kprog strong{font-size:17px}ol.kprog p{margin:2px 0 0;color:var(--mut)}ol.kpr
    Bronze i fuld flade, al skrift i blæk (5,0:1, prøvet i tests/visuelt.unit.mjs). Ingen bevægelse. */
 .us{background:var(--bronze);color:var(--blaek)}
 .us a{color:var(--blaek);text-decoration-color:var(--blaek)}.us a:hover{color:var(--blaek);text-decoration-thickness:3px}
-.us .hero{padding:clamp(72px,10vw,120px) 0 var(--s5)}
+.us .hero{padding:clamp(24px,3vw,44px) 0 var(--s5)}
 .us .eyebrow{color:var(--blaek)}.us .hero .eyebrow{display:block;margin:0 0 var(--s3)}
-.us-kaempe{font-family:var(--serif);font-weight:600;font-size:clamp(52px,12.6vw,200px);line-height:.9;letter-spacing:-.04em;margin:0;overflow-wrap:break-word}
+.us-kaempe{font-family:var(--serif);font-weight:600;font-size:clamp(52px,12.6vw,182px);line-height:.9;letter-spacing:-.04em;margin:0;overflow-wrap:break-word}
 .us h1{font-size:clamp(28px,3.4vw,46px);line-height:1.1;letter-spacing:-.015em;max-width:20ch;margin:0 0 var(--s2)}
-.us .top-pt{margin-top:var(--s4);max-width:none;display:grid;grid-template-columns:96px 1fr;gap:var(--s3);align-items:center}.us .top-pt img{box-shadow:none}.us .top-pt figcaption{margin:0;color:var(--blaek)}.us .top-pt figcaption strong{color:var(--blaek)}
-.us-linje{display:flex;align-items:flex-end;gap:var(--s2);margin:clamp(40px,6vw,80px) 0 var(--s4)}
+/* Portrættet står på underskriftslinjen på skærm; på telefon kommer det efter dørene, så begge døre er i første skærmbillede. */
+.us-top{display:grid;grid-template-columns:minmax(0,1fr)}.us-top>*{grid-column:1;min-width:0}@media (min-width:861px){.us-top>.eyebrow{grid-row:1}.us-kaempe{grid-row:2}.us-linje{grid-row:3}.us-par2{grid-row:4}}
+.us .top-pt{margin:0 156px 9px 0;max-width:none;width:auto;display:flex;flex-direction:row-reverse;gap:var(--s2);align-items:flex-end;grid-row:2/4;align-self:end;justify-self:end}
+.us .top-pt img{width:clamp(96px,12.4vw,180px);flex:none;box-shadow:none;border-radius:var(--r) var(--r) 0 0}.us .top-pt figcaption{margin:0 0 var(--s1);color:var(--blaek);text-align:right}.us .top-pt figcaption strong{color:var(--blaek)}
+.us-linje{display:flex;align-items:flex-end;gap:var(--s2);margin:clamp(20px,5vw,72px) 0 0}
 .us-x{font-family:var(--serif);font-weight:600;font-size:clamp(32px,4vw,56px);line-height:1}
 .us-str{flex:1;border-bottom:3px solid var(--blaek);height:1px;margin-bottom:6px}
-.us-pen{width:120px;height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24'%3E%3Cpath d='M0 20 96 12l12-7 10 4-8 9-14 5L0 20z' fill='%2319212B'/%3E%3C/svg%3E") no-repeat right center/contain;flex:none;margin-bottom:-4px}
-.us-par2{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--s5);align-items:start}.us-par2>*{min-width:0}
+.us-pen{width:88px;height:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 88 30'%3E%3Cpath d='M2 22 24 11l8 0 0 14-8 1z' fill='%2319212B'/%3E%3Cpath d='M34 10h40q12 1 12 7.500t-12 7.500H34z' fill='%2319212B'/%3E%3Cpath d='M3 22l17-2.500' stroke='%23AD8955' stroke-width='1.400'/%3E%3Ccircle cx='22' cy='19' r='1.800' fill='%23AD8955'/%3E%3C/svg%3E") no-repeat right center/contain;flex:none;margin-bottom:-3px}
+.us-par2{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--s5);align-items:start;margin-top:var(--s4)}.us-par2>*{min-width:0}
 .us .lead{color:var(--blaek);max-width:46ch;margin:0}
+/* Dørene står under hinanden: kolonnen er for smal til to ved siden af hinanden (rettet 22/12 2026, den anden dør stak ud over kanten). */
+.us .doere{grid-template-columns:minmax(0,1fr);gap:10px}.us .top-k{flex-wrap:wrap;margin-top:var(--s3)}.us .top-k .btn{white-space:nowrap}.us .top-k .micro{flex:1 1 100%;max-width:52ch}
+.us a:focus-visible{outline-color:var(--blaek)}.us-bc .bc a:focus-visible{outline-color:var(--papir)}
 .us .doere .dor-p{background:var(--blaek);color:var(--papir)}.us .doere .dor-p .dor-t{color:var(--mork-mut)}.us .doere .dor-p .dor-n{color:var(--bronze)}
 .us .doere .dor-a{background:var(--papir);box-shadow:none}.us .doere .dor-a .dor-n{color:var(--acc)}
 .us .top-tel,.us .top-tel strong,.us .top-tel span,.us .micro{color:var(--blaek)}
@@ -399,7 +405,7 @@ ol.kprog strong{font-size:17px}ol.kprog p{margin:2px 0 0;color:var(--mut)}ol.kpr
 .us-tal .sign-l{border-top:2px solid var(--blaek)}.us-tal .sign-t{color:var(--blaek)}
 .us .fig-t,.us .fig-t span,.us .fig-k,.us .brev-r li,.us .brev-v{color:var(--blaek)}.us .brev-s{background:rgba(25,33,43,.2)}.us .brev-b,.us .brev-f .brev-b{background:var(--blaek)}.us .brev-f .brev-v{color:var(--blaek)}.us .fig.trappe{margin:var(--s4) 0 var(--s3)}
 .us-bc{padding:var(--s5) 0;border-top:3px solid var(--blaek)}
-.us-bc .bc{background:var(--blaek);color:var(--papir);margin:0;max-width:none;border:0;padding:var(--s4)}.us-bc .bc h2{color:var(--papir);font-size:clamp(28px,3.6vw,48px);max-width:20ch}.us-bc .bc p{color:var(--papir)}
+.us-bc .bc{background:var(--blaek);color:var(--papir);margin:0;max-width:none;border:0;padding:var(--s4)}.us-bc .bc h2{font-family:var(--serif);line-height:1.1;letter-spacing:-.015em;color:var(--papir);font-size:clamp(28px,3.6vw,48px);max-width:20ch}.us-bc .bc p{color:var(--papir)}
 .us-bc .bc a{color:var(--mork-acc);text-decoration-color:currentColor}.us-bc .bc a:hover{color:var(--papir)}
 .us-bc .bc .btn.ghost{background:var(--bronze);color:var(--blaek);box-shadow:none;text-decoration:none}.us-bc .bc .btn.ghost:hover{background:var(--papir);color:var(--blaek)}
-@media (max-width:860px){.us-par2,.us-tg{grid-template-columns:1fr;gap:var(--s4)}.us-pen{width:72px;height:14px}.us-par li{grid-template-columns:1fr;gap:var(--s1)}}
+@media (max-width:860px){.us-par2,.us-tg{grid-template-columns:1fr;gap:var(--s4)}.us-par2{gap:var(--s2);margin-top:var(--s2)}.us-pen{width:56px;height:19px}.us .top-pt{grid-row:auto;justify-self:start;margin:var(--s4) 0 0;flex-direction:row;align-items:center}.us .top-pt img{width:96px;border-radius:var(--r)}.us .top-pt figcaption{text-align:left;margin:0}.us .hero .eyebrow{margin-bottom:var(--s2)}.us .lead{font-size:17px;line-height:1.45}.us h1{font-size:26px;margin-bottom:var(--s1)}.us-par li{grid-template-columns:1fr;gap:var(--s1)}}

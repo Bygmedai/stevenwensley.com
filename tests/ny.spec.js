@@ -90,22 +90,19 @@ test('#kontakt lander under sticky header', async ({ page }) => {
   expect(top).toBeGreaterThanOrEqual(hdr - 1);
 });
 
-test('figuren på forsiden: fire søjler, læselig på mobil, tabel uden JS', async ({ browser }) => {
-  for (const w of [390, 1280]) {
+// Underskriften (22/12 2026): den anden dør stak ud over kanten på computer, uden at siden altid kunne rulles sidelæns.
+// Derfor måles hvert element mod sin egen sektions indhold, ikke kun sidens bredde.
+test('forsiden: intet stikker ud over indholdets højre kant, fra telefon til bred skærm', async ({ browser }) => {
+  for (const w of [320, 360, 390, 600, 768, 861, 961, 1024, 1180, 1280, 1440, 1920]) {
     const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, javaScriptEnabled: false });
     const page = await ctx.newPage();
     await page.goto(BASE + '/');
-    const svg = page.locator('figure.fig svg');
-    await svg.scrollIntoViewIfNeeded();
-    await expect(svg.locator('path.fig-b')).toHaveCount(4);
-    const box = await svg.boundingBox();
-    expect(box && box.width).toBeGreaterThanOrEqual(300);
-    // Mindste tekst i figuren skal stadig være mindst 10 px på skærmen.
-    const mindst = await svg.evaluate((el) => Math.min(...[...el.querySelectorAll('text')].map((t) => t.getBoundingClientRect().height)));
-    expect(mindst).toBeGreaterThanOrEqual(10);
-    await page.locator('details.fig-d summary').click();
-    await expect(page.locator('details.fig-d table tbody tr')).toHaveCount(4);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(w);
+    const ude = await page.locator('.us .w').evaluateAll((alle) => alle.flatMap((v) => {
+      const kant = v.getBoundingClientRect().right - parseFloat(getComputedStyle(v).paddingRight);
+      return [...v.querySelectorAll('*')].filter((e) => e.getBoundingClientRect().right > kant + 1).map((e) => `${e.tagName}.${e.className}`);
+    }));
+    expect(ude, `@${w}`).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), `@${w}`).toBeLessThanOrEqual(w);
     await ctx.close();
   }
 });
@@ -128,7 +125,7 @@ test('forsiden på telefon: begge døre står i første skærmbillede, før port
     const page = await ctx.newPage();
     await page.goto(BASE + '/');
     await page.evaluate(() => document.fonts.ready);
-    const doere = page.locator('.top .dor');
+    const doere = page.locator('.us-top .dor');
     await expect(doere).toHaveCount(2);
     for (const d of await doere.all()) {
       const b = await d.boundingBox();
@@ -141,22 +138,39 @@ test('forsiden på telefon: begge døre står i første skærmbillede, før port
   }
 });
 
-test('forsiden på skærm: portrættet står i toppens højre halvdel, og bevisbjælken lige under', async ({ page }) => {
+// Underskriften (22/12 2026): spørgsmålet fylder toppen, så bevisbjælken står under første skærmbillede. Til gengæld skal begge døre stå i det.
+test('forsiden på skærm: portrættet står i toppens højre halvdel, og begge døre er i første skærmbillede', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(BASE + '/');
+  await page.evaluate(() => document.fonts.ready);
   const pt = await page.locator('.top-pt img').boundingBox();
-  const h1 = await page.locator('h1').boundingBox();
+  const spm = await page.locator('.us-kaempe').boundingBox();
   expect(pt && pt.x).toBeGreaterThan(720);
-  expect(pt && h1 && pt.y).toBeLessThan(h1.y + h1.height);
-  // Overskriften fylder mere end portrættet, så den er LCP-elementet.
-  expect(pt && h1 && pt.width * pt.height).toBeLessThan(h1.width * h1.height);
-  const bevis = await page.locator('.bevis').boundingBox();
-  expect(bevis && bevis.y + bevis.height).toBeLessThanOrEqual(900);
+  // Spørgsmålet fylder mere end portrættet, så det er LCP-elementet.
+  expect(pt && spm && pt.width * pt.height).toBeLessThan(spm.width * spm.height);
+  for (const d of await page.locator('.us-top .dor').all()) {
+    const b = await d.boundingBox();
+    expect(b && b.y + b.height).toBeLessThanOrEqual(900);
+  }
   await expect(page.locator('.bevis li')).toHaveCount(4);
 });
 
+test('forsidens spørgsmål står på to linjer, fra telefon til bred skærm', async ({ browser }) => {
+  for (const [w, h] of [[360, 740], [390, 844], [861, 900], [1024, 768], [1440, 900], [1920, 1080], [2560, 1440]]) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h } });
+    const page = await ctx.newPage();
+    await page.goto(BASE + '/');
+    await page.evaluate(() => document.fonts.ready);
+    const linjer = await page.locator('.us-kaempe').evaluate((e) => Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight)));
+    expect(linjer, `@${w}`).toBe(2);
+    const doer = await page.locator('.us-top .dor').nth(1).boundingBox();
+    expect(doer && doer.y + doer.height, `begge døre i første skærmbillede @${w}x${h}`).toBeLessThanOrEqual(h);
+    await ctx.close();
+  }
+});
+
 test('spørgsmålskortene har ingen blå kantstreg', async ({ page }) => {
-  for (const p of ['/', '/saadan-kan-jeg-hjaelpe/', '/analyser/gevinsten-staar-i-budgettet/']) {
+  for (const p of ['/saadan-kan-jeg-hjaelpe/', '/analyser/gevinsten-staar-i-budgettet/']) {
     await page.goto(BASE + p);
     const kanter = await page.locator('ul.qs li').evaluateAll((li) => li.map((e) => { const s = getComputedStyle(e); return [s.borderLeftColor, s.borderLeftWidth]; }));
     expect(kanter.length, p).toBeGreaterThan(0);
@@ -184,7 +198,7 @@ test('tastatur: fra «Spring til indhold» når man de to døre i rækkefølge, 
 test('arbejdsformen på telefon: én kolonne, ingen vandret scroll, fire nummererede trin i hvert spor', async ({ browser }) => {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const page = await ctx.newPage();
-  for (const [p, antal] of [['/', 2], ['/programledelse/', 1], ['/saadan-kan-jeg-hjaelpe/', 1]]) {
+  for (const [p, antal] of [['/programledelse/', 1], ['/saadan-kan-jeg-hjaelpe/', 1]]) {
     await page.goto(BASE + p);
     await page.evaluate(() => document.fonts.ready);
     const spor = page.locator('#arbejdsform .spor');
@@ -264,7 +278,7 @@ const kontrast = (a, b) => {
 
 test('fokus på mørk bund: omridset står mindst 3:1 mod blækket', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  for (const [side, sel] of [['/', '#arbejdsform a'], ['/', '#arbejdsform .btn'], ['/saadan-kan-jeg-hjaelpe/', '#kontakt .btn, .band .btn'], ['/programledelse/', '.band .btn']]) {
+  for (const [side, sel] of [['/', '.us-bc .bc a'], ['/', '.us-bc .btn'], ['/saadan-kan-jeg-hjaelpe/', '#kontakt .btn, .band .btn'], ['/programledelse/', '.band .btn']]) {
     await page.goto(BASE + side);
     const el = page.locator(sel).first();
     await el.focus();
@@ -272,6 +286,17 @@ test('fokus på mørk bund: omridset står mindst 3:1 mod blækket', async ({ pa
     const [stil, farve] = await el.evaluate((e) => { const s = getComputedStyle(e); return [s.outlineStyle, s.outlineColor]; });
     expect(stil, `${side} ${sel}`).not.toBe('none');
     expect(kontrast(farve, 'rgb(25, 33, 43)'), `${side} ${sel}: ${farve}`).toBeGreaterThanOrEqual(3);
+  }
+});
+
+test('fokus på bronze: omridset om dørene og knappen står mindst 3:1 mod fladen', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(BASE + '/');
+  for (const sel of ['.us-top .dor-p', '.us-top .dor-a', '.us-top .btn', '.us-top .top-tel']) {
+    await page.locator(sel).focus();
+    const [stil, farve] = await page.locator(sel).evaluate((e) => { const c = getComputedStyle(e); return [c.outlineStyle, c.outlineColor]; });
+    expect(stil, sel).not.toBe('none');
+    expect(kontrast(farve, 'rgb(173, 137, 85)'), `${sel}: ${farve}`).toBeGreaterThanOrEqual(3);
   }
 });
 
