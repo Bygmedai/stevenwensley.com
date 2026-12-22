@@ -362,6 +362,8 @@ ol.kprog strong{font-size:17px}ol.kprog p{margin:2px 0 0;color:var(--mut)}ol.kpr
 
 /* 26. Navngivne udsagn på forsiden (trin 3): tre citater side om side, mindre end det enkelte citat. */
 .udsagn{align-items:start}.udsagn-k{margin:0;border-left:2px solid var(--bronze);padding:4px 0 4px var(--s3)}.udsagn blockquote.cit{margin:0;padding:0;border:0}.udsagn blockquote.cit p{font-size:18px;line-height:1.5}.udsagn-k figcaption{padding-top:8px;font-size:14px;color:var(--mut)}
+/* Ét udsagn alene på en underside: samme form, læsbar linjelængde og lidt større skrift. */
+.udsagn-1{max-width:760px}.udsagn-1 blockquote.cit p{font-size:21px;line-height:1.45}
 /* «Send en business case» (22/12 2026): kortet på forsiden og ved Gevinstgennemgangen. */
 .bc{margin-top:var(--s4);max-width:760px}.hoved-p .bc{background:var(--papir)}.bc .acts{margin-top:var(--s2)}
 

@@ -7,6 +7,7 @@ description: "Seks programmer i finans, pharma, telekommunikation og offentlig i
 {#- BYG-1406 (Sirius' designnote v1.0, afsnit 2 og 4): den anden dør. Casene og certificeringerne står i src/_data/cases.json med kilde i CV'et; kilderne vises ikke.
     Teksten er et udkast til Stevens ja i PR'en. Casene, karrierelinjen og certificeringerne kommer fra Stevens CV'er (PDF-udgaverne 2026, Stevens valg 30/11). -#}
 {%- from "case.njk" import fremhaevet, raekke -%}
+{%- from "udsagn.njk" import udsagn -%}
 <div class="hero"><div class="w top-p"><div><span class="eyebrow">Programledelse og PMO</span><h1>Komplekse programmer i finans, pharma og den offentlige sektor.</h1>
 <p class="lead">Jeg skaber overblik og styring, når mange teams, leverandører og lande skal levere i den rigtige rækkefølge: i finans, pharma, telekommunikation og offentlig infrastruktur.</p>
 <div class="acts"><a class="btn" href="{{ site.cta.url }}">{{ site.cta.text }}</a></div></div>
@@ -15,6 +16,10 @@ description: "Seks programmer i finans, pharma, telekommunikation og offentlig i
 
 <section class="alt"><div class="w"><h2>Seks programmer</h2>
 <div class="cases">{% for c in cases.cases %}{% if c.id == cases.fremhaevet %}{% set tal = null %}{% for t in cases.noegletal %}{% if t.case == c.id %}{% set tal = t %}{% endif %}{% endfor %}{{ fremhaevet(c, tal, "h3") }}{% endif %}{% endfor %}{% for c in cases.cases %}{% if c.id != cases.fremhaevet %}{{ raekke(c, true, "h3") }}{% endif %}{% endfor %}</div></div></section>
+
+{#- Ét navngivet udsagn fra Stevens modtagne anbefalinger på LinkedIn (22/12 2026). -#}
+<section id="udsagn" aria-label="Udsagn fra en tidligere leder"><div class="w"><div class="udsagn udsagn-1">{{ udsagn(anbefalinger, anbefalinger.sider["programledelse"]) }}</div>
+<p class="mt"><a href="{{ anbefalinger.url }}">Læs alle {{ anbefalinger.antal }} anbefalinger på LinkedIn →</a></p></div></section>
 
 {#- BYG-1407: programledelsens fire trin (src/_data/arbejdsform.json). -#}
 {%- from "arbejdsform.njk" import spor %}

@@ -3,6 +3,7 @@
   "antal": 15,
   "url": "https://www.linkedin.com/in/stevenwensley/details/recommendations/",
   "forside": ["porsgaard", "praharaj", "wissing"],
+  "sider": { "programledelse": "todd", "saadan-kan-jeg-hjaelpe": "rosenstand" },
   "citater": [
     {
       "id": "porsgaard",
@@ -32,15 +33,15 @@
       "id": "todd",
       "navn": "Alan Todd",
       "rolle": "Global Programme Director",
-      "sammenhaeng": "Stevens leder, PMO for et e-handelsprogram i flere lande, 2016",
+      "sammenhaeng": "Stevens nærmeste leder på programmet, 2016",
       "sprog": "en",
-      "citat": "His proven experience in Programme governance, planning, risk, issue and dependency management was invaluable in helping to establish and grow the function from scratch."
+      "citat": "Steven worked for me for almost a year in 2016 managing the PMO for a large cross organisation, multi-country ecom programme. […] he consistently provided programme board relevant reporting, bringing together significant detailed reporting into a 'stakeholder friendly' way."
     },
     {
       "id": "rosenstand",
       "navn": "Anne Rosenstand Hansen",
       "rolle": "Mobile apps, GN Hearing",
-      "sammenhaeng": "Et større kundeprojekt, 2018",
+      "sammenhaeng": "Projektansvarlig på et større kundeprojekt, hvor Steven var senior, men ikke nærmeste leder. Skrevet i 2018",
       "sprog": "da",
       "citat": "Hans evne til at strukturere og tilpasse sig organisationen, som han kom ind i, medførte at vi fik set nye måder at gribe projektet an på og skabe bedre resultater både internt og vigtigst for vores kunde."
     }
