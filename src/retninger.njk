@@ -8,6 +8,8 @@ description: "Prøveark: tre måder at turde mere på forsiden. Kun til preview.
     Tallene står i src/_data/overblikket.json, teksterne er forsidens egne, udsagnet er ordret fra src/_data/anbefalinger.json.
     Intet i dette ark er besluttet. Forsiden (src/index.njk) er ikke rørt. -#}
 {%- set o = overblikket -%}{%- set a = anbefalinger -%}
+{#- Tilbuddet «Send en business case» flyttes frem (ordlyden er udkast fra tråden om salgsmaterialet, 22/12 2026; kræver Stevens ja). -#}
+{%- macro bc() -%}<div class="bc"><h3>Send en business case. Få tre spørgsmål tilbage.</h3><p>Inden for 48 timer på hverdage får I tre kritiske spørgsmål: dem, jeg ville stille, før I beslutter. Det er gratis. Jeg læser den selv, og den bliver ikke delt med andre.</p><p class="bc-k"><a class="btn" href="mailto:{{ site.email }}?subject=Business%20case">Send den til mig</a><a href="/kontakt/#business-case">Læs, hvad I får</a></p></div>{%- endmacro -%}
 {%- set udsagn = null -%}{%- for c in a.citater %}{% if c.id == "wissing" %}{% set udsagn = c %}{% endif %}{% endfor -%}
 <div class="udkast-m" role="note"><div class="w"><strong>Udkast</strong> til Stevens valg. Arket står ikke på stevenwensley.com. Forsiden er uændret.</div></div>
 <style>
@@ -85,6 +87,16 @@ description: "Prøveark: tre måder at turde mere på forsiden. Kun til preview.
 .rv3 .u-bund a.btn{background:var(--bronze);color:var(--blaek);text-decoration:none}
 .rv3 .u-bund small{display:block;font-family:var(--font);font-weight:400;font-size:14px;color:var(--mork-mut);margin-top:6px}
 
+/* Tilbuddet, tidligt på siden */
+.bc h3{font-family:var(--serif);font-weight:600;font-size:clamp(28px,3.6vw,52px);line-height:1.08;letter-spacing:-.018em;margin:0 0 var(--s2);max-width:20ch}
+.bc p{font-size:18px;line-height:1.6;max-width:52ch;margin:0 0 var(--s2)}
+.bc .bc-k{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);margin:0}
+.rv1 .n-bc,.rv2 .o-bc,.rv3 .u-bc{padding:var(--s5) 0;border-top:1px solid var(--line)}
+.rv1 .bc p{color:var(--mut)}
+.rv2 .o-bc{border-color:var(--skifer)}.rv2 .bc p{color:var(--papir)}
+.rv2 .bc a.btn{background:var(--bronze);color:var(--blaek);text-decoration:none}.rv2 .bc a:not(.btn){color:var(--mork-acc)}
+.rv3 .u-bc{border-top:3px solid var(--blaek)}.rv3 .bc p{color:var(--blaek)}.rv3 .bc a.btn{background:var(--blaek);color:var(--papir);text-decoration:none}
+
 /* Beslutningsarket: som i guiden, art directoren sætter kryds. Kryds gemmes ikke; tag et skærmbillede. */
 .ark{padding:var(--s5) 0;background:var(--flade);border-top:1px solid var(--line)}
 .ark h2{font-size:clamp(28px,3vw,40px);margin:0 0 var(--s2)}
@@ -107,7 +119,8 @@ description: "Prøveark: tre måder at turde mere på forsiden. Kun til preview.
 <div class="n-hvid"><p class="n-nr">Notat 01 · AI i det offentlige</p><h2 id="n-h">Gevinsten står i budgettet. Nogen skal levere den.</h2><p class="n-lille">Aflæst {{ o.aflaest }} · Steven Wensley</p></div>
 <div class="n-rk"><p class="n-mar">Kilde: <a href="{{ o.kildeUrl }}">AI-overblikkets kildesamling</a>, aflæst {{ o.aflaest }}. Kun fund, som en anden læser har godkendt, tæller med. At en kilde mangler, betyder ikke, at myndigheden ikke måler.</p>
 <div><p class="n-tal">{{ o.forventet }}</p><p class="n-txt">af {{ o.myndigheder }} myndigheder har en forventet gevinst fra AI i deres egne dokumenter.</p></div></div>
-<div class="n-alene"><p>{% if o.maalt == 0 %}Ingen har endnu målt den gevinst, de forventer.{% else %}Kun {{ o.maalt }} har målt den gevinst, de forventer.{% endif %}</p></div>
+<div class="n-alene"><p>{% if o.maalt == 0 %}Jeg har endnu ikke kunnet bekræfte én målt gevinst.{% else %}Jeg har kunnet bekræfte {{ o.maalt }} målt gevinst.{% endif %}</p></div>
+<div class="n-bc">{{ bc() }}</div>
 {%- if udsagn %}<figure class="n-ud"><blockquote lang="{{ udsagn.sprog }}"><p>«{{ udsagn.citat }}»</p></blockquote><figcaption><strong>{{ udsagn.navn }}</strong>, {{ udsagn.rolle }}</figcaption></figure>{% endif %}
 </div></section>
 
@@ -115,8 +128,9 @@ description: "Prøveark: tre måder at turde mere på forsiden. Kun til preview.
 <section class="rv rv2" aria-labelledby="o-h"><div class="w">
 <div class="o-top"><p class="o-meta">Steven Wensley · AI i det offentlige</p><h2 id="o-h">Gevinsten står i budgettet. <em>Nogen skal levere den.</em></h2>
 <div class="o-sma"><a href="/saadan-kan-jeg-hjaelpe/">AI og ledelse</a><a href="/programledelse/">Programledelse og PMO</a><a href="{{ site.cta.url }}">{{ site.cta.text }}</a></div></div>
-<div class="o-nul"><p class="tal">{{ o.maalt }}</p><p>{% if o.maalt == 1 %}myndighed{% else %}myndigheder{% endif %} af {{ o.myndigheder }} har målt effekten mod et før-tal eller et mål.</p>
-<p class="o-k">{{ o.forventet }} forventer en gevinst. Kilde: <a href="{{ o.kildeUrl }}">AI-overblikkets kildesamling</a>, aflæst {{ o.aflaest }}.</p></div>
+<div class="o-nul"><p class="tal">{{ o.maalt }}</p><p>{% if o.maalt == 1 %}myndighed har{% else %}myndigheder har{% endif %} en effekt målt mod et før-tal eller et mål, bekræftet af to læsere. {% if o.maaltOekonomi == 0 %}Ingen har en bekræftet økonomisk gevinst.{% endif %}</p>
+<p class="o-k">{{ o.forventet }} af {{ o.myndigheder }} forventer en gevinst. Kun fund, som en anden læser har godkendt, tæller med. At en kilde mangler, betyder ikke, at myndigheden ikke måler. Kilde: <a href="{{ o.kildeUrl }}">AI-overblikkets kildesamling</a>, aflæst {{ o.aflaest }}.</p></div>
+<div class="o-bc">{{ bc() }}</div>
 </div></section>
 
 {#- III · Underskriften -#}
@@ -128,7 +142,8 @@ description: "Prøveark: tre måder at turde mere på forsiden. Kun til preview.
 <li><span class="u-p" aria-hidden="true">§ 1</span><div><strong>Hvem ejer den tid, AI frigør?</strong><span class="t">Bedre service, nye opgaver eller en besparelse? Beslut det, før den sparede tid bliver opslugt af den næste opgave i indbakken.</span></div></li>
 <li><span class="u-p" aria-hidden="true">§ 2</span><div><strong>Hvem skriver under, når maskinen har lavet arbejdet?</strong><span class="t">En underskrift er kun en kontrol, hvis den ansvarlige kan gennemskue arbejdet og afvise resultatet.</span></div></li>
 <li><span class="u-p" aria-hidden="true">§ 3</span><div><strong>Hvem lærer de nye at dømme?</strong><span class="t">Hvis AI overtager de opgaver, man før lærte faget på, skal I skabe andre veje til erfaring.</span></div></li></ol></div>
-<div class="u-tal"><b>{{ o.maalt }}</b><p>{% if o.maalt == 1 %}myndighed{% else %}myndigheder{% endif %} af {{ o.myndigheder }} har målt effekten mod et før-tal eller et mål. <a href="{{ o.kildeUrl }}">Kilden</a>, aflæst {{ o.aflaest }}.</p></div></div>
+<div class="u-bc">{{ bc() }}</div>
+<div class="u-tal"><b>{{ o.maalt }}</b><p>{% if o.maalt == 1 %}myndighed har{% else %}myndigheder har{% endif %} en effekt målt mod et før-tal eller et mål, bekræftet af to læsere. {% if o.maaltOekonomi == 0 %}Ingen har en bekræftet økonomisk gevinst. {% endif %}Kun fund, som en anden læser har godkendt, tæller med. <a href="{{ o.kildeUrl }}">Kilden</a>, aflæst {{ o.aflaest }}.</p></div></div>
 <div class="u-bund"><div class="w"><p>Steven Wensley · svarer selv<small>Første samtale: 30 minutter. Gratis.</small></p><a class="btn" href="{{ site.cta.url }}">{{ site.cta.text }}</a></div></div>
 </section>
 
