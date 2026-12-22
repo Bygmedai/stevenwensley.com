@@ -1,0 +1,48 @@
+{
+  "_kilde": "Stevens modtagne anbefalinger på LinkedIn, læst ordret 22/12 2026 i hans egen browser (15 i alt). Citaterne er ordrette uddrag på originalsproget; […] markerer en udeladelse. Steven 22/12: «Jeg har masser af citater. De ligger på linkedin.»",
+  "antal": 15,
+  "url": "https://www.linkedin.com/in/stevenwensley/details/recommendations/",
+  "forside": ["porsgaard", "praharaj", "wissing"],
+  "citater": [
+    {
+      "id": "porsgaard",
+      "navn": "Henrik Porsgaard",
+      "rolle": "Application Portfolio Manager",
+      "sammenhaeng": "Rapporterede direkte til Steven på NNIT's udskillelse af Aeven, 2022–23",
+      "sprog": "en",
+      "citat": "Steven demonstrated a strong strategic understanding of IT, system landscapes, and data interfaces - and not least, the complexity of enabling internal and external teams and competencies to work effectively together."
+    },
+    {
+      "id": "praharaj",
+      "navn": "Dr. Abhaprakash Praharaj",
+      "rolle": "Project Manager, Tata Consultancy Services",
+      "sammenhaeng": "Samme team, 2021",
+      "sprog": "en",
+      "citat": "Steven joined the project when there were lot of complications and things were not moving in the right direction. […] in a very short time of 6 weeks he was able to bring the project on track."
+    },
+    {
+      "id": "wissing",
+      "navn": "Carsten Uhrbrand Wissing",
+      "rolle": "Principal IT Project Leader",
+      "sammenhaeng": "Projektkontoret i Vejdirektoratet, 2015",
+      "sprog": "en",
+      "citat": "Steven's effort and ability to control and drive projects in the financial control area was impressive and inspiring."
+    },
+    {
+      "id": "todd",
+      "navn": "Alan Todd",
+      "rolle": "Global Programme Director",
+      "sammenhaeng": "Stevens leder, PMO for et e-handelsprogram i flere lande, 2016",
+      "sprog": "en",
+      "citat": "His proven experience in Programme governance, planning, risk, issue and dependency management was invaluable in helping to establish and grow the function from scratch."
+    },
+    {
+      "id": "rosenstand",
+      "navn": "Anne Rosenstand Hansen",
+      "rolle": "Mobile apps, GN Hearing",
+      "sammenhaeng": "Et større kundeprojekt, 2018",
+      "sprog": "da",
+      "citat": "Hans evne til at strukturere og tilpasse sig organisationen, som han kom ind i, medførte at vi fik set nye måder at gribe projektet an på og skabe bedre resultater både internt og vigtigst for vores kunde."
+    }
+  ]
+}

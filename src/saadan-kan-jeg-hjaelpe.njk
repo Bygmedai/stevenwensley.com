@@ -8,6 +8,7 @@ description: "Sparring fra 1.400 kr. i timen. Lederforløb og gevinstgennemgang 
     BYG-1408 (Sirius 30/11): Gevinstgennemgangen er sidens hovedydelse og står først; AI-sporets fire trin (src/_data/arbejdsform.json) afløser de tre gamle kort,
     så køberen kun møder én måde at arbejde på; de øvrige ydelser står bagefter. Toppens højre side viser det, trin 2 ender med, uden nye påstande. -#}
 {%- from "arbejdsform.njk" import spor %}
+{%- from "business-case.njk" import businessCase with context %}
 <div class="hero"><div class="w top-r"><div><span class="eyebrow">Rådgivning og lederforløb</span><h1>Det skal virke, når mødet er slut.</h1><p class="lead">Vælg en opgave, der er værd at ændre. Jeg hjælper jer med at prøve mulighederne, tage beslutningerne og få nogen til at eje det, der skal ske bagefter.</p></div>
 <figure class="bk"><div class="bk-k" aria-hidden="true"><span class="bk-h">Beslutningskort</span><span class="bk-r">Opgaven</span><span class="bk-r">Ejeren</span><span class="bk-r">Grænsen</span></div><figcaption>Når ansvaret er placeret, står I med et beslutningskort: opgaverne, ejerne og grænserne.</figcaption></figure></div></div>
 {#- Salgsplanen trin 3 (19/11 2026): ét produkt med fast form, inden for rammen for en halv dag. Knappen lover en samtale om budgettet, ikke en bestilt halvdag.
@@ -17,15 +18,15 @@ description: "Sparring fra 1.400 kr. i timen. Lederforløb og gevinstgennemgang 
 <p>Har I skrevet en gevinst fra AI ind i budgettet? Så har I også påtaget jer at få den til at ske. På en halv dag gennemgår vi jeres budgetlinjer og undersøger, hvilke ændringer i arbejdet de forudsætter.</p>
 <p>I får én side med gevinsten, en ansvarlig, målingen og det arbejde, I vil holde op med. Før mødet læser jeg jeres budgetmateriale og undersøger, hvad andre myndigheder har dokumenteret om samme opgave i <a href="{{ site.overblik }}">AI-overblikket</a>.</p>
 <p class="price">{% for p in f.priser %}{{ p.tekst }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p>
-<div class="acts mt"><a class="btn" href="{{ f.handling.url }}">{{ f.handling.tekst }}</a><a href="/analyser/gevinsten-staar-i-budgettet/">Læs analysen →</a></div></div>
+<div class="acts mt"><a class="btn" href="{{ f.handling.url }}">{{ f.handling.tekst }}</a><a href="/analyser/gevinsten-staar-i-budgettet/">Læs analysen →</a></div>
+{{ businessCase("h3") }}</div>
 <div><span class="eyebrow">Gevinstkæden</span>
+{#- De fem spørgsmål står i src/_data/gevinstkaede.json og bruges også på arbejdsarket (scripts/arbejdsark.mjs). -#}
 <ul class="qs">
-<li>Hvad bygger beløbet på?<span class="qd">Et leverandørtilbud, et skøn og en måling kan alle være nyttige. De giver vidt forskellig sikkerhed for, at beløbet kan hentes. Licenser, integrationer, oplæring, kontrol og drift koster også, og skal med i regnestykket.</span></li>
-<li>Hvem ejer den tid, der frigøres?<span class="qd">Beslut, om tiden skal blive til bedre service, andre opgaver eller en besparelse. De samme minutter kan kun bruges én gang.</span></li>
-<li>Hvad er før-tallet?<span class="qd">Aftal, hvad I måler mod, før arbejdet ændres: sager pr. årsværk, svartid eller restance. Uden et tal fra før kan ingen se, hvad der er ændret.</span></li>
-<li>Hvad får jer til at stoppe?<span class="qd">Aftal på forhånd, hvad der får jer til at gå videre, og hvad der får jer til at stoppe. Et begrundet stop er også et resultat.</span></li>
-<li>Hvem driver det bagefter?<span class="qd">Gevinsten kommer, når en arbejdsgang er ændret, og en person har ansvaret. Aftal, hvem der følger op, og hvornår I tager stilling igen.</span></li>
-</ul></div></div></div></section>
+{% for l in gevinstkaede.led %}<li>{{ l.spoergsmaal }}<span class="qd">{{ l.tekst }}</span></li>
+{% endfor %}</ul>
+<p class="mt"><a href="{{ gevinstkaede.arbejdsark }}">Hent arbejdsarket «Min gevinstkæde» (PDF, én side) →</a></p>
+<p class="micro">Gratis. Du skal ikke opgive en mailadresse.</p></div></div></div></section>
 
 {#- BYG-1407 og BYG-1408: AI-sporets fire trin, fuldt ud. Forsiden viser kun trinnavn og leverance og linker hertil. -#}
 <section id="arbejdsform" class="mork"><div class="w"><h2>Hvad der sker, når I tager kontakt</h2>
