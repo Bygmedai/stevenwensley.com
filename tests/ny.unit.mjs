@@ -67,6 +67,7 @@ test("forsiden, revision 2 og BYG-1405: position, uafhængighed, analysen og bem
   const u = h.match(/<section id="udsagn"[\s\S]*?<\/section>/);
   assert.ok(u, "udsagnene mangler");
   assert.equal((u[0].match(/<blockquote class="cit"/g) || []).length, a.forside.length);
+  assert.doesNotMatch(u[0], /<footer/, "røgprøven forventer én footer på siden");
   for (const id of a.forside) {
     const c = a.citater.find((x) => x.id === id);
     assert.ok(u[0].includes(`<strong>${c.navn}</strong>`), `${c.navn} mangler`);
