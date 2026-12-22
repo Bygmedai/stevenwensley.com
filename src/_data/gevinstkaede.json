@@ -1,0 +1,44 @@
+{
+  "_kommentar": "Gevinstkædens fem spørgsmål. Bruges på /saadan-kan-jeg-hjaelpe/ («spoergsmaal» og «tekst») og på arbejdsarket («spoergsmaal», «ark» og «kryds»). Rettes noget her, skal arbejdsarket laves igen: node scripts/arbejdsark.mjs.",
+  "arbejdsark": "/assets/filer/min-gevinstkaede.pdf",
+  "led": [
+    {
+      "spoergsmaal": "Hvad bygger beløbet på?",
+      "tekst": "Et leverandørtilbud, et skøn og en måling kan alle være nyttige. De giver vidt forskellig sikkerhed for, at beløbet kan hentes. Licenser, integrationer, oplæring, kontrol og drift koster også, og skal med i regnestykket.",
+      "ark": "Skriv beløbet, og hvem der har regnet det ud.",
+      "kryds": [
+        "Et tilbud",
+        "Et skøn",
+        "En måling"
+      ]
+    },
+    {
+      "spoergsmaal": "Hvem ejer den tid, der frigøres?",
+      "tekst": "Beslut, om tiden skal blive til bedre service, andre opgaver eller en besparelse. De samme minutter kan kun bruges én gang.",
+      "ark": "Skriv ét navn, og hvad tiden skal bruges til.",
+      "kryds": [
+        "Bedre service",
+        "Andre opgaver",
+        "En besparelse"
+      ]
+    },
+    {
+      "spoergsmaal": "Hvad er før-tallet?",
+      "tekst": "Aftal, hvad I måler mod, før arbejdet ændres: sager pr. årsværk, svartid eller restance. Uden et tal fra før kan ingen se, hvad der er ændret.",
+      "ark": "Skriv tallet, hvor det står, og hvornår det blev målt.",
+      "kryds": []
+    },
+    {
+      "spoergsmaal": "Hvad får jer til at stoppe?",
+      "tekst": "Aftal på forhånd, hvad der får jer til at gå videre, og hvad der får jer til at stoppe. Et begrundet stop er også et resultat.",
+      "ark": "Vi går videre, hvis … Vi stopper, hvis … Vi ser på det igen den …",
+      "kryds": []
+    },
+    {
+      "spoergsmaal": "Hvem driver det bagefter?",
+      "tekst": "Gevinsten kommer, når en arbejdsgang er ændret, og en person har ansvaret. Aftal, hvem der følger op, og hvornår I tager stilling igen.",
+      "ark": "Skriv ét navn, og hvad der er anderledes i arbejdet.",
+      "kryds": []
+    }
+  ]
+}

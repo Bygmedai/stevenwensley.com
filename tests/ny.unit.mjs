@@ -332,9 +332,11 @@ test("gevinsthullet: tallene står med dato, kilde og forbehold, og kommer fra o
   // 11/12: antallet i forsidens beskrivelse (front matter kan ikke læse data) må ikke drive fra overblikket.json.
   assert.ok(h.includes(`Jeg følger, hvad ${o.myndigheder} myndigheder skriver om AI`), "beskrivelsen og sætningen under overskriften nævner samme antal myndigheder som tallene");
   assert.ok(new RegExp(`<meta name="description" content="[^"]*hvad ${o.myndigheder} myndigheder`).test(h), "meta-beskrivelsen nævner samme antal myndigheder");
-  if (o.maaltOekonomi > 0) assert.ok(hul.includes(`${o.maaltOekonomi} har opgjort en økonomisk gevinst.`) && !hul.includes("Ingen har opgjort"), "en økonomisk opgørelse må ikke benægtes");
+  if (o.maaltOekonomi > 0) assert.ok(hul.includes(`${o.maaltOekonomi} har en bekræftet økonomisk gevinst.`) && !hul.includes("Ingen har en bekræftet"), "en økonomisk opgørelse må ikke benægtes");
   assert.ok(o.maaltOekonomi <= o.maalt);
-  if (o.maaltOekonomi === 0) assert.ok(hul.includes("Ingen har opgjort en økonomisk gevinst."));
+  if (o.maaltOekonomi === 0) assert.ok(hul.includes("Ingen har en bekræftet økonomisk gevinst."));
+  // 22/12: 0 er det, to læsere har bekræftet. Andre fund venter eller er ikke afgjort, så siden må ikke sige, at ingen har målt.
+  assert.doesNotMatch(tekst(hul), /Ingen har (endnu )?målt|myndigheder har målt/);
   assert.ok(hul.includes(`href="${o.kildeUrl}"`), "kilden er linket");
   assert.ok(hul.includes("betyder ikke, at myndigheden ikke måler"), "forbeholdet står");
   assert.ok(hul.includes('href="/saadan-kan-jeg-hjaelpe/#gevinstgennemgang"'));
@@ -359,7 +361,7 @@ test("trappen på forsiden: tal fra overblikket.json, én gang pr. myndighed, og
   assert.ok(f.length > 0, "trappen står på forsiden");
   assert.equal(o.trappe.planlaegger + o.trappe.besluttet + o.trappe.afproever + o.drift + o.udenTrin, o.myndigheder, "hver myndighed står én gang");
   const rk = [...f.matchAll(/<span class="brev-n">([^<]+)<\/span>.*?<span class="brev-v">(\d+)<\/span>/g)].map((m) => [m[1], Number(m[2])]);
-  assert.deepEqual(rk, [["Planlægger", o.trappe.planlaegger], ["Har besluttet", o.trappe.besluttet], ["Afprøver", o.trappe.afproever], ["I drift", o.drift], ["Målt mod et før-tal eller et mål", o.maalt]]);
+  assert.deepEqual(rk, [["Planlægger", o.trappe.planlaegger], ["Har besluttet", o.trappe.besluttet], ["Afprøver", o.trappe.afproever], ["I drift", o.drift], ["Bekræftet målt mod et før-tal eller et mål", o.maalt]]);
   assert.ok(f.includes(`${o.udenTrin} har citater i kildesamlingen, men endnu intet trin`), "myndighederne uden trin er nævnt");
 });
 
@@ -397,4 +399,30 @@ test("underskriftslinjen står kun ved tallet og i kontaktfeltet på forsiden", 
   assert.match(s[0], /^Optalt fra kilderne · /);
   assert.equal(s[1], "Steven Wensley · svarer selv");
   assert.match(h.match(/<section id="kontakt">[\s\S]*?<\/section>/)[0], /class="sign"/);
+});
+
+// Steven 22/12 2026: det gratis tilbud står også på forsiden og ved Gevinstgennemgangen, og arbejdsarket kan hentes frit.
+test("«Send en business case»: samme løfte på forsiden, ved Gevinstgennemgangen og på kontaktsiden", () => {
+  const k = tekst(read("kontakt/index.html"));
+  for (const side of ["index.html", "saadan-kan-jeg-hjaelpe/index.html"]) {
+    const h = read(side);
+    const kort = h.match(/<div class="card bc">[\s\S]*?<\/div><\/div>/);
+    assert.ok(kort, side);
+    assert.match(kort[0], /href="mailto:steven@bygmedai\.dk\?subject=Business%20case"/, side);
+    assert.match(kort[0], /href="\/kontakt\/#business-case"/, side);
+    for (const s of ["Send en business case. Få tre spørgsmål tilbage.", "nden for 48 timer på hverdage får I tre kritiske spørgsmål", "Jeg læser den selv, og den bliver ikke delt med andre."]) {
+      assert.ok(tekst(kort[0]).includes(s), `${side}: ${s}`);
+      assert.ok(k.includes(s), `kontakt: ${s}`);
+    }
+  }
+  assert.match(read("kontakt/index.html"), /<section id="business-case"/);
+});
+
+test("Gevinstkæden: de fem spørgsmål kommer fra gevinstkaede.json, og arbejdsarket er en PDF på siden", () => {
+  const g = JSON.parse(readFileSync(new URL("../src/_data/gevinstkaede.json", import.meta.url), "utf8"));
+  const h = read("saadan-kan-jeg-hjaelpe/index.html");
+  assert.equal(g.led.length, 5);
+  for (const l of g.led) assert.ok(tekst(h).includes(l.spoergsmaal) && tekst(h).includes(l.tekst), l.spoergsmaal);
+  assert.ok(h.includes(`href="${g.arbejdsark}"`), "linket til arbejdsarket");
+  assert.equal(readFileSync(new URL(`../_site${g.arbejdsark}`, import.meta.url)).subarray(0, 5).toString(), "%PDF-");
 });
