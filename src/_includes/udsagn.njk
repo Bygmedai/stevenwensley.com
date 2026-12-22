@@ -1,0 +1,7 @@
+{#- Et navngivet udsagn fra src/_data/anbefalinger.json: ordret uddrag, navn, rolle og sammenhæng som på LinkedIn. Hvilket citat en side viser, står i dataenes «sider».
+    Et citat på et andet sprog end dansk får lang-attribut. figcaption i stedet for footer: røgprøven forventer én footer på siden. -#}
+{%- macro udsagn(a, id) -%}
+{%- for c in a.citater %}{% if c.id == id %}
+<figure class="udsagn-k"><blockquote class="cit"{% if c.sprog != "da" %} lang="{{ c.sprog }}"{% endif %}><p>«{{ c.citat }}»</p></blockquote><figcaption><strong>{{ c.navn }}</strong>, {{ c.rolle }}<br>{{ c.sammenhaeng }}</figcaption></figure>
+{%- endif %}{% endfor %}
+{%- endmacro -%}

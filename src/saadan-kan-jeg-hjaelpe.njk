@@ -8,6 +8,7 @@ description: "Sparring fra 1.400 kr. i timen. Lederforløb og gevinstgennemgang 
     BYG-1408 (Sirius 30/11): Gevinstgennemgangen er sidens hovedydelse og står først; AI-sporets fire trin (src/_data/arbejdsform.json) afløser de tre gamle kort,
     så køberen kun møder én måde at arbejde på; de øvrige ydelser står bagefter. Toppens højre side viser det, trin 2 ender med, uden nye påstande. -#}
 {%- from "arbejdsform.njk" import spor %}
+{%- from "udsagn.njk" import udsagn %}
 {%- from "business-case.njk" import businessCase with context %}
 <div class="hero"><div class="w top-r"><div><span class="eyebrow">Rådgivning og lederforløb</span><h1>Det skal virke, når mødet er slut.</h1><p class="lead">Vælg en opgave, der er værd at ændre. Jeg hjælper jer med at prøve mulighederne, tage beslutningerne og få nogen til at eje det, der skal ske bagefter.</p></div>
 <figure class="bk"><div class="bk-k" aria-hidden="true"><span class="bk-h">Beslutningskort</span><span class="bk-r">Opgaven</span><span class="bk-r">Ejeren</span><span class="bk-r">Grænsen</span></div><figcaption>Når ansvaret er placeret, står I med et beslutningskort: opgaverne, ejerne og grænserne.</figcaption></figure></div></div>
@@ -46,6 +47,10 @@ description: "Sparring fra 1.400 kr. i timen. Lederforløb og gevinstgennemgang 
 {%- endfor %}
 <p class="micro">Alle priser er ekskl. moms. Halve og hele dage omfatter formøde og skriftlig opsamling.</p>
 </div></section>
+
+{#- Ét navngivet udsagn fra Stevens modtagne anbefalinger på LinkedIn (22/12 2026). -#}
+<section id="udsagn" aria-label="Udsagn fra et kundeprojekt"><div class="w"><div class="udsagn udsagn-1">{{ udsagn(anbefalinger, anbefalinger.sider["saadan-kan-jeg-hjaelpe"]) }}</div>
+<p class="mt"><a href="{{ anbefalinger.url }}">Læs alle {{ anbefalinger.antal }} anbefalinger på LinkedIn →</a></p></div></section>
 
 {#- BYG-1587 punkt 4 (Steven 13/12 2026: «go på 4 og 6»): det, Steven siger nej til. Kun det, der allerede gælder: punkt 2 og 4 står i forvejen under Spørgsmål, punkt 3 er reglen fra bygmedai.dk/om/, punkt 1 er Gevinstgennemgangens løfte sagt som et fravalg og kræver Stevens ja. «IT-leverandører» er bevidst ikke med (Vilde 13/12). -#}
 <section id="fravalg"><div class="w"><h2>Det siger jeg nej til</h2>

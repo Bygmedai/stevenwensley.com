@@ -75,6 +75,23 @@ test("forsiden, revision 2 og BYG-1405: position, uafhængighed, analysen og bem
   assert.match(u[0], new RegExp(`Læs alle ${a.antal} anbefalinger på LinkedIn`));
 });
 
+test("undersiderne viser hver ét navngivet udsagn, ordret fra anbefalinger.json og ikke et af forsidens", () => {
+  const a = JSON.parse(readFileSync("src/_data/anbefalinger.json", "utf8"));
+  assert.deepEqual(Object.keys(a.sider), ["programledelse", "saadan-kan-jeg-hjaelpe"]);
+  assert.equal(new Set([...a.forside, ...Object.values(a.sider)]).size, a.forside.length + 2, "samme udsagn står to steder");
+  for (const [side, id] of Object.entries(a.sider)) {
+    const c = a.citater.find((x) => x.id === id);
+    const u = read(`${side}/index.html`).match(/<section id="udsagn"[\s\S]*?<\/section>/);
+    assert.ok(u, `${side}: udsagnet mangler`);
+    assert.equal((u[0].match(/<blockquote class="cit"/g) || []).length, 1, side);
+    const t = u[0].replace(/<br>/g, " ").replace(/<[^>]+>/g, "").replace(/&#39;/g, "'").replace(/&amp;/g, "&");
+    assert.ok(t.includes(`«${c.citat}»`), `${side}: citatet er ikke ordret`);
+    assert.ok(t.includes(`${c.navn}, ${c.rolle} ${c.sammenhaeng}`), `${side}: navn, rolle eller sammenhæng mangler`);
+    assert.equal(/<blockquote class="cit" lang="en">/.test(u[0]), c.sprog === "en", side);
+    assert.doesNotMatch(u[0], /<footer/, side);
+  }
+});
+
 test("siderne står i sitemap, og /ny/ og det gamle design er væk", () => {
   const sm = read("sitemap.xml");
   for (const side of NY) assert.ok(sm.includes(`<loc>https://stevenwensley.com/${side.replace("index.html", "")}</loc>`), side);
