@@ -39,20 +39,14 @@ test("AI-forløbet kan ende med stop", () => {
 
 // BYG-1408 (Sirius 30/11): forsiden viser kun trinnavn og leverance for begge spor og linker til hele forløbet på dørens egen side; kontakten følger lige efter.
 const kortPaaSiden = (blok) => [...blok.matchAll(/<li><strong>([^<]+)<\/strong><p class="lev">([\s\S]*?)<\/p><\/li>/g)].map((m) => [m[1], m[2]]);
-test("forsiden viser begge spor i kort form: trinnavn og leverance i rækkefølge, et link til hele forløbet, før om-afsnittet", () => {
+// Underskriften (22/12 2026): forsiden er kortet ned. Arbejdsformen står på dørenes egne sider; forsiden har kun dørene og kontaktknappen.
+test("forsiden viser ikke arbejdsformen, men begge døre fører til dens fulde udgave", () => {
   const h = read("index.html");
+  assert.doesNotMatch(h, /id="arbejdsform/);
   for (const s of data.spor) {
-    const blok = sporHtml(h, s.id);
-    assert.ok(blok, `forsiden mangler sporet ${s.id}`);
-    assert.match(blok, new RegExp(`<a href="${s.url}">${esc(s.navn)}</a>`), `${s.id}: sporets navn linker til døren`);
-    assert.deepEqual(kortPaaSiden(blok), s.trin.map((t) => [esc(t.navn), esc(t.leverance)]), s.id);
-    for (const t of s.trin) assert.ok(!blok.includes(esc(t.handling)), `${s.id}/${t.navn}: handlingen hører til den fulde udgave`);
-    assert.match(blok, new RegExp(`<p class="spor-l"><a href="${s.url}#arbejdsform">Se hele forløbet: ${esc(s.navn)}</a></p>`), `${s.id}: linket til hele forløbet`);
+    assert.match(h, new RegExp(`<a class="dor [^"]*" href="${s.url}">`), `${s.id}: døren findes i toppen`);
+    assert.match(read(s.url.slice(1) + "index.html"), /id="arbejdsform"/, `${s.id}: arbejdsformen står på dørens side`);
   }
-  assert.ok(h.indexOf('id="arbejdsform-programledelse"') < h.indexOf('id="arbejdsform-ai"'));
-  const sektion = h.indexOf('<section id="arbejdsform" class="mork">');
-  assert.ok(sektion > 0 && sektion < h.indexOf("<h2>Hvem jeg er</h2>"));
-  assert.match(h.slice(sektion, h.indexOf("</section>", sektion)), /<div class="acts mork-k"><a class="btn" href="\/kontakt\/">Tal med mig<\/a>/);
 });
 
 // Hver dør har sit eget spor fuldt ud, på tværs (Sirius 30/11), under ankeret #arbejdsform, som forsidens link peger på.

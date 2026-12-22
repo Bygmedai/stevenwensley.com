@@ -34,6 +34,14 @@ test("paletten er designnotens, og tekstparrene klarer WCAG AA (4,5:1)", () => {
   assert.ok(kontrast(token("bronze"), token("papir")) < 4.5);
 });
 
+// Underskriften (22/12 2026): forsiden har bronze som flade. Al skrift på fladen er blæk; kontrasten er den samme som «bronze på blæk», men prøves her ved sit eget navn.
+test("Underskriften: blæk på bronzeflade består AA, og fladen sættes kun på forsidens .us", () => {
+  assert.ok(kontrast(token("blaek"), token("bronze")) >= 4.5, `blæk på bronze: ${kontrast(token("blaek"), token("bronze")).toFixed(2)}:1`);
+  const css = readFileSync("src/assets/css/tokens.css", "utf8");
+  assert.match(css, /\.us\{background:var\(--bronze\);color:var\(--blaek\)\}/);
+  assert.doesNotMatch(css, /\.us[^{}]*\{[^}]*color:var\(--mut\)/, "dæmpet tekst klarer ikke AA på bronze");
+});
+
 test("skrifterne er selvhostede, serif-skriften forudindlæses, og intet hentes udefra", () => {
   for (const f of ["inter-latin-wght-normal.woff2", "source-serif-4-latin-600-normal.woff2", "source-serif-4-latin-ext-600-normal.woff2", "OFL-SourceSerif4.txt"]) assert.ok(existsSync(join(SITE, "assets/fonts", f)), f);
   assert.match(css, /font-family:"Source Serif 4";src:url\(\/assets\/fonts\/source-serif-4-latin-600-normal\.woff2\)/);

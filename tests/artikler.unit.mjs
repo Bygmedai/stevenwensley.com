@@ -51,7 +51,9 @@ test("/artikler/ viser alle artikler, nyeste først; /analyser/ og forsiden vise
   const forventet = [...artikler].sort((x, y) => y.dato.localeCompare(x.dato) || y.permalink.localeCompare(x.permalink)).map((a) => a.permalink);
   const vist = (h) => [...h.slice(h.indexOf('<div class="g3 art-k">')).matchAll(/<h[23]><a href="([^"]+)">/g)].map((m) => m[1]);
   assert.deepEqual(vist(read("artikler/index.html")), forventet);
-  for (const side of ["analyser/index.html", "index.html"]) {
+  // Underskriften (22/12 2026): artikellisten er taget af forsiden; /artikler/ og /analyser/ viser dem.
+  assert.doesNotMatch(read("index.html"), /<section id="artikler">/);
+  for (const side of ["analyser/index.html"]) {
     const h = read(side);
     const blok = h.slice(h.indexOf('<section id="artikler">'), h.indexOf("</section>", h.indexOf('<section id="artikler">')));
     assert.deepEqual(vist(blok), forventet.slice(0, 3), side);

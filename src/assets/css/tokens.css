@@ -364,3 +364,42 @@ ol.kprog strong{font-size:17px}ol.kprog p{margin:2px 0 0;color:var(--mut)}ol.kpr
 .udsagn{align-items:start}.udsagn-k{margin:0;border-left:2px solid var(--bronze);padding:4px 0 4px var(--s3)}.udsagn blockquote.cit{margin:0;padding:0;border:0}.udsagn blockquote.cit p{font-size:18px;line-height:1.5}.udsagn-k figcaption{padding-top:8px;font-size:14px;color:var(--mut)}
 /* «Send en business case» (22/12 2026): kortet på forsiden og ved Gevinstgennemgangen. */
 .bc{margin-top:var(--s4);max-width:760px}.hoved-p .bc{background:var(--papir)}.bc .acts{margin-top:var(--s2)}
+
+/* 27. Underskriften (Steven 22/12 2026, valgt blandt tre retninger): forsiden som et dokument, der venter på et navn.
+   Bronze i fuld flade, al skrift i blæk (5,0:1, prøvet i tests/visuelt.unit.mjs). Ingen bevægelse. */
+.us{background:var(--bronze);color:var(--blaek)}
+.us a{color:var(--blaek);text-decoration-color:var(--blaek)}.us a:hover{color:var(--blaek);text-decoration-thickness:3px}
+.us .hero{padding:clamp(72px,10vw,120px) 0 var(--s5)}
+.us .eyebrow{color:var(--blaek)}.us .hero .eyebrow{display:block;margin:0 0 var(--s3)}
+.us-kaempe{font-family:var(--serif);font-weight:600;font-size:clamp(52px,12.6vw,200px);line-height:.9;letter-spacing:-.04em;margin:0;overflow-wrap:break-word}
+.us h1{font-size:clamp(28px,3.4vw,46px);line-height:1.1;letter-spacing:-.015em;max-width:20ch;margin:0 0 var(--s2)}
+.us .top-pt{margin-top:var(--s4);max-width:none;display:grid;grid-template-columns:96px 1fr;gap:var(--s3);align-items:center}.us .top-pt img{box-shadow:none}.us .top-pt figcaption{margin:0;color:var(--blaek)}.us .top-pt figcaption strong{color:var(--blaek)}
+.us-linje{display:flex;align-items:flex-end;gap:var(--s2);margin:clamp(40px,6vw,80px) 0 var(--s4)}
+.us-x{font-family:var(--serif);font-weight:600;font-size:clamp(32px,4vw,56px);line-height:1}
+.us-str{flex:1;border-bottom:3px solid var(--blaek);height:1px;margin-bottom:6px}
+.us-pen{width:120px;height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24'%3E%3Cpath d='M0 20 96 12l12-7 10 4-8 9-14 5L0 20z' fill='%2319212B'/%3E%3C/svg%3E") no-repeat right center/contain;flex:none;margin-bottom:-4px}
+.us-par2{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--s5);align-items:start}.us-par2>*{min-width:0}
+.us .lead{color:var(--blaek);max-width:46ch;margin:0}
+.us .doere .dor-p{background:var(--blaek);color:var(--papir)}.us .doere .dor-p .dor-t{color:var(--mork-mut)}.us .doere .dor-p .dor-n{color:var(--bronze)}
+.us .doere .dor-a{background:var(--papir);box-shadow:none}.us .doere .dor-a .dor-n{color:var(--acc)}
+.us .top-tel,.us .top-tel strong,.us .top-tel span,.us .micro{color:var(--blaek)}
+.us .btn{color:var(--papir)}.us .btn:hover{color:var(--papir)}
+.us-par{padding:var(--s5) 0;border-top:3px solid var(--blaek)}
+.us-h{font-size:clamp(28px,3.4vw,46px);line-height:1.1;letter-spacing:-.015em;margin:0 0 var(--s4);max-width:26ch}
+.us-par ol{list-style:none;margin:0;padding:0}
+.us-par li{display:grid;grid-template-columns:minmax(64px,120px) 1fr;gap:var(--s3);padding:var(--s3) 0;border-top:1.5px solid var(--blaek)}.us-par li:last-child{border-bottom:1.5px solid var(--blaek)}
+.us-p{font-family:var(--serif);font-weight:600;font-size:clamp(28px,4vw,56px);line-height:1}
+.us-par strong{display:block;font-family:var(--serif);font-weight:600;font-size:clamp(24px,3.2vw,44px);line-height:1.1;letter-spacing:-.015em;max-width:24ch}
+.us-t{display:block;margin-top:var(--s1);font-size:17px;line-height:1.55;max-width:56ch}
+.us-ill{margin:var(--s4) 0 0;max-width:640px}.us-ill img{display:block;width:100%;height:auto;border-radius:var(--r)}.us .us-ill figcaption{margin-top:var(--s1);font-size:15px;color:var(--blaek)}
+.us-tal{padding:var(--s5) 0;border-top:3px solid var(--blaek)}
+.us-tg{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s5);align-items:end;margin-bottom:var(--s3)}.us-tg>*{min-width:0}.us-tg p{margin:0}
+.us-stor{font-family:var(--serif);font-weight:600;font-size:clamp(120px,22vw,300px);line-height:.8;letter-spacing:-.05em;margin:0 0 var(--s2)!important;font-variant-numeric:lining-nums}
+.us-mel{font-family:var(--serif);font-weight:600;font-size:clamp(64px,9vw,128px);line-height:.85;letter-spacing:-.04em;margin:0 0 var(--s2)!important;font-variant-numeric:lining-nums}
+.us-tal .sign-l{border-top:2px solid var(--blaek)}.us-tal .sign-t{color:var(--blaek)}
+.us .fig-t,.us .fig-t span,.us .fig-k,.us .brev-r li,.us .brev-v{color:var(--blaek)}.us .brev-s{background:rgba(25,33,43,.2)}.us .brev-b,.us .brev-f .brev-b{background:var(--blaek)}.us .brev-f .brev-v{color:var(--blaek)}.us .fig.trappe{margin:var(--s4) 0 var(--s3)}
+.us-bc{padding:var(--s5) 0;border-top:3px solid var(--blaek)}
+.us-bc .bc{background:var(--blaek);color:var(--papir);margin:0;max-width:none;border:0;padding:var(--s4)}.us-bc .bc h2{color:var(--papir);font-size:clamp(28px,3.6vw,48px);max-width:20ch}.us-bc .bc p{color:var(--papir)}
+.us-bc .bc a{color:var(--mork-acc);text-decoration-color:currentColor}.us-bc .bc a:hover{color:var(--papir)}
+.us-bc .bc .btn.ghost{background:var(--bronze);color:var(--blaek);box-shadow:none;text-decoration:none}.us-bc .bc .btn.ghost:hover{background:var(--papir);color:var(--blaek)}
+@media (max-width:860px){.us-par2,.us-tg{grid-template-columns:1fr;gap:var(--s4)}.us-pen{width:72px;height:14px}.us-par li{grid-template-columns:1fr;gap:var(--s1)}}
