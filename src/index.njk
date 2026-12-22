@@ -20,8 +20,8 @@ description: "Jeg følger, hvad 197 myndigheder skriver om AI, og hjælper leder
 {#- Bevisbjælken: punkterne og deres kilder står i src/_data/beviser.json. Kilderne vises ikke. -#}
 <section class="bevis" aria-label="Erfaring i korte træk"><div class="w"><ul>{% for p in beviser.punkter %}<li>{{ p.tekst }}</li>{% endfor %}</ul></div></section>
 {#- KLADDE 6/12: gevinsthullet fra AI-overblikkets kildesamling (src/_data/overblikket.json). Kræver Stevens ja til BYG-1410. Tallene står altid med dato og forbehold. -#}
-<section class="hul" aria-labelledby="hul-t"><div class="w"><span class="eyebrow">Fra AI-overblikket</span><h2 id="hul-t">{% if o.maalt == 0 %}Ingen har endnu målt den gevinst, de forventer{% else %}Få har opgjort den gevinst, de forventer{% endif %}</h2>
-<div class="hul-g"><div><p class="tal-v">{{ o.forventet }}</p><p>myndigheder har en forventet gevinst fra AI i deres egne dokumenter.</p></div><div><p class="tal-v">{{ o.maalt }}</p><p>{% if o.maalt == 1 %}myndighed har{% else %}myndigheder har{% endif %} målt effekten mod et før-tal eller et mål. {% if o.maaltOekonomi == 0 %}Ingen{% else %}{{ o.maaltOekonomi }}{% endif %} har opgjort en økonomisk gevinst.</p></div></div>
+<section class="hul" aria-labelledby="hul-t"><div class="w"><span class="eyebrow">Fra AI-overblikket</span><h2 id="hul-t">{% if o.maalt == 0 %}Jeg har endnu ikke kunnet bekræfte én målt gevinst{% else %}Få har opgjort den gevinst, de forventer{% endif %}</h2>
+<div class="hul-g"><div><p class="tal-v">{{ o.forventet }}</p><p>myndigheder har en forventet gevinst fra AI i deres egne dokumenter.</p></div><div><p class="tal-v">{{ o.maalt }}</p><p>{% if o.maalt == 1 %}myndighed har{% else %}myndigheder har{% endif %} en effekt målt mod et før-tal eller et mål, bekræftet af to læsere. {% if o.maaltOekonomi == 0 %}Ingen{% else %}{{ o.maaltOekonomi }}{% endif %} har en bekræftet økonomisk gevinst.</p></div></div>
 {#- Forslag 13/12 (Vilde): trappen fra AI-overblikket, samme kilde, dato og forbehold som tallene ovenfor. Hver myndighed står én gang, dér hvor den er nået længst; «Har målt effekten» kan stå på alle trin. -#}
 {%- set trin = [["Planlægger", o.trappe.planlaegger], ["Har besluttet", o.trappe.besluttet], ["Afprøver", o.trappe.afproever], ["I drift", o.drift]] %}
 <figure class="fig trappe"><figcaption class="fig-t">Hvor langt myndighederne er nået med AI<span>Antal af de {{ o.myndigheder }} myndigheder, efter hvor langt hver er nået ifølge sine egne dokumenter</span></figcaption>
@@ -29,13 +29,15 @@ description: "Jeg følger, hvad 197 myndigheder skriver om AI, og hjælper leder
 {%- for r in trin %}
 <li><span class="brev-n">{{ r[0] }}</span><span class="brev-s"><span class="brev-b" style="width:max(2px,{{ (r[1] / o.myndigheder * 100) | round(1) }}%)"></span></span><span class="brev-v">{{ r[1] }}</span></li>
 {%- endfor %}
-<li class="brev-f"><span class="brev-n">Målt mod et før-tal eller et mål</span><span class="brev-s"><span class="brev-b" style="width:max(2px,{{ (o.maalt / o.myndigheder * 100) | round(1) }}%)"></span></span><span class="brev-v">{{ o.maalt }}</span></li>
+<li class="brev-f"><span class="brev-n">Bekræftet målt mod et før-tal eller et mål</span><span class="brev-s"><span class="brev-b" style="width:max(2px,{{ (o.maalt / o.myndigheder * 100) | round(1) }}%)"></span></span><span class="brev-v">{{ o.maalt }}</span></li>
 </ul>
 <p class="fig-k">Den lyse bjælke er alle {{ o.myndigheder }} myndigheder. {{ o.udenTrin }} har citater i kildesamlingen, men endnu intet trin, og står ikke i trappen. De, der har målt effekten, kan stå på et hvilket som helst trin.</p></figure>
 {#- Underskriftslinjen (løftet efter humandirection.dk, trin 6, forslag til Stevens valg på preview): sitets ene signatur. Den står kun, hvor nogen står inde for noget: ved et tal og i kontaktfeltet. Ansvar, ikke pen. -#}
 <p class="sign"><span class="sign-l" aria-hidden="true"></span><span class="sign-t">Optalt fra kilderne · {{ o.aflaest }}</span></p>
 <p class="micro">Blandt {{ o.myndigheder }} myndigheder i <a href="{{ o.kildeUrl }}">AI-overblikkets kildesamling</a> pr. {{ o.aflaest }}. Kun fund, som en anden læser har godkendt, tæller med. At en kilde mangler, betyder ikke, at myndigheden ikke måler.</p>
-<p class="mt"><a href="/saadan-kan-jeg-hjaelpe/#gevinstgennemgang">Har I en gevinst i budgettet? Se Gevinstgennemgangen →</a></p></div></section>
+<p class="mt"><a href="/saadan-kan-jeg-hjaelpe/#gevinstgennemgang">Har I en gevinst i budgettet? Se Gevinstgennemgangen →</a></p>
+{%- from "business-case.njk" import businessCase with context %}
+{{ businessCase("h3") }}</div></section>
 {#- BYG-1406 og BYG-1408: tre af casene fra src/_data/cases.json (listen «forside»). Den første står stort med sit nøgletal; de to andre som rækker. Alle seks står på /programledelse/. -#}
 {%- from "case.njk" import fremhaevet, raekke %}
 <section class="erfaring"><div class="w"><span class="eyebrow">01 · Erfaring</span><h2>Programmer, jeg har haft ansvar for</h2>

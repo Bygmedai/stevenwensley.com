@@ -1,0 +1,6 @@
+{#- «Send en business case» (Steven 22/12 2026): det gratis tilbud fra /kontakt/ i kort form, på forsiden og ved Gevinstgennemgangen.
+    Den fulde tekst og forbeholdet om, hvad det ikke er, står på /kontakt/#business-case. Ret de to steder sammen. -#}
+{%- macro businessCase(h) -%}
+<div class="card bc"><{{ h }}>Send en business case. Få tre spørgsmål tilbage.</{{ h }}><p>Inden for 48 timer på hverdage får I tre kritiske spørgsmål: dem, jeg ville stille, før I beslutter. Det er gratis. Jeg læser den selv, og den bliver ikke delt med andre.</p>
+<div class="acts mt"><a class="btn ghost" href="mailto:{{ site.email }}?subject=Business%20case">Send den til mig</a><a href="/kontakt/#business-case">Læs, hvad I får →</a></div></div>
+{%- endmacro %}
