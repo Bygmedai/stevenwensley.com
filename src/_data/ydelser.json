@@ -93,6 +93,25 @@
       }
     },
     {
+      "id": "opfoelgning-90-dage",
+      "trin": "afgraenset-opgave",
+      "tilSalg": true,
+      "titel": "Opfølgning efter 90 dage",
+      "tekst": "Tre måneder efter en gevinstgennemgang eller en pilot kigger vi på tallet sammen: Holdt gevinsten, og hvis ikke, hvorfor? Bagefter står I med en beslutning om at fortsætte, rette eller stoppe.",
+      "priser": [
+        {
+          "navn": "Opfølgning efter 90 dage",
+          "pris": 2800,
+          "fra": false,
+          "tekst": "To timer: 2.800 kr."
+        }
+      ],
+      "handling": {
+        "tekst": "Tal med mig",
+        "url": "/kontakt/"
+      }
+    },
+    {
       "id": "oplaeg",
       "trin": "afgraenset-opgave",
       "tilSalg": true,
