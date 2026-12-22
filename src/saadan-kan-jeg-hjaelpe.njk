@@ -40,7 +40,7 @@ description: "Sparring fra 1.400 kr. i timen. Lederforløb og gevinstgennemgang 
 <h3 class="eyebrow trin" id="{{ t.id }}">{{ t.overskrift }}</h3>
 <div class="g2 hylde">
 {%- for k in t.kort %}
-<div class="card"><h4>{% if k.anker %}<a href="{{ k.anker }}">{{ k.titel }}</a>{% else %}{{ k.titel }}{% endif %}</h4><p>{{ k.tekst | safe }}</p><p class="price">{% for p in k.priser %}{{ p.tekst }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p><div class="acts mt"><a class="btn ghost" href="{{ k.handling.url }}">{{ k.handling.tekst }}</a></div></div>
+<div class="card{% if k.bred %} bred{% endif %}"><h4>{% if k.anker %}<a href="{{ k.anker }}">{{ k.titel }}</a>{% else %}{{ k.titel }}{% endif %}</h4><p>{{ k.tekst | safe }}</p><p class="price">{% for p in k.priser %}{{ p.tekst }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p><div class="acts mt"><a class="btn ghost" href="{{ k.handling.url }}">{{ k.handling.tekst }}</a></div></div>
 {%- endfor %}
 </div>
 {%- endfor %}

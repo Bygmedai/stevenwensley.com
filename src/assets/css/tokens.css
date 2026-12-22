@@ -80,7 +80,7 @@ section{padding:var(--s5) 0}section.alt{background:var(--soft)}
 .card h2 a,.card h4 a{color:var(--fg);text-decoration:none}.card h2 a:hover,.card h4 a:hover{color:var(--acc)}
 .card p.price{margin-top:var(--s2);color:var(--fg);font-weight:600;font-size:15.5px;line-height:1.6}.card p.mt{margin-top:var(--s2)}.card p.mt0{margin:0;color:var(--fg);font-weight:600;font-size:15px}
 .card h4{font-size:20px;line-height:1.3;letter-spacing:-.01em;margin:0 0 var(--s1)}
-.trin{display:block;margin:var(--s4) 0 var(--s2)}.hylde{gap:var(--s3);align-items:stretch}.hylde .card{display:flex;flex-direction:column}.hylde .card .acts{margin-top:auto;padding-top:var(--s3)}
+.trin{display:block;margin:var(--s4) 0 var(--s2)}.hylde{gap:var(--s3);align-items:stretch}.hylde .card{display:flex;flex-direction:column}.hylde .card .acts{margin-top:auto;padding-top:var(--s3)}.hylde .card.bred{grid-column:1/-1}.card.bred p{max-width:68ch}
 section p.price{color:var(--fg);font-weight:600}
 ul.qs{list-style:none;padding:0;margin:0;display:grid;gap:12px}ul.qs li{padding:20px 24px;background:var(--flade);border:1px solid var(--line);border-radius:var(--r);font-size:19px;font-weight:600}
 ul.qs li .qd{display:block;font-size:16px;font-weight:400;color:var(--mut);margin-top:6px;line-height:1.6}
