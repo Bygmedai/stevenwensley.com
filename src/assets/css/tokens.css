@@ -414,3 +414,15 @@ ol.kprog strong{font-size:17px}ol.kprog p{margin:2px 0 0;color:var(--mut)}ol.kpr
 /* Tre måder at begynde (forsiden, salgssporet 22/12 2026) og SKI-linjen på hjælpesiden */
 .begynd h2{margin:0 0 var(--s3)}.begynd .g3{align-items:stretch}.begynd .card{display:flex;flex-direction:column}.begynd .card h3{margin:0 0 var(--s2);font-size:21px;line-height:1.25}.begynd .card .eyebrow{margin-bottom:var(--s1)}.begynd .card .acts{margin-top:auto;padding-top:var(--s3)}
 p.ski{margin:var(--s4) 0 0;max-width:68ch;color:var(--fg);font-weight:600}
+/* Regneren på /businesscase/ (udkast 23/12 2026): felterne til venstre og svaret til højre; på telefon under hinanden. */
+.regn{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--s5);align-items:start;margin:var(--s4) 0 var(--s3)}
+.regn-ind{display:grid;gap:var(--s3)}.regn-f[hidden]{display:none}.regn-f label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}.regn-f .micro{margin:6px 0 0}
+.regn-r{display:flex;gap:var(--s1)}.regn .regn-r input{flex:0 1 200px;width:auto;min-width:0}
+.regn input,.regn select{min-height:48px;padding:12px 14px;font:inherit;font-variant-numeric:tabular-nums;color:var(--fg);background:var(--flade);border:1.5px solid var(--fg);border-radius:var(--r)}
+.regn input{width:100%;max-width:200px}.regn input:focus-visible,.regn select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.regn-ud{background:var(--flade);border:1px solid var(--line);border-top:3px solid var(--bronze);border-radius:var(--r);padding:28px}
+.regn-ud p{margin:var(--s2) 0 0;color:var(--mut)}.regn-ud p[hidden]{display:none}
+.regn-ud p.regn-hoved{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(34px,4.2vw,54px);line-height:1.05;letter-spacing:-.02em;font-variant-numeric:lining-nums;color:var(--fg)}
+.regn-ud p.regn-dom{font-family:var(--serif);font-size:24px;line-height:1.3;color:var(--fg);margin-top:var(--s3);padding-top:var(--s3);border-top:1px solid var(--line)}
+.regn-ud p.regn-forklaring{color:var(--fg)}
+@media(max-width:960px){.regn{grid-template-columns:1fr;gap:var(--s4)}.regn-ud{padding:22px}.regn-ud p.regn-dom{font-size:21px}}

@@ -27,7 +27,11 @@ description: "Sparring fra 1.400 kr. i timen. Lederforløb og gevinstgennemgang 
 {% for l in gevinstkaede.led %}<li>{{ l.spoergsmaal }}<span class="qd">{{ l.tekst }}</span></li>
 {% endfor %}</ul>
 <p class="mt"><a href="{{ gevinstkaede.arbejdsark }}">Hent arbejdsarket «Min gevinstkæde» (PDF, én side) →</a></p>
-<p class="micro">Gratis. Du skal ikke opgive en mailadresse.</p></div></div></div></section>
+<p class="micro">Gratis. Du skal ikke opgive en mailadresse.</p>
+{#- «Regn baglæns fra beløbet» (udkast 23/12 2026): linket vises kun, hvor siden selv bygges, altså på previews (src/businesscase.11tydata.js). -#}
+{%- if udkast.vis %}
+<p class="mt"><a href="/businesscase/">Har I allerede et beløb? Regn baglæns fra det →</a></p>
+{%- endif %}</div></div></div></section>
 
 {#- Flyttet op over de fire trin 22/12 2026 (salgssporet): på telefon stod prisen på tjekket ellers 5.000 px nede. BYG-1220 (21/11 2026): hylden i trin, bygget fra ydelser.json via hylde.js. Kun kort til salg vises; et trin uden kort til salg vises ikke. Hovedydelsen står ovenfor og ikke igen her (BYG-1408).
     Trinnene er ordnet efter, hvor meget lederen binder sig. «Prøv selv» (Gevinstarket) og kursusdagen ligger i listen, men er ikke til salg endnu. -#}

@@ -1,0 +1,71 @@
+---
+title: "Business case for AI: regn baglæns · Steven Wensley"
+description: "Står der en gevinst fra AI i budgettet? Regn beløbet baglæns til minutter pr. sag, og se, om det kan gå op. En regner og seks trin."
+---
+{#- Gevinstkæden kørt baglæns fra et beløb, der allerede står i budgettet (udkast 23/12 2026). Kun på preview (src/businesscase.11tydata.js).
+    Siden skal kunne bruges på fem minutter af en økonomichef: regneren først, de seks trin kort, og ærligheden om, at metoden er ny.
+    Den må ikke blive en model ved siden af Gevinstkæden: trinnene er Gevinstkædens fem spørgsmål stillet baglæns, og siden linker dertil.
+    Regneren (src/_includes/businesscase-regner.js) regner i læserens browser og sender eller gemmer intet. Eksemplets svar skrives ind
+    ved bygget (src/_data/baglaens.js), så siden også kan læses uden JavaScript. Eksemplet er et regnestykke, ikke en måling: tallene har
+    samme størrelse som i et offentligt budgetforslag for 2027, men ingen nævnes, og de 1.200 timer pr. årsværk, de otte minutter i dag
+    og de tre minutters kontrol er forudsætninger, læseren skal skifte ud.
+    Hunter har læst teksten 23/12 2026 (spørgsmålet om tiden i dag, kun én knap til sidst). Krog læste den samme dag som økonomichef
+    og stod af efter eksemplet: derfor regneren, kortere trin og et eksempel, der ikke er en kommune.
+    Ingen organisation har prøvet metoden endnu, og siden må ikke love andet. Ingen priser her; de står på /saadan-kan-jeg-hjaelpe/.
+    Teksten kræver Stevens ja. -#}
+{%- from "business-case.njk" import businessCase with context %}
+{%- set s = baglaens.standard %}
+{%- set ud = baglaens.ud %}
+{%- set trin = [
+  ["Regn baglæns til én sætning", "Så mange minutter pr. sag på så mange sager, mod tiden i dag."],
+  ["Træk kontrollen fra", "Et menneske skal se resultatet efter, og den tid skal løsningen også tjene hjem."],
+  ["Sig, hvor pengene kommer fra", "Én konto og ét navn. Minutter hist og her bliver ikke til en stilling af sig selv."],
+  ["Find tallet, der allerede tælles", "Et tal fra jeres faste rapport, og ét for, om noget andet bliver dårligere."],
+  ["Aftal prøven", "Den billigste, der kan vise det inden for 90 dage. Skriv på forhånd, hvornår I fortsætter, retter til eller stopper."],
+  ["Læs tallet, og beslut", "Én dato, én beslutning, ét navn."]
+] -%}
+{%- if erUdkast %}
+<div class="udkast-m" role="note"><div class="w"><strong>Udkast</strong> til Stevens ja. Siden står ikke på stevenwensley.com, før teksten er godkendt.</div></div>
+{%- endif %}
+<div class="hero"><div class="w top-r"><div><span class="eyebrow">Business case for AI</span><h1>Regn baglæns fra beløbet.</h1>
+<p class="lead">Står der en gevinst fra AI i budgettet? Så begynd dér. Regn beløbet tilbage til én sætning om arbejdet, og prøv den, før I regner med pengene.</p>
+<div class="acts"><a class="btn" href="#regn">Sæt jeres egne tal ind</a><a href="#trin">Se de seks trin ↓</a></div></div>
+<figure class="bk"><div class="bk-k" aria-hidden="true"><span class="bk-h">Én sætning</span><span class="bk-r">Minutter</span><span class="bk-r">Pr. sag</span><span class="bk-r">Antal sager</span></div><figcaption>Den kan prøves.</figcaption></figure></div></div>
+
+<section id="regn"><div class="w"><span class="eyebrow">Regn selv</span><h2>Sæt jeres egne tal ind</h2>
+<p class="intro">Regneeksempel: AI skal bogføre 25.000 leverandørfakturaer om året, og i budgettet står fire årsværk. Skift tallene ud med jeres egne.</p>
+<div class="regn">
+<div class="regn-ind">
+<div class="regn-f"><label for="regn-gevinst">Gevinsten i budgettet</label><div class="regn-r"><input id="regn-gevinst" type="text" inputmode="decimal" autocomplete="off" value="{{ s.gevinst }}"><select id="regn-enhed" aria-label="Enhed for gevinsten"><option value="aarsvaerk" selected>årsværk</option><option value="kr">kr. om året</option></select></div></div>
+<div class="regn-f" id="regn-pris-f" hidden><label for="regn-pris">Hvad koster et årsværk? (kr.)</label><input id="regn-pris" type="text" inputmode="decimal" autocomplete="off" value=""></div>
+<div class="regn-f"><label for="regn-sager">Antal sager om året</label><input id="regn-sager" type="text" inputmode="decimal" autocomplete="off" value="25.000"></div>
+<div class="regn-f"><label for="regn-idag">Minutter pr. sag i dag</label><input id="regn-idag" type="text" inputmode="decimal" autocomplete="off" value="{{ s.idag }}"><p class="micro">Målt, ikke skønnet. Lad feltet stå tomt, hvis I ikke ved det.</p></div>
+<div class="regn-f"><label for="regn-kontrol">Minutters kontrol pr. sag</label><input id="regn-kontrol" type="text" inputmode="decimal" autocomplete="off" value="{{ s.kontrol }}"><p class="micro">Den tid, en medarbejder bruger på at se resultatet efter.</p></div>
+<div class="regn-f"><label for="regn-timer">Timer pr. årsværk med selve opgaven</label><input id="regn-timer" type="text" inputmode="decimal" autocomplete="off" value="1.200"></div>
+</div>
+<div class="regn-ud" id="regn-ud" data-udfald="{{ ud.udfald }}" aria-live="polite">
+<p class="regn-hoved" id="regn-hoved">{{ ud.hoved }}</p>
+<p id="regn-under">{{ ud.under }}</p>
+<p id="regn-kontrol-t">{{ ud.kontrol }}</p>
+<p class="regn-dom" id="regn-dom">{{ ud.dom }}</p>
+<p class="regn-forklaring" id="regn-forklaring">{{ ud.forklaring }}</p>
+<p class="micro" id="regn-uden-js">Uden JavaScript ser I kun eksemplets svar.</p>
+</div>
+</div>
+<p class="micro">Et regnestykke, ikke en måling. Tallene bliver i jeres browser: intet gemmes, og intet sendes.</p>
+<p>Kan I ikke udfylde felterne, er det også et svar: så hænger beløbet ikke på en arbejdsgang endnu.</p></div></section>
+
+<section id="trin" class="alt"><div class="w"><span class="eyebrow">Fremgangsmåden</span><h2>Seks trin fra beløb til beslutning</h2>
+<p class="intro">Regneren tager de to første. Resten er <a href="/saadan-kan-jeg-hjaelpe/#gevinstgennemgang">Gevinstkædens fem spørgsmål</a>, stillet baglæns fra beløbet.</p>
+<ol class="kun" role="list">
+{%- for t in trin %}
+<li><strong>{{ t[0] }}</strong><p>{{ t[1] }}</p></li>
+{%- endfor %}
+</ol></div></section>
+
+<section id="stand"><div class="w g2"><div><span class="eyebrow">Hvor metoden står</span><h2>Ny, og kun prøvet på papir</h2></div>
+<div><p class="stor">Fremgangsmåden er regnet igennem på budgettekster fra danske kommuner. Ingen organisation har prøvet den endnu.</p>
+<p>Derfor lover jeg ikke, at den virker hos jer. Vil I være de første, gør vi det sammen, og I får at vide, hvad der holdt, og hvad der ikke gjorde.</p></div></div></section>
+
+<section id="kontakt" class="alt"><div class="w">{{ businessCase("h2") }}</div></section>
+<script src="/businesscase/regner.js" defer></script>
