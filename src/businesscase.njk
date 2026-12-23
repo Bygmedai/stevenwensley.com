@@ -7,38 +7,40 @@ description: "Står der en gevinst fra AI i budgettet? Regn beløbet baglæns ti
     spørgsmål i src/_data/gevinstkaede.json, og spørgsmålene hentes derfra, så de to steder ikke kan komme til at sige hver sit.
     Regneeksemplet er et regnestykke, ikke en måling: tallene har samme størrelse som i et kommunalt budgetforslag for 2027, men
     myndigheden nævnes ikke, og de 1.200 timer pr. årsværk og de tre minutters kontrol er forudsætninger, læseren skal skifte ud.
+    Hunter har læst teksten 23/12 2026: spørgsmålet om, hvor lang tid en sag tager i dag, halve minutter i stedet for «godt», og kun én knap til sidst. Skåret til under 500 ord.
     Ingen organisation har prøvet metoden endnu, og siden må ikke love andet. Ingen priser her; de står på /saadan-kan-jeg-hjaelpe/.
     Teksten kræver Stevens ja. -#}
 {%- from "business-case.njk" import businessCase with context %}
 {%- set led = gevinstkaede.led %}
 {%- set trin = [
-  ["Regn baglæns til én sætning", "Fra beløbet til det, der skal ske i arbejdet: «så mange minutter pr. sag på så mange sager» eller «så mange procent af en konto».", led[0].spoergsmaal],
-  ["Træk kontrollen fra", "Den tid, et menneske skal bruge på at se resultatet efter, skal løsningen også tjene ind.", null],
-  ["Sig, hvor pengene kommer fra", "Én konto og ét navn. Skal det blive til bedre service, andre opgaver eller en besparelse?", led[1].spoergsmaal],
-  ["Find tallet, der allerede tælles", "Brug et tal fra jeres faste rapport. Tag ét tal for brugen med, og ét der viser, hvis noget andet bliver dårligere.", led[2].spoergsmaal],
-  ["Aftal prøven", "Den billigste prøve, der kan vise det inden for 90 dage. Skriv på forhånd, hvad der får jer til at fortsætte, rette til eller stoppe.", led[3].spoergsmaal],
-  ["Læs af, og beslut", "Én beslutning på den aftalte dato, og ét navn på den, der driver det videre.", led[4].spoergsmaal]
+  ["Regn baglæns til én sætning", "Fra beløbet til arbejdet: «så mange minutter pr. sag på så mange sager» eller «så mange procent af en konto». Mål først, hvor lang tid en sag tager i dag.", led[0].spoergsmaal],
+  ["Træk kontrollen fra", "Et menneske skal se resultatet efter, og den tid skal løsningen også tjene hjem.", null],
+  ["Sig, hvor pengene kommer fra", "Én konto og ét navn. Elleve minutter hist og her bliver ikke til en stilling af sig selv.", led[1].spoergsmaal],
+  ["Find tallet, der allerede tælles", "Brug et tal fra jeres faste rapport. Tag to tal mere med: ét for, om løsningen bliver brugt, og ét for, om noget andet bliver dårligere.", led[2].spoergsmaal],
+  ["Aftal prøven", "Den billigste prøve, der kan vise det inden for 90 dage. Skriv på forhånd, hvornår I fortsætter, retter til eller stopper.", led[3].spoergsmaal],
+  ["Læs tallet, og beslut", "Én dato, én beslutning, ét navn.", led[4].spoergsmaal]
 ] -%}
 {%- if erUdkast %}
 <div class="udkast-m" role="note"><div class="w"><strong>Udkast</strong> til Stevens ja. Siden står ikke på stevenwensley.com, før teksten er godkendt.</div></div>
 {%- endif %}
 <div class="hero"><div class="w top-r"><div><span class="eyebrow">Business case for AI</span><h1>Regn baglæns fra beløbet.</h1>
-<p class="lead">Står der allerede en gevinst fra AI i budgettet? Så begynd dér. Regn beløbet tilbage til én sætning om arbejdet, og prøv den, før I regner med pengene.</p>
+<p class="lead">Står der en gevinst fra AI i budgettet? Så begynd dér. Regn beløbet tilbage til én sætning om arbejdet, og prøv den, før I regner med pengene.</p>
 <div class="acts"><a class="btn" href="mailto:{{ site.email }}?subject=Business%20case">Send jeres business case</a><a href="#trin">Se de seks trin ↓</a></div></div>
-<figure class="bk"><div class="bk-k" aria-hidden="true"><span class="bk-h">Én sætning</span><span class="bk-r">Minutter</span><span class="bk-r">Pr. sag</span><span class="bk-r">Antal sager</span></div><figcaption>Når beløbet er regnet baglæns, står I med én sætning, der kan prøves.</figcaption></figure></div></div>
+<figure class="bk"><div class="bk-k" aria-hidden="true"><span class="bk-h">Én sætning</span><span class="bk-r">Minutter</span><span class="bk-r">Pr. sag</span><span class="bk-r">Antal sager</span></div><figcaption>Den kan prøves.</figcaption></figure></div></div>
 
-<section id="eksempel"><div class="w g2"><div><span class="eyebrow">Regneeksempel</span><h2>Fire årsværk er godt 11 minutter pr. faktura</h2>
-<p>Forestil jer en kommune, der vil lade AI bogføre 25.000 leverandørfakturaer om året og har skrevet fire årsværk ind i budgettet. Regnet baglæns siger budgettet, at hver faktura skal frigøre godt 11 minutter.</p>
-<p>Den sætning kan prøves på et udsnit af fakturaerne, før pengene er brugt. Skal en medarbejder bruge tre minutter på at kontrollere hver faktura, skal løsningen spare 14.</p>
-<p class="micro">Et regnestykke, ikke en måling. Årsværket er regnet til 1.200 timers arbejde. Sæt jeres egne tal ind.</p></div>
+<section id="eksempel"><div class="w g2"><div><span class="eyebrow">Regneeksempel</span><h2>Fire årsværk er elleve et halvt minut pr. faktura</h2>
+<p>Forestil jer en kommune, der vil lade AI bogføre 25.000 leverandørfakturaer om året og har skrevet fire årsværk ind i budgettet. Regnet baglæns skal hver faktura frigøre elleve et halvt minut.</p>
+<p>Mål først, hvor lang tid en faktura tager i dag. Tager den otte minutter, kan ingen maskine frigøre elleve.</p>
+<p>Skal en medarbejder bruge tre minutter på at kontrollere hver faktura, skal løsningen spare fjorten et halvt. Kontrollen alene koster mere end ét årsværk.</p>
+<p class="micro">Et regnestykke, ikke en måling. Et årsværk er her 1.200 timer med selve opgaven; med 1.400 bliver det godt 13 minutter. Sæt jeres egne tal ind.</p></div>
 <ul class="maal" aria-label="Regneeksemplets tre tal">
-<li><span class="maal-v">4 <span class="maal-e">årsværk</span></span><span class="maal-t">står der i budgettet.</span></li>
-<li><span class="maal-v">25.000</span><span class="maal-t">fakturaer om året skal bogføres automatisk.</span></li>
-<li><span class="maal-v">11 <span class="maal-e">min.</span></span><span class="maal-t">skal hver faktura frigøre, før kontrollen er trukket fra.</span></li>
+<li><span class="maal-v">4 <span class="maal-e">årsværk</span></span><span class="maal-t">i budgettet</span></li>
+<li><span class="maal-v">25.000</span><span class="maal-t">fakturaer om året</span></li>
+<li><span class="maal-v">11½ <span class="maal-e">min.</span></span><span class="maal-t">pr. faktura, før kontrollen</span></li>
 </ul></div></section>
 
 <section id="trin" class="alt"><div class="w"><span class="eyebrow">Fremgangsmåden</span><h2>Seks trin fra beløb til beslutning</h2>
-<p class="intro">Det er <a href="/saadan-kan-jeg-hjaelpe/#gevinstgennemgang">Gevinstkædens fem spørgsmål</a>, stillet baglæns fra et beløb, I allerede har skrevet ned.</p>
+<p class="intro"><a href="/saadan-kan-jeg-hjaelpe/#gevinstgennemgang">Gevinstkædens fem spørgsmål</a>, stillet baglæns fra beløbet.</p>
 <ol class="kun" role="list">
 {%- for t in trin %}
 <li><strong>{{ t[0] }}</strong><p>{{ t[1] }}</p>{% if t[2] %}<p class="micro">Gevinstkæden: «{{ t[2] }}»</p>{% endif %}</li>
@@ -46,12 +48,8 @@ description: "Står der en gevinst fra AI i budgettet? Regn beløbet baglæns ti
 </ol></div></section>
 
 <section id="stand"><div class="w g2"><div><span class="eyebrow">Hvor metoden står</span><h2>Ny, og kun prøvet på papir</h2></div>
-<div><p class="stor">Jeg har regnet fremgangsmåden igennem på budgettekster fra danske kommuner. Ingen organisation har prøvet den endnu.</p>
-<p>Derfor lover jeg ikke, at den virker hos jer. Efter første møde ved I, om jeres beløb kan regnes tilbage til en sætning, der kan prøves. Kan det ikke, er det også et svar: så hænger beløbet ikke på en arbejdsgang endnu.</p>
+<div><p class="stor">Fremgangsmåden er regnet igennem på budgettekster fra danske kommuner. Ingen organisation har prøvet den endnu.</p>
+<p>Derfor lover jeg ikke, at den virker hos jer. Efter første møde bør vi vide, om jeres beløb kan regnes tilbage til en sætning, der kan prøves. Kan det ikke, er det også et svar: så hænger beløbet ikke på en arbejdsgang endnu.</p>
 <p>Vil I være de første, gør vi det sammen, og I får at vide, hvad der holdt, og hvad der ikke gjorde.</p></div></div></section>
 
-<section id="kontakt" class="alt"><div class="w g2">{{ businessCase("h2") }}
-<div class="card bc"><h2>Vil I have hele gennemgangen?</h2><p>På en halv dag gennemgår vi jeres budgetlinjer og undersøger, hvilke ændringer i arbejdet de forudsætter. I står tilbage med én side: gevinsten, en ansvarlig, målingen og det arbejde, I vil holde op med.</p>
-<div class="acts mt"><a class="btn ghost" href="/saadan-kan-jeg-hjaelpe/#gevinstgennemgang">Se Gevinstgennemgangen</a><a href="{{ gevinstkaede.arbejdsark }}">Hent arbejdsarket (PDF) →</a></div></div></div></section>
-
-<section><div class="w"><div class="band"><h2>Hvilket beløb skal vi regne på?</h2><p>Tag budgetlinjen med. Første samtale er gratis og tager 30 minutter.</p><a class="btn" href="{{ site.cta.url }}">{{ site.cta.text }}</a></div></div></section>
+<section id="kontakt" class="alt"><div class="w">{{ businessCase("h2") }}</div></section>

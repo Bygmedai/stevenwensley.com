@@ -36,18 +36,25 @@ test("preview: siden er mærket som udkast, følger Gevinstkæden ordret, og reg
     // Seks trin, og hvert af Gevinstkædens fem spørgsmål står ordret ved sit trin.
     assert.equal((h.match(/<ol class="kun" role="list">([\s\S]*?)<\/ol>/)[1].match(/<li>/g) || []).length, 6);
     for (const l of kaede.led) assert.ok(t.includes(`Gevinstkæden: «${l.spoergsmaal}»`), l.spoergsmaal);
-    // Regneeksemplet: 4 årsværk à 1.200 timer på 25.000 fakturaer er godt 11 minutter pr. faktura; med 3 minutters kontrol skal løsningen spare 14.
+    // Regneeksemplet: 4 årsværk à 1.200 timer på 25.000 fakturaer er 11,5 minutter pr. faktura; med 3 minutters kontrol skal løsningen spare 14,5.
+    // Kontrollen er 1.250 timer, altså mere end ét årsværk på 1.200. Med 1.400 timer pr. årsværk er det godt 13 minutter.
     const minutter = (4 * 1200 * 60) / 25000;
-    assert.ok(minutter > 11 && minutter < 12, `${minutter} minutter`);
-    assert.equal(Math.floor(minutter) + 3, 14);
-    for (const s of ["25.000 leverandørfakturaer", "fire årsværk", "godt 11 minutter", "tre minutter", "spare 14", "Et regnestykke, ikke en måling.", "1.200 timers arbejde"]) assert.ok(t.includes(s), s);
+    assert.equal(Math.round(minutter * 2) / 2, 11.5);
+    assert.equal(Math.round((minutter + 3) * 2) / 2, 14.5);
+    assert.ok((3 * 25000) / 60 > 1200, "kontrollen er mere end ét årsværk");
+    assert.equal(Math.floor((4 * 1400 * 60) / 25000), 13);
+    for (const s of ["25.000 leverandørfakturaer", "fire årsværk", "elleve et halvt minut", "tre minutter", "fjorten et halvt", "Kontrollen alene koster mere end ét årsværk.", "Et regnestykke, ikke en måling.", "1.200 timer med selve opgaven", "godt 13 minutter", "Mål først, hvor lang tid en faktura tager i dag."]) assert.ok(t.includes(s), s);
     // Siden lover ikke, at metoden er prøvet, og den nævner ingen priser.
     assert.ok(t.includes("Ingen organisation har prøvet den endnu."));
     assert.doesNotMatch(t, /\bkr\.|kroner/);
-    // Vejen til Steven: det gratis tilbud fra /kontakt/, Gevinstgennemgangen og kontaktknappen.
-    assert.match(h, /href="mailto:[^"]+\?subject=Business%20case"/);
-    assert.match(h, /href="\/saadan-kan-jeg-hjaelpe\/#gevinstgennemgang"/);
-    assert.match(h, /<a class="btn" href="\/kontakt\/">Tal med mig<\/a>/);
+    // Én knap til sidst: det gratis tilbud fra /kontakt/. Vejen til Gevinstkæden og Gevinstgennemgangen er linket over de seks trin.
+    const slut = h.slice(h.indexOf('<section id="kontakt"'), h.indexOf("</main>"));
+    assert.equal((slut.match(/class="btn[ "]/g) || []).length, 1);
+    assert.match(slut, /<a class="btn ghost" href="mailto:[^"]+\?subject=Business%20case">/);
+    assert.match(h, /<a href="\/saadan-kan-jeg-hjaelpe\/#gevinstgennemgang">Gevinstkædens fem spørgsmål<\/a>/);
+    // Siden kan læses på et par minutter: under 500 ord i selve siden, udkastmærket ikke talt med.
+    const ord = tekst(h.slice(h.indexOf('<div class="hero">'), h.indexOf("</main>"))).trim().split(" ").length;
+    assert.ok(ord < 500, `${ord} ord`);
     // På previewet peger Gevinstkæden på siden, så sammenhængen kan ses.
     assert.match(readFileSync(join(rod, "_site/saadan-kan-jeg-hjaelpe/index.html"), "utf8"), /<a href="\/businesscase\/">/);
   } finally {
