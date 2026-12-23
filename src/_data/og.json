@@ -3,19 +3,19 @@
   "reserve": {
     "fil": "/assets/img/og.jpg",
     "overskrift": "Gevinsten står i budgettet. Nogen skal levere den.",
-    "eyebrow": "AI i det offentlige · rådgivning og programledelse",
+    "eyebrow": "Rådgivning om AI · programledelse",
     "linje": null,
     "foto": "steven-skjorte.jpg",
-    "sha256": "9c470958f16ed88bd91270a268320c27793ad0734f8532778c5269ed118bbcd5"
+    "sha256": "46c1069fac4b5c838b74c9620e45b77f19a9416ea9d72adf550272afa89dd6a1"
   },
   "sider": {
     "/": {
       "fil": "/assets/img/og-forside.jpg",
       "overskrift": "Gevinsten står i budgettet. Nogen skal levere den.",
-      "eyebrow": "AI i det offentlige · rådgivning og programledelse",
+      "eyebrow": "Rådgivning om AI · programledelse",
       "linje": null,
       "foto": "steven-skjorte.jpg",
-      "sha256": "9c470958f16ed88bd91270a268320c27793ad0734f8532778c5269ed118bbcd5"
+      "sha256": "46c1069fac4b5c838b74c9620e45b77f19a9416ea9d72adf550272afa89dd6a1"
     },
     "/programledelse/": {
       "fil": "/assets/img/og-programledelse.jpg",

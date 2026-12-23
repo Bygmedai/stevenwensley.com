@@ -17,7 +17,7 @@ description: "Sparring fra 1.400 kr. i timen. Lederforløb og gevinstgennemgang 
 {%- set f = hylde.fremhaevet %}
 <section id="gevinstgennemgang" class="hoved"><div class="w"><div class="hoved-p"><div><span class="eyebrow">Når en forventning skal kunne holde</span><h2>Gevinst&shy;gennemgangen</h2>
 <p>Har I skrevet en gevinst fra AI ind i budgettet? Så har I også påtaget jer at få den til at ske. På en halv dag gennemgår vi jeres budgetlinjer og undersøger, hvilke ændringer i arbejdet de forudsætter.</p>
-<p>I får én side med gevinsten, en ansvarlig, målingen og det arbejde, I vil holde op med. Før mødet læser jeg jeres budgetmateriale og undersøger, hvad andre myndigheder har dokumenteret om samme opgave i <a href="{{ site.overblik }}">AI-overblikket</a>.</p>
+<p>I får én side med gevinsten, en ansvarlig, målingen og det arbejde, I vil holde op med. Før mødet læser jeg jeres budgetmateriale og undersøger, hvad myndighederne har dokumenteret om samme opgave i <a href="{{ site.overblik }}">AI-overblikket</a>.</p>
 <p class="price">{% for p in f.priser %}{{ p.tekst }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p>
 <div class="acts mt"><a class="btn" href="{{ f.handling.url }}">{{ f.handling.tekst }}</a><a href="/analyser/gevinsten-staar-i-budgettet/">Læs analysen →</a></div>
 {{ businessCase("h3") }}</div>
@@ -32,6 +32,7 @@ description: "Sparring fra 1.400 kr. i timen. Lederforløb og gevinstgennemgang 
 {#- Flyttet op over de fire trin 22/12 2026 (salgssporet): på telefon stod prisen på tjekket ellers 5.000 px nede. BYG-1220 (21/11 2026): hylden i trin, bygget fra ydelser.json via hylde.js. Kun kort til salg vises; et trin uden kort til salg vises ikke. Hovedydelsen står ovenfor og ikke igen her (BYG-1408).
     Trinnene er ordnet efter, hvor meget lederen binder sig. «Prøv selv» (Gevinstarket) og kursusdagen ligger i listen, men er ikke til salg endnu. -#}
 <section id="ydelser" class="alt"><div class="w"><h2>Det kan I også hyre mig til</h2>
+<p class="intro">Ydelserne virker for en kommune, en styrelse, en privat direktion og en leverandør, der sælger til det offentlige. Budgettet ser forskelligt ud, men spørgsmålet er det samme: hvem skal levere gevinsten?</p>
 {%- for t in hylde.trin %}
 <h3 class="eyebrow trin" id="{{ t.id }}">{{ t.overskrift }}</h3>
 <div class="g2 hylde">
