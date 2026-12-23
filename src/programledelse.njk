@@ -17,6 +17,9 @@ description: "Seks programmer i finans, pharma, telekommunikation og offentlig i
 <section class="alt"><div class="w"><h2>Seks programmer</h2>
 <div class="cases">{% for c in cases.cases %}{% if c.id == cases.fremhaevet %}{% set tal = null %}{% for t in cases.noegletal %}{% if t.case == c.id %}{% set tal = t %}{% endif %}{% endfor %}{{ fremhaevet(c, tal, "h3") }}{% endif %}{% endfor %}{% for c in cases.cases %}{% if c.id != cases.fremhaevet %}{{ raekke(c, true, "h3") }}{% endif %}{% endfor %}</div></div></section>
 
+{#- Broen fra programmerne til AI-rådgivningen (BYG-1662, udkast 23/12 2026): de private cases står ellers alene. Kræver Stevens ja. -#}
+<section class="bro"><div class="w"><div class="cross" style="margin-top:0"><p><strong>Samme styring, nu med AI:</strong> Hvem ejer gevinsten, hvem skriver under, og hvordan bliver den målt? Det er de spørgsmål, jeg har stillet i programmerne, og dem stiller jeg nu til direktioner, der investerer i AI.</p><a class="btn ghost sm" href="/saadan-kan-jeg-hjaelpe/">Se rådgivningen om AI</a></div></div></section>
+
 {#- Ét navngivet udsagn fra Stevens modtagne anbefalinger på LinkedIn (22/12 2026). -#}
 <section id="udsagn" aria-label="Udsagn fra en tidligere leder"><div class="w"><div class="udsagn udsagn-1">{{ udsagn(anbefalinger, anbefalinger.sider["programledelse"]) }}</div>
 <p class="mt"><a href="{{ anbefalinger.url }}">Læs alle {{ anbefalinger.antal }} anbefalinger på LinkedIn →</a></p></div></section>
