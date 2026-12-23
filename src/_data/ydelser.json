@@ -132,6 +132,26 @@
       }
     },
     {
+      "id": "leverandoerbriefing",
+      "trin": "afgraenset-opgave",
+      "tilSalg": true,
+      "titel": "Briefing til leverandører",
+      "_note": "Steven 22/12 2026 kl. 13.11: 14.000 kr. (10 timer à 1.400). Lover intet om, hvordan leverandøren omtales i AI-overblikket (uafhængighedssiden på bygmedai.dk).",
+      "tekst": "Hvad skriver kommuner, regioner og staten om AI på jeres område? Jeg samler, hvad deres egne dokumenter siger om planer, beslutninger, afprøvninger og målinger, med kilden ved hvert fund, og gennemgår det med jeres team. Det er analyse af offentlige kilder. Briefingen ændrer intet i AI-overblikket, og jeg rådgiver ikke jer om et indkøb, jeg rådgiver en myndighed om.",
+      "priser": [
+        {
+          "navn": "Briefing til leverandører",
+          "pris": 14000,
+          "fra": false,
+          "tekst": "Ti timer: 14.000 kr."
+        }
+      ],
+      "handling": {
+        "tekst": "Tal med mig",
+        "url": "/kontakt/"
+      }
+    },
+    {
       "id": "oplaeg",
       "trin": "afgraenset-opgave",
       "tilSalg": true,

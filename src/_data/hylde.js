@@ -23,6 +23,8 @@ function byg({ trin, kort }, email = require("./site.json").email) {
     priser: [...(fremhaevet ? fremhaevet.priser : []), ...synlige.flatMap((t) => t.kort.flatMap((k) => k.priser))],
     // Forsidens henvisning til det første trin vises først, når der er noget til salg i det.
     proevSelv: synlige.some((t) => t.id === "proev-selv"),
+    // Forsidens stribe «Tre måder at begynde» henter titel, tekst og pris herfra, så priserne kun står ét sted.
+    efterId: Object.fromEntries(tilSalg.map((k) => [k.id, k])),
   };
 }
 
