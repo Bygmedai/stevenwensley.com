@@ -311,14 +311,11 @@ test("månedsbriefet: maillink med emne og tekst på forsiden og analyserne, og 
   // Teksten siger det, der sker (BYG-1516). Fra BYG-1609 (18/12): formularen på /brev/ og en mail til sitets adresse.
   assert.ok(p.includes(`Du skriver dig op i formularen på /brev/ eller med en mail til ${site.email}, og jeg gemmer din mailadresse.`), "privatliv: tilmeldingen står ikke, som den sker");
   assert.match(p, /hash af din IP-adresse, ikke selve adressen/);
-  // Steven 24/12 (BYG-1216): de tilmeldte samles hos Resend, som sender brevet. Den tilmeldte skal kunne læse hvem, hvor og på hvilket grundlag.
-  assert.match(p, /Brevet sendes gennem Resend ?, et amerikansk firma, som opbevarer din mailadresse for mig i USA\./);
-  assert.match(p, /EU-Kommissionens standardkontrakter og EU-U\.S\. Data Privacy Framework\./);
-  assert.match(p, /ligger adressen i min egen Cloudflare-konto, til den er flyttet til Resend\./);
+  // Steven 24/12 (BYG-1216): de tilmeldte samles hos Resend, som sender brevet. Én enkel sætning; ingen forklaring af, hvor data flyttes hen.
+  assert.match(p, /Brevet sendes med Resend ?, og din adresse bliver kun brugt til det\./);
   assert.match(p, /Svar «afmeld» på et brev, så sletter jeg dig\./);
   // Formålet og grundlaget: brevet er redaktionelt og ikke en salgskanal (Steven 21/11), og grundlaget er samtykke (GDPR art. 13).
   const afsnit = p.slice(p.indexOf("Månedsbrevet"), p.indexOf("Besøgsstatistik"));
-  assert.match(afsnit, /Jeg bruger den kun til brevet\./);
   assert.doesNotMatch(afsnit, /tilbud/i);
   assert.match(afsnit, /Grundlaget er dit samtykke/);
 });
