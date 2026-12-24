@@ -119,7 +119,7 @@ description: "Prøveark: tre måder at turde mere på forsiden. Kun til preview.
 <div class="n-hvid"><p class="n-nr">Notat 01 · AI i det offentlige</p><h2 id="n-h">Gevinsten står i budgettet. Nogen skal levere den.</h2><p class="n-lille">Aflæst {{ o.aflaest }} · Steven Wensley</p></div>
 <div class="n-rk"><p class="n-mar">Kilde: <a href="{{ o.kildeUrl }}">AI-overblikkets kildesamling</a>, aflæst {{ o.aflaest }}. Kun fund, som en anden læser har godkendt, tæller med. At en kilde mangler, betyder ikke, at myndigheden ikke måler.</p>
 <div><p class="n-tal">{{ o.forventet }}</p><p class="n-txt">af {{ o.myndigheder }} myndigheder har en forventet gevinst fra AI i deres egne dokumenter.</p></div></div>
-<div class="n-alene"><p>{% if o.maalt == 0 %}Jeg har endnu ikke kunnet bekræfte én målt gevinst.{% else %}Jeg har kunnet bekræfte {{ o.maalt }} målt gevinst.{% endif %}</p></div>
+<div class="n-alene"><p>{% if o.maalt == 0 %}Jeg har endnu ikke kunnet bekræfte én målt gevinst.{% elif o.maalt == 1 %}Jeg har kunnet bekræfte 1 målt gevinst.{% else %}Jeg har kunnet bekræfte {{ o.maalt }} målte gevinster.{% endif %}</p></div>
 <div class="n-bc">{{ bc() }}</div>
 {%- if udsagn %}<figure class="n-ud"><blockquote lang="{{ udsagn.sprog }}"><p>«{{ udsagn.citat }}»</p></blockquote><figcaption><strong>{{ udsagn.navn }}</strong>, {{ udsagn.rolle }}</figcaption></figure>{% endif %}
 </div></section>
