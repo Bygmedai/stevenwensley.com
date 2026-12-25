@@ -161,7 +161,7 @@ test("priserne er uændrede, ekskl. moms", () => {
 });
 
 test("portrætter, illustration, referencer og sprog efter beslutningerne", () => {
-  assert.match(read("index.html"), /src="\/assets\/img\/steven-skjorte\.jpg"/);
+  assert.match(read("index.html"), /src="\/assets\/img\/steven-skjorte-redaktionel-960\.webp"/);
   assert.match(read("index.html"), /Nogle billeder på sitet er lavet med AI\./);
   // Situationerne på forsiden er Stevens egne beskrivelser: ingen citater, ingen kundeattribution, intet referenceløfte.
   assert.doesNotMatch(read("index.html"), /Referencer gives på forespørgsel|class="quote"|ikke kundecases/);
@@ -172,7 +172,7 @@ test("portrætter, illustration, referencer og sprog efter beslutningerne", () =
   assert.match(om, /står 15 skriftlige anbefalinger/);
   assert.ok(om.indexOf("Personlige referencer") < om.indexOf("Det, de tre fag har lært mig"));
   assert.doesNotMatch(om, /<dt>Referencer<\/dt>/);
-  assert.match(read("om-mig/index.html"), /src="\/assets\/img\/steven-roede-briller\.jpg"/);
+  assert.match(read("om-mig/index.html"), /src="\/assets\/img\/steven-roede-briller-redaktionel-960\.webp"/);
   const faq = read("spoergsmaal/index.html");
   assert.match(faq, /København/); assert.doesNotMatch(faq, /Skandinavien/);
   for (const side of NY) assert.doesNotMatch(read(side), /interim|Bestyrelsesbriefing/i, side);

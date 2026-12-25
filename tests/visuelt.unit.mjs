@@ -34,12 +34,17 @@ test("paletten er designnotens, og tekstparrene klarer WCAG AA (4,5:1)", () => {
   assert.ok(kontrast(token("bronze"), token("papir")) < 4.5);
 });
 
-// Underskriften (22/12 2026): forsiden har bronze som flade. Al skrift på fladen er blæk; kontrasten er den samme som «bronze på blæk», men prøves her ved sit eget navn.
-test("Underskriften: blæk på bronzeflade består AA, og fladen sættes kun på forsidens .us", () => {
-  assert.ok(kontrast(token("blaek"), token("bronze")) >= 4.5, `blæk på bronze: ${kontrast(token("blaek"), token("bronze")).toFixed(2)}:1`);
+// Retning A (godkendt af Steven 25/12 2026): forsidens hero ligger på den dybe blækflade #11171F. Papir og dæmpet papir skal klare AA på den.
+// Den lyse dør (02) har papir som bund, så dæmpet tekst (--mut) er kun tilladt dér.
+test("Retning A: papir på den mørke blækflade består AA, og fladen sættes kun på forsidens .us", () => {
   const css = readFileSync("src/assets/css/tokens.css", "utf8");
-  assert.match(css, /\.us\{background:var\(--bronze\);color:var\(--blaek\)\}/);
-  assert.doesNotMatch(css, /\.us[^{}]*\{[^}]*color:var\(--mut\)/, "dæmpet tekst klarer ikke AA på bronze");
+  assert.match(css, /--nat:#11171F;/);
+  assert.match(css, /\.us:not\(\.us-2\)\{background:var\(--nat\);color:var\(--papir\)\}/);
+  const nat = "#11171F";
+  assert.ok(kontrast(token("papir"), nat) >= 4.5, `papir på blækfladen: ${kontrast(token("papir"), nat).toFixed(2)}:1`);
+  assert.ok(kontrast("#C9C3B6", nat) >= 4.5, `dæmpet papir på blækfladen: ${kontrast("#C9C3B6", nat).toFixed(2)}:1`);
+  const mut = [...css.matchAll(/\.us[^{}]*\{[^}]*color:var\(--mut\)[^}]*\}/g)].map((m) => m[0]);
+  assert.deepEqual(mut.filter((r) => !r.startsWith(".us .doere .dor-p ")), [], "dæmpet tekst (--mut) står på den mørke flade");
 });
 
 test("skrifterne er selvhostede, serif-skriften forudindlæses, og intet hentes udefra", () => {
@@ -114,9 +119,9 @@ test("fodens position er den fælles, ikke AI-sloganet alene", () => {
 
 // Steven 7/12 2026: «du må gerne indsætte rigtige billeder af mig». Fotos af Steven bor uden for /ai/, og alt-teksten navngiver ham.
 test("rigtige fotos af Steven: om mig, kontakt, oplæg, analyser, artikler, spørgsmål, programledelse, rådgivning og hver artikel", () => {
-  const forventet = { "om-mig/index.html": ["steven-roede-briller.jpg", "steven-armene-over-kors.jpg"], "kontakt/index.html": ["steven-griner.jpg"], "oplaeg/index.html": ["steven-interview-1228.webp"],
-    "analyser/index.html": ["steven-eftertaenksom.jpg"], "artikler/index.html": ["steven-hat-og-jakke.jpg"], "spoergsmaal/index.html": ["steven-ler.jpg"],
-    "programledelse/index.html": ["steven-staaende.jpg"], "saadan-kan-jeg-hjaelpe/index.html": ["steven-haenderne-i-siden.jpg"],
+  const forventet = { "om-mig/index.html": ["steven-roede-briller-redaktionel-960.webp", "steven-armene-over-kors-redaktionel-960.webp"], "kontakt/index.html": ["steven-griner-redaktionel-960.webp"], "oplaeg/index.html": ["steven-interview-1228.webp"],
+    "analyser/index.html": ["steven-eftertaenksom-redaktionel-960.webp"], "artikler/index.html": ["steven-hat-og-jakke-redaktionel-960.webp"], "spoergsmaal/index.html": ["steven-ler-redaktionel-960.webp"],
+    "programledelse/index.html": ["steven-staaende-redaktionel-960.webp"], "saadan-kan-jeg-hjaelpe/index.html": ["steven-haenderne-i-siden-redaktionel-960.webp"],
     "analyser/gevinsten-staar-i-budgettet/index.html": [] };
   // Hver artikel har bylinen med foto øverst og forfatterboksen nederst (Steven 7/12 kl. 13.03: den menneskelige vinkel skal stå tydeligt).
   // Hovederne skifter (Steven 7/12 kl. 16.44: «ikke kun det ene der bruges hele tiden»): to forskellige i samme artikel, og alle bruges.
