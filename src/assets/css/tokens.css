@@ -482,7 +482,7 @@ p.ski{margin:var(--s4) 0 0;max-width:68ch;color:var(--fg);font-weight:600}
 .bevis li{color:var(--papir);font-weight:500;font-size:15.5px}
 
 @media (max-width:860px){
-  .us-top{display:flex;flex-direction:column}
+  .us-top{display:flex;flex-direction:column;align-items:stretch}
   .us-tekst{display:contents}
   .us-top>.eyebrow{order:1}
   .us-kaempe{order:2}
@@ -534,7 +534,7 @@ figure.pt-red img{max-width:380px;box-shadow:none;border-radius:0}
 
 /* v4: byline under portrættet, døre under hinanden, «Om Steven» på mørk plade */
 .us .top-pt{display:flex;flex-direction:column;align-items:stretch}
-.us .top-pt img{width:100%}
+.us .top-pt img{width:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
 .us .top-pt figcaption{position:static;margin:-6px 0 0;padding:14px 0 22px;border:0;border-top:1px solid var(--nat-linje);text-align:left;white-space:normal;color:var(--papir-daempet);font-size:14px;letter-spacing:.04em}
 .us .top-pt figcaption strong{font-size:22px;letter-spacing:0}
 @media (min-width:861px){
@@ -594,6 +594,7 @@ figure.pt.pt-red img,figure.pt.pt-red.pt-lille img,figure.pt.pt-red.pt-v img{pos
 figure.pt.pt-red.pt-lille{max-width:300px}
 figure.pt.pt-red.pt-v{max-width:320px;margin:var(--s4) 0 0}
 .hero-foto figure.pt.pt-red.pt-lille{justify-self:end}
+.hero-foto .kontakt-h figure.pt.pt-red.pt-lille{justify-self:start}
 @media (max-width:960px){
   figure.pt.pt-red{max-width:320px;margin:0}
   figure.pt.pt-red.pt-lille{max-width:280px}
@@ -612,6 +613,8 @@ figure.pt.pt-red.pt-v{max-width:320px;margin:var(--s4) 0 0}
 }
 @media (max-width:420px){
   .us .top-pt{width:62%;max-width:250px}
+  .us:not(.us-2) .hero .eyebrow{letter-spacing:.1em}
+  .us .hero .eyebrow::before{display:none}
 }
 /* v8: dørene lidt tættere, så starten af «02 Programledelse og PMO» ses i første skærm på 1440 × 900 */
 @media (min-width:861px){

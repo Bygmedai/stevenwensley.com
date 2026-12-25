@@ -140,6 +140,19 @@ test('forsiden på telefon: spørgsmål, portræt med byline og begyndelsen af b
   }
 });
 
+// Haruki 26/12 2026: mellem 421 og 860 px stod den lille linje til højre, og på telefon brød den over to linjer.
+test('forsiden på telefon og tablet: den lille linje, spørgsmålet og underskriftslinjen flugter i venstre side', async ({ page }) => {
+  for (const w of [360, 390, 600, 768, 820]) {
+    await page.setViewportSize({ width: w, height: 1000 });
+    await page.goto(BASE + '/');
+    await page.evaluate(() => document.fonts.ready);
+    const [lille, spm, linje] = await page.evaluate(() => ['.us-top > .eyebrow', '.us-kaempe', '.us-linje'].map((s) => { const e = document.querySelector(s); const t = e.getBoundingClientRect(); return { x: t.x, linjer: Math.round(t.height / parseFloat(getComputedStyle(e).lineHeight)) }; }));
+    expect(Math.abs(lille.x - spm.x), `den lille linje @${w}`).toBeLessThanOrEqual(2);
+    expect(Math.abs(linje.x - spm.x), `underskriftslinjen @${w}`).toBeLessThanOrEqual(2);
+    expect(lille.linjer, `den lille linje på én linje @${w}`).toBe(1);
+  }
+});
+
 // Retning A (godkendt af Steven 25/12 2026): det store redaktionelle portræt står til højre. «01 AI og ledelse» skal stå helt i første skærm, og «02 Programledelse og PMO» skal begynde i den.
 test('forsiden på skærm: portrættet står i toppens højre halvdel, og dørene ses i første skærmbillede', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });

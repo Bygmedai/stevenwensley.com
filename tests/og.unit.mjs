@@ -116,3 +116,10 @@ test("delebillederne viser et rigtigt foto af Steven, og fotoene skifter", () =>
   }
   assert.ok(new Set(alle.map((e) => e.foto)).size >= 10, "for få forskellige fotos på delebillederne");
 });
+
+// Haruki 26/12 2026: skrifterne var fil-adresser, som setContent ikke må hente, så alle overskrifter blev tegnet med en reserveskrift.
+test("delebillederne tegnes med sitets egne skrifter, som data-adresser", () => {
+  const kode = readFileSync("scripts/og.mjs", "utf8");
+  assert.match(kode, /const font = .*data:font\/woff2;base64/);
+  assert.doesNotMatch(kode, /pathToFileURL|file:\/\//);
+});
