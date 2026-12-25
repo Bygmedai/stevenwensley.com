@@ -426,3 +426,139 @@ p.ski{margin:var(--s4) 0 0;max-width:68ch;color:var(--fg);font-weight:600}
 .regn-ud p.regn-dom{font-family:var(--serif);font-size:24px;line-height:1.3;color:var(--fg);margin-top:var(--s3);padding-top:var(--s3);border-top:1px solid var(--line)}
 .regn-ud p.regn-forklaring{color:var(--fg)}
 @media(max-width:960px){.regn{grid-template-columns:1fr;gap:var(--s4)}.regn-ud{padding:22px}.regn-ud p.regn-dom{font-size:21px}}
+
+/* ==== UDKAST grok/skarp-tyngde-udkast (25/12 2026): redaktionel tyngde. Kun udkast, ikke godkendt. ==== */
+:root{--nat:#11171F;--nat-2:#18212C;--nat-linje:rgba(201,168,119,.38);--papir-daempet:#C9C3B6}
+
+/* Hero: blæk i fuld flade, monumental overskrift, portrættet fritlagt og behandlet redaktionelt */
+.us:not(.us-2){background:var(--nat);color:var(--papir)}
+.us:not(.us-2) .hero{padding:clamp(36px,4.5vw,72px) 0 0;position:relative;overflow:hidden}
+.us-top{align-items:end}
+@media (min-width:861px){
+  .us-top{display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,31vw,450px);column-gap:clamp(24px,4vw,64px)}
+  .us-top>*{grid-column:auto}
+  .us-top>.us-tekst{grid-column:1;grid-row:1;padding-bottom:clamp(48px,5vw,80px)}
+  .us-top>.top-pt{grid-column:2;grid-row:1}
+}
+.us-tekst{min-width:0}
+.us:not(.us-2) .eyebrow{color:var(--mork-acc);letter-spacing:.18em}
+.us .hero .eyebrow::before{content:"";display:inline-block;width:36px;height:1px;background:var(--mork-acc);vertical-align:middle;margin-right:14px}
+.us-kaempe{color:var(--papir);font-size:clamp(56px,8.6vw,128px);line-height:.92;letter-spacing:-.035em}
+.us-linje{margin-top:clamp(20px,2.6vw,40px);max-width:560px}
+.us-x{color:var(--mork-acc)}
+.us-str{border-bottom:1px solid var(--mork-acc);margin-bottom:8px}
+.us-pen{opacity:.9}
+.us-par2{grid-template-columns:minmax(0,1fr);gap:var(--s4);margin-top:clamp(24px,2.6vw,40px)}
+.us h1{color:var(--papir);font-size:clamp(28px,2.9vw,42px);max-width:22ch}
+.us .lead{color:var(--papir-daempet);font-size:clamp(17px,1.3vw,19px);max-width:52ch}
+.us:not(.us-2) a{color:var(--papir);text-decoration-color:var(--mork-acc)}
+.us:not(.us-2) a:hover{color:var(--mork-acc)}
+.us .doere{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:720px}
+.us .doere .dor-p{background:var(--papir);color:var(--blaek)}
+.us .doere .dor-p strong{color:var(--blaek)}
+.us .doere .dor-p .dor-t{color:var(--mut)}
+.us .doere .dor-p .dor-n{color:var(--acc)}
+.us .doere .dor-a{background:transparent;color:var(--papir);box-shadow:inset 0 0 0 1px rgba(245,241,232,.34)}
+.us .doere .dor-a strong{color:var(--papir)}
+.us .doere .dor-a .dor-t{color:var(--papir-daempet)}
+.us .doere .dor-a .dor-n{color:var(--mork-acc)}
+.us .top-k{margin-top:var(--s3)}
+.us .top-k .btn{background:var(--bronze);color:var(--blaek)}
+.us .top-k .btn:hover{background:var(--papir);color:var(--blaek)}
+.us .top-tel span{color:var(--papir-daempet)}
+.us .top-tel strong{color:var(--papir)}
+.us .top-k .micro{color:#A9B0BA}
+.us:not(.us-2) a:focus-visible{outline-color:var(--mork-acc)}
+
+/* Portrættet */
+.us .top-pt{position:relative;margin:0;display:block;width:100%;max-width:none;align-self:end;justify-self:end}
+.us .top-pt::before{content:"";position:absolute;left:50%;bottom:0;width:130%;aspect-ratio:1;transform:translateX(-50%);background:radial-gradient(circle at 50% 62%,rgba(201,168,119,.26),rgba(201,168,119,.08) 42%,transparent 68%);pointer-events:none}
+.us .top-pt img{position:relative;display:block;width:100%;height:auto;border-radius:0;box-shadow:none}
+.us .top-pt figcaption{position:absolute;left:0;bottom:28px;margin:0;padding:10px 0 10px 16px;border-left:1px solid var(--mork-acc);color:var(--papir-daempet);text-align:left;font-size:14px;line-height:1.4;letter-spacing:.02em;z-index:1}
+.us .top-pt figcaption strong{display:block;color:var(--papir);font-size:21px;letter-spacing:0}
+
+/* Bevisbjælken: mørk, med bronzestreger */
+.bevis{background:var(--nat-2);color:var(--papir);border-top:1px solid var(--nat-linje);border-bottom:0;padding:30px 0}
+.bevis li{color:var(--papir);font-weight:500;font-size:15.5px}
+
+@media (max-width:860px){
+  .us-top{display:flex;flex-direction:column}
+  .us-tekst{display:contents}
+  .us-top>.eyebrow{order:1}
+  .us-kaempe{order:2}
+  .us .top-pt{order:3;width:78%;max-width:320px;margin:20px auto -8px;align-self:center}
+  .us .top-pt figcaption{left:auto;right:100%;bottom:22%;margin-right:-18px;white-space:nowrap;border-left:0;border-right:1px solid var(--mork-acc);padding:6px 12px 6px 0;text-align:right}
+  .us-linje{order:4;margin-top:18px;width:100%}
+  .us-par2{order:5;width:100%;padding-bottom:40px}
+  .us .doere{grid-template-columns:minmax(0,1fr)}
+  .us-kaempe{font-size:clamp(54px,15.5vw,84px)}
+}
+@media (max-width:420px){
+  .us .top-pt{width:70%;margin-left:auto;margin-right:0}
+  .us .top-pt figcaption{right:100%}
+}
+
+/* Anden halvdel af bronzefladen: dybere bronze, blæk skrift bevares */
+.us-2{background:#A37F4C}
+
+/* Om Steven: samme redaktionelle portrætbehandling */
+figure.pt-red img{max-width:380px;box-shadow:none;border-radius:0}
+
+/* v2: portrættet står højt ved siden af overskriften; overskriften brydes efter «Hvem skriver» */
+@media (min-width:861px){
+  .us-top>.top-pt{align-self:start;margin-top:clamp(8px,1.5vw,24px);width:100%}
+  .us-kaempe{font-size:clamp(64px,8.2vw,118px)}
+  .us-top>.us-tekst{padding-bottom:clamp(56px,5vw,84px)}
+}
+.us .top-pt figcaption{bottom:auto;top:62%;left:-8px}
+.us-pen{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 88 30'%3E%3Cpath d='M2 22 24 11l8 0 0 14-8 1z' fill='%23C9A877'/%3E%3Cpath d='M34 10h40q12 1 12 7.500t-12 7.500H34z' fill='%23C9A877'/%3E%3Cpath d='M3 22l17-2.500' stroke='%2311171F' stroke-width='1.400'/%3E%3Ccircle cx='22' cy='19' r='1.800' fill='%2311171F'/%3E%3C/svg%3E")}
+.us-2 .us-pen{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 88 30'%3E%3Cpath d='M2 22 24 11l8 0 0 14-8 1z' fill='%2319212B'/%3E%3Cpath d='M34 10h40q12 1 12 7.500t-12 7.500H34z' fill='%2319212B'/%3E%3Cpath d='M3 22l17-2.500' stroke='%23AD8955' stroke-width='1.400'/%3E%3Ccircle cx='22' cy='19' r='1.800' fill='%23AD8955'/%3E%3C/svg%3E")}
+@media (max-width:860px){
+  .us .top-pt figcaption{top:auto;bottom:24%;left:auto;right:100%}
+}
+
+/* v3: overskriften i fuld bredde over to kolonner; venstre kolonne = linje, h1, lead, døre; højre = portræt */
+@media (min-width:861px){
+  .us-top{grid-template-columns:minmax(0,1fr) clamp(340px,32vw,470px);grid-template-rows:auto auto 1fr;column-gap:clamp(32px,4vw,72px)}
+  .us-top>.eyebrow{grid-column:1/-1;grid-row:1}
+  .us-top>.us-kaempe{grid-column:1/-1;grid-row:2}
+  .us-top>.us-tekst{grid-column:1;grid-row:3;padding-bottom:clamp(56px,5vw,84px)}
+  .us-top>.top-pt{grid-column:2;grid-row:3;align-self:end;margin-top:0}
+  .us-kaempe{font-size:clamp(72px,10.4vw,150px);margin-top:4px}
+  .us-linje{margin-top:clamp(18px,2vw,30px)}
+  .us-par2{margin-top:clamp(22px,2.2vw,34px)}
+}
+.us .top-pt figcaption{top:auto;bottom:9%;left:auto;right:calc(100% - 64px);text-align:right;border-left:0;border-right:1px solid var(--mork-acc);padding:8px 16px 8px 0;white-space:nowrap}
+.us .doere{max-width:none}
+.us .doere .dor{padding:18px 20px}
+
+/* v4: byline under portrættet, døre under hinanden, «Om Steven» på mørk plade */
+.us .top-pt{display:flex;flex-direction:column;align-items:stretch}
+.us .top-pt img{width:100%}
+.us .top-pt figcaption{position:static;margin:-6px 0 0;padding:14px 0 22px;border:0;border-top:1px solid var(--nat-linje);text-align:left;white-space:normal;color:var(--papir-daempet);font-size:14px;letter-spacing:.04em}
+.us .top-pt figcaption strong{font-size:22px;letter-spacing:0}
+@media (min-width:861px){
+  .us .doere{grid-template-columns:minmax(0,1fr);max-width:520px}
+  .us-top>.top-pt{align-self:end}
+}
+@media (max-width:860px){
+  .us .top-pt{width:84%;max-width:340px;margin:24px auto 0}
+  .us .top-pt figcaption{position:static;margin:-4px 0 0;padding:12px 0 18px;border:0;border-top:1px solid var(--nat-linje);text-align:left;white-space:normal}
+  .us-linje{margin-top:8px}
+}
+@media (max-width:420px){
+  .us .top-pt{width:84%;margin-left:auto;margin-right:auto}
+}
+section.alt:has(figure.pt-red){background:var(--nat);color:var(--papir)}
+section.alt:has(figure.pt-red) h2{color:var(--papir)}
+section.alt:has(figure.pt-red) p,section.alt:has(figure.pt-red) dd{color:var(--papir-daempet)}
+section.alt:has(figure.pt-red) dt{color:var(--mork-acc)}
+section.alt:has(figure.pt-red) .eyebrow{color:var(--mork-acc)}
+section.alt:has(figure.pt-red) a{color:var(--papir);text-decoration-color:var(--mork-acc)}
+section.alt:has(figure.pt-red) .kv>div{border-color:rgba(245,241,232,.16)}
+figure.pt-red{position:relative}
+figure.pt-red::before{content:"";position:absolute;left:50%;top:46%;width:120%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(201,168,119,.22),transparent 66%);pointer-events:none}
+figure.pt-red img{position:relative;max-width:400px}
+/* v5: gløden bag portrætterne må ikke give vandret rul på mobil */
+.us .hero{overflow-x:clip}
+section.alt:has(figure.pt-red){overflow-x:clip}

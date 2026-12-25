@@ -11,14 +11,14 @@ description: "Jeg følger, hvad 199 myndigheder skriver om AI, og hjælper myndi
     salgstrådens belagte formuleringer (PR 183); intet nyt er skrevet. Tallene står i src/_data/overblikket.json. Ingen scripts. -#}
 {%- set o = overblikket -%}
 <div class="us">
-<div class="hero"><div class="w us-top"><span class="eyebrow">Rådgivning om AI · programledelse</span><p class="us-kaempe">Hvem skriver under?</p>
+<div class="hero"><div class="w us-top"><span class="eyebrow">Rådgivning om AI · programledelse</span><p class="us-kaempe">Hvem skriver under?</p><div class="us-tekst">
 <div class="us-linje" aria-hidden="true"><span class="us-x">×</span><span class="us-str"></span><span class="us-pen"></span></div>
 <div class="us-par2"><div class="us-pos"><h1>Gevinsten står i budgettet. Nogen skal levere den.</h1>
 <p class="lead">Som redaktør af <a href="{{ site.overblik }}">AI-overblikket</a> følger jeg, hvad {{ o.myndigheder }} myndigheder skriver om AI. Jeg hjælper myndigheder, virksomheder og leverandører med at få gevinsten ud i arbejdet.</p></div>
 <div class="us-hand"><div class="doere"><a class="dor dor-p" href="/saadan-kan-jeg-hjaelpe/"><span class="dor-n" aria-hidden="true">01</span><strong>AI og ledelse</strong><span class="dor-t">Gevinsttjek og rådgivning til myndigheder og virksomheder.</span></a><a class="dor dor-a" href="/programledelse/"><span class="dor-n" aria-hidden="true">02</span><strong>Programledelse og PMO</strong><span class="dor-t">Store IT-programmer i finans, pharma og det offentlige.</span></a></div>
 {#- Telefonen står i toppen ved siden af knappen (Steven 21/12 2026). «Tal med mig» går til /kontakt/ (Stevens valg A 20/11). -#}
 <div class="acts top-k"><a class="btn" href="{{ site.cta.url }}">{{ site.cta.text }}</a><a class="top-tel" href="tel:{{ site.telefonLink }}"><span>Ring til mig</span><strong>{{ site.telefon | replace(" ", "&nbsp;") | safe }}</strong></a><p class="micro">Første samtale: 30 minutter. Gratis. Ingen licenssalg og ingen provision fra leverandører.</p></div></div></div>
-<figure class="top-pt"><img src="/assets/img/steven-skjorte.jpg" width="341" height="512" alt="Steven Wensley i lyseblå skjorte" loading="lazy" decoding="async"><figcaption><strong>Steven Wensley</strong>Historiker. Programleder.</figcaption></figure></div></div>
+</div><figure class="top-pt"><img src="/assets/img/steven-skjorte-redaktionel-960.webp" srcset="/assets/img/steven-skjorte-redaktionel-480.webp 480w, /assets/img/steven-skjorte-redaktionel-960.webp 960w" sizes="(max-width: 860px) 72vw, 440px" width="960" height="1441" alt="Steven Wensley i lyseblå skjorte" decoding="async" fetchpriority="high"><figcaption><strong>Steven Wensley</strong>Historiker. Programleder.</figcaption></figure></div></div>
 </div>
 {#- Bevisbjælken: punkterne og deres kilder står i src/_data/beviser.json. Kilderne vises ikke. -#}
 <section class="bevis" aria-label="Erfaring i korte træk"><div class="w"><ul>{% for p in beviser.punkter %}<li>{{ p.tekst }}</li>{% endfor %}</ul></div></section>
@@ -90,7 +90,7 @@ description: "Jeg følger, hvad 199 myndigheder skriver om AI, og hjælper myndi
 
 
 {#- BYG-1405: «Historiker. Programleder.» står nu under navnet i toppen; om-afsnittet får det stående portræt. -#}
-<section class="alt"><div class="w g2"><figure class="pt"><img src="/assets/img/steven-staaende.jpg" width="341" height="512" alt="Steven Wensley stående i lyseblå skjorte og jeans" loading="lazy"></figure><div><span class="eyebrow">02 · Om Steven</span><h2>Hvem jeg er</h2><p>Jeg er historiker fra Københavns Universitet og har arbejdet med IT-projekter og programmer siden 2006. Jeg leder selv AI-agenter i BygMedAI og bygger AI-overblikket over det offentlige Danmark.</p>
+<section class="alt"><div class="w g2"><figure class="pt pt-red"><img src="/assets/img/steven-staaende-redaktionel-960.webp" srcset="/assets/img/steven-staaende-redaktionel-480.webp 480w, /assets/img/steven-staaende-redaktionel-960.webp 960w" sizes="(max-width: 960px) 70vw, 380px" width="960" height="1441" alt="Steven Wensley stående i lyseblå skjorte og jeans" loading="lazy" decoding="async"></figure><div><span class="eyebrow">02 · Om Steven</span><h2>Hvem jeg er</h2><p>Jeg er historiker fra Københavns Universitet og har arbejdet med IT-projekter og programmer siden 2006. Jeg leder selv AI-agenter i BygMedAI og bygger AI-overblikket over det offentlige Danmark.</p>
 <dl class="kv">
 <div><dt>Hvad bygger det på?</dt><dd>Jeg undersøger belægget, før et velformuleret svar bliver til en beslutning.</dd></div>
 <div><dt>Hvad mener I egentlig?</dt><dd>Jeg går efter de ord, som alle kan nikke til, fordi ingen har sagt præcist, hvad de betyder.</dd></div>
