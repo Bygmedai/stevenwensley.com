@@ -75,11 +75,12 @@ test("portrættet står i toppen med navn og «Historiker. Programleder.», og d
   const fig = top.match(/<figure class="top-pt">([\s\S]*?)<\/figure>/);
   assert.ok(fig, "portrættet står i toppen");
   const img = fig[1].match(/<img [^>]*>/)[0];
-  assert.match(img, /src="\/assets\/img\/steven-skjorte\.jpg"/);
-  // Faste mål, så siden ikke hopper (CLS). Overskriften skal være LCP-elementet: portrættet hentes først, når siden er lagt ud.
-  assert.match(img, /width="341" height="512"/);
-  assert.match(img, /loading="lazy"/);
-  assert.doesNotMatch(img, /fetchpriority="high"/);
+  // Retning A (godkendt af Steven 25/12 2026): det fritlagte, redaktionelle portræt i 960 px, hentet straks med høj prioritet.
+  assert.match(img, /src="\/assets\/img\/steven-skjorte-redaktionel-960\.webp"/);
+  // Faste mål, så siden ikke hopper (CLS). Portrættet er nu en del af første skærm og hentes derfor straks.
+  assert.match(img, /width="960" height="1441"/);
+  assert.match(img, /loading="eager"/);
+  assert.match(img, /fetchpriority="high"/);
   assert.match(fig[1], /<figcaption><strong>Steven Wensley<\/strong>Historiker\. Programleder\.<\/figcaption>/);
   // Linjen står én gang på forsiden; om-afsnittet gentager den ikke.
   assert.equal(forside.split("Historiker. Programleder.").length - 1, 1);

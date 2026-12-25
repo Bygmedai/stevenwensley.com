@@ -75,9 +75,9 @@ test("det gamle er væk: ingen compliance, ingen vibekodning, intet engelsk, int
 
 test("AI-billederne er mærket i foden, og portrætterne er fotos", () => {
   assert.match(read("index.html"), /Nogle billeder på sitet er lavet med AI\./);
-  assert.match(read("index.html"), /steven-skjorte\.jpg/);
+  assert.match(read("index.html"), /steven-skjorte-redaktionel-960\.webp/);
   assert.match(read("oplaeg/index.html"), /Nogle billeder på sitet er lavet med AI\./);
-  assert.match(read("om-mig/index.html"), /steven-roede-briller\.jpg/);
+  assert.match(read("om-mig/index.html"), /steven-roede-briller-redaktionel-960\.webp/);
 });
 
 test("gamle adresser 301'er til levende sider, og ingen regel peger på en død side", () => {

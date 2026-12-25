@@ -119,39 +119,42 @@ test('menuen ved 800px: foldet menu, og knappen er på skærmen', async ({ brows
 });
 
 // BYG-1405: toppen med portræt og to døre (Sirius' designnote v1.0, afsnit 2 og 7).
-test('forsiden på telefon: begge døre står i første skærmbillede, før portrættet', async ({ browser }) => {
+// Retning A (godkendt af Steven 25/12 2026): på telefon står det store portræt med byline før brødteksten og dørene.
+// Første skærm skal vise «Hvem skriver under?», portrættet med byline og begyndelsen af «Gevinsten står i budgettet».
+test('forsiden på telefon: spørgsmål, portræt med byline og begyndelsen af brødteksten står i første skærmbillede', async ({ browser }) => {
   for (const [w, h] of [[390, 844], [360, 740]]) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h } });
     const page = await ctx.newPage();
     await page.goto(BASE + '/');
     await page.evaluate(() => document.fonts.ready);
-    const doere = page.locator('.us-top .dor');
-    await expect(doere).toHaveCount(2);
-    for (const d of await doere.all()) {
-      const b = await d.boundingBox();
-      expect(b && b.y + b.height, `${w}x${h}`).toBeLessThanOrEqual(h);
-    }
-    const sidste = await doere.nth(1).boundingBox();
+    await expect(page.locator('.us-top .dor')).toHaveCount(2);
+    const spm = await page.locator('.us-kaempe').boundingBox();
     const pt = await page.locator('.top-pt').boundingBox();
-    expect(pt && sidste && pt.y).toBeGreaterThan(sidste.y + sidste.height);
+    const byline = await page.locator('.top-pt figcaption').boundingBox();
+    const broed = await page.locator('.us-top h1').boundingBox();
+    expect(spm && spm.y + spm.height, `spørgsmålet @${w}x${h}`).toBeLessThanOrEqual(h);
+    expect(byline && byline.y + byline.height, `bylinen @${w}x${h}`).toBeLessThanOrEqual(h);
+    expect(broed && broed.y, `brødteksten begynder @${w}x${h}`).toBeLessThan(h);
+    expect(pt && broed && pt.y + pt.height).toBeLessThanOrEqual(broed.y + 1);
     await ctx.close();
   }
 });
 
-// Underskriften (22/12 2026): spørgsmålet fylder toppen, så bevisbjælken står under første skærmbillede. Til gengæld skal begge døre stå i det.
-test('forsiden på skærm: portrættet står i toppens højre halvdel, og begge døre er i første skærmbillede', async ({ page }) => {
+// Retning A (godkendt af Steven 25/12 2026): det store redaktionelle portræt står til højre. «01 AI og ledelse» skal stå helt i første skærm, og «02 Programledelse og PMO» skal begynde i den.
+test('forsiden på skærm: portrættet står i toppens højre halvdel, og dørene ses i første skærmbillede', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(BASE + '/');
   await page.evaluate(() => document.fonts.ready);
   const pt = await page.locator('.top-pt img').boundingBox();
   const spm = await page.locator('.us-kaempe').boundingBox();
   expect(pt && pt.x).toBeGreaterThan(720);
-  // Spørgsmålet fylder mere end portrættet, så det er LCP-elementet.
-  expect(pt && spm && pt.width * pt.height).toBeLessThan(spm.width * spm.height);
-  for (const d of await page.locator('.us-top .dor').all()) {
-    const b = await d.boundingBox();
-    expect(b && b.y + b.height).toBeLessThanOrEqual(900);
-  }
+  expect(spm && spm.width).toBeGreaterThan(0);
+  const doere = page.locator('.us-top .dor');
+  await expect(doere).toHaveCount(2);
+  const d1 = await doere.nth(0).boundingBox();
+  const d2 = await doere.nth(1).boundingBox();
+  expect(d1 && d1.y + d1.height, '01 AI og ledelse').toBeLessThanOrEqual(900);
+  expect(d2 && d2.y, 'starten af 02 Programledelse og PMO').toBeLessThan(900);
   await expect(page.locator('.bevis li')).toHaveCount(4);
 });
 
@@ -162,9 +165,14 @@ test('forsidens spørgsmål står på to linjer, fra telefon til bred skærm', a
     await page.goto(BASE + '/');
     await page.evaluate(() => document.fonts.ready);
     const linjer = await page.locator('.us-kaempe').evaluate((e) => Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight)));
-    expect(linjer, `@${w}`).toBe(2);
+    // Retning A: på smalle telefoner står «Hvem skriver under?» på tre linjer, som i det godkendte udkast.
+    expect(linjer, `@${w}`).toBe(w <= 390 ? 3 : 2);
     const doer = await page.locator('.us-top .dor').nth(1).boundingBox();
-    expect(doer && doer.y + doer.height, `begge døre i første skærmbillede @${w}x${h}`).toBeLessThanOrEqual(h);
+    if (w > 860) {
+      const foerste = await page.locator('.us-top .dor').nth(0).boundingBox();
+      expect(foerste && foerste.y + foerste.height, `01 i første skærmbillede @${w}x${h}`).toBeLessThanOrEqual(h);
+      expect(doer && doer.y, `starten af 02 i første skærmbillede @${w}x${h}`).toBeLessThan(h);
+    }
     await ctx.close();
   }
 });
@@ -289,14 +297,15 @@ test('fokus på mørk bund: omridset står mindst 3:1 mod blækket', async ({ pa
   }
 });
 
-test('fokus på bronze: omridset om dørene og knappen står mindst 3:1 mod fladen', async ({ page }) => {
+test('fokus på den mørke hero: omridset om dørene og knappen står mindst 3:1 mod fladen', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(BASE + '/');
   for (const sel of ['.us-top .dor-p', '.us-top .dor-a', '.us-top .btn', '.us-top .top-tel']) {
     await page.locator(sel).focus();
     const [stil, farve] = await page.locator(sel).evaluate((e) => { const c = getComputedStyle(e); return [c.outlineStyle, c.outlineColor]; });
     expect(stil, sel).not.toBe('none');
-    expect(kontrast(farve, 'rgb(173, 137, 85)'), `${sel}: ${farve}`).toBeGreaterThanOrEqual(3);
+    // Retning A: heroens flade er den dybe blækflade #11171F, ikke bronze.
+    expect(kontrast(farve, 'rgb(17, 23, 31)'), `${sel}: ${farve}`).toBeGreaterThanOrEqual(3);
   }
 });
 

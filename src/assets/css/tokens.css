@@ -427,7 +427,7 @@ p.ski{margin:var(--s4) 0 0;max-width:68ch;color:var(--fg);font-weight:600}
 .regn-ud p.regn-forklaring{color:var(--fg)}
 @media(max-width:960px){.regn{grid-template-columns:1fr;gap:var(--s4)}.regn-ud{padding:22px}.regn-ud p.regn-dom{font-size:21px}}
 
-/* ==== UDKAST grok/skarp-tyngde-udkast (25/12 2026): redaktionel tyngde. Kun udkast, ikke godkendt. ==== */
+/* ==== UDKAST grok/skarp-tyngde-udkast (25/12 2026): redaktionel tyngde. Godkendt af Steven 25/12 2026. ==== */
 :root{--nat:#11171F;--nat-2:#18212C;--nat-linje:rgba(201,168,119,.38);--papir-daempet:#C9C3B6}
 
 /* Hero: blæk i fuld flade, monumental overskrift, portrættet fritlagt og behandlet redaktionelt */
@@ -562,3 +562,71 @@ figure.pt-red img{position:relative;max-width:400px}
 /* v5: gløden bag portrætterne må ikke give vandret rul på mobil */
 .us .hero{overflow-x:clip}
 section.alt:has(figure.pt-red){overflow-x:clip}
+
+/* ==== Retning A, godkendt af Steven 25/12 2026: strammere hero og redaktionelle portrætter på undersiderne ==== */
+/* v6 desktop: mindre luft over og under den store overskrift, så begge døre står i første skærm */
+@media (min-width:861px){
+  .us:not(.us-2) .hero{padding-top:clamp(28px,2.8vw,44px)}
+  .us-top>.eyebrow{margin-bottom:10px}
+  .us-linje{margin-top:clamp(14px,1.5vw,22px)}
+  .us-par2{margin-top:clamp(16px,1.6vw,24px);gap:28px}
+  .us-top>.us-tekst{padding-bottom:clamp(36px,3.4vw,52px)}
+  .us .top-k{margin-top:20px}
+}
+/* v6 mobil: lavere top, lidt mindre portræt, så byline og begyndelsen af teksten kommer med */
+@media (max-width:860px){
+  .us:not(.us-2) .hero{padding-top:26px}
+  .us-top>.eyebrow{margin-bottom:10px}
+  .us .top-pt{width:70%;max-width:280px;margin:16px auto 0}
+  .us .top-pt figcaption{padding:10px 0 14px}
+  .us-linje{margin-top:6px}
+  .us-par2{margin-top:18px;padding-bottom:32px}
+}
+@media (max-width:420px){
+  .us .top-pt{width:70%;max-width:280px}
+}
+
+/* Undersider: samme redaktionelle portræt, fritlagt og tonet, på en mørk plade i stedet for den lyse pasbillede-kasse */
+figure.pt.pt-red{position:relative;isolation:isolate;background:var(--nat);border-radius:2px;overflow:hidden;width:100%;max-width:380px;margin:0 auto;padding:28px 24px 0;box-shadow:none}
+figure.pt.pt-red::before{content:"";position:absolute;left:50%;top:42%;width:120%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(201,168,119,.22),transparent 66%);pointer-events:none;z-index:0}
+figure.pt.pt-red::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--mork-acc);opacity:.7;z-index:2}
+figure.pt.pt-red img,figure.pt.pt-red.pt-lille img,figure.pt.pt-red.pt-v img{position:relative;z-index:1;display:block;width:100%;max-width:none;height:auto;margin:0;border-radius:0;box-shadow:none}
+figure.pt.pt-red.pt-lille{max-width:300px}
+figure.pt.pt-red.pt-v{max-width:320px;margin:var(--s4) 0 0}
+.hero-foto figure.pt.pt-red.pt-lille{justify-self:end}
+@media (max-width:960px){
+  figure.pt.pt-red{max-width:320px;margin:0}
+  figure.pt.pt-red.pt-lille{max-width:280px}
+  .hero-foto figure.pt.pt-red.pt-lille{justify-self:start}
+}
+/* v7: venstre kolonne flugter med toppen af rækken (ikke bunden), så dørene kommer op i første skærm */
+@media (min-width:861px){
+  .us-top>.us-tekst{align-self:start}
+  .us-linje{margin-top:clamp(10px,1.1vw,16px)}
+  .us-par2{margin-top:clamp(14px,1.3vw,20px)}
+}
+/* v7 mobil: lidt lavere portræt, så «Gevinsten står i budgettet» begynder i første skærm */
+@media (max-width:860px){
+  .us .top-pt{width:62%;max-width:250px;margin-top:12px}
+  .us-par2{margin-top:14px}
+}
+@media (max-width:420px){
+  .us .top-pt{width:62%;max-width:250px}
+}
+/* v8: dørene lidt tættere, så starten af «02 Programledelse og PMO» ses i første skærm på 1440 × 900 */
+@media (min-width:861px){
+  .us .doere .dor{padding:15px 20px}
+  .us-par2{gap:22px}
+}
+/* v9: lidt mindre luft over eyebrow og under h1 på desktop */
+@media (min-width:861px){
+  .us:not(.us-2) .hero{padding-top:clamp(22px,2vw,30px)}
+  .us-top>.eyebrow{margin-bottom:6px}
+  .us h1{margin-bottom:10px}
+  .us-par2{margin-top:clamp(12px,1.1vw,16px)}
+}
+/* v10: på smalle telefoner (360 × 740) skal begyndelsen af «Gevinsten står i budgettet» også nå med i første skærm */
+@media (max-width:380px){
+  .us:not(.us-2) .hero{padding-top:18px}
+  .us .top-pt{width:56%;max-width:210px;margin-top:8px}
+}
