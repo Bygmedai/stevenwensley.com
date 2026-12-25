@@ -21,14 +21,9 @@ og slet ikke linjen. En PR uden en af de tre er ikke klar til gennemgang.
 Kravet findes, fordi Linear-brættet ellers lyver om, hvad der bliver bygget: 32 % af de menneskeskabte
 PR'er i ugen op til 23/11 2026 havde ingen sagsreference nogen af stederne. -->
 
-<!-- Zone: rammer ændringen noget, der kræver Stevens udtrykkelige ja, før den flettes? Det gælder
-kontrolporte (workflows og de scripts og prøver, en port kører), fælles layout og fælles skabeloner,
-pakkefiler og afhængigheder, deploy, CNAME og DNS, migrationer og databaseskema, hemmeligheder og
-miljøvariabler, og sletning af sider eller viderestillinger.
-Gennemgang: én uafhængig gennemgang, ved Sirius, Haruki eller Steven; Steven fletter. En godkendelse
-til fletning er ikke en gennemgang. Små, lokale tekst- og visningsrettelser kontrollerer Steven selv
-på previewet; CI, deploy, sikkerhed, fælles skabeloner, migrationer og offentlig datalogik får en
-faglig gennemgang af diffen.
+<!-- Kan læseren se ændringen (udseende, nye sider, tekster), fletter Steven. Ellers fletter Haruki, når en
+anden end byggeren har godkendt. Skriv, hvilken af de to det er, og om PR'en rører workflows, afhængigheder,
+deploy, DNS, betaling, sletning eller rigtige data.
 Derefter: hvad der er bygget, i hvilke filer, og hvad PR'en udtrykkeligt ikke gør. -->
 
 ## Prøvet

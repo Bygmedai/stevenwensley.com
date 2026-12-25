@@ -32,10 +32,10 @@ omfang:      én PR, ét formål
 øverst:      «Sådan ser du det»: hvor ændringen kan ses, og hvad Steven skal klikke på
 synligt:     billede af før og efter, på telefon og på skærm
 pr_tekst:    hvad der er bygget, hvad der er prøvet, og hvad der ikke er
-aldrig:      du godkender og fletter ikke selv. En fletning til main er en offentliggørelse.
+aldrig:      du godkender og fletter ikke selv
 ```
 
-Kræver Stevens ja i PR'en: tekst og billeder på siderne, nye afhængigheder, workflows, `src/_headers`, `src/_redirects`, CNAME og sletning af sider.
+Steven fletter det, læseren kan se: udseende, nye sider og tekster. Resten fletter Haruki, når en anden end byggeren har godkendt det. Er en PR begge dele, fletter Steven. Kundernes sites, betaling, sletning og rigtige data kræver stadig hans ja. Rører PR'en workflows, afhængigheder, `src/_headers`, `src/_redirects` eller CNAME, skriver du det, så den, der godkender, læser det grundigt.
 
 ## 4. Kommandoer
 
@@ -48,7 +48,7 @@ npx playwright test                   # røgprøver i browser
 
 CI (`.github/workflows/test.yml`) kører de samme tre. `_site/` udgives af Cloudflare Pages.
 
-Én ting fletter uden Steven: `dependabot-auto-merge.yml` godkender og fletter visse Dependabot-PR'er, når CI er grøn. Det er hans beslutning, ikke en præcedens for dig.
+`dependabot-auto-merge.yml` godkender og fletter selv visse Dependabot-PR'er, når CI er grøn.
 
 ## 5. Stak og faste regler
 
