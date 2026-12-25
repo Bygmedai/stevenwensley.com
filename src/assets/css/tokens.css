@@ -424,5 +424,5 @@ p.ski{margin:var(--s4) 0 0;max-width:68ch;color:var(--fg);font-weight:600}
 .regn-ud p{margin:var(--s2) 0 0;color:var(--mut)}.regn-ud p[hidden]{display:none}
 .regn-ud p.regn-hoved{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(34px,4.2vw,54px);line-height:1.05;letter-spacing:-.02em;font-variant-numeric:lining-nums;color:var(--fg)}
 .regn-ud p.regn-dom{font-family:var(--serif);font-size:24px;line-height:1.3;color:var(--fg);margin-top:var(--s3);padding-top:var(--s3);border-top:1px solid var(--line)}
-.regn-ud p.regn-forklaring{color:var(--fg)}
+.regn-ud p.regn-forklaring{color:var(--fg);white-space:pre-line}.regn-f>select{width:100%;max-width:340px}.regn-ud .btn[hidden]{display:none}
 @media(max-width:960px){.regn{grid-template-columns:1fr;gap:var(--s4)}.regn-ud{padding:22px}.regn-ud p.regn-dom{font-size:21px}}

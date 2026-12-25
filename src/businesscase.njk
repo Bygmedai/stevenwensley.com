@@ -10,7 +10,8 @@ description: "Står der en gevinst fra AI i budgettet? Regn beløbet baglæns ti
     samme størrelse som i et offentligt budgetforslag for 2027, men ingen nævnes, og de 1.200 timer pr. årsværk, de otte minutter i dag
     og de tre minutters kontrol er forudsætninger, læseren skal skifte ud.
     Hunter har læst teksten 23/12 2026 (spørgsmålet om tiden i dag, kun én knap til sidst). Krog læste den samme dag som økonomichef
-    og stod af efter eksemplet: derfor regneren, kortere trin og et eksempel, der ikke er en kommune.
+    og stod af efter eksemplet: derfor regneren, kortere trin og et eksempel, der ikke er en kommune. Efter hans anden læsning spørger
+    regneren også, hvem der afleverer tiden, og hvornår man stopper, og svaret slutter med grunden og kan kopieres til en kollega.
     Ingen organisation har prøvet metoden endnu, og siden må ikke love andet. Ingen priser her; de står på /saadan-kan-jeg-hjaelpe/.
     Teksten kræver Stevens ja. -#}
 {%- from "business-case.njk" import businessCase with context %}
@@ -19,7 +20,7 @@ description: "Står der en gevinst fra AI i budgettet? Regn beløbet baglæns ti
 {%- set trin = [
   ["Regn baglæns til én sætning", "Så mange minutter pr. sag på så mange sager, mod tiden i dag."],
   ["Træk kontrollen fra", "Et menneske skal se resultatet efter, og den tid skal løsningen også tjene hjem."],
-  ["Sig, hvor pengene kommer fra", "Én konto og ét navn. Minutter hist og her bliver ikke til en stilling af sig selv."],
+  ["Sig, hvor pengene kommer fra", "Én konto og ét navn."],
   ["Find tallet, der allerede tælles", "Et tal fra jeres faste rapport, og ét for, om noget andet bliver dårligere."],
   ["Aftal prøven", "Den billigste, der kan vise det inden for 90 dage. Skriv på forhånd, hvornår I fortsætter, retter til eller stopper."],
   ["Læs tallet, og beslut", "Én dato, én beslutning, ét navn."]
@@ -33,7 +34,7 @@ description: "Står der en gevinst fra AI i budgettet? Regn beløbet baglæns ti
 <figure class="bk"><div class="bk-k" aria-hidden="true"><span class="bk-h">Én sætning</span><span class="bk-r">Minutter</span><span class="bk-r">Pr. sag</span><span class="bk-r">Antal sager</span></div><figcaption>Den kan prøves.</figcaption></figure></div></div>
 
 <section id="regn"><div class="w"><span class="eyebrow">Regn selv</span><h2>Sæt jeres egne tal ind</h2>
-<p class="intro">Regneeksempel: AI skal bogføre 25.000 leverandørfakturaer om året, og i budgettet står fire årsværk. Skift tallene ud med jeres egne.</p>
+<p class="intro">Regneeksempel: AI skal bogføre 25.000 leverandørfakturaer om året, og i budgettet står fire årsværk, fordelt på alle afdelinger.</p>
 <div class="regn">
 <div class="regn-ind">
 <div class="regn-f"><label for="regn-gevinst">Gevinsten i budgettet</label><div class="regn-r"><input id="regn-gevinst" type="text" inputmode="decimal" autocomplete="off" value="{{ s.gevinst }}"><select id="regn-enhed" aria-label="Enhed for gevinsten"><option value="aarsvaerk" selected>årsværk</option><option value="kr">kr. om året</option></select></div></div>
@@ -42,6 +43,8 @@ description: "Står der en gevinst fra AI i budgettet? Regn beløbet baglæns ti
 <div class="regn-f"><label for="regn-idag">Minutter pr. sag i dag</label><input id="regn-idag" type="text" inputmode="decimal" autocomplete="off" value="{{ s.idag }}"><p class="micro">Målt, ikke skønnet. Lad feltet stå tomt, hvis I ikke ved det.</p></div>
 <div class="regn-f"><label for="regn-kontrol">Minutters kontrol pr. sag</label><input id="regn-kontrol" type="text" inputmode="decimal" autocomplete="off" value="{{ s.kontrol }}"><p class="micro">Den tid, en medarbejder bruger på at se resultatet efter.</p></div>
 <div class="regn-f"><label for="regn-timer">Timer pr. årsværk med selve opgaven</label><input id="regn-timer" type="text" inputmode="decimal" autocomplete="off" value="1.200"></div>
+<div class="regn-f"><label for="regn-ejer">Hvem afleverer tiden?</label><select id="regn-ejer"><option value="en">Én enhed, og lederen har sagt ja</option><option value="flere" selected>Flere afdelinger efter en nøgle</option><option value="ingen">Det er ikke aftalt</option></select></div>
+<div class="regn-f"><label for="regn-stop">Hvornår stopper I?</label><select id="regn-stop"><option value="aftalt">Dato og tal er skrevet ned</option><option value="ikke" selected>Det er ikke aftalt</option></select></div>
 </div>
 <div class="regn-ud" id="regn-ud" data-udfald="{{ ud.udfald }}" aria-live="polite">
 <p class="regn-hoved" id="regn-hoved">{{ ud.hoved }}</p>
@@ -49,14 +52,14 @@ description: "Står der en gevinst fra AI i budgettet? Regn beløbet baglæns ti
 <p id="regn-kontrol-t">{{ ud.kontrol }}</p>
 <p class="regn-dom" id="regn-dom">{{ ud.dom }}</p>
 <p class="regn-forklaring" id="regn-forklaring">{{ ud.forklaring }}</p>
+<p><button class="btn sm ghost" id="regn-kopi" type="button" hidden>Kopiér svaret</button></p>
 <p class="micro" id="regn-uden-js">Uden JavaScript ser I kun eksemplets svar.</p>
 </div>
 </div>
-<p class="micro">Et regnestykke, ikke en måling. Tallene bliver i jeres browser: intet gemmes, og intet sendes.</p>
-<p>Kan I ikke udfylde felterne, er det også et svar: så hænger beløbet ikke på en arbejdsgang endnu.</p></div></section>
+<p class="micro">Et regnestykke, ikke en måling. Tallene bliver i jeres browser: intet gemmes, og intet sendes.</p></div></section>
 
 <section id="trin" class="alt"><div class="w"><span class="eyebrow">Fremgangsmåden</span><h2>Seks trin fra beløb til beslutning</h2>
-<p class="intro">Regneren tager de to første. Resten er <a href="/saadan-kan-jeg-hjaelpe/#gevinstgennemgang">Gevinstkædens fem spørgsmål</a>, stillet baglæns fra beløbet.</p>
+<p class="intro">Regneren tager de tre første og stoppet i det femte. Resten er <a href="/saadan-kan-jeg-hjaelpe/#gevinstgennemgang">Gevinstkædens fem spørgsmål</a>, stillet baglæns.</p>
 <ol class="kun" role="list">
 {%- for t in trin %}
 <li><strong>{{ t[0] }}</strong><p>{{ t[1] }}</p></li>
