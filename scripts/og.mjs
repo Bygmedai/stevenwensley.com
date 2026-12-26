@@ -14,12 +14,14 @@
 import { execSync } from "node:child_process";
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
 import { chromium } from "@playwright/test";
 import { createRequire } from "node:module";
 // Hvilket foto af Steven hvert billede viser (Steven 7/12 2026: flere af studiefotoene, ikke det samme overalt).
-const { delefoto } = createRequire(import.meta.url)("../src/_data/fotos.js");
+const { delefoto, sidefoto } = createRequire(import.meta.url)("../src/_data/fotos.js");
+// Et billede beholder det foto, det har. delefoto() tæller efter filernes rækkefølge, så en ny artikel flyttede før fotoet på alle dem efter den.
+const FØR = JSON.parse(readFileSync("src/_data/og.json", "utf8")).sider;
+const foto = (url) => sidefoto[url] || FØR[url]?.foto || delefoto(url);
 
 const BRED = 1200, HØJ = 630;
 const STANDARD_EYEBROW = "AI, magt og ledelse";
@@ -56,8 +58,8 @@ function læs(url) {
   return { overskrift: tekst(helt.match(/<h1>([\s\S]*?)<\/h1>/)[1]), eyebrow: eyebrow ? tekst(eyebrow[1]) : STANDARD_EYEBROW, linje: linjer[url] || null };
 }
 
-const font = (f) => pathToFileURL(resolve("src/assets/fonts", f)).href;
-// Som data-adresse: siden sættes med setContent, og Chromium henter ikke en fil:-adresse til et billede derfra.
+// Som data-adresser: siden sættes med setContent, og Chromium henter ikke en fil:-adresse derfra, hverken til et billede eller en skrift.
+const font = (f) => `data:font/woff2;base64,${readFileSync(resolve("src/assets/fonts", f)).toString("base64")}`;
 const billede = (f) => `data:image/${f.endsWith(".webp") ? "webp" : "jpeg"};base64,${readFileSync(resolve("src/assets/img", f)).toString("base64")}`;
 const side = ({ overskrift, eyebrow, linje, foto }) => `<!doctype html><html lang="da"><head><meta charset="utf-8"><style>
 @font-face{font-family:Inter;src:url(${font("inter-latin-wght-normal.woff2")}) format("woff2");font-weight:100 900}
@@ -114,7 +116,7 @@ body{width:${BRED}px;height:${HØJ}px;background:#11171F;color:#F5F1E8;font-fami
 h1{font-family:"Source Serif 4",serif;font-weight:600;font-size:34px;line-height:1.12;letter-spacing:-.015em;color:#F5F1E8;max-width:20ch}
 .fod{display:flex;justify-content:space-between;position:relative;z-index:2;background:#11171F;border-top:1px solid rgba(201,168,119,.38);padding-top:18px;font-size:19px;color:#C9C3B6}
 .pt{position:absolute;right:48px;bottom:0;width:392px}
-.pt img{display:block;width:100%;height:auto}
+.pt img{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
 </style></head><body>
 <div class="glo"></div>
 <div class="tekst">
@@ -154,11 +156,11 @@ async function tegn(data, fil) {
 }
 
 for (const url of SIDER) {
-  manifest.sider[url] = await tegn({ ...læs(url), foto: delefoto(url) }, ogFil(url));
+  manifest.sider[url] = await tegn({ ...læs(url), foto: foto(url) }, ogFil(url));
   console.log("OG:", url, "→", manifest.sider[url].fil);
 }
 // Reservebilledet (404 og den gamle adresse /og-image.png): forsidens tekst.
-manifest.reserve = await tegn({ ...læs("/"), foto: delefoto("/") }, "/assets/img/og.jpg");
+manifest.reserve = await tegn({ ...læs("/"), foto: foto("/") }, "/assets/img/og.jpg");
 await browser.close();
 writeFileSync("src/_data/og.json", JSON.stringify(manifest, null, 2) + "\n");
 execSync("node scripts/build-publish.mjs", { stdio: "inherit" });
