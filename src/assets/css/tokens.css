@@ -594,7 +594,7 @@ figure.pt.pt-red img,figure.pt.pt-red.pt-lille img,figure.pt.pt-red.pt-v img{pos
 figure.pt.pt-red.pt-lille{max-width:300px}
 figure.pt.pt-red.pt-v{max-width:320px;margin:var(--s4) 0 0}
 .hero-foto figure.pt.pt-red.pt-lille{justify-self:end}
-.hero-foto .kontakt-h figure.pt.pt-red.pt-lille{justify-self:start}
+.kontakt-h figure.pt.pt-red.pt-lille{margin-inline:0}
 @media (max-width:960px){
   figure.pt.pt-red{max-width:320px;margin:0}
   figure.pt.pt-red.pt-lille{max-width:280px}

@@ -140,6 +140,17 @@ test('forsiden på telefon: spørgsmål, portræt med byline og begyndelsen af b
   }
 });
 
+// Haruki 26/12 2026 (Napoleons fund på PR 196): «margin:0 auto» på portrættet skubbede det til højre for kortet under det.
+test('/kontakt/: portrættet og kortet flugter i venstre side', async ({ page }) => {
+  for (const w of [390, 768, 1024, 1280, 1440]) {
+    await page.setViewportSize({ width: w, height: 1000 });
+    await page.goto(BASE + '/kontakt/');
+    const foto = await page.locator('.kontakt-h figure').boundingBox();
+    const kort = await page.locator('.kontakt-h .card').boundingBox();
+    expect(Math.abs(foto.x - kort.x), `portræt og kort @${w}`).toBeLessThanOrEqual(1);
+  }
+});
+
 // Haruki 26/12 2026: mellem 421 og 860 px stod den lille linje til højre, og på telefon brød den over to linjer.
 test('forsiden på telefon og tablet: den lille linje, spørgsmålet og underskriftslinjen flugter i venstre side', async ({ page }) => {
   for (const w of [360, 390, 600, 768, 820]) {

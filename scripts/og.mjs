@@ -18,7 +18,10 @@ import { resolve } from "node:path";
 import { chromium } from "@playwright/test";
 import { createRequire } from "node:module";
 // Hvilket foto af Steven hvert billede viser (Steven 7/12 2026: flere af studiefotoene, ikke det samme overalt).
-const { delefoto } = createRequire(import.meta.url)("../src/_data/fotos.js");
+const { delefoto, sidefoto } = createRequire(import.meta.url)("../src/_data/fotos.js");
+// Et billede beholder det foto, det har. delefoto() tæller efter filernes rækkefølge, så en ny artikel flyttede før fotoet på alle dem efter den.
+const FØR = JSON.parse(readFileSync("src/_data/og.json", "utf8")).sider;
+const foto = (url) => sidefoto[url] || FØR[url]?.foto || delefoto(url);
 
 const BRED = 1200, HØJ = 630;
 const STANDARD_EYEBROW = "AI, magt og ledelse";
@@ -153,11 +156,11 @@ async function tegn(data, fil) {
 }
 
 for (const url of SIDER) {
-  manifest.sider[url] = await tegn({ ...læs(url), foto: delefoto(url) }, ogFil(url));
+  manifest.sider[url] = await tegn({ ...læs(url), foto: foto(url) }, ogFil(url));
   console.log("OG:", url, "→", manifest.sider[url].fil);
 }
 // Reservebilledet (404 og den gamle adresse /og-image.png): forsidens tekst.
-manifest.reserve = await tegn({ ...læs("/"), foto: delefoto("/") }, "/assets/img/og.jpg");
+manifest.reserve = await tegn({ ...læs("/"), foto: foto("/") }, "/assets/img/og.jpg");
 await browser.close();
 writeFileSync("src/_data/og.json", JSON.stringify(manifest, null, 2) + "\n");
 execSync("node scripts/build-publish.mjs", { stdio: "inherit" });

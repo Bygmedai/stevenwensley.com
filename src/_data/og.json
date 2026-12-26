@@ -86,8 +86,8 @@
       "overskrift": "Budgettet regner med AI. Hvem leverer gevinsten?",
       "eyebrow": "Analyse · 19. november 2026",
       "linje": "Tre kommuners budgetmateriale regner med gevinster fra AI.",
-      "foto": "steven-armene-over-kors.jpg",
-      "sha256": "d7e5f0b8db2f994006ffec3955bbb4440e732a34ba36a947242131be42b31376"
+      "foto": "steven-rolig.jpg",
+      "sha256": "0ffc00e8041978813b7d5470ea446e617e1d362d1ed3cd79989600a68ec5f824"
     },
     "/artikler/": {
       "fil": "/assets/img/og-artikler.jpg",
@@ -118,16 +118,16 @@
       "overskrift": "AI skal ikke have en jobtitel. Den skal have et mandat.",
       "eyebrow": "Artikel · 29. oktober 2026",
       "linje": null,
-      "foto": "steven-armene-over-kors.jpg",
-      "sha256": "47e50e194aa507a648be037735bf3db437f14aa68b4bdd8f993d9cba0e529536"
+      "foto": "steven-hat-staaende.jpg",
+      "sha256": "9c92f48d0a372fa874244943449ec209d42573ab52c2004d0bea0b56ab28bcf8"
     },
     "/artikler/boblen-kan-briste/": {
       "fil": "/assets/img/og-artikler-boblen-kan-briste.jpg",
       "overskrift": "Boblen kan briste. Datacentrene bliver bygget alligevel.",
       "eyebrow": "Artikel · 4. november 2026",
       "linje": null,
-      "foto": "steven-roede-briller.jpg",
-      "sha256": "742a5e57fa164f85e677fa80dc88e14d27bb38eb2ea63da1bc3ad25521eb5266"
+      "foto": "steven-armene-over-kors.jpg",
+      "sha256": "5825bcb4a905237ce3e730b9ee16f3e502526efda73b3109a1624a3340925b52"
     },
     "/artikler/et-stop-er-ogsaa-et-resultat/": {
       "fil": "/assets/img/og-artikler-et-stop-er-ogsaa-et-resultat.jpg",
@@ -142,80 +142,80 @@
       "overskrift": "Gevinsten, der blev hentet hjem, før den blev målt",
       "eyebrow": "Artikel · 6. december 2026",
       "linje": null,
-      "foto": "steven-eftertaenksom.jpg",
-      "sha256": "2b8d97316a52901a45f1627a86709c7fa5dba4797329805d11c5b6e10d46893c"
+      "foto": "steven-roede-briller.jpg",
+      "sha256": "a2f6add64fa4931d1a9da77728054e01d09674684ba1df1f86620a3f63ba18ea"
     },
     "/artikler/groen-paa-ingenting/": {
       "fil": "/assets/img/og-artikler-groen-paa-ingenting.jpg",
       "overskrift": "Grøn på ingenting: Otte måneder med en AI-softwarefabrik",
       "eyebrow": "Artikel · 25. august 2026",
       "linje": null,
-      "foto": "steven-griner.jpg",
-      "sha256": "e3754fdb6a8820fe453be5d3d66ad06262ed2adc0d5c6790e55e78e944ff55be"
+      "foto": "steven-ler.jpg",
+      "sha256": "97ab7e1dd82b27bfc3a3c38e782756e12da73964831826be1173d90dc2a476f1"
     },
     "/artikler/hvad-skete-der-med-de-offentlige-ai-projekter/": {
       "fil": "/assets/img/og-artikler-hvad-skete-der-med-de-offentlige-ai-projekter.jpg",
       "overskrift": "Hvad skete der egentlig med alle de offentlige AI-projekter?",
       "eyebrow": "Artikel · 21. november 2026",
       "linje": null,
-      "foto": "steven-hat-og-jakke.jpg",
-      "sha256": "17df5badf0763135e69530b81325ef1dfe5ede88c57459dce9336dabe4c6e518"
+      "foto": "steven-eftertaenksom.jpg",
+      "sha256": "37d5e60c968839f90c8d5ede535c5e51bd2ad631035001eb4b1e062ea6b6eb44"
     },
     "/artikler/hvem-ejer-den-tid-ai-frigoer/": {
       "fil": "/assets/img/og-artikler-hvem-ejer-den-tid-ai-frigoer.jpg",
       "overskrift": "Hvem ejer den tid, AI frigør?",
       "eyebrow": "Artikel · 27. oktober 2026",
       "linje": null,
-      "foto": "steven-skjorte.jpg",
-      "sha256": "8cf96603f252687acfedb248e204dabdb865c52da6c426ae236362c69bb2821b"
+      "foto": "steven-griner.jpg",
+      "sha256": "e8ebf67ae2adaa17deaa3bdec36e82bd8e0b2161bc4e4eda493a2e97fa8b1e2a"
     },
     "/artikler/hvem-handlede/": {
       "fil": "/assets/img/og-artikler-hvem-handlede.jpg",
       "overskrift": "Hvem handlede?",
       "eyebrow": "Artikel · 8. december 2026",
       "linje": null,
-      "foto": "steven-haand-i-siden.jpg",
-      "sha256": "bea4b754068fb119e0c52ba3e9518969721279fcb5d6b3dbd8783f5aae394bcc"
+      "foto": "steven-hat-og-jakke.jpg",
+      "sha256": "111e77f68daa1883872d0ab93a0cf1a81d8f14694e0e4958a54d930f70f6cc2b"
     },
     "/artikler/hvem-har-givet-maskinen-lov/": {
       "fil": "/assets/img/og-artikler-hvem-har-givet-maskinen-lov.jpg",
       "overskrift": "Kære offentlige leder: Hvem har givet maskinen lov?",
       "eyebrow": "Artikel · 31. oktober 2026",
       "linje": null,
-      "foto": "steven-haenderne-i-siden.jpg",
-      "sha256": "4e75a8657835b0e8eed3bcaa8e3b0c3b855b38860cfcc651374f222c25eb7529"
+      "foto": "steven-skjorte.jpg",
+      "sha256": "d203ae7783502847bb341e2f8abc5c044978be31340c6d4fe29aa87dd8e18e7c"
     },
     "/artikler/jeg-byggede-en-softwarefabrik-alene/": {
       "fil": "/assets/img/og-artikler-jeg-byggede-en-softwarefabrik-alene.jpg",
       "overskrift": "Jeg byggede en softwarefabrik alene. Hvem står på hændelsesrapporten?",
       "eyebrow": "Artikel · 18. august 2026",
       "linje": null,
-      "foto": "steven-rolig.jpg",
-      "sha256": "533f820b632200353d4a028f4d73cd7819f979d3f57dc601118fcc9f4d24e537"
+      "foto": "steven-haenderne-i-siden.jpg",
+      "sha256": "dd662838aa7ad5b62a4c6bfeb785f1802e9f562597f1340e8a5a66baab41e238"
     },
     "/artikler/verdens-dyreste-intelligens/": {
       "fil": "/assets/img/og-artikler-verdens-dyreste-intelligens.jpg",
       "overskrift": "Vi bygger verdens dyreste intelligens. Men til hvem?",
       "eyebrow": "Artikel · 8. november 2026",
       "linje": null,
-      "foto": "steven-hat-staaende.jpg",
-      "sha256": "09ac1daa0188ac4603b1b08cd0fa764addabfa203c5aaf9d33910ee846c809a6"
+      "foto": "steven-staaende.jpg",
+      "sha256": "3642b450f9eda7b54e481e5a64239aedfb22aee91ea0856538d31d28801a6dec"
     },
     "/brev/": {
       "fil": "/assets/img/og-brev.jpg",
       "overskrift": "Månedsbrevet fra AI-overblikket",
       "eyebrow": "Månedsbrevet",
       "linje": null,
-      "foto": "steven-eftertaenksom.jpg",
-      "sha256": "a251a427d080cf592cf15ad12dc4e24fa7948b97bf71b7a0b9d84a2bb800612e"
+      "foto": "steven-roede-briller.jpg",
+      "sha256": "78579c621b82d5a57b16b80e100624806decd8936094e7f4c62ca711f8517e99"
     },
     "/brev/2026-12/": {
       "fil": "/assets/img/og-brev-2026-12.jpg",
       "overskrift": "178 myndigheder og én opgjort effekt",
       "eyebrow": "Månedsbrevet · december 2026",
       "linje": null,
-      "foto": "steven-ler.jpg",
-      "sha256": "bf8247ea044aa8833f4f00ecd4352061d079148ce3c8c5fc5b259dffe7deb291"
+      "foto": "steven-armene-over-kors.jpg",
+      "sha256": "ca943fa45b43a436ff511df6f65cf04c57069553f3ef761c6d1c4ae16446618d"
     },
     "/gevinstproeven/": {
       "fil": "/assets/img/og-gevinstproeven.jpg",
