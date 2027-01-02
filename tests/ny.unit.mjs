@@ -60,7 +60,7 @@ test("forsiden, revision 2 og BYG-1405: position, uafhængighed, analysen og bem
   assert.ok(t.includes("Ingen licenssalg og ingen provision fra leverandører."));
   // Analyselinks har beskrivende titler: linket bærer analysens overskrift, ikke «Læs analysen».
   // Underskriften (22/12 2026): Høje-Taastrup-eksemplet og dets note står ikke længere på forsiden; analysen linkes fra tallene.
-  assert.match(h, /<a href="\/analyser\/gevinsten-staar-i-budgettet\/">Læs analysen af kommunernes AI-budgetter →<\/a>/);
+  assert.match(h, /<a href="\/analyser\/41-millioner-paa-forskud\/">Læs analysen af kommunernes AI-budgetter →<\/a>/);
   assert.doesNotMatch(h, />Læs analysen</);
   assert.doesNotMatch(h, /<figure class="fig">|fig-r|Høje-Taastrup/);
   // 22/12 2026: navngivne udsagn fra Stevens modtagne anbefalinger på LinkedIn (målingen 21/12, der sagde nul, var forkert).
@@ -306,7 +306,7 @@ test("månedsbriefet: maillink med emne og tekst på forsiden og analyserne, og 
     assert.ok(h.includes(`${m[0][0]}: skriv "${u.searchParams.get("subject")}" til ${site.email}.`), `${side}: adressen og emnet står ikke som tekst`);
   }
   // BYG-1609 (Steven 17/12 kl. 16.53): formularen står kun på /brev/ og i selve brevet; alle andre sider har stadig mailtilmeldingen.
-  for (const side of [...NY, "analyser/index.html", "analyser/gevinsten-staar-i-budgettet/index.html", "privatliv/index.html"]) assert.doesNotMatch(read(side), /<form[\s>]/i, side);
+  for (const side of [...NY, "analyser/index.html", "analyser/41-millioner-paa-forskud/index.html", "analyser/gevinsten-staar-i-budgettet/index.html", "privatliv/index.html"]) assert.doesNotMatch(read(side), /<form[\s>]/i, side);
   const p = read("privatliv/index.html").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
   assert.match(p, /Månedsbrevet/);
   // Teksten siger det, der sker (BYG-1516). Fra BYG-1609 (18/12): formularen på /brev/ og en mail til sitets adresse.
@@ -351,7 +351,7 @@ test("gevinsthullet: tallene står med dato, kilde og forbehold, og kommer fra o
 // Haruki 7/12: brevet hedder «månedsbrevet» i al synlig tekst, i titler og i beskrivelser. Kun mail-emnet «Tilmeld månedsbriefet»
 // står, indtil sorteringen i Gmail fanger begge former; det citeres der, hvor man bliver bedt om at skrive det.
 test("brevet hedder månedsbrevet; kun mail-emnet siger stadig månedsbriefet", () => {
-  for (const side of [...NY, "analyser/index.html", "analyser/gevinsten-staar-i-budgettet/index.html", "privatliv/index.html", "brev/index.html", "brev/2026-12/index.html"]) {
+  for (const side of [...NY, "analyser/index.html", "analyser/41-millioner-paa-forskud/index.html", "analyser/gevinsten-staar-i-budgettet/index.html", "privatliv/index.html", "brev/index.html", "brev/2026-12/index.html"]) {
     const h = read(side).replace(/"Tilmeld månedsbriefet"/g, "").replace(/subject=Tilmeld%20m%C3%A5nedsbriefet/g, "");
     assert.doesNotMatch(h.replace(/<!--[^]*?-->/g, ""), /månedsbrief/i, side);
   }

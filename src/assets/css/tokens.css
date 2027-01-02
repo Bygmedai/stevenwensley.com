@@ -102,7 +102,9 @@ details{border-bottom:1px solid var(--line);padding:22px 0}summary{font-weight:6
 @media(max-width:600px){:is(.artikel,.trappe) .brev-r li{grid-template-columns:minmax(0,1fr) 2.4em;grid-template-areas:"n v" "s s";row-gap:6px;margin-bottom:14px}.brev-n{grid-area:n}.brev-v{grid-area:v;text-align:right}.brev-s{grid-area:s}.brev-u .brev-n{padding-left:0}}
 .tbl{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums;background:var(--flade);border:1px solid var(--line);border-radius:var(--r)}
 .tbl caption{text-align:left;font-size:14px;color:var(--mut);padding:0 0 10px}.tbl th,.tbl td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line)}.tbl td{text-align:right;font-weight:600}
-.tbl thead th{color:var(--mut);font-weight:600;font-size:14px}.tbl tbody tr:last-child th,.tbl tbody tr:last-child td{border-bottom:0}
+.tbl thead th{color:var(--mut);font-weight:600;font-size:14px}
+.tbl-budget th .micro{display:block;font-weight:400;margin-top:2px;line-height:1.4}.tbl-budget tfoot th,.tbl-budget tfoot td{border-top:2px solid var(--line);border-bottom:0}.tbl-budget td{white-space:nowrap;vertical-align:top}
+@media (max-width:600px){.tbl-budget th,.tbl-budget td{padding:10px 10px}}.tbl tbody tr:last-child th,.tbl tbody tr:last-child td{border-bottom:0}
 blockquote.cit{margin:var(--s3) 0;padding:4px 0 4px var(--s3);border-left:2px solid var(--bronze)}blockquote.cit p{color:var(--fg);font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.45;margin:0}blockquote.cit footer{border:0;padding:8px 0 0;font-size:14px;color:var(--mut)}
 
 /* 9. Afslutningen: kontaktfeltet (uden pennens streg, Steven 21/12 2026: «ud med digter»). */
