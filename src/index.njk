@@ -77,7 +77,7 @@ description: "Jeg følger, hvad 206 myndigheder skriver om AI, og hjælper myndi
 {%- set a = anbefalinger %}
 <section id="udsagn" aria-labelledby="udsagn-t"><div class="w"><span class="eyebrow">Udsagn</span><h2 id="udsagn-t">Det siger de, jeg har arbejdet med</h2><div class="g3 udsagn">
 {%- for id in a.forside %}{% for c in a.citater %}{% if c.id == id %}
-<figure class="udsagn-k"><blockquote class="cit"{% if c.sprog != "da" %} lang="{{ c.sprog }}"{% endif %}><p>«{{ c.citat }}»</p></blockquote><figcaption><strong>{{ c.navn }}</strong>, {{ c.rolle }}<br>{{ c.sammenhaeng }}</figcaption></figure>
+<figure class="udsagn-k"><blockquote class="cit"{% if c.sprog != "da" %} lang="{{ c.sprog }}"{% endif %}><p>"{{ c.citat }}"</p></blockquote><figcaption><strong>{{ c.navn }}</strong>, {{ c.rolle }}<br>{{ c.sammenhaeng }}</figcaption></figure>
 {%- endif %}{% endfor %}{% endfor %}</div>
 <p class="mt"><a href="{{ a.url }}">Læs alle {{ a.antal }} anbefalinger på LinkedIn →</a></p></div></section>
 
