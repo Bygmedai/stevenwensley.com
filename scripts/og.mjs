@@ -31,7 +31,7 @@ const FOD = "Programledelse, PMO og AI-rådgivning";
 // Artiklerne (6/12 2026) og månedsbrevene (BYG-1216) står hver i sin fil i src/artikler/ og src/brev/; listen følger filerne, så en ny artikel eller et nyt brev får sit billede uden at rette her.
 // BYG-1506: et kort med sin egen side (anker «/…») får sit billede, før det sættes til salg, så salgsdagen er ét flag.
 const PRODUKTER = JSON.parse(readFileSync("src/_data/ydelser.json", "utf8")).kort.filter((k) => (k.anker || "").startsWith("/")).map((k) => k.anker);
-const SIDER = ["/", "/programledelse/", "/saadan-kan-jeg-hjaelpe/", "/oplaeg/", "/spoergsmaal/", "/om-mig/", "/kontakt/", "/privatliv/", "/analyser/", "/analyser/gevinsten-staar-i-budgettet/", ...artikler(), ...PRODUKTER];
+const SIDER = ["/", "/programledelse/", "/saadan-kan-jeg-hjaelpe/", "/oplaeg/", "/spoergsmaal/", "/om-mig/", "/kontakt/", "/privatliv/", "/analyser/", "/analyser/41-millioner-paa-forskud/", "/analyser/gevinsten-staar-i-budgettet/", ...artikler(), ...PRODUKTER];
 function artikler() {
   return ["src/artikler", "src/brev"].flatMap((d) => readdirSync(d).filter((f) => f.endsWith(".njk")).map((f) => readFileSync(`${d}/${f}`, "utf8").match(/^permalink:\s*(\S+)/m)[1])).sort();
 }

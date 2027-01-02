@@ -122,7 +122,7 @@ test("rigtige fotos af Steven: om mig, kontakt, oplæg, analyser, artikler, spø
   const forventet = { "om-mig/index.html": ["steven-roede-briller-redaktionel-960.webp", "steven-armene-over-kors-redaktionel-960.webp"], "kontakt/index.html": ["steven-griner-redaktionel-960.webp"], "oplaeg/index.html": ["steven-griner-redaktionel-960.webp"],
     "analyser/index.html": ["steven-eftertaenksom-redaktionel-960.webp"], "artikler/index.html": ["steven-armene-over-kors-redaktionel-960.webp"], "spoergsmaal/index.html": ["steven-ler-redaktionel-960.webp"],
     "programledelse/index.html": ["steven-staaende-redaktionel-960.webp"], "saadan-kan-jeg-hjaelpe/index.html": ["steven-haenderne-i-siden-redaktionel-960.webp"],
-    "analyser/gevinsten-staar-i-budgettet/index.html": [] };
+    "analyser/gevinsten-staar-i-budgettet/index.html": [], "analyser/41-millioner-paa-forskud/index.html": [] };
   // Hver artikel har bylinen med foto øverst og forfatterboksen nederst (Steven 7/12 kl. 13.03: den menneskelige vinkel skal stå tydeligt).
   // Hovederne skifter (Steven 7/12 kl. 16.44: «ikke kun det ene der bruges hele tiden»): to forskellige i samme artikel, og alle bruges.
   const hoveder = (f) => [...read(f).matchAll(/<img src="\/assets\/img\/(steven-hoved[a-z-]*-192\.webp)"/g)].map((m) => m[1]);
@@ -134,7 +134,7 @@ test("rigtige fotos af Steven: om mig, kontakt, oplæg, analyser, artikler, spø
     forventet[f] = h;
     h.forEach((x) => brugte.add(x));
   }
-  for (const f of ["analyser/gevinsten-staar-i-budgettet/index.html", "brev/2026-12/index.html"]) {
+  for (const f of ["analyser/gevinsten-staar-i-budgettet/index.html", "analyser/41-millioner-paa-forskud/index.html", "brev/2026-12/index.html"]) {
     const h = hoveder(f);
     assert.equal(h.length, 1, `${f}: byline`);
     forventet[f] = h;

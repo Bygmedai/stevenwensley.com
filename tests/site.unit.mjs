@@ -12,7 +12,7 @@ const HOVED = ["index.html", "programledelse/index.html", "saadan-kan-jeg-hjaelp
 // Analyserne (salgsplanen 19/11 2026) skal overholde de samme regler som resten af sitet.
 // BYG-1506: et kort til salg med sin egen side (anker «/…») er en af sitets sider; før salg findes siden ikke i bygget.
 const PRODUKTER = JSON.parse(readFileSync("src/_data/ydelser.json", "utf8")).kort.filter((k) => k.tilSalg && (k.anker || "").startsWith("/")).map((k) => `${k.anker.slice(1)}index.html`);
-const SIDER = [...HOVED, "privatliv/index.html", "analyser/index.html", "analyser/gevinsten-staar-i-budgettet/index.html", "artikler/index.html", ...PRODUKTER];
+const SIDER = [...HOVED, "privatliv/index.html", "analyser/index.html", "analyser/41-millioner-paa-forskud/index.html", "analyser/gevinsten-staar-i-budgettet/index.html", "artikler/index.html", ...PRODUKTER];
 // Artiklerne (6/12 2026): Stevens egne tekster, høstet fra LinkedIn. De følger sidens faste regler (én h1, dansk, kontakt, canonical, sitemap, ingen scripts, ingen døde links).
 // Ordreglerne for det gamle site prøves ikke på dem: de er hans tekster, og ordvalget er hans afgørelse. Erfaringen («siden 2006») prøves også her.
 const ARTIKLER = existsSync(join(SITE, "artikler")) ? readdirSync(join(SITE, "artikler"), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `artikler/${d.name}/index.html`) : [];

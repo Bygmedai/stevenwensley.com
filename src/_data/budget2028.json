@@ -1,0 +1,588 @@
+{
+ "_kommentar": "Afskrift af siden AI i budgetterne i AI-overblikket på bygmedai.dk, opgjort 31. december 2026: besparelser i 2028 i drift, der alene er til AI, i millioner kroner, som bygmedai.dk viser dem. Føres ajour i hånden; rettes et tal dér, rettes det her, og analysen læses igen.",
+ "opgjort": "31. december 2026",
+ "url": "https://bygmedai.dk/indsigt/offentlig-ai/ai-i-budgetterne/",
+ "aar": "2028",
+ "antal": 19,
+ "mio": "41,4",
+ "itMia": "1,5",
+ "pctIt": "2,7",
+ "aeldre": {
+  "mio": "4,5",
+  "navne": "Norddjurs, Tønder og en del af beløbet fra Høje-Taastrup"
+ },
+ "kommunerIAlt": 98,
+ "udenBeloeb": 49,
+ "aalborg": {
+  "ind": "20",
+  "ud": "22",
+  "aar": [
+   {
+    "aar": "2026",
+    "ind": "5",
+    "ud": "1"
+   },
+   {
+    "aar": "2027",
+    "ind": "5",
+    "ud": "4"
+   },
+   {
+    "aar": "2028",
+    "ind": "5",
+    "ud": "7"
+   },
+   {
+    "aar": "2029",
+    "ind": "5",
+    "ud": "10"
+   }
+  ],
+  "kilde": "Budgetaftale 2026-2029",
+  "side": 15,
+  "url": "https://www.aalborg.dk/media/l12lv3xh/budgetaftale-2026-2029.pdf",
+  "pctIt": "3,0"
+ },
+ "kommuner": [
+  {
+   "navn": "København",
+   "anker": "koebenhavn-spar",
+   "mio": "9,74",
+   "itPct": "2,1",
+   "itMio": "465",
+   "overslag": false,
+   "linjer": [
+    {
+     "hvad": "Stemmebot og chatbot i borgerservice, netto",
+     "mio2028": 2.9,
+     "citat": "Samlet varig ændring Service -650 -2.400 -2.900 -2.900 -2.900",
+     "kilde": "Forslaget om stemme- og chatbot",
+     "side": 4,
+     "url": "https://www.kk.dk/sites/default/files/agenda/3a272486-0e32-431f-855c-6cf8666f6e8a/77ccaad0-e2b6-4faf-a611-be4ce3f8db97-bilag-1.pdf"
+    },
+    {
+     "hvad": "AI på administrative områder i Kultur- og Fritidsforvaltningen, netto",
+     "mio2028": 4,
+     "citat": "Samlet varig ændring -2.500 -4.000 -4.000 -4.000 -4.000",
+     "kilde": "Forslagene bag budget 2026",
+     "side": 12,
+     "url": "https://www.kk.dk/sites/default/files/agenda/139e9f1d-3838-485e-b1d8-e17c7ddb4bc6/e0bbb5ad-9c17-4461-a199-8bc8e3c6025f-bilag-7.pdf"
+    },
+    {
+     "hvad": "AI-assistent til medarbejdernes kontaktcentre, netto",
+     "mio2028": 0.718,
+     "citat": "0 -718 -718 -718 -718 -718",
+     "kilde": "Forslagene bag budget 2026",
+     "side": 31,
+     "url": "https://www.kk.dk/sites/default/files/agenda/139e9f1d-3838-485e-b1d8-e17c7ddb4bc6/e0bbb5ad-9c17-4461-a199-8bc8e3c6025f-bilag-7.pdf"
+    },
+    {
+     "hvad": "AI til afgørelser i byggesager, netto",
+     "mio2028": 1.517,
+     "citat": "Samlet varig ændring 600 -1.370 -1.517 -3.012 -3.760 -3.760",
+     "kilde": "Effektiviseringskatalog til budget 2027",
+     "side": 25,
+     "url": "https://www.kk.dk/sites/default/files/agenda/215325b3-dbc6-452c-ab53-ec1c53ebd915/3df37d10-2e54-402f-b56e-5235bae5d28c-bilag-2.pdf"
+    },
+    {
+     "hvad": "AI i sager om løn og personale, netto",
+     "mio2028": 0.608,
+     "citat": "Samlet varig ændring, service -608 -608 -608 -608",
+     "kilde": "Forslaget om AI i lønsager",
+     "side": 5,
+     "url": "https://www.kk.dk/sites/default/files/agenda/93138585-f5a0-47a5-b500-a21cc5033912/489464f1-cf17-4036-9418-df44c6bd3ddf-bilag-3.pdf"
+    }
+   ]
+  },
+  {
+   "navn": "Aalborg",
+   "anker": "aalborg-spar",
+   "mio": "7",
+   "itPct": "4,2",
+   "itMio": "165",
+   "overslag": false,
+   "linjer": [
+    {
+     "hvad": "Gevinst af AI-indsats",
+     "mio2028": 7,
+     "citat": "Gevinst af AI-indsats -1,000 -4,000 -7,000 -10,000",
+     "kilde": "Budgetaftale 2026-2029",
+     "side": 15,
+     "url": "https://www.aalborg.dk/media/l12lv3xh/budgetaftale-2026-2029.pdf"
+    }
+   ]
+  },
+  {
+   "navn": "Fredericia",
+   "anker": "fredericia-spar",
+   "mio": "3,4",
+   "itPct": "9,9",
+   "itMio": "34",
+   "overslag": false,
+   "linjer": [
+    {
+     "hvad": "AI til ruter i hjemmeplejen, netto",
+     "mio2028": 3,
+     "citat": "7.12 Automatisk ruteplanlægning 0,700 -3,000 -4,300 -4,300",
+     "kilde": "Budget 2027 og overslag 2028-2030",
+     "side": 30,
+     "url": "https://www.fredericia.dk/sites/default/files/edoc_files/Budget%202027%20overslags%C3%A5rene%202028-2030.pdf"
+    },
+    {
+     "hvad": "AI på beskæftigelsesområdet",
+     "mio2028": 0.3,
+     "citat": "1.05 Anvendelse af AI på beskæftigelsesområdet -0,100 -0,300 -0,800 -0,800",
+     "kilde": "Budget 2027 og overslag 2028-2030",
+     "side": 32,
+     "url": "https://www.fredericia.dk/sites/default/files/edoc_files/Budget%202027%20overslags%C3%A5rene%202028-2030.pdf"
+    },
+    {
+     "hvad": "AI-tolk",
+     "mio2028": 0.103,
+     "citat": "10.10 Optimering af fremmedsprogstolkning ved hjælp af AI 0,000 -0,103 -0,203 -0,203",
+     "kilde": "Budget 2027 og overslag 2028-2030",
+     "side": 33,
+     "url": "https://www.fredericia.dk/sites/default/files/edoc_files/Budget%202027%20overslags%C3%A5rene%202028-2030.pdf"
+    }
+   ]
+  },
+  {
+   "navn": "Fredensborg",
+   "anker": "fredensborg-spar",
+   "mio": "3,3",
+   "itPct": "6,8",
+   "itMio": "48",
+   "overslag": false,
+   "linjer": [
+    {
+     "hvad": "AI til vagtplaner, netto (ældreplejen 2,38 og handicap 0,32 i 2029)",
+     "mio2028": 1.75,
+     "citat": "AI-understøttet vagtplanlægning 0 -1.542 -2.380 -2.380",
+     "kilde": "Budgetforlig 2027-2030",
+     "side": 14,
+     "url": "https://fredensborg.dk/p/Budget%202027%20-%202030/Budgetforligsh%C3%A6fte-15.-september-2026.pdf"
+    },
+    {
+     "hvad": "AI til ruter i hjemmeplejen, netto",
+     "mio2028": 0.8,
+     "citat": "AI-understøttet ruteplanlægning -100 -800 -1.150 -1.150",
+     "kilde": "Budgetforlig 2027-2030",
+     "side": 14,
+     "url": "https://fredensborg.dk/p/Budget%202027%20-%202030/Budgetforligsh%C3%A6fte-15.-september-2026.pdf"
+    },
+    {
+     "hvad": "AI i administrationen",
+     "mio2028": 0.75,
+     "citat": "Effektivisering som følge af øget anvendelse af AI -500 -750 -700 -700",
+     "kilde": "Budgetforlig 2027-2030",
+     "side": 15,
+     "url": "https://fredensborg.dk/p/Budget%202027%20-%202030/Budgetforligsh%C3%A6fte-15.-september-2026.pdf"
+    }
+   ]
+  },
+  {
+   "navn": "Høje-Taastrup",
+   "anker": "hoeje-taastrup-spar",
+   "mio": "3,1",
+   "itPct": "4,1",
+   "itMio": "76",
+   "overslag": true,
+   "linjer": [
+    {
+     "hvad": "AI i administrationen",
+     "mio2028": 1.65,
+     "citat": "Effektivisering -1.000 -1.100 -1.650 -2.200",
+     "kilde": "Forslaget om kunstig intelligens i budget 2026",
+     "side": 1,
+     "url": "https://www.htk.dk/p/Dokumenter%20Htk.dk/OAC/Budget2026-29/Hoeringsmateriale/Indarbejdet/%C3%98U10-Anvendelse-af-kunstig-intelligens-i-HTK.DOCX.pdf"
+    },
+    {
+     "hvad": "AI-tolk til samtaler med borgere",
+     "mio2028": 0.9,
+     "citat": "digital tolkeløsning baseret på kunstig intelligens",
+     "kilde": "Budgetforlig 2027",
+     "side": 7,
+     "url": "https://www.htk.dk/p/Dokumenter%20Htk.dk/OAC/Budget2027-30/Budgetforlig%20og%20oversigter/Budgetforlig-2027.pdf"
+    },
+    {
+     "hvad": "AI i administrationen, krav fra budget 2025",
+     "mio2028": 0.55,
+     "citat": "Effektivisering -275 -550 -550",
+     "kilde": "Forslaget om kunstig intelligens i budget 2025",
+     "side": 1,
+     "url": "https://htk.dk/p/Dokumenter%20Htk.dk/OAC/Budget2025-28/Forslag-indarbejdet/%C3%98U01-Anvendelse-af-kunstig-intelligens--AI-.pdf"
+    }
+   ]
+  },
+  {
+   "navn": "Mariagerfjord",
+   "anker": "mariagerfjord-spar",
+   "mio": "3",
+   "itPct": "8,8",
+   "itMio": "34",
+   "overslag": false,
+   "linjer": [
+    {
+     "hvad": "Kunstig intelligens i hele kommunen, netto",
+     "mio2028": 3,
+     "citat": "Kunstig intelligens (KI) -2.000 -3.000 -3.000 -4.000",
+     "kilde": "Budgetmappe 2027-2030",
+     "side": 2,
+     "url": "https://www.mariagerfjord.dk/media/jwznw0bn/budgetmappe-2027-30.pdf"
+    }
+   ]
+  },
+  {
+   "navn": "Norddjurs",
+   "anker": "norddjurs-spar",
+   "mio": "2,95",
+   "itPct": "5,9",
+   "itMio": "50",
+   "overslag": true,
+   "linjer": [
+    {
+     "hvad": "AI, der hjælper med at skrive",
+     "mio2028": 2.07,
+     "citat": "AI-hjælpeværktøj til skriftlig fremstilling -1,035 -2,070 -2,070 -2,070",
+     "kilde": "Budget 2025-2028",
+     "side": 23,
+     "url": "https://norddjurs.dk/Media/638748555981237576/Budget%202025-2028%20til%20hjemmesiden.pdf"
+    },
+    {
+     "hvad": "AI til sager om aktindsigt",
+     "mio2028": 0.876,
+     "citat": "I 2025 investeres der i AI hjælpeprogrammer til blandt andet håndtering af aktindsigter",
+     "kilde": "Budget 2025-2028 (beløbene står på side 23)",
+     "side": 16,
+     "url": "https://norddjurs.dk/Media/638748555981237576/Budget%202025-2028%20til%20hjemmesiden.pdf"
+    }
+   ]
+  },
+  {
+   "navn": "Ringsted",
+   "anker": "ringsted-spar",
+   "mio": "1,5",
+   "itPct": "3,9",
+   "itMio": "38",
+   "overslag": false,
+   "linjer": [
+    {
+     "hvad": "Effektivisering gennem kunstig intelligens",
+     "mio2028": 1.5,
+     "citat": "Effektivisering gennem Kunstig Intelligens -500 -1.500 -2.500 -3.000",
+     "kilde": "Budgetaftale 2027",
+     "side": 16,
+     "url": "https://ringsted.dk/sites/default/files/2026-09/Underskrevet%20budgetaftale%202027.pdf"
+    }
+   ]
+  },
+  {
+   "navn": "Køge",
+   "anker": "koege-spar",
+   "mio": "1,5",
+   "itPct": "1,8",
+   "itMio": "84",
+   "overslag": false,
+   "linjer": [
+    {
+     "hvad": "AI til ruter og besøg i hjemmeplejen, netto",
+     "mio2028": 1.5,
+     "citat": "ÆSU 16: Investering i besøgsplanlægning",
+     "kilde": "Budgetforlig 2027-2030, taldel",
+     "side": 2,
+     "url": "https://www.koege.dk/p/Borger/%C3%98konomi/Budgetforlig%202027-2030/Budgetforlig-2027---taldel---endelig.pdf"
+    }
+   ]
+  },
+  {
+   "navn": "Syddjurs",
+   "anker": "syddjurs-spar",
+   "mio": "1,15",
+   "itPct": "2,4",
+   "itMio": "48",
+   "overslag": false,
+   "linjer": [
+    {
+     "hvad": "Generativ AI, krav fra budget 2026 og 2027",
+     "mio2028": 1.1,
+     "citat": "Den samlede effektivisering udgør dermed 1,1 mio. kr. fra og med 2028",
+     "kilde": "Økonomiudvalget, 9. december 2026",
+     "side": null,
+     "url": "https://aabendagsorden.syddjurs.dk/meeting/agendaitem/print/51920/101768"
+    },
+    {
+     "hvad": "AI til at behandle høringssvar i plansager",
+     "mio2028": 0.05,
+     "citat": "AI behandling af høringssvar på planområdet 0 -50 -50 -50",
+     "kilde": "Vedtagne forslag i budget 2027-2030",
+     "side": 1,
+     "url": "https://www.syddjurs.dk/media/o4wfiv5l/bilag-1-aftale-om-budget-2027-2030-vedtagne-forslag-fra-omstillingskatalog.pdf"
+    }
+   ]
+  },
+  {
+   "navn": "Tønder",
+   "anker": "toender-spar",
+   "mio": "1",
+   "itPct": "2,5",
+   "itMio": "40",
+   "overslag": true,
+   "linjer": [
+    {
+     "hvad": "AI i sagsbehandlingen",
+     "mio2028": 1,
+     "citat": "Kunstig intelligens til understøttelse af sagsbehandling -1,000 -1,000 -1,000 -1,000",
+     "kilde": "Budgetinformation 2025",
+     "side": 17,
+     "url": "https://www.toender.dk/media/lg2fx0ji/budgetinformation-2025.pdf"
+    }
+   ]
+  },
+  {
+   "navn": "Helsingør",
+   "anker": "helsingoer-spar",
+   "mio": "0,85",
+   "itPct": "1,0",
+   "itMio": "82",
+   "overslag": false,
+   "linjer": [
+    {
+     "hvad": "AI i Økonomi og Ejendomme",
+     "mio2028": 0.853,
+     "citat": "AI i Økonomi og Ejendomme (adm.) 0 -853 -853 -853",
+     "kilde": "Budgetforlig, 10. september 2026",
+     "side": 13,
+     "url": "https://cdn.helsingor.dk/helsingoerkommune/Media/639246538747617787/forlig-til-print.pdf"
+    }
+   ]
+  },
+  {
+   "navn": "Jammerbugt",
+   "anker": "jammerbugt-spar",
+   "mio": "0,77",
+   "itPct": "1,7",
+   "itMio": "46",
+   "overslag": false,
+   "linjer": [
+    {
+     "hvad": "Administrativ udnyttelse af AI",
+     "mio2028": 0.5,
+     "citat": "Administrativ udnyttelse af AI -500 -500 -500 -500",
+     "kilde": "Budget 2027, bind 1",
+     "side": 112,
+     "url": "https://www.jammerbugt.dk/media/zyznnskv/budget-2027-bind-1.pdf"
+    },
+    {
+     "hvad": "AI i jobcenteret",
+     "mio2028": 0.266,
+     "citat": "Investering i AI -266 -266 -266 -266",
+     "kilde": "Budget 2026, bind 1",
+     "side": 114,
+     "url": "https://www.jammerbugt.dk/media/44jeuyrp/budget-2026-bind-1.pdf"
+    }
+   ]
+  },
+  {
+   "navn": "Billund",
+   "anker": "billund-spar",
+   "mio": "0,7",
+   "itPct": "2,1",
+   "itMio": "33",
+   "overslag": false,
+   "linjer": [
+    {
+     "hvad": "AI, der betaler regninger",
+     "mio2028": 0.4,
+     "citat": "R03: Fuld udrulning af automatisering af fakturabetaling -400 -400 -400 -400",
+     "kilde": "Budgetforlig 2027-2030, ændringer",
+     "side": 1,
+     "url": "https://www.billund.dk/media/0krllwdf/budget-2027-aendringer-paa-serviceudgifter.pdf"
+    },
+    {
+     "hvad": "AI, der betaler regninger, krav fra budget 2026",
+     "mio2028": 0.3,
+     "citat": "I forbindelse med budgetlægningen for 2026-2029 blev der vedtaget en budgetreduktion på 0,3 mio. kr. årligt",
+     "kilde": "Økonomiudvalgets forslag til budget 2027",
+     "side": 4,
+     "url": "https://www.billund.dk/media/hykht2e3/05-raaderumsforslag-indarbejdet.pdf"
+    }
+   ]
+  },
+  {
+   "navn": "Furesø",
+   "anker": "furesoe-spar",
+   "mio": "0,65",
+   "itPct": "1,1",
+   "itMio": "57",
+   "overslag": false,
+   "linjer": [
+    {
+     "hvad": "Anvendelse af AI i administrationen",
+     "mio2028": 0.5,
+     "citat": "Anvendelse af AI -250 -500 -750 -1.000",
+     "kilde": "Bevillingsoversigter, budget 2027-2030",
+     "side": 6,
+     "url": "https://www.furesoe.dk/p/Dokumenter/Om%20kommunen/Fakta/Budget/Budget%202027/Budgetbem%C3%A6rkninger%20og%20bevillingsoversigter/1a---Bevillingsoversigter-budget-2027---2030-%C3%98konomi-og-Erhverv.pdf"
+    },
+    {
+     "hvad": "AI på handicap- og socialområdet",
+     "mio2028": 0.15,
+     "citat": "Implementering af AI -150 -150 -650 -650",
+     "kilde": "Budgetbemærkninger 2027-2030",
+     "side": 5,
+     "url": "https://www.furesoe.dk/p/Dokumenter/Om%20kommunen/Fakta/Budget/Budget%202027/Budgetbem%C3%A6rkninger%20og%20bevillingsoversigter/5---Budgetbem%C3%A6rkninger-2027---2030-Handicap--Social--Psykiatri-og-Besk%C3%A6ftigelse.pdf"
+    }
+   ]
+  },
+  {
+   "navn": "Albertslund",
+   "anker": "albertslund-spar",
+   "mio": "0,3",
+   "itPct": "0,6",
+   "itMio": "48",
+   "overslag": false,
+   "linjer": [
+    {
+     "hvad": "AI i jobcenteret",
+     "mio2028": 0.3,
+     "citat": "Øget anvendelse af AI afledt af Beskæftigelsesreformen 0,000 -0,300 -0,300 -0,300",
+     "kilde": "Budgetkatalog 2027, bilag til budgetaftalen",
+     "side": 1,
+     "url": "https://albertslund.dk/media/uh3ft3ej/budget-2027-bilag-a-budgetkatalog.pdf"
+    }
+   ]
+  },
+  {
+   "navn": "Frederiksberg",
+   "anker": "frederiksberg-spar",
+   "mio": "0,3",
+   "itPct": "0,3",
+   "itMio": "103",
+   "overslag": false,
+   "linjer": [
+    {
+     "hvad": "AI til ruter i hjemmeplejen, netto",
+     "mio2028": 0.3,
+     "citat": "AI-baseret rute- og besøgsplanlægning i Hjemmeplejen 800 250 -300 -850",
+     "kilde": "Budget 2026",
+     "side": 90,
+     "url": "https://www.frederiksberg.dk/media/ugsjfgqx/budget-2026.pdf"
+    }
+   ]
+  },
+  {
+   "navn": "Faaborg-Midtfyn",
+   "anker": "faaborg-midtfyn-spar",
+   "mio": "0,1",
+   "itPct": "0,2",
+   "itMio": "41",
+   "overslag": false,
+   "linjer": [
+    {
+     "hvad": "AI-værktøjer på vejområdet",
+     "mio2028": 0.1,
+     "citat": "Effektivisering gennem AI-værktøjer -100 -100 -100 -100",
+     "kilde": "Budgetforlig 2027-2030",
+     "side": 13,
+     "url": "https://www.fmk.dk/media/jcohgxnh/budgetforliget-for-2027-2030-inkl-underskrifter.pdf"
+    }
+   ]
+  },
+  {
+   "navn": "Middelfart",
+   "anker": "middelfart-spar",
+   "mio": "0,07",
+   "itPct": "0,3",
+   "itMio": "23",
+   "overslag": false,
+   "linjer": [
+    {
+     "hvad": "AI, der skriver referater, netto",
+     "mio2028": 0.07,
+     "citat": "Implementering af AI løsning til udarbejdelse af referater -10 -40 -70 -270",
+     "kilde": "Budgetaftale 2026-2029",
+     "side": 7,
+     "url": "https://middelfart.dk/Media/638929226398911656/Budget_2026.pdf"
+    }
+   ]
+  }
+ ],
+ "efterNavn": {
+  "København": {
+   "mio": "9,74",
+   "itPct": "2,1"
+  },
+  "Aalborg": {
+   "mio": "7",
+   "itPct": "4,2"
+  },
+  "Fredericia": {
+   "mio": "3,4",
+   "itPct": "9,9"
+  },
+  "Fredensborg": {
+   "mio": "3,3",
+   "itPct": "6,8"
+  },
+  "Høje-Taastrup": {
+   "mio": "3,1",
+   "itPct": "4,1"
+  },
+  "Mariagerfjord": {
+   "mio": "3",
+   "itPct": "8,8"
+  },
+  "Norddjurs": {
+   "mio": "2,95",
+   "itPct": "5,9"
+  },
+  "Ringsted": {
+   "mio": "1,5",
+   "itPct": "3,9"
+  },
+  "Køge": {
+   "mio": "1,5",
+   "itPct": "1,8"
+  },
+  "Syddjurs": {
+   "mio": "1,15",
+   "itPct": "2,4"
+  },
+  "Tønder": {
+   "mio": "1",
+   "itPct": "2,5"
+  },
+  "Helsingør": {
+   "mio": "0,85",
+   "itPct": "1,0"
+  },
+  "Jammerbugt": {
+   "mio": "0,77",
+   "itPct": "1,7"
+  },
+  "Billund": {
+   "mio": "0,7",
+   "itPct": "2,1"
+  },
+  "Furesø": {
+   "mio": "0,65",
+   "itPct": "1,1"
+  },
+  "Albertslund": {
+   "mio": "0,3",
+   "itPct": "0,6"
+  },
+  "Frederiksberg": {
+   "mio": "0,3",
+   "itPct": "0,3"
+  },
+  "Faaborg-Midtfyn": {
+   "mio": "0,1",
+   "itPct": "0,2"
+  },
+  "Middelfart": {
+   "mio": "0,07",
+   "itPct": "0,3"
+  }
+ }
+}

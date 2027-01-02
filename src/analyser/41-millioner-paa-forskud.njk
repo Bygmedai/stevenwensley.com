@@ -1,0 +1,69 @@
+---
+permalink: /analyser/41-millioner-paa-forskud/
+layout: layout.njk
+title: "41,4 millioner på forskud · Steven Wensley"
+description: "19 kommuner har skrevet ind i budgettet, at AI skal spare 41,4 millioner kroner i 2028. Hvem skal hente pengene, og hvornår ved I, om de kommer?"
+ogLinje: "19 kommuner har skrevet ind i budgettet, at AI skal spare 41,4 millioner kroner i 2028."
+artikel:
+  overskrift: "41,4 millioner på forskud"
+  dato: "2027-01-02"
+---
+{#- Steven 2/1 2027: analysen af de 19 kommuners besparelser, efter LinkedIn-opslaget "AI har aldrig fyret nogen". Tal og linjer står i src/_data/budget2028.json og er afskrevet fra AI i budgetterne på bygmedai.dk.
+    Citaterne fra Aalborg, Mariagerfjord, Fredensborg og Norddjurs er læst i kommunernes egne dokumenter 2/1 2027. Rettet efter Harukis læsning 2/1: Mariagerfjords og Fredensborgs aftaler nævner opgaverne bag linjerne. ogLinje skal passe med data; tests/budget2028.unit.mjs holder øje. -#}
+{%- set b = budget2028 -%}
+{%- set o = overblikket -%}
+<div class="hero"><div class="w"><span class="eyebrow">Analyse · 2. januar 2027</span><h1>{{ artikel.overskrift }}</h1>{% include "byline.njk" %}
+<p class="lead">{{ b.antal }} kommuner har skrevet ind i budgettet, at AI skal spare {{ b.mio }} millioner kroner i {{ b.aar }}. Besparelsen står der allerede som en lavere udgift. {% if o.maaltOekonomi == 0 %}Blandt de {{ o.myndigheder }} myndigheder, AI-overblikket følger, har vi ikke fundet én økonomisk gevinst fra AI, der er målt og bekræftet af en anden læser.{% else %}Blandt de {{ o.myndigheder }} myndigheder, AI-overblikket følger, har vi fundet {{ o.maaltOekonomi }} med en økonomisk gevinst fra AI, der er målt og bekræftet af en anden læser.{% endif %} Her er kommunerne, og det, deres egne budgetter siger.</p></div></div>
+
+<section class="alt"><div class="w"><h2>Det regner de med at spare</h2>
+<p class="intro">Besparelsen i {{ b.aar }}, og hvad den svarer til af kommunens fælles it. Fælles it er målestokken, ikke stedet, pengene skal spares. De kan komme fra hele kommunen.</p>
+<table class="tbl tbl-budget"><caption>Besparelser fra AI i {{ b.aar }}, i millioner kroner. Opgjort {{ b.opgjort }} af AI-overblikket.</caption>
+<thead><tr><th scope="col">Kommune og budgetlinjer</th><th scope="col">{{ b.aar }}</th><th scope="col">Af fælles it</th></tr></thead><tbody>
+{%- for k in b.kommuner %}
+<tr><th scope="row"><a href="{{ b.url }}#{{ k.anker }}">{{ k.navn }}</a><span class="micro">{% for l in k.linjer %}{{ l.hvad }}{% if not loop.last %} · {% endif %}{% endfor %}{% if k.overslag %}. Overslag fra budget 2025{% endif %}</span></th><td>{{ k.mio }}</td><td>{{ k.itPct }} %</td></tr>
+{%- endfor %}
+</tbody><tfoot><tr><th scope="row">I alt, {{ b.antal }} kommuner</th><td>{{ b.mio }}</td><td>{{ b.pctIt }} %</td></tr></tfoot></table>
+<p class="micro">"Netto" betyder, at kommunen selv har trukket udgiften til AI fra. Ved de andre er udgiften ikke trukket fra, eller også siger kilden det ikke. Aalborgs {{ b.efterNavn.Aalborg.mio }} millioner er for eksempel før de 5, kommunen sætter af til AI. {{ b.aeldre.mio }} af de {{ b.mio }} millioner er overslag fra budgetterne for 2025 og kan være ændret siden. Det gælder {{ b.aeldre.navne }}. Hvert beløb har sit citat og sin kilde på <a href="{{ b.url }}#besparelser">bygmedai.dk</a>.</p></div></section>
+
+<section><div class="w"><div class="txt artikel">
+<h2>Aalborg har skrevet begge sider ned</h2>
+<p>Aalborg sætter 5 millioner af om året til AI. I samme budgetaftale står, hvad pengene skal give tilbage. To linjer, lige under hinanden:</p>
+<blockquote class="cit"><p>"AI-indsats 5,000 5,000 5,000 5,000"</p><p>"Gevinst af AI-indsats -1,000 -4,000 -7,000 -10,000"</p><footer><a href="{{ b.aalborg.url }}">Aalborg Kommune, {{ b.aalborg.kilde }}, side {{ b.aalborg.side }}</a></footer></blockquote>
+<p>Over fire år er det {{ b.aalborg.ind }} millioner ud og {{ b.aalborg.ud }} millioner hjem. Først i 2028 skal AI spare mere, end den koster. Sådan ser en investering ud. Om tre år kan alle se, om den holdt.</p>
+<p>Det modige er ikke beløbet. Det modige er, at begge tal står i samme dokument.</p>
+
+<h2>Et beløb er ikke en opgave</h2>
+<p>Mariagerfjord trækker {{ b.efterNavn.Mariagerfjord.mio }} millioner fra i {{ b.aar }}. Det svarer til {{ b.efterNavn.Mariagerfjord.itPct }} procent af kommunens fælles it. Budgetaftalen siger, at AI blandt andet skal "reducere tidsforbruget på administrative og sagsbehandlende opgaver", og at det koster først. Så kommer beløbet:</p>
+<blockquote class="cit"><p>"Der indarbejdes derfor en budgetreduktion på 2 mio. kr. i 2027, 3 mio. kr. i 2028 og 2029 samt 4 mio. kr. fra 2030 til fordeling i hele organisationen."</p><footer><a href="https://www.mariagerfjord.dk/media/hvzdk5be/budgetaftale-2027-30.pdf">Mariagerfjord Kommune, Budgetaftale 2027-2030, side 2</a></footer></blockquote>
+<p>Det er en ærlig rækkefølge: først investeringen, så gevinsten. Og fordelingen er der, arbejdet begynder. Et beløb bliver først til en opgave, når hver leder ved, hvilken del der er deres, og medarbejderne ved, hvad de skal holde op med.</p>
+<p>Fredensborg er gået et skridt videre. Bag linjen "Effektivisering som følge af øget anvendelse af AI" står opgaverne i samme forlig:</p>
+<blockquote class="cit"><p>"Det sker via øget brug af AI, herunder AI-tolkefunktion, AI-understøttet sagsbehandling til klager, underretninger, ansøgninger mv."</p><footer><a href="https://fredensborg.dk/p/Budget%202027%20-%202030/Budgetforligsh%C3%A6fte-15.-september-2026.pdf">Fredensborg Kommune, Budgetforlig 2027-2030, side 10</a></footer></blockquote>
+<p>Vagtplaner og ruter har hver sin linje med beløb år for år, og om investeringerne skriver kommunen: "Gevinstrealiseringen følges tæt for at sikre, at potentialet er realistisk og kan omsættes i praksis." Dér kan man følge op.</p>
+
+<h2>Norddjurs siger det højt</h2>
+<p>Norddjurs' {{ b.efterNavn.Norddjurs.mio }} millioner i 2028 er overslag fra budgettet for 2025. I budgetaftalen for 2027 skriver kommunen:</p>
+<blockquote class="cit"><p>"Gevinster kan dog først realiseres i takt med, at lovgivning, myndighedspraksis og rammerne for anvendelse af AI i den offentlige sektor bliver udviklet samtidig med, at organisationen modnes til at tage teknologien i brug."</p><footer><a href="https://norddjurs.meetingsplus.dk/welcome-da/udvalg/kommunalbestyrelsen/06-10-2026/protocol/11-budgetaftale-2027-2030pdf?downloadMode=open">Norddjurs Kommune, Budgetaftale 2027-2030, side 6</a></footer></blockquote>
+<p>Det er ærlig tale. Sætningen siger, at gevinsten afhænger af ting, kommunen ikke selv styrer, og af, at organisationen er klar. Det gælder langt flere end Norddjurs. Forskellen er, at Norddjurs har skrevet det ned.</p>
+
+<h2>{{ b.mio }} millioner mod {{ o.maaltOekonomi }}</h2>
+<p>{{ o.forventet }} af de {{ o.myndigheder }} myndigheder har skrevet en forventet gevinst fra AI ind i deres egne dokumenter. {{ o.maalt }} har målt en effekt mod et før-tal eller et mål. Økonomiske gevinster, som er målt, som vi har fundet, og som en anden læser har bekræftet: {{ o.maaltOekonomi }}.</p>
+<p>Afstanden mellem det, der står i budgettet, og det, nogen har målt, er et ledelsesspørgsmål. Den lukker ingen teknologi. Den lukker en leder, der beslutter, hvilket arbejde der ændres, hvem der ejer den frigjorte tid, og hvornår man kigger efter.</p>
+<p><strong>Og til dig, der har en AI-linje i budgettet for {{ b.aar }}: Hvem står på mål for den, når regnskabet kommer?</strong></p>
+</div></div></section>
+
+<section class="alt"><div class="w g2"><div><h2>Prøv jeres egen budgetlinje</h2>
+<p>Læg linjen på bordet, og hold beløbet op mod den arbejdsgang, der skal levere det. Så ved I, hvad der mangler, før regnskabet viser det.</p>
+<div class="acts mt"><a class="btn" href="/kontakt/">Tal om jeres budget</a><a href="/saadan-kan-jeg-hjaelpe/#gevinstgennemgang">Se Gevinstgennemgangen →</a></div></div>
+<ul class="qs">
+<li>Hvilke opgaver kommer beløbet fra?<span class="qd">En linje, der kun hedder AI, skal have en arbejdsgang under sig, før nogen kan levere den.</span></li>
+<li>Hvem ejer den tid, der frigøres?<span class="qd">De samme minutter kan kun bruges én gang: til besparelsen, til borgeren eller til en ny opgave.</span></li>
+<li>Hvornår kigger I efter?<span class="qd">Vælg et før-tal, en ansvarlig og en dato. Så kan I handle, hvis gevinsten ikke kommer.</span></li>
+</ul></div></section>
+
+<section><div class="w"><div class="txt">
+<h2>Sådan er tallene lavet</h2>
+<p>Tallene er fra siden <a href="{{ b.url }}">AI i budgetterne</a> i AI-overblikket på bygmedai.dk, opgjort {{ b.opgjort }}. Kun drift, der alene er til AI, tæller. Penge til anlæg, beløb sammen med andre redskaber og beløb uden fordeling på år står på bygmedai.dk, men tæller ikke med her. I {{ b.udenBeloeb }} af de {{ b.kommunerIAlt }} kommuner har AI-overblikket endnu ikke fundet et beløb til AI. Det betyder ikke, at der ikke er et. Kender du et, så skriv til bygmedai.dk.</p>
+<p>Rettes et tal på bygmedai.dk, retter jeg det her. Opgjort {{ b.opgjort }}; tallene om de {{ o.myndigheder }} myndigheder er aflæst {{ o.aflaest }}.</p>
+{%- from "maanedsbrief.njk" import tilmeld with context %}
+<p>{{ tilmeld("Få månedens nyt om AI i det offentlige i Danmark på mail") }}</p>
+</div></div></section>
