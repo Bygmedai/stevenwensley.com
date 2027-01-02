@@ -148,9 +148,9 @@ test("ingen gule pladsholdere tilbage", () => {
   for (const side of NY) assert.doesNotMatch(read(side), /class="(ph|phbox)"|VERIFICÉR|STEVEN:/, side);
 });
 
-test("priserne er uændrede, ekskl. moms", () => {
+test("priserne er dem, der blev sat 2/1 2027, ekskl. moms", () => {
   const t = read("saadan-kan-jeg-hjaelpe/index.html").replace(/<[^>]+>/g, " ");
-  for (const pris of ["Derefter 1.400 kr. i timen", "Halv dag fra 18.000 kr.", "Heldag fra 35.000 kr.", "Fire halve dage fra 75.000 kr.", "4.000 kr. for en mindre forsamling", "Alle priser er ekskl. moms. Halve og hele dage omfatter formøde og skriftlig opsamling."]) assert.ok(t.includes(pris), pris);
+  for (const pris of ["En halv dag fra 10.000 kr. ekskl. moms", "40.000 kr. ekskl. moms", "To timer: 2.400 kr.", "Ti timer: 12.000 kr.", "Derefter 1.200 kr. i timen", "Halv dag fra 10.000 kr.", "Heldag fra 18.000 kr.", "Fire halve dage fra 36.000 kr.", "4.000 kr. for en mindre forsamling", "Alle priser er ekskl. moms. Halve og hele dage omfatter formøde og skriftlig opsamling."]) assert.ok(t.includes(pris), pris);
   // De fjernede ydelser fra BYG-991 må ikke komme tilbage. Et beløb, der står i en pris på hylden til salg (BYG-1220), er tilladt.
   const { priser } = createRequire(import.meta.url)("../src/_data/hylde.js");
   for (const side of NY) {
