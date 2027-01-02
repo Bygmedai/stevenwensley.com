@@ -1,6 +1,6 @@
 // Rigtige fotos af Steven, og hvilket der står hvor (Steven 7/12 2026: «flere af disse billeder … og ikke kun det ene der bruges hele tiden»).
 // Studiefotoene er 341 × 512 (WhatsApp-kopier); originalerne fra fotografen er ikke fundet endnu. Byt filerne ud med samme navne, når de kommer.
-// Kun rigtige fotos her, aldrig AI (CLAUDE.md § 5).
+// Kun rigtige fotos her, aldrig AI (CLAUDE.md § 5). Fotoet med hat og læderjakke (steven-hat-og-jakke) er taget helt af sitet (Steven 2/1 2027).
 
 // Hovederne i bylinen øverst i en artikel og i forfatterboksen nederst. Udsnit af studiefotoene, 192 × 192.
 const hoveder = [
@@ -35,10 +35,10 @@ const sidefoto = {
   "/kontakt/": "steven-griner.jpg",
   "/privatliv/": "steven-rolig.jpg",
   "/analyser/": "steven-eftertaenksom.jpg",
-  "/artikler/": "steven-hat-og-jakke.jpg",
+  "/artikler/": "steven-armene-over-kors.jpg",
 };
 const studie = ["steven-rolig.jpg", "steven-hat-staaende.jpg", "steven-armene-over-kors.jpg", "steven-roede-briller.jpg", "steven-ler.jpg", "steven-eftertaenksom.jpg",
-  "steven-griner.jpg", "steven-hat-og-jakke.jpg", "steven-skjorte.jpg", "steven-haand-i-siden.jpg", "steven-haenderne-i-siden.jpg", "steven-staaende.jpg"];
+  "steven-griner.jpg", "steven-skjorte.jpg", "steven-haand-i-siden.jpg", "steven-haenderne-i-siden.jpg", "steven-staaende.jpg"];
 const delefoto = (url) => sidefoto[url] || studie[plads(url) % studie.length];
 
 module.exports = { hoveder, hoved, sidefoto, studie, delefoto };
