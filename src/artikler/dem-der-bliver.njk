@@ -12,7 +12,8 @@ artikel:
   dato: "2027-01-15"
 ---
 {#- Kladde 2/1 2027, skrevet efter Stevens ja («Skriv artiklen»), som del af oplægget til workshoppen 1/2 2027 med HumanDirection. Teksten er hans afgørelse og godkendes i PR'en. Citaterne er fundet i AI-overblikkets kildesamling på bygmedai.dk og læst i myndighedernes egne dokumenter 2/1 2027. Workshoppen og Lai nævnes ikke, før Lai har sagt ja til det. Artiklen udgives her først; LinkedIn-adressen kommer i front matter som linkedin, når kopien er lagt op. -#}
-<div class="hero"><div class="w"><span class="eyebrow">Artikel · {{ datoTekst }}</span><h1>{{ artikel.overskrift }}</h1>{% include "byline.njk" %}</div></div>
+{#- Fotoet øverst er Stevens eget valg (2/1 2027: «brug dette billede»), samme studiefoto som på forsiden, i den redaktionelle udgave. -#}
+<div class="hero"><div class="w g2 hero-foto"><div><span class="eyebrow">Artikel · {{ datoTekst }}</span><h1>{{ artikel.overskrift }}</h1>{% include "byline.njk" %}</div><figure class="pt pt-lille pt-red"><img src="/assets/img/steven-skjorte-redaktionel-960.webp" srcset="/assets/img/steven-skjorte-redaktionel-480.webp 480w, /assets/img/steven-skjorte-redaktionel-960.webp 960w" sizes="(max-width: 960px) 70vw, 380px" width="960" height="1441" decoding="async" alt="Steven Wensley i lyseblå skjorte"></figure></div></div>
 <section><div class="w"><div class="txt artikel">
 {% include "artikel-billede.njk" %}
 {% raw %}
