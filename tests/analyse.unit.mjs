@@ -85,7 +85,7 @@ test("Gevinstgennemgangen: på Sådan kan jeg hjælpe, linket fra forsiden og an
   assert.match(s, /id="gevinstgennemgang"/);
   // Den bløde bindestreg lader overskriften knække ved 320 px uden vandret scroll (Sirius 20/11 2026).
   assert.match(s, /<h2>Gevinst&shy;gennemgangen<\/h2>/);
-  assert.ok(tekst(s).includes("En halv dag fra 18.000 kr. ekskl. moms"));
+  assert.ok(tekst(s).includes("En halv dag fra 10.000 kr. ekskl. moms"));
   assert.match(read("index.html"), /href="\/saadan-kan-jeg-hjaelpe\/#gevinstgennemgang"/);
   assert.match(read(ANALYSE), /href="\/saadan-kan-jeg-hjaelpe\/#gevinstgennemgang"/);
   assert.match(s, /href="\/analyser\/gevinsten-staar-i-budgettet\/"/);

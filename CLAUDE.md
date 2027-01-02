@@ -18,6 +18,7 @@ Se efter på main, hvordan tingene er i dag. En beskrivelse af koden, også denn
 
 - Byg hele leverancen, åbn én PR, og gå videre til den næste.
 - Vælg selv løsningen. Mangler der noget, udleder du det af kilderne og skriver, hvad du har antaget. Spørg kun Haruki, når svaret ændrer, hvad der skal bygges, eller rører det, der aldrig må ske.
+- Skriver du tekst, er citationstegn ", aldrig « eller ». Ordrette citater, kildetekster og digte beholder deres egne tegn.
 - Skriv prøver til det, der aldrig må ske. Resten prøver du let.
 - En ny kontrol nævner skaden, den forhindrer, og prisen. Ellers bygges den ikke. Koster en gammel kontrol mere, end den er værd, foreslår du at slukke den i sin egen PR.
 - Så længe der hverken er rigtige penge eller rigtige data, bygger du ikke produktionskontrol.
@@ -32,7 +33,7 @@ Se efter på main, hvordan tingene er i dag. En beskrivelse af koden, også denn
 - hvad der er bygget, hvad der er prøvet, og hvad der ikke er
 - hvordan det rulles tilbage
 
-«Prøvet» betyder, at du har set det virke. Grønne tjek siger kun det, de måler.
+"Prøvet" betyder, at du har set det virke. Grønne tjek siger kun det, de måler.
 
 En anden end dig godkender og læser det grundigt, der rører det, der aldrig må ske. På sitene gælder: Steven fletter det, læseren kan se: udseende, nye sider og tekster. Resten fletter Haruki, når en anden end byggeren har godkendt det. Er en PR begge dele, fletter Steven. Kundernes sites, betaling, sletning og rigtige data kræver stadig hans ja.
 
@@ -101,7 +102,7 @@ CI (`.github/workflows/test.yml`) kører de samme tre. `_site/` udgives af Cloud
 
 ```yaml
 generator:  Eleventy + Nunjucks, src/ → _site/
-design:     «Blæk, papir og bronze» (BYG-1408): blæk #19212B, papir #F5F1E8, bronze #AD8955 (streger og pynt), accent #76592D (links); kun dansk.
+design:     "Blæk, papir og bronze" (BYG-1408): blæk #19212B, papir #F5F1E8, bronze #AD8955 (streger og pynt), accent #76592D (links); kun dansk.
             Farver og kontraster står i src/assets/css/tokens.css og prøves i tests/visuelt.unit.mjs
 skrift:     Inter til brødtekst og Source Serif 4 til overskrifter og store tal, begge selvhostet (src/assets/fonts/)
 scripts:    ingen scripts og ingen serverfunktioner i siderne; menuen virker uden JavaScript. Eneste undtagelse (BYG-1609, Steven 17/12 2026):
@@ -110,7 +111,7 @@ scripts:    ingen scripts og ingen serverfunktioner i siderne; menuen virker ude
 redskab:    apps/gevinstproeven/ er Gevinstprøvens redskab på proeven.stevenwensley.com (BYG-1507): eget Pages-projekt, egen
             _headers med connect-src 'none', JavaScript uden afhængigheder og uden netværk. Reglen om ingen scripts gælder
             stadig sitet i src/. Regnereglerne følger docs/gevinstproeven/MAALESAET.md; se apps/gevinstproeven/README.md
-billeder:   AI-billeder mærkes med én linje i foden på alle sider: «Nogle billeder på sitet er lavet med AI.» Ingen mærketekst ved
+billeder:   AI-billeder mærkes med én linje i foden på alle sider: "Nogle billeder på sitet er lavet med AI." Ingen mærketekst ved
             det enkelte billede (Steven 7/12 2026). Steven vises kun på rigtige fotos.
 adresser:   alle gamle adresser viderestilles i src/_redirects; slet ingen uden Stevens ja
 kontakt:    én mailadresse på hele sitet, den samme som på bygmedai.dk

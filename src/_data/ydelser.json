@@ -82,9 +82,9 @@
       "priser": [
         {
           "navn": "Gevinstgennemgangen",
-          "pris": 18000,
+          "pris": 10000,
           "fra": true,
-          "tekst": "En halv dag fra 18.000 kr. ekskl. moms"
+          "tekst": "En halv dag fra 10.000 kr. ekskl. moms"
         }
       ],
       "handling": {
@@ -102,9 +102,9 @@
       "priser": [
         {
           "navn": "Gevinsttjek på ti dage",
-          "pris": 48000,
+          "pris": 40000,
           "fra": false,
-          "tekst": "48.000 kr. ekskl. moms"
+          "tekst": "40.000 kr. ekskl. moms"
         }
       ],
       "handling": {
@@ -121,9 +121,9 @@
       "priser": [
         {
           "navn": "Opfølgning efter 90 dage",
-          "pris": 2800,
+          "pris": 2400,
           "fra": false,
-          "tekst": "To timer: 2.800 kr."
+          "tekst": "To timer: 2.400 kr."
         }
       ],
       "handling": {
@@ -136,14 +136,14 @@
       "trin": "afgraenset-opgave",
       "tilSalg": true,
       "titel": "Briefing til leverandører",
-      "_note": "Steven 22/12 2026 kl. 13.11: 14.000 kr. (10 timer à 1.400). Lover intet om, hvordan leverandøren omtales i AI-overblikket (uafhængighedssiden på bygmedai.dk).",
+      "_note": "Ti timer à 1.200 kr. (sat ned 2/1 2027; før 14.000 kr., 22/12 2026). Lover intet om, hvordan leverandøren omtales i AI-overblikket (uafhængighedssiden på bygmedai.dk).",
       "tekst": "Hvad skriver kommuner, regioner og staten om AI på jeres område? Jeg samler, hvad deres egne dokumenter siger om planer, beslutninger, afprøvninger og målinger, med kilden ved hvert fund, og gennemgår det med jeres team. Det er analyse af offentlige kilder. I får intet, før det er udgivet. Briefingen ændrer intet i AI-overblikket, og jeg rådgiver ikke jer om et indkøb, jeg rådgiver en myndighed om.",
       "priser": [
         {
           "navn": "Briefing til leverandører",
-          "pris": 14000,
+          "pris": 12000,
           "fra": false,
-          "tekst": "Ti timer: 14.000 kr."
+          "tekst": "Ti timer: 12.000 kr."
         }
       ],
       "handling": {
@@ -160,9 +160,9 @@
       "priser": [
         {
           "navn": "Oplæg om AI, magt og ansvar",
-          "pris": 12000,
+          "pris": 4000,
           "fra": true,
-          "tekst": "Fra 12.000 kr."
+          "tekst": "4.000 kr. for en mindre forsamling"
         }
       ],
       "handling": {
@@ -179,21 +179,21 @@
       "priser": [
         {
           "navn": "Lederforløb: led arbejdet med AI-agenter, halv dag",
-          "pris": 18000,
+          "pris": 10000,
           "fra": true,
-          "tekst": "Halv dag fra 18.000 kr."
+          "tekst": "Halv dag fra 10.000 kr."
         },
         {
           "navn": "Lederforløb: led arbejdet med AI-agenter, heldag",
-          "pris": 35000,
+          "pris": 18000,
           "fra": true,
-          "tekst": "Heldag fra 35.000 kr."
+          "tekst": "Heldag fra 18.000 kr."
         },
         {
           "navn": "Lederforløb: led arbejdet med AI-agenter, fire halve dage",
-          "pris": 75000,
+          "pris": 36000,
           "fra": true,
-          "tekst": "Fire halve dage fra 75.000 kr."
+          "tekst": "Fire halve dage fra 36.000 kr."
         }
       ],
       "handling": {
@@ -210,10 +210,10 @@
       "priser": [
         {
           "navn": "Sparring for direktionen",
-          "pris": 1400,
+          "pris": 1200,
           "enhed": "time",
           "fra": false,
-          "tekst": "Derefter 1.400 kr. i timen"
+          "tekst": "Derefter 1.200 kr. i timen"
         }
       ],
       "handling": {
