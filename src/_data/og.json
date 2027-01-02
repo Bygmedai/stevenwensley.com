@@ -2,20 +2,20 @@
   "_kommentar": "Lavet af scripts/og.mjs (npm run og). Hver side har sit eget delebillede; «overskrift», «eyebrow» og «linje» er de tekster, billedet er lavet ud fra, «foto» er fotoet af Steven (src/_data/fotos.js), og «sha256» er billedfilens fingeraftryk. tests/og.unit.mjs holder dem op mod siderne. Ret ikke i hånden.",
   "reserve": {
     "fil": "/assets/img/og.jpg",
-    "overskrift": "Gevinsten står i budgettet. Nogen skal levere den.",
+    "overskrift": "AI har aldrig fyret nogen. Det gør ledere.",
     "eyebrow": "Rådgivning om AI · programledelse",
     "linje": null,
     "foto": "steven-skjorte.jpg",
-    "sha256": "3bbaee3cae403a02586313ef35dce7c90ae4c26529993d92e786b2d341a85754"
+    "sha256": "b83486c47c35a3b90c236a445dccf55b803eb6f95b09eb82201b3740b39f6bc9"
   },
   "sider": {
     "/": {
       "fil": "/assets/img/og-forside.jpg",
-      "overskrift": "Gevinsten står i budgettet. Nogen skal levere den.",
+      "overskrift": "AI har aldrig fyret nogen. Det gør ledere.",
       "eyebrow": "Rådgivning om AI · programledelse",
       "linje": null,
       "foto": "steven-skjorte-redaktionel-960.webp",
-      "sha256": "ebfda76ac6bdfe69d3d9b2aea3b3954c51f890fcdb6d7ef73b9866627346f35b"
+      "sha256": "afbcc51e212b7ca6b3e3770b4811fc7fb9d56d7e3f7561069b43b750764e41a3"
     },
     "/programledelse/": {
       "fil": "/assets/img/og-programledelse.jpg",
@@ -27,19 +27,19 @@
     },
     "/saadan-kan-jeg-hjaelpe/": {
       "fil": "/assets/img/og-saadan-kan-jeg-hjaelpe.jpg",
-      "overskrift": "Det skal virke, når mødet er slut.",
+      "overskrift": "Sig det højt, før budgettet gør det.",
       "eyebrow": "Rådgivning og lederforløb",
       "linje": null,
       "foto": "steven-haenderne-i-siden.jpg",
-      "sha256": "d807aa24fb92e304ceba3a4eddc9e99e8da5a595b90463b49e3450945389b1d9"
+      "sha256": "4c0bed53f2766744be674291560f887416099aa68ee05348b908725984af50aa"
     },
     "/oplaeg/": {
       "fil": "/assets/img/og-oplaeg.jpg",
-      "overskrift": "Lad os tale om det, AI gør ved jer.",
+      "overskrift": "Jeg siger det, som ingen i rummet har lyst til at sige.",
       "eyebrow": "Oplæg",
       "linje": null,
-      "foto": "steven-interview-1228.webp",
-      "sha256": "33232c755c37a7fa92313bf6bd6978305d694ccd3d6b1eca491885a7de472593"
+      "foto": "steven-griner.jpg",
+      "sha256": "0f8a1fca16066723ff9c4ebcfaaed44fe7e963cf22c494bf4d4f886d3395a721"
     },
     "/spoergsmaal/": {
       "fil": "/assets/img/og-spoergsmaal.jpg",

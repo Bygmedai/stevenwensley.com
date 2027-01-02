@@ -54,7 +54,8 @@ test("forsiden: de tre spørgsmål, og procesafsnittet er væk", () => {
 test("forsiden, revision 2 og BYG-1405: position, uafhængighed, analysen og bemærkningen ved figuren", () => {
   const h = read("index.html"), t = tekst(h);
   // BYG-1405: den fælles position (Sirius' designnote v1.0) står i toppen; to døre i stedet for AI alene.
-  assert.match(h, /<h1>Gevinsten står i budgettet\. Nogen skal levere den\.<\/h1>/);
+  // 2/1 2027: overskriften er Stevens egen fra LinkedIn-opslaget.
+  assert.match(h, /<h1>AI har aldrig fyret nogen\. Det gør ledere\.<\/h1>/);
   assert.ok(t.includes("Første samtale: 30 minutter. Gratis."));
   assert.ok(t.includes("Ingen licenssalg og ingen provision fra leverandører."));
   // Analyselinks har beskrivende titler: linket bærer analysens overskrift, ikke «Læs analysen».
@@ -207,12 +208,12 @@ test("menuen er de to døre, Analyser, Artikler og Om Steven, og oplæg står i 
     const fod = h.match(/<nav aria-label="Fodmenu">([\s\S]*?)<\/nav>/)[1];
     assert.match(fod, /<a href="\/oplaeg\/">Oplæg<\/a>/, side);
   }
-  assert.match(read("saadan-kan-jeg-hjaelpe/index.html"), /<h1>Det skal virke, når mødet er slut\.<\/h1>/);
+  assert.match(read("saadan-kan-jeg-hjaelpe/index.html"), /<h1>Sig det højt, før budgettet gør det\.<\/h1>/);
 });
 
-test("oplæg: de fire oplæg, «Hvem ejer den tid» først, og prisen", () => {
+test("oplæg: de fem oplæg, «Hvem ejer den tid» før magten, og prisen", () => {
   const o = tekst(read("oplaeg/index.html"));
-  for (const t of ["Lad os tale om det, AI gør ved jer.", "Hvem ejer den tid, AI frigør?", "AI flytter magt. Hvem får den?", "I har fået agenter. Har I også lært at lede dem?", "AI virker. Det er bagefter, det går galt.", "4.000 kr. ekskl. moms for op til 60 minutter i en mindre forsamling."]) assert.ok(o.includes(t), t);
+  for (const t of ["Jeg siger det, som ingen i rummet har lyst til at sige.", "AI har aldrig fyret nogen. Det gør ledere.", "Hvem ejer den tid, AI frigør?", "AI flytter magt. Hvem får den?", "I har fået agenter. Har I også lært at lede dem?", "AI virker. Det er bagefter, det går galt.", "4.000 kr. ekskl. moms for op til 60 minutter i en mindre forsamling."]) assert.ok(o.includes(t), t);
   assert.ok(o.indexOf("Hvem ejer den tid, AI frigør?") < o.indexOf("AI flytter magt. Hvem får den?"));
   // Revision 2: knapperne åbner mail med emnet Oplæg. De bestiller ingen dato.
   const knapper = [...read("oplaeg/index.html").matchAll(/<a class="btn" href="([^"]+)">Skriv om et oplæg<\/a>/g)].map((m) => m[1]);
@@ -328,14 +329,18 @@ test("gevinsthullet: tallene står med dato, kilde og forbehold, og kommer fra o
   const hul = h.slice(h.indexOf('<section class="us-tal"'), h.indexOf("</section>", h.indexOf('<section class="us-tal"')));
   assert.ok(hul.length > 0);
   assert.ok(o.maalt <= o.forventet && o.forventet <= o.myndigheder && o.kommuner + o.regioner + o.statslige === o.myndigheder);
-  assert.ok(hul.includes(`<p class="us-mel">${o.forventet}</p>`) && hul.includes(`<p class="us-stor">${o.maalt}</p>`));
+  // 2/1 2027: det store tal er de bekræftede økonomiske gevinster; budgettets forventning står ved siden af, med kilden.
+  assert.ok(hul.includes(`<p class="us-stor">${o.maaltOekonomi}</p>`) && hul.includes(`<p class="us-mel">${o.budget.mio}</p>`));
+  assert.ok(hul.includes(`${o.forventet} har skrevet en forventet gevinst`) && hul.includes(`${o.maalt} har målt en effekt mod et før-tal eller et mål`));
+  assert.ok(hul.includes(`regner ${o.budget.kommuner} kommuner med, at AI sparer i ${o.budget.aar}`) && hul.includes(`href="${o.budget.url}"`), "budgettallet står med kilden");
+  assert.ok(hul.includes("som vi har fundet, og som en anden læser har bekræftet"), "nullet står med forbeholdet");
   assert.ok(hul.includes(`pr. ${o.aflaest}`), "datoen står ved tallene");
   // 11/12: antallet i forsidens beskrivelse (front matter kan ikke læse data) må ikke drive fra overblikket.json.
   assert.ok(h.includes(`Jeg følger, hvad ${o.myndigheder} myndigheder skriver om AI`), "beskrivelsen og sætningen under overskriften nævner samme antal myndigheder som tallene");
   assert.ok(new RegExp(`<meta name="description" content="[^"]*hvad ${o.myndigheder} myndigheder`).test(h), "meta-beskrivelsen nævner samme antal myndigheder");
-  if (o.maaltOekonomi > 0) assert.ok(hul.includes(`${o.maaltOekonomi} har en bekræftet økonomisk gevinst.`) && !hul.includes("Ingen har en bekræftet"), "en økonomisk opgørelse må ikke benægtes");
+  if (o.maaltOekonomi > 0) assert.ok(!tekst(hul).includes("Vi har ikke fundet én krone"), "en økonomisk opgørelse må ikke benægtes");
   assert.ok(o.maaltOekonomi <= o.maalt);
-  if (o.maaltOekonomi === 0) assert.ok(hul.includes("Ingen har en bekræftet økonomisk gevinst."));
+  if (o.maaltOekonomi === 0) assert.ok(tekst(hul).includes("Vi har ikke fundet én krone, der er målt."));
   // 22/12: 0 er det, to læsere har bekræftet. Andre fund venter eller er ikke afgjort, så siden må ikke sige, at ingen har målt.
   assert.doesNotMatch(tekst(hul), /Ingen har (endnu )?målt|myndigheder har målt/);
   assert.ok(hul.includes(`href="${o.kildeUrl}"`), "kilden er linket");

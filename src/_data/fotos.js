@@ -29,7 +29,7 @@ const sidefoto = {
   "/": "steven-skjorte.jpg",
   "/programledelse/": "steven-staaende.jpg",
   "/saadan-kan-jeg-hjaelpe/": "steven-haenderne-i-siden.jpg",
-  "/oplaeg/": "steven-interview-1228.webp",
+  "/oplaeg/": "steven-griner.jpg",
   "/spoergsmaal/": "steven-ler.jpg",
   "/om-mig/": "steven-roede-briller.jpg",
   "/kontakt/": "steven-griner.jpg",
