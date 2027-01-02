@@ -160,9 +160,9 @@
       "priser": [
         {
           "navn": "Oplæg om AI, magt og ansvar",
-          "pris": 12000,
+          "pris": 4000,
           "fra": true,
-          "tekst": "Fra 12.000 kr."
+          "tekst": "4.000 kr. for en mindre forsamling"
         }
       ],
       "handling": {

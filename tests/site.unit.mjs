@@ -121,7 +121,9 @@ test("ingen serverfunktioner ud over tilmeldingen, og ingen scripts i siderne", 
 
 test("oplæg har prisen ekskl. moms, og de gamle priser er væk", () => {
   const oplaeg = read("oplaeg/index.html").replace(/<[^>]+>/g, " ");
-  assert.match(oplaeg, /Fra 12\.000 kr\. ekskl\. moms/);
+  assert.match(oplaeg, /4\.000 kr\. ekskl\. moms for op til 60 minutter i en mindre forsamling\./);
+  // Steven 2/1 2027: 12.000 kr. var for meget. Den pris må ikke stå nogen steder på sitet.
+  for (const side of SIDER) assert.doesNotMatch(read(side), /12\.000 kr/, side);
   // De gamle priser (BYG-991) må ikke komme tilbage. Et beløb, der står i en pris på hylden til salg (BYG-1220), er tilladt.
   const { priser } = createRequire(import.meta.url)("../src/_data/hylde.js");
   for (const side of SIDER) {
