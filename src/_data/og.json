@@ -129,6 +129,14 @@
       "foto": "steven-armene-over-kors.jpg",
       "sha256": "5825bcb4a905237ce3e730b9ee16f3e502526efda73b3109a1624a3340925b52"
     },
+    "/artikler/dem-der-bliver/": {
+      "fil": "/assets/img/og-artikler-dem-der-bliver.jpg",
+      "overskrift": "Dem, der bliver",
+      "eyebrow": "Artikel · 15. januar 2027",
+      "linje": null,
+      "foto": "steven-ler.jpg",
+      "sha256": "efa0fe35ed6f4924444a730ad92a2af0da352b3df1cea0081212f9f175e332df"
+    },
     "/artikler/et-stop-er-ogsaa-et-resultat/": {
       "fil": "/assets/img/og-artikler-et-stop-er-ogsaa-et-resultat.jpg",
       "overskrift": "Et stop er også et resultat",

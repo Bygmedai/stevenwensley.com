@@ -17,7 +17,7 @@ const artikler = readdirSync("src/artikler").filter((f) => f.endsWith(".njk") &&
 
 // En ny artikel udgives her først; linkedin kommer i front matter, når kopien er lagt op (13/12 2026).
 test("tretten artikler, hver med dato og overskrift, og adressen på LinkedIn-kopien, når den findes", () => {
-  assert.equal(artikler.length, 13);
+  assert.equal(artikler.length, 14);
   for (const a of artikler) {
     assert.match(a.permalink, /^\/artikler\/[a-z0-9-]+\/$/, a.permalink);
     assert.match(a.dato, /^\d{4}-\d\d-\d\d$/, a.permalink);
