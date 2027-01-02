@@ -87,8 +87,8 @@
       ud.forklaring = "Løsningen skal frigøre al den tid, en sag tager i dag.";
     } else {
       ud.dom = "Det kan gå op. Nu kan det prøves.";
-      ud.forklaring = "Sætningen, der skal prøves: «En sag tager højst " + minutter(r.rest) + " af en medarbejders tid, kontrollen medregnet. I dag tager den " +
-        dansk(r.idag, 1) + ".» Løsningen skal fjerne " + dansk(r.andel * 100) + " % af arbejdet med hver sag.";
+      ud.forklaring = "Sætningen, der skal prøves: \"En sag tager højst " + minutter(r.rest) + " af en medarbejders tid, kontrollen medregnet. I dag tager den " +
+        dansk(r.idag, 1) + ".\" Løsningen skal fjerne " + dansk(r.andel * 100) + " % af arbejdet med hver sag.";
     }
     return ud;
   }
