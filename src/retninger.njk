@@ -121,7 +121,7 @@ description: "Prøveark: tre måder at turde mere på forsiden. Kun til preview.
 <div><p class="n-tal">{{ o.forventet }}</p><p class="n-txt">af {{ o.myndigheder }} myndigheder har en forventet gevinst fra AI i deres egne dokumenter.</p></div></div>
 <div class="n-alene"><p>{% if o.maalt == 0 %}Jeg har endnu ikke kunnet bekræfte én målt gevinst.{% elif o.maalt == 1 %}Jeg har kunnet bekræfte 1 målt gevinst.{% else %}Jeg har kunnet bekræfte {{ o.maalt }} målte gevinster.{% endif %}</p></div>
 <div class="n-bc">{{ bc() }}</div>
-{%- if udsagn %}<figure class="n-ud"><blockquote lang="{{ udsagn.sprog }}"><p>«{{ udsagn.citat }}»</p></blockquote><figcaption><strong>{{ udsagn.navn }}</strong>, {{ udsagn.rolle }}</figcaption></figure>{% endif %}
+{%- if udsagn %}<figure class="n-ud"><blockquote lang="{{ udsagn.sprog }}"><p>"{{ udsagn.citat }}"</p></blockquote><figcaption><strong>{{ udsagn.navn }}</strong>, {{ udsagn.rolle }}</figcaption></figure>{% endif %}
 </div></section>
 
 {#- II · Ordet -#}

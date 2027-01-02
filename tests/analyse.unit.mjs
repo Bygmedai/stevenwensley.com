@@ -9,7 +9,7 @@ const read = (p) => readFileSync(join(SITE, p), "utf8");
 const g = JSON.parse(readFileSync("src/_data/gevinstgab.json", "utf8"));
 const ANALYSE = "analyser/gevinsten-staar-i-budgettet/index.html";
 const SIDER = ["analyser/index.html", ANALYSE];
-const tekst = (h) => h.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<[^>]+>/g, " ").replace(/&laquo;|«/g, "«").replace(/\s+/g, " ");
+const tekst = (h) => h.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<[^>]+>/g, " ").replace(/&quot;/g, '"').replace(/\s+/g, " ");
 
 for (const side of SIDER) {
   test(`${side}: dansk, én h1, ingen scripts ud over datablokke, i sitemap`, () => {
@@ -62,7 +62,7 @@ test("de seks nye kommuner står med udgavens titel, type og et link til oplysni
 
 test("hvert citat står ordret, og hver kommune har kilde og link til overblikket", () => {
   const h = read(ANALYSE), t = tekst(h);
-  for (const [navn, c] of Object.entries({ ...g.citater, oekonomiaftale: g.oekonomiaftale })) assert.ok(t.includes(`«${c.tekst}»`), navn);
+  for (const [navn, c] of Object.entries({ ...g.citater, oekonomiaftale: g.oekonomiaftale })) assert.ok(t.includes(`"${c.tekst}"`), navn);
   for (const k of g.kommuner) {
     assert.ok(t.includes(k.navn), k.navn);
     assert.ok(h.includes(`href="${k.kildeUrl}"`), k.navn);

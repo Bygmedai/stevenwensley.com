@@ -85,7 +85,7 @@ test("undersiderne viser hver ét navngivet udsagn, ordret fra anbefalinger.json
     assert.ok(u, `${side}: udsagnet mangler`);
     assert.equal((u[0].match(/<blockquote class="cit"/g) || []).length, 1, side);
     const t = u[0].replace(/<br>/g, " ").replace(/<[^>]+>/g, "").replace(/&#39;/g, "'").replace(/&amp;/g, "&");
-    assert.ok(t.includes(`«${c.citat}»`), `${side}: citatet er ikke ordret`);
+    assert.ok(t.includes(`"${c.citat}"`), `${side}: citatet er ikke ordret`);
     assert.ok(t.includes(`${c.navn}, ${c.rolle} ${c.sammenhaeng}`), `${side}: navn, rolle eller sammenhæng mangler`);
     assert.equal(/<blockquote class="cit" lang="en">/.test(u[0]), c.sprog === "en", side);
     assert.doesNotMatch(u[0], /<footer/, side);
@@ -283,7 +283,7 @@ test("forsiden har én linje om AI-overblikket ved tallene, med link og uden tal
   const linjer = [...tal.matchAll(/<p class="micro">([^]*?)<\/p>/g)].map((m) => m[1]).filter((x) => x.startsWith("Bygger på"));
   assert.equal(linjer.length, 1);
   // Steven 21/11: linjen om AI-overblikket og linket til månedsbriefet står som én linje med to links.
-  assert.match(linjer[0], /^Bygger på <a href="https:\/\/bygmedai\.dk\/indsigt\/offentlig-ai\/">AI-overblikket<\/a> over det offentlige Danmark, med kilden ved hvert tal\. <a href="mailto:[^"]+">Få månedens ændringer på mail<\/a>: skriv «Tilmeld månedsbriefet» til steven@bygmedai\.dk\.$/);
+  assert.match(linjer[0], /^Bygger på <a href="https:\/\/bygmedai\.dk\/indsigt\/offentlig-ai\/">AI-overblikket<\/a> over det offentlige Danmark, med kilden ved hvert tal\. <a href="mailto:[^"]+">Få månedens ændringer på mail<\/a>: skriv "Tilmeld månedsbriefet" til steven@bygmedai\.dk\.$/);
   assert.doesNotMatch(linjer[0].replace(/<[^>]+>/g, ""), /\d/);
 });
 
@@ -302,7 +302,7 @@ test("månedsbriefet: maillink med emne og tekst på forsiden og analyserne, og 
     // Haruki 7/12: navnet er «månedsbrevet», men emnet bliver «Tilmeld månedsbriefet», til sorteringen i Gmail fanger begge.
     assert.equal(u.searchParams.get("body"), "Skriv mig på månedsbrevet.", side);
     // Steven 30/11: linket åbner intet uden et mailprogram. Adressen og emnet står derfor også som tekst lige efter linket.
-    assert.ok(h.includes(`${m[0][0]}: skriv «${u.searchParams.get("subject")}» til ${site.email}.`), `${side}: adressen og emnet står ikke som tekst`);
+    assert.ok(h.includes(`${m[0][0]}: skriv "${u.searchParams.get("subject")}" til ${site.email}.`), `${side}: adressen og emnet står ikke som tekst`);
   }
   // BYG-1609 (Steven 17/12 kl. 16.53): formularen står kun på /brev/ og i selve brevet; alle andre sider har stadig mailtilmeldingen.
   for (const side of [...NY, "analyser/index.html", "analyser/gevinsten-staar-i-budgettet/index.html", "privatliv/index.html"]) assert.doesNotMatch(read(side), /<form[\s>]/i, side);
@@ -313,7 +313,7 @@ test("månedsbriefet: maillink med emne og tekst på forsiden og analyserne, og 
   assert.match(p, /hash af din IP-adresse, ikke selve adressen/);
   // Steven 24/12 (BYG-1216): de tilmeldte samles hos Resend, som sender brevet. Én enkel sætning; ingen forklaring af, hvor data flyttes hen.
   assert.match(p, /Brevet sendes med Resend ?, og din adresse bliver kun brugt til det\./);
-  assert.match(p, /Svar «afmeld» på et brev, så sletter jeg dig\./);
+  assert.match(p, /Svar "afmeld" på et brev, så sletter jeg dig\./);
   // Formålet og grundlaget: brevet er redaktionelt og ikke en salgskanal (Steven 21/11), og grundlaget er samtykke (GDPR art. 13).
   const afsnit = p.slice(p.indexOf("Månedsbrevet"), p.indexOf("Besøgsstatistik"));
   assert.doesNotMatch(afsnit, /tilbud/i);
@@ -347,7 +347,7 @@ test("gevinsthullet: tallene står med dato, kilde og forbehold, og kommer fra o
 // står, indtil sorteringen i Gmail fanger begge former; det citeres der, hvor man bliver bedt om at skrive det.
 test("brevet hedder månedsbrevet; kun mail-emnet siger stadig månedsbriefet", () => {
   for (const side of [...NY, "analyser/index.html", "analyser/gevinsten-staar-i-budgettet/index.html", "privatliv/index.html", "brev/index.html", "brev/2026-12/index.html"]) {
-    const h = read(side).replace(/«Tilmeld månedsbriefet»/g, "").replace(/subject=Tilmeld%20m%C3%A5nedsbriefet/g, "");
+    const h = read(side).replace(/"Tilmeld månedsbriefet"/g, "").replace(/subject=Tilmeld%20m%C3%A5nedsbriefet/g, "");
     assert.doesNotMatch(h.replace(/<!--[^]*?-->/g, ""), /månedsbrief/i, side);
   }
   assert.match(read("brev/index.html"), /<h1>Månedsbrevet fra AI-overblikket<\/h1>/);

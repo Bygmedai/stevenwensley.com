@@ -96,7 +96,7 @@ test("regneren: regnestykket holder, og hvert udfald siger det rigtige", () => {
   assert.equal(med({ idag: "13" }).udfald, "kontrol");
   assert.equal(med({ idag: "11,52", kontrol: "" }).udfald, "ingen");
   assert.equal(med({ idag: "20" }).udfald, "kan");
-  assert.equal(R.tekster(med({ idag: "20" })).forklaring, "Sætningen, der skal prøves: «En sag tager højst 8,5 minutter af en medarbejders tid, kontrollen medregnet. I dag tager den 20.» Løsningen skal fjerne 58 % af arbejdet med hver sag.");
+  assert.equal(R.tekster(med({ idag: "20" })).forklaring, "Sætningen, der skal prøves: \"En sag tager højst 8,5 minutter af en medarbejders tid, kontrollen medregnet. I dag tager den 20.\" Løsningen skal fjerne 58 % af arbejdet med hver sag.");
   assert.equal(R.tekster(med({ kontrol: "1" })).kontrol, "Med 1 minuts kontrol skal den spare 12,5 minutter pr. sag. Kontrollen alene er 417 timer om året.");
   // Kroner regnes om til årsværk med læserens egen pris; uden pris regnes der ikke.
   const kr = R.regn({ gevinst: "2.200.000", enhed: "kr", pris: "550.000", timer: "1.200", sager: "25.000", idag: "8", kontrol: "3" });
