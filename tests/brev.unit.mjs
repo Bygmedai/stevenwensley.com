@@ -33,8 +33,8 @@ test("december-brevet: grafens tal og ordlyd står på siden, med dato og forbeh
 test("januar-brevet: grafens tal står på siden, med dato, forbehold og links til de to artikler", () => {
   const h = read("brev/2027-01/index.html");
   const r = [...h.matchAll(/<span class="brev-n">([^<]+)<\/span>.*?<span class="brev-v">(\d+)<\/span>/g)].map((m) => [m[1], Number(m[2])]);
-  assert.deepEqual(r, [["Har AI i drift", 90], ["heraf i jobcentret gennem fagsystemet Fasit", 14], ["Har dokumenteret, at de stoppede en løsning", 14], ["Har målt effekten og sammenlignet den", 3], ["Har målt en økonomisk gevinst", 0]]);
-  assert.match(h, /Aflæst 31\. december 2026/);
+  assert.deepEqual(r, [["Har AI i drift", 91], ["heraf i jobcentret gennem fagsystemet Fasit", 15], ["Har dokumenteret, at de stoppede en løsning", 16], ["Har målt effekten og sammenlignet den", 3], ["Har målt en økonomisk gevinst", 0]]);
+  assert.match(h, /Aflæst 1\. januar 2027/);
   // Nul tegnes ikke som en bjælke.
   const nul = h.slice(h.lastIndexOf('<li class=" brev-f">'));
   assert.doesNotMatch(nul.slice(0, nul.indexOf("</li>")), /brev-b/);
