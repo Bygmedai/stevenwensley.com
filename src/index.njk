@@ -2,7 +2,7 @@
 permalink: /
 layout: layout.njk
 title: "Rådgivning om AI og programledelse · Steven Wensley"
-description: "Jeg følger, hvad 206 myndigheder skriver om AI, og hjælper myndigheder, virksomheder og leverandører med at få gevinsten fra budgettet ud i arbejdet."
+description: "AI har aldrig fyret nogen. Det gør ledere. Jeg følger, hvad 206 myndigheder skriver om AI, og hjælper ledere med at tage samtalen og hente gevinsten."
 ---
 
 {#- UNDERSKRIFTEN (Steven 22/12 2026, valgt blandt tre retninger i prøvearket /retninger/): forsiden som et dokument, der venter på et navn.
@@ -13,8 +13,8 @@ description: "Jeg følger, hvad 206 myndigheder skriver om AI, og hjælper myndi
 <div class="us">
 <div class="hero"><div class="w us-top"><span class="eyebrow">Rådgivning om AI · programledelse</span><p class="us-kaempe">Hvem skriver under?</p><div class="us-tekst">
 <div class="us-linje" aria-hidden="true"><span class="us-x">×</span><span class="us-str"></span><span class="us-pen"></span></div>
-<div class="us-par2"><div class="us-pos"><h1>Gevinsten står i budgettet. Nogen skal levere den.</h1>
-<p class="lead">Som redaktør af <a href="{{ site.overblik }}">AI-overblikket</a> følger jeg, hvad {{ o.myndigheder }} myndigheder skriver om AI. Jeg hjælper myndigheder, virksomheder og leverandører med at få gevinsten ud i arbejdet.</p></div>
+<div class="us-par2"><div class="us-pos"><h1>AI har aldrig fyret nogen. Det gør ledere.</h1>
+<p class="lead">Som redaktør af <a href="{{ site.overblik }}">AI-overblikket</a> følger jeg, hvad {{ o.myndigheder }} myndigheder skriver om AI. {{ o.budget.kommuner }} kommuner regner med, at AI sparer {{ o.budget.mio }} millioner i {{ o.budget.aar }}. Jeg hjælper ledere med at sige højt, hvem det rammer, og med at hente gevinsten.</p></div>
 <div class="us-hand"><div class="doere"><a class="dor dor-p" href="/saadan-kan-jeg-hjaelpe/"><span class="dor-n" aria-hidden="true">01</span><strong>AI og ledelse</strong><span class="dor-t">Gevinsttjek og rådgivning til myndigheder og virksomheder.</span></a><a class="dor dor-a" href="/programledelse/"><span class="dor-n" aria-hidden="true">02</span><strong>Programledelse og PMO</strong><span class="dor-t">Store IT-programmer i finans, pharma og det offentlige.</span></a></div>
 {#- Telefonen står i toppen ved siden af knappen (Steven 21/12 2026). «Tal med mig» går til /kontakt/ (Stevens valg A 20/11). -#}
 <div class="acts top-k"><a class="btn" href="{{ site.cta.url }}">{{ site.cta.text }}</a><a class="top-tel" href="tel:{{ site.telefonLink }}"><span>Ring til mig</span><strong>{{ site.telefon | replace(" ", "&nbsp;") | safe }}</strong></a><p class="micro">Første samtale: 30 minutter. Gratis. Ingen licenssalg og ingen provision fra leverandører.</p></div></div></div>
@@ -43,8 +43,10 @@ description: "Jeg følger, hvad 206 myndigheder skriver om AI, og hjælper myndi
 <li><span class="us-p" aria-hidden="true">§ 3</span><div><strong>Hvem lærer de nye at dømme?</strong><span class="us-t">Hvis AI overtager de opgaver, man før lærte faget på, skal I skabe andre veje til erfaring. Uden dem mister I evnen til at bedømme arbejdet.</span></div></li></ol><figure class="ill us-ill"><img src="/assets/img/ai/pennen-1600.webp" srcset="/assets/img/ai/pennen-800.webp 800w, /assets/img/ai/pennen-1600.webp 1600w" sizes="(max-width: 960px) 100vw, 560px" width="1600" height="900" loading="lazy" decoding="async" alt="Et dokument med to underskriftslinjer. Den første er udfyldt, den anden er tom. En fyldepen ligger klar på papiret, men ingen holder den."><figcaption>Hvem holder pennen?</figcaption></figure></div></section>
 
 {#- Gevinsthullet fra AI-overblikkets kildesamling (BYG-1410, Stevens ja 6/12). Tallene står altid med dato og forbehold. -#}
-<section class="us-tal" aria-labelledby="hul-t"><div class="w"><h2 id="hul-t" class="us-h">{% if o.maalt == 0 %}Jeg har endnu ikke kunnet bekræfte én målt gevinst{% else %}Få har opgjort den gevinst, de forventer{% endif %}</h2>
-<div class="us-tg"><div class="us-t1"><p class="us-stor">{{ o.maalt }}</p><p>{% if o.maalt == 1 %}myndighed har{% else %}myndigheder har{% endif %} en effekt målt mod et før-tal eller et mål, bekræftet af to læsere. {% if o.maaltOekonomi == 0 %}Ingen{% else %}{{ o.maaltOekonomi }}{% endif %} har en bekræftet økonomisk gevinst.</p></div><div class="us-t2"><p class="us-mel">{{ o.forventet }}</p><p>af {{ o.myndigheder }} myndigheder har en forventet gevinst fra AI i deres egne dokumenter.</p></div></div>
+<section class="us-tal" aria-labelledby="hul-t"><div class="w"><h2 id="hul-t" class="us-h">{% if o.maaltOekonomi == 0 %}AI skal spare {{ o.budget.mio }} millioner. Vi har ikke fundet én krone, der er målt.{% else %}AI skal spare {{ o.budget.mio }} millioner. Få har målt gevinsten i kroner.{% endif %}</h2>
+{#- Forslag 2/1 2027 (Vilde, efter Stevens LinkedIn-opslag): det store tal er de bekræftede økonomiske gevinster, og budgettets forventning står ved siden af.
+    Forbeholdet er det samme: «vi har fundet» og «bekræftet af en anden læser», aldrig «ingen har målt». Budgettallet står i overblikket.json («budget»). -#}
+<div class="us-tg"><div class="us-t1"><p class="us-stor">{{ o.maaltOekonomi }}</p><p>af {{ o.myndigheder }} myndigheder har en økonomisk gevinst fra AI, som er målt, som vi har fundet, og som en anden læser har bekræftet. {{ o.forventet }} har skrevet en forventet gevinst ind i deres egne dokumenter, og {{ o.maalt }} har målt en effekt mod et før-tal eller et mål.</p></div><div class="us-t2"><p class="us-mel">{{ o.budget.mio }}</p><p>millioner kroner regner {{ o.budget.kommuner }} kommuner med, at AI sparer i {{ o.budget.aar }}. Det står i <a href="{{ o.budget.url }}">deres egne budgetter</a>.</p></div></div>
 {#- Forslag 13/12 (Vilde): trappen fra AI-overblikket, samme kilde, dato og forbehold som tallene ovenfor. Hver myndighed står én gang, dér hvor den er nået længst; «Har målt effekten» kan stå på alle trin. -#}
 {%- set trin = [["Planlægger", o.trappe.planlaegger], ["Har besluttet", o.trappe.besluttet], ["Afprøver", o.trappe.afproever], ["I drift", o.drift]] %}
 <figure class="fig trappe"><figcaption class="fig-t">Hvor langt myndighederne er nået med AI<span>Antal af de {{ o.myndigheder }} myndigheder, efter hvor langt hver er nået ifølge sine egne dokumenter</span></figcaption>
