@@ -121,7 +121,8 @@ test("ingen serverfunktioner ud over tilmeldingen, og ingen scripts i siderne", 
 
 test("oplæg har prisen ekskl. moms, og de gamle priser er væk", () => {
   const oplaeg = read("oplaeg/index.html").replace(/<[^>]+>/g, " ");
-  assert.match(oplaeg, /Fra 12\.000 kr\. ekskl\. moms/);
+  assert.match(oplaeg, /4\.000 kr\. ekskl\. moms for op til 60 minutter i en mindre forsamling\./);
+  assert.doesNotMatch(oplaeg, /12\.000 kr/); // den gamle pris på oplæg (2/1 2027)
   // De gamle priser (BYG-991) må ikke komme tilbage. Et beløb, der står i en pris på hylden til salg (BYG-1220), er tilladt.
   const { priser } = createRequire(import.meta.url)("../src/_data/hylde.js");
   for (const side of SIDER) {

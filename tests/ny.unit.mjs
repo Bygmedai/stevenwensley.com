@@ -148,9 +148,9 @@ test("ingen gule pladsholdere tilbage", () => {
   for (const side of NY) assert.doesNotMatch(read(side), /class="(ph|phbox)"|VERIFICÉR|STEVEN:/, side);
 });
 
-test("priserne er uændrede, ekskl. moms", () => {
+test("priserne er dem, der blev sat 2/1 2027, ekskl. moms", () => {
   const t = read("saadan-kan-jeg-hjaelpe/index.html").replace(/<[^>]+>/g, " ");
-  for (const pris of ["Derefter 1.400 kr. i timen", "Halv dag fra 18.000 kr.", "Heldag fra 35.000 kr.", "Fire halve dage fra 75.000 kr.", "Fra 12.000 kr.", "Alle priser er ekskl. moms. Halve og hele dage omfatter formøde og skriftlig opsamling."]) assert.ok(t.includes(pris), pris);
+  for (const pris of ["En halv dag fra 10.000 kr. ekskl. moms", "40.000 kr. ekskl. moms", "To timer: 2.400 kr.", "Ti timer: 12.000 kr.", "Derefter 1.200 kr. i timen", "Halv dag fra 10.000 kr.", "Heldag fra 18.000 kr.", "Fire halve dage fra 36.000 kr.", "4.000 kr. for en mindre forsamling", "Alle priser er ekskl. moms. Halve og hele dage omfatter formøde og skriftlig opsamling."]) assert.ok(t.includes(pris), pris);
   // De fjernede ydelser fra BYG-991 må ikke komme tilbage. Et beløb, der står i en pris på hylden til salg (BYG-1220), er tilladt.
   const { priser } = createRequire(import.meta.url)("../src/_data/hylde.js");
   for (const side of NY) {
@@ -212,7 +212,7 @@ test("menuen er de to døre, Analyser, Artikler og Om Steven, og oplæg står i 
 
 test("oplæg: de fire oplæg, «Hvem ejer den tid» først, og prisen", () => {
   const o = tekst(read("oplaeg/index.html"));
-  for (const t of ["Lad os tale om det, AI gør ved jer.", "Hvem ejer den tid, AI frigør?", "AI flytter magt. Hvem får den?", "I har fået agenter. Har I også lært at lede dem?", "AI virker. Det er bagefter, det går galt.", "Fra 12.000 kr. ekskl. moms."]) assert.ok(o.includes(t), t);
+  for (const t of ["Lad os tale om det, AI gør ved jer.", "Hvem ejer den tid, AI frigør?", "AI flytter magt. Hvem får den?", "I har fået agenter. Har I også lært at lede dem?", "AI virker. Det er bagefter, det går galt.", "4.000 kr. ekskl. moms for op til 60 minutter i en mindre forsamling."]) assert.ok(o.includes(t), t);
   assert.ok(o.indexOf("Hvem ejer den tid, AI frigør?") < o.indexOf("AI flytter magt. Hvem får den?"));
   // Revision 2: knapperne åbner mail med emnet Oplæg. De bestiller ingen dato.
   const knapper = [...read("oplaeg/index.html").matchAll(/<a class="btn" href="([^"]+)">Skriv om et oplæg<\/a>/g)].map((m) => m[1]);
