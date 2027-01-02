@@ -9,7 +9,7 @@ artikel:
   dato: "2027-01-02"
 ---
 {#- Steven 2/1 2027: analysen af de 19 kommuners besparelser, efter LinkedIn-opslaget "AI har aldrig fyret nogen". Tal og linjer står i src/_data/budget2028.json og er afskrevet fra AI i budgetterne på bygmedai.dk.
-    Citaterne fra Aalborg, Mariagerfjord, Fredensborg og Norddjurs er læst i kommunernes egne dokumenter 2/1 2027. ogLinje skal passe med data; tests/budget2028.unit.mjs holder øje. -#}
+    Citaterne fra Aalborg, Mariagerfjord, Fredensborg og Norddjurs er læst i kommunernes egne dokumenter 2/1 2027. Rettet efter Harukis læsning 2/1: Mariagerfjords og Fredensborgs aftaler nævner opgaverne bag linjerne. ogLinje skal passe med data; tests/budget2028.unit.mjs holder øje. -#}
 {%- set b = budget2028 -%}
 {%- set o = overblikket -%}
 <div class="hero"><div class="w"><span class="eyebrow">Analyse · 2. januar 2027</span><h1>{{ artikel.overskrift }}</h1>{% include "byline.njk" %}
@@ -20,10 +20,10 @@ artikel:
 <table class="tbl tbl-budget"><caption>Besparelser fra AI i {{ b.aar }}, i millioner kroner. Opgjort {{ b.opgjort }} af AI-overblikket.</caption>
 <thead><tr><th scope="col">Kommune og budgetlinjer</th><th scope="col">{{ b.aar }}</th><th scope="col">Af fælles it</th></tr></thead><tbody>
 {%- for k in b.kommuner %}
-<tr><th scope="row"><a href="{{ b.url }}#{{ k.anker }}">{{ k.navn }}</a><span class="micro">{% for l in k.linjer %}{{ l.hvad }}{% if not loop.last %} · {% endif %}{% endfor %}{% if k.overslag %}. Overslag fra budget 2025{% endif %}{% if k.gengivet %}. Læst hos en, der gengiver dagsordenen{% endif %}</span></th><td>{{ k.mio }}</td><td>{{ k.itPct }} %</td></tr>
+<tr><th scope="row"><a href="{{ b.url }}#{{ k.anker }}">{{ k.navn }}</a><span class="micro">{% for l in k.linjer %}{{ l.hvad }}{% if not loop.last %} · {% endif %}{% endfor %}{% if k.overslag %}. Overslag fra budget 2025{% endif %}</span></th><td>{{ k.mio }}</td><td>{{ k.itPct }} %</td></tr>
 {%- endfor %}
 </tbody><tfoot><tr><th scope="row">I alt, {{ b.antal }} kommuner</th><td>{{ b.mio }}</td><td>{{ b.pctIt }} %</td></tr></tfoot></table>
-<p class="micro">"Netto" betyder, at kommunen selv har trukket udgiften til AI fra. {{ b.aeldre.mio }} af de {{ b.mio }} millioner er overslag fra budgetterne for 2025 og kan være ændret siden. Det gælder {{ b.aeldre.navne }}. Hvert beløb har sit citat og sin kilde på <a href="{{ b.url }}#besparelser">bygmedai.dk</a>.</p></div></section>
+<p class="micro">"Netto" betyder, at kommunen selv har trukket udgiften til AI fra. Ved de andre er udgiften ikke trukket fra, eller også siger kilden det ikke. Aalborgs {{ b.efterNavn.Aalborg.mio }} millioner er for eksempel før de 5, kommunen sætter af til AI. {{ b.aeldre.mio }} af de {{ b.mio }} millioner er overslag fra budgetterne for 2025 og kan være ændret siden. Det gælder {{ b.aeldre.navne }}. Hvert beløb har sit citat og sin kilde på <a href="{{ b.url }}#besparelser">bygmedai.dk</a>.</p></div></section>
 
 <section><div class="w"><div class="txt artikel">
 <h2>Aalborg har skrevet begge sider ned</h2>
@@ -33,12 +33,12 @@ artikel:
 <p>Det modige er ikke beløbet. Det modige er, at begge tal står i samme dokument.</p>
 
 <h2>Et beløb er ikke en opgave</h2>
-<p>Flere af linjerne nævner AI og intet andet. I Mariagerfjord hedder linjen under Økonomiudvalget sådan:</p>
-<blockquote class="cit"><p>"Kunstig intelligens (KI) -2.000 -3.000 -3.000 -4.000"</p><footer><a href="https://www.mariagerfjord.dk/media/jwznw0bn/budgetmappe-2027-30.pdf">Mariagerfjord Kommune, Budgetmappe 2027-2030, side 2</a></footer></blockquote>
-<p>Det er {{ b.efterNavn.Mariagerfjord.mio }} millioner i {{ b.aar }}, og det svarer til {{ b.efterNavn.Mariagerfjord.itPct }} procent af kommunens fælles it. Fredensborg har en lignende linje i budgetforliget:</p>
-<blockquote class="cit"><p>"Effektivisering som følge af øget anvendelse af AI -500 -750 -700 -700"</p><footer><a href="https://fredensborg.dk/p/Budget%202027%20-%202030/Budgetforligsh%C3%A6fte-15.-september-2026.pdf">Fredensborg Kommune, Budgetforlig 2027-2030, side 15</a></footer></blockquote>
-<p>Det kan være klogt at sætte et mål, før vejen er kendt. Så er det bare vigtigt at vide, hvor målet lander. Et sted i organisationen sidder en leder, som skal finde de opgaver, beløbet kommer fra. Ved lederen det? Og ved medarbejderne det?</p>
-<p>Fredensborg viser også den anden vej. Samme forlig har linjer for AI til vagtplanlægning og ruteplanlægning, med beløb år for år. Dér ved man, hvilken opgave pengene skal komme fra, og dér kan man følge op.</p>
+<p>Mariagerfjord trækker {{ b.efterNavn.Mariagerfjord.mio }} millioner fra i {{ b.aar }}. Det svarer til {{ b.efterNavn.Mariagerfjord.itPct }} procent af kommunens fælles it. Budgetaftalen siger, at AI blandt andet skal "reducere tidsforbruget på administrative og sagsbehandlende opgaver", og at det koster først. Så kommer beløbet:</p>
+<blockquote class="cit"><p>"Der indarbejdes derfor en budgetreduktion på 2 mio. kr. i 2027, 3 mio. kr. i 2028 og 2029 samt 4 mio. kr. fra 2030 til fordeling i hele organisationen."</p><footer><a href="https://www.mariagerfjord.dk/media/hvzdk5be/budgetaftale-2027-30.pdf">Mariagerfjord Kommune, Budgetaftale 2027-2030, side 2</a></footer></blockquote>
+<p>Det er en ærlig rækkefølge: først investeringen, så gevinsten. Og fordelingen er der, arbejdet begynder. Et beløb bliver først til en opgave, når hver leder ved, hvilken del der er deres, og medarbejderne ved, hvad de skal holde op med.</p>
+<p>Fredensborg er gået et skridt videre. Bag linjen "Effektivisering som følge af øget anvendelse af AI" står opgaverne i samme forlig:</p>
+<blockquote class="cit"><p>"Det sker via øget brug af AI, herunder AI-tolkefunktion, AI-understøttet sagsbehandling til klager, underretninger, ansøgninger mv."</p><footer><a href="https://fredensborg.dk/p/Budget%202027%20-%202030/Budgetforligsh%C3%A6fte-15.-september-2026.pdf">Fredensborg Kommune, Budgetforlig 2027-2030, side 10</a></footer></blockquote>
+<p>Vagtplaner og ruter har hver sin linje med beløb år for år, og om investeringerne skriver kommunen: "Gevinstrealiseringen følges tæt for at sikre, at potentialet er realistisk og kan omsættes i praksis." Dér kan man følge op.</p>
 
 <h2>Norddjurs siger det højt</h2>
 <p>Norddjurs' {{ b.efterNavn.Norddjurs.mio }} millioner i 2028 er overslag fra budgettet for 2025. I budgetaftalen for 2027 skriver kommunen:</p>

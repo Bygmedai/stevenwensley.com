@@ -40,6 +40,9 @@ test("siden viser hver kommune med beløb og link, og det samlede tal", () => {
     assert.ok(linje.startsWith(`${b.antal} kommuner har skrevet ind i budgettet, at AI skal spare ${b.mio} millioner kroner i ${b.aar}.`), linje);
   }
   assert.ok(t.includes(`${b.aeldre.mio} af de ${b.mio} millioner er overslag fra budgetterne for 2025`));
+  // Haruki 2/1 2027: 41,4 må ikke læses som et nettotal, og forbeholdet om gengivne dagsordener gælder ikke besparelserne.
+  assert.ok(t.includes("Ved de andre er udgiften ikke trukket fra, eller også siger kilden det ikke."));
+  assert.doesNotMatch(t, /gengiver dagsordenen/);
 });
 
 test("nullet siger, hvad vi har fundet, og siger det ikke om myndighederne", () => {

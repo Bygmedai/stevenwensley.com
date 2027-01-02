@@ -11,10 +11,6 @@
   "mio": "4,5",
   "navne": "Norddjurs, Tønder og en del af beløbet fra Høje-Taastrup"
  },
- "gengivet": [
-  "Albertslund",
-  "Helsingør"
- ],
  "kommunerIAlt": 98,
  "udenBeloeb": 49,
  "aalborg": {
@@ -55,7 +51,6 @@
    "itPct": "2,1",
    "itMio": "465",
    "overslag": false,
-   "gengivet": false,
    "linjer": [
     {
      "hvad": "Stemmebot og chatbot i borgerservice, netto",
@@ -106,7 +101,6 @@
    "itPct": "4,2",
    "itMio": "165",
    "overslag": false,
-   "gengivet": false,
    "linjer": [
     {
      "hvad": "Gevinst af AI-indsats",
@@ -125,7 +119,6 @@
    "itPct": "9,9",
    "itMio": "34",
    "overslag": false,
-   "gengivet": false,
    "linjer": [
     {
      "hvad": "AI til ruter i hjemmeplejen, netto",
@@ -160,7 +153,6 @@
    "itPct": "6,8",
    "itMio": "48",
    "overslag": false,
-   "gengivet": false,
    "linjer": [
     {
      "hvad": "AI til vagtplaner, netto (ældreplejen 2,38 og handicap 0,32 i 2029)",
@@ -195,7 +187,6 @@
    "itPct": "4,1",
    "itMio": "76",
    "overslag": true,
-   "gengivet": false,
    "linjer": [
     {
      "hvad": "AI i administrationen",
@@ -230,7 +221,6 @@
    "itPct": "8,8",
    "itMio": "34",
    "overslag": false,
-   "gengivet": false,
    "linjer": [
     {
      "hvad": "Kunstig intelligens i hele kommunen, netto",
@@ -249,7 +239,6 @@
    "itPct": "5,9",
    "itMio": "50",
    "overslag": true,
-   "gengivet": false,
    "linjer": [
     {
      "hvad": "AI, der hjælper med at skrive",
@@ -276,7 +265,6 @@
    "itPct": "3,9",
    "itMio": "38",
    "overslag": false,
-   "gengivet": false,
    "linjer": [
     {
      "hvad": "Effektivisering gennem kunstig intelligens",
@@ -295,7 +283,6 @@
    "itPct": "1,8",
    "itMio": "84",
    "overslag": false,
-   "gengivet": false,
    "linjer": [
     {
      "hvad": "AI til ruter og besøg i hjemmeplejen, netto",
@@ -314,7 +301,6 @@
    "itPct": "2,4",
    "itMio": "48",
    "overslag": false,
-   "gengivet": false,
    "linjer": [
     {
      "hvad": "Generativ AI, krav fra budget 2026 og 2027",
@@ -341,7 +327,6 @@
    "itPct": "2,5",
    "itMio": "40",
    "overslag": true,
-   "gengivet": false,
    "linjer": [
     {
      "hvad": "AI i sagsbehandlingen",
@@ -360,7 +345,6 @@
    "itPct": "1,0",
    "itMio": "82",
    "overslag": false,
-   "gengivet": true,
    "linjer": [
     {
      "hvad": "AI i Økonomi og Ejendomme",
@@ -379,7 +363,6 @@
    "itPct": "1,7",
    "itMio": "46",
    "overslag": false,
-   "gengivet": false,
    "linjer": [
     {
      "hvad": "Administrativ udnyttelse af AI",
@@ -406,7 +389,6 @@
    "itPct": "2,1",
    "itMio": "33",
    "overslag": false,
-   "gengivet": false,
    "linjer": [
     {
      "hvad": "AI, der betaler regninger",
@@ -433,7 +415,6 @@
    "itPct": "1,1",
    "itMio": "57",
    "overslag": false,
-   "gengivet": false,
    "linjer": [
     {
      "hvad": "Anvendelse af AI i administrationen",
@@ -460,7 +441,6 @@
    "itPct": "0,6",
    "itMio": "48",
    "overslag": false,
-   "gengivet": true,
    "linjer": [
     {
      "hvad": "AI i jobcenteret",
@@ -479,7 +459,6 @@
    "itPct": "0,3",
    "itMio": "103",
    "overslag": false,
-   "gengivet": false,
    "linjer": [
     {
      "hvad": "AI til ruter i hjemmeplejen, netto",
@@ -498,7 +477,6 @@
    "itPct": "0,2",
    "itMio": "41",
    "overslag": false,
-   "gengivet": false,
    "linjer": [
     {
      "hvad": "AI-værktøjer på vejområdet",
@@ -517,7 +495,6 @@
    "itPct": "0,3",
    "itMio": "23",
    "overslag": false,
-   "gengivet": false,
    "linjer": [
     {
      "hvad": "AI, der skriver referater, netto",
