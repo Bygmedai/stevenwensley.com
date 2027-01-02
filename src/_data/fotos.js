@@ -36,6 +36,7 @@ const sidefoto = {
   "/privatliv/": "steven-rolig.jpg",
   "/analyser/": "steven-eftertaenksom.jpg",
   "/artikler/": "steven-armene-over-kors.jpg",
+  "/artikler/dem-der-bliver/": "steven-skjorte.jpg",
 };
 const studie = ["steven-rolig.jpg", "steven-armene-over-kors.jpg", "steven-roede-briller.jpg", "steven-ler.jpg", "steven-eftertaenksom.jpg",
   "steven-griner.jpg", "steven-skjorte.jpg", "steven-haand-i-siden.jpg", "steven-haenderne-i-siden.jpg", "steven-staaende.jpg"];
